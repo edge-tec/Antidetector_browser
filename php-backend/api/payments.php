@@ -2002,6 +2002,125 @@ switch ($action) {
         break;
 
     // ── 8. Admin: Inspect HD Deposit Addresses & Auto-Sweep Status ──
+    case 'my-invoices':
+    case 'user-invoices':
+        $user = getAuthenticatedUser();
+        if (!$user) {
+            respondJson(['success' => false, 'error' => 'Authentication required.'], 401);
+        }
+
+        // Fetch user's active subscription summary
+        $subStmt = $db->prepare("
+            SELECT s.*, pl.name AS plan_name, pl.profile_limit, pl.team_limit, pl.api_limit
+            FROM subscriptions s
+            LEFT JOIN pricing_plans pl ON pl.id = s.plan_id
+            WHERE s.user_id = ?
+            LIMIT 1
+        ");
+        $subStmt->execute([$user['id']]);
+        $activeSub = $subStmt->fetch(PDO::FETCH_ASSOC) ?: null;
+
+        // Fetch user's invoices joined with payments & plan specs
+        $invStmt = $db->prepare("
+            SELECT i.id AS invoice_id,
+                   i.invoice_number,
+                   i.plan_id,
+                   i.amount,
+                   i.currency,
+                   i.gateway,
+                   i.status AS invoice_status,
+                   i.transaction_id AS invoice_tx_id,
+                   i.metadata AS invoice_metadata,
+                   i.paid_at AS invoice_paid_at,
+                   i.created_at AS invoice_created_at,
+                   p.id AS payment_id,
+                   p.transaction_id AS payment_tx_id,
+                   p.provider_payment_id,
+                   p.payment_method,
+                   p.status AS payment_status,
+                   p.paid_at AS payment_paid_at,
+                   p.metadata AS payment_metadata,
+                   pl.name AS plan_name,
+                   pl.profile_limit,
+                   pl.team_limit,
+                   pl.api_limit
+            FROM invoices i
+            LEFT JOIN payments p ON p.invoice_id = i.id
+            LEFT JOIN pricing_plans pl ON pl.id = i.plan_id
+            WHERE i.user_id = ?
+            ORDER BY COALESCE(p.paid_at, i.paid_at, i.created_at) DESC
+            LIMIT 50
+        ");
+        $invStmt->execute([$user['id']]);
+        $rows = $invStmt->fetchAll(PDO::FETCH_ASSOC);
+
+        $items = [];
+        foreach ($rows as $r) {
+            $invMeta = json_decode((string)($r['invoice_metadata'] ?? ''), true);
+            $payMeta = json_decode((string)($r['payment_metadata'] ?? ''), true);
+            if (!is_array($invMeta)) $invMeta = [];
+            if (!is_array($payMeta)) $payMeta = [];
+
+            $status = strtolower((string)($r['payment_status'] ?: $r['invoice_status'] ?: 'pending'));
+            $isPaid = ($status === 'paid');
+            $planName = $r['plan_name'] ?: ucfirst(str_replace('plan_', '', (string)($r['plan_id'] ?? 'Subscription')));
+            $profiles = (int)($r['profile_limit'] ?? ($activeSub['profile_limit'] ?? 50));
+            $devices = (int)($r['team_limit'] ?? ($activeSub['team_limit'] ?? 3));
+            $apiLimit = (string)($r['api_limit'] ?: ($activeSub['api_limit'] ?? 'Full API Access'));
+            $txId = (string)($r['payment_tx_id'] ?: $r['provider_payment_id'] ?: $r['invoice_tx_id'] ?: '');
+            $paidAt = (string)($r['payment_paid_at'] ?: $r['invoice_paid_at'] ?: '');
+            $receiptNo = (string)($payMeta['receipt_number'] ?? ($invMeta['bachs']['receipt_number'] ?? ''));
+            $cardInfo = (string)($payMeta['payment_method'] ?? $r['payment_method'] ?? ($invMeta['bachs']['card'] ?? 'Card'));
+            $desc = (string)(
+                $payMeta['description']
+                ?? ($invMeta['subscription']['description'] ?? '')
+                ?: "AntiProfiles {$planName} Plan — Monthly Digital Subscription ({$profiles} Isolated Browser Profiles, {$devices} Devices, {$apiLimit})"
+            );
+
+            $startsAt = $isPaid ? ($activeSub['starts_at'] ?? $paidAt ?: $r['invoice_created_at']) : null;
+            $expiresAt = $isPaid ? ($activeSub['expires_at'] ?? ($paidAt ? date('Y-m-d H:i:s', strtotime($paidAt . ' +30 days')) : null)) : null;
+
+            $items[] = [
+                'invoice_id' => $r['invoice_id'],
+                'invoice_number' => $r['invoice_number'],
+                'payment_id' => $r['payment_id'],
+                'transaction_id' => $txId,
+                'provider_payment_id' => (string)($r['provider_payment_id'] ?? ''),
+                'receipt_number' => $receiptNo,
+                'plan_id' => $r['plan_id'],
+                'plan_name' => $planName,
+                'profile_limit' => $profiles,
+                'device_limit' => $devices,
+                'api_limit' => $apiLimit,
+                'description' => $desc,
+                'amount' => (float)$r['amount'],
+                'currency' => strtoupper((string)($r['currency'] ?: 'USD')),
+                'gateway' => strtolower((string)($r['gateway'] ?: 'card')),
+                'payment_method' => $cardInfo,
+                'status' => $status,
+                'paid_at' => $paidAt,
+                'created_at' => $r['invoice_created_at'],
+                'delivery' => [
+                    'delivered' => $isPaid,
+                    'status_label' => $isPaid ? 'Delivered & Activated' : ($status === 'refunded' ? 'Refunded' : 'Awaiting Payment'),
+                    'method' => 'Instant Digital License Provisioning (Cloud Account & Desktop App)',
+                    'delivered_at' => $isPaid ? ($paidAt ?: $r['invoice_created_at']) : null,
+                    'service_starts_at' => $startsAt,
+                    'service_expires_at' => $expiresAt,
+                    'grace_period_days' => (int)($activeSub['grace_period_days'] ?? 3),
+                    'recipient_name' => $user['name'] ?? 'Customer',
+                    'recipient_email' => $user['email'] ?? ''
+                ]
+            ];
+        }
+
+        respondJson([
+            'success' => true,
+            'subscription' => $activeSub,
+            'data' => $items
+        ]);
+        break;
+
     case 'crypto/sweep-status':
     case 'crypto-sweep-status':
         $user = getAuthenticatedUser();

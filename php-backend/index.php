@@ -5241,6 +5241,34 @@ if (!headers_sent()) {
                             </div>
                         </div>
 
+                        <!-- User Billing History, Invoices & Digital Service Delivery Details -->
+                        <div class="admin-card-box" id="userInvoicesDeliverySection" style="margin-top: 20px; border-color: rgba(99, 102, 241, 0.28);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+                                <div>
+                                    <h4 style="font-size: 16px; font-weight: 800; color: #FFF; margin: 0 0 3px 0;">🧾 My Invoices, Delivery &amp; Service Details</h4>
+                                    <p style="font-size: 12.5px; color: #94A3B8; margin: 0;">Complete billing invoices, instant digital license delivery proof, service quotas, and expiration dates.</p>
+                                </div>
+                                <button type="button" class="btn btn-outline" style="padding: 7px 14px; font-size: 12px;" onclick="loadUserMyInvoices()">🔄 Refresh Invoices</button>
+                            </div>
+                            <div style="overflow-x: auto; background: rgba(8, 11, 19, 0.72); border: 1px solid rgba(148,163,184,0.14); border-radius: 12px;">
+                                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 13px;">
+                                    <thead>
+                                        <tr style="border-bottom: 1px solid rgba(148,163,184,0.14); background: rgba(255,255,255,0.02);">
+                                            <th style="padding: 11px 14px; color: #94A3B8;">Invoice &amp; TX ID</th>
+                                            <th style="padding: 11px 14px; color: #94A3B8;">Service &amp; Plan Details</th>
+                                            <th style="padding: 11px 14px; color: #94A3B8;">Digital Delivery &amp; Expiry</th>
+                                            <th style="padding: 11px 14px; color: #94A3B8;">Payment</th>
+                                            <th style="padding: 11px 14px; color: #94A3B8;">Status</th>
+                                            <th style="padding: 11px 14px; color: #94A3B8;">Receipt</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="userInvoicesTableBody">
+                                        <tr><td colspan="6" style="padding: 18px; text-align: center; color: #94A3B8;">Loading your invoices &amp; delivery details...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
                         <!-- Direct In-Portal Plan Upgrade & Payment Section -->
                         <div id="portalUpgradePlansSection" class="admin-card-box" style="border-color: rgba(45, 212, 191, 0.28);">
                             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
@@ -9350,6 +9378,7 @@ if (!headers_sent()) {
             if (target) target.style.display = 'block';
 
             if (tabName === 'user-downloads') initDownloadOsDetection();
+            if (tabName === 'my-subscription') loadUserMyInvoices();
             if (tabName === 'my-affiliate') loadMyAffiliatePortal();
             if (tabName === 'admin-affiliates') loadAdminAffiliateControl();
             if (tabName === 'users') loadUsersTable();
@@ -11882,6 +11911,162 @@ if (!headers_sent()) {
             } catch(e) {
                 alert('Network error testing gateway connection.');
             }
+        }
+
+        window._cachedUserInvoices = [];
+
+        async function loadUserMyInvoices() {
+            const token = getAdminSessionToken();
+            const tbody = document.getElementById('userInvoicesTableBody');
+            if (!tbody) return;
+            if (!token) {
+                tbody.innerHTML = '<tr><td colspan="6" style="padding:18px; text-align:center; color:#94A3B8;">Please sign in to view your invoices.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = '<tr><td colspan="6" style="padding:18px; text-align:center; color:#94A3B8;">Loading your invoices &amp; delivery details...</td></tr>';
+            try {
+                const res = await fetch('/api/payments.php?action=my-invoices&token=' + encodeURIComponent(token), {
+                    headers: { 'Authorization': 'Bearer ' + token, 'X-Auth-Token': token }
+                });
+                const data = await res.json();
+                const esc = (v) => (typeof window.escapeHtml === 'function' ? window.escapeHtml(v ?? '') : String(v ?? ''));
+                if (data.success && Array.isArray(data.data) && data.data.length > 0) {
+                    window._cachedUserInvoices = data.data;
+                    tbody.innerHTML = data.data.map((inv, idx) => {
+                        const isPaid = inv.status === 'paid';
+                        const isRefunded = inv.status === 'refunded';
+                        const stColor = isPaid ? '#10B981' : (isRefunded ? '#F59E0B' : '#FBBF24');
+                        const stBg = isPaid ? 'rgba(16,185,129,0.16)' : (isRefunded ? 'rgba(245,158,11,0.16)' : 'rgba(251,191,36,0.16)');
+                        const del = inv.delivery || {};
+                        const delBadgeColor = del.delivered ? '#2DD4BF' : '#FBBF24';
+                        const delIcon = del.delivered ? '✅' : '⏳';
+                        const expText = del.service_expires_at ? del.service_expires_at : 'Activates upon payment';
+                        const delAtText = del.delivered_at ? del.delivered_at : (inv.created_at || '');
+                        return `
+                            <tr style="border-bottom: 1px solid rgba(148,163,184,0.12);">
+                                <td style="padding: 12px 14px;">
+                                    <div style="font-weight:700; color:#818CF8; font-family:monospace;">${esc(inv.invoice_number)}</div>
+                                    ${inv.transaction_id ? `<div style="font-size:11px; color:#94A3B8; font-family:monospace; margin-top:3px;">TX: ${esc(inv.transaction_id)}</div>` : ''}
+                                    ${inv.receipt_number ? `<div style="font-size:10.5px; color:#64748B;">Receipt ${esc(inv.receipt_number)}</div>` : ''}
+                                </td>
+                                <td style="padding: 12px 14px; max-width: 250px;">
+                                    <div style="color:#2DD4BF; font-weight:700;">${esc(inv.plan_name)} Plan</div>
+                                    <div style="font-size:11.5px; color:#CBD5E1; margin-top:2px;">${esc(inv.profile_limit)} Profiles • ${esc(inv.device_limit)} Devices</div>
+                                    <div style="font-size:11px; color:#64748B; margin-top:2px; line-height:1.35;">${esc(inv.description)}</div>
+                                </td>
+                                <td style="padding: 12px 14px;">
+                                    <div style="color:${delBadgeColor}; font-weight:700; font-size:12px;">${delIcon} ${esc(del.status_label || (isPaid ? 'Delivered & Activated' : 'Pending'))}</div>
+                                    <div style="font-size:11px; color:#94A3B8; margin-top:2px;">Delivered: ${esc(delAtText)}</div>
+                                    <div style="font-size:11px; color:#CBD5E1; margin-top:2px;">Expires: <strong>${esc(expText)}</strong></div>
+                                </td>
+                                <td style="padding: 12px 14px;">
+                                    <div style="color:#FFF; font-weight:800; font-size:14px;">$${parseFloat(inv.amount || 0).toFixed(2)} ${esc(inv.currency || 'USD')}</div>
+                                    <div style="font-size:11px; color:#94A3B8; text-transform:uppercase; margin-top:2px;">${esc(inv.gateway)} • ${esc(inv.payment_method)}</div>
+                                </td>
+                                <td style="padding: 12px 14px;">
+                                    <span style="background:${stBg}; color:${stColor}; padding:3px 10px; border-radius:999px; font-size:10.5px; font-weight:800; text-transform:uppercase;">${esc(inv.status)}</span>
+                                </td>
+                                <td style="padding: 12px 14px; white-space:nowrap;">
+                                    <button type="button" class="btn btn-outline" style="padding:5px 11px; font-size:11.5px; color:#2DD4BF; border-color:rgba(45,212,191,0.4);" onclick="openUserInvoiceReceiptModal(${idx})">🧾 View Receipt</button>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="6" style="padding:20px; text-align:center; color:#94A3B8;">No subscription invoices found for your account yet.</td></tr>';
+                }
+            } catch (err) {
+                tbody.innerHTML = '<tr><td colspan="6" style="padding:20px; text-align:center; color:#F87171;">Could not load invoices. Please click Refresh.</td></tr>';
+            }
+        }
+
+        function openUserInvoiceReceiptModal(idx) {
+            const inv = window._cachedUserInvoices[idx];
+            if (!inv) return;
+            const del = inv.delivery || {};
+            const esc = (v) => (typeof window.escapeHtml === 'function' ? window.escapeHtml(v ?? '') : String(v ?? ''));
+            let modal = document.getElementById('userInvoiceReceiptOverlay');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'userInvoiceReceiptOverlay';
+                modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.78);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);';
+                modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
+                document.body.appendChild(modal);
+            }
+            const isPaid = inv.status === 'paid';
+            modal.innerHTML = `
+                <div id="printableUserReceiptBox" style="background:#0F111A;border:1px solid rgba(45,212,191,0.4);border-radius:16px;max-width:660px;width:100%;max-height:90vh;overflow-y:auto;padding:26px;color:#F1F5F9;box-shadow:0 24px 60px rgba(0,0,0,0.75);">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:14px;margin-bottom:16px;">
+                        <div>
+                            <div style="font-size:11px;color:#2DD4BF;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;">AntiProfiles • Official Digital Invoice &amp; Delivery Confirmation</div>
+                            <h3 style="margin:4px 0 0;font-size:20px;color:#FFF;">Invoice ${esc(inv.invoice_number)}</h3>
+                            ${inv.receipt_number ? `<div style="font-size:12px;color:#94A3B8;margin-top:2px;">Gateway Receipt ${esc(inv.receipt_number)}</div>` : ''}
+                        </div>
+                        <div style="display:flex;gap:8px;align-items:center;">
+                            <button type="button" onclick="printUserInvoiceReceipt()" style="padding:7px 14px;border-radius:8px;background:linear-gradient(135deg,#2DD4BF,#06B6D4);color:#04131A;font-weight:800;font-size:12px;border:none;cursor:pointer;">🖨️ Print / Save PDF</button>
+                            <button type="button" onclick="document.getElementById('userInvoiceReceiptOverlay')?.remove()" style="background:none;border:none;color:#94A3B8;font-size:22px;cursor:pointer;">✕</button>
+                        </div>
+                    </div>
+
+                    <div style="background:${isPaid ? 'rgba(16,185,129,0.12)' : 'rgba(251,191,36,0.12)'};border:1px solid ${isPaid ? 'rgba(16,185,129,0.35)' : 'rgba(251,191,36,0.35)'};border-radius:10px;padding:12px 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                        <div>
+                            <div style="font-size:11px;color:#94A3B8;text-transform:uppercase;font-weight:700;">Digital Service Delivery Status</div>
+                            <div style="font-size:14px;font-weight:800;color:${isPaid ? '#34D399' : '#FBBF24'};">${isPaid ? '✅ Delivered &amp; Activated Instantly' : '⏳ ' + esc(del.status_label || 'Pending Payment')}</div>
+                            <div style="font-size:11.5px;color:#CBD5E1;margin-top:2px;">${esc(del.method || 'Instant Digital License Provisioning')}</div>
+                        </div>
+                        <span style="background:${isPaid ? '#10B981' : '#F59E0B'};color:#04131A;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:900;text-transform:uppercase;">${esc(inv.status)}</span>
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12.5px;margin-bottom:16px;">
+                        <div style="background:rgba(255,255,255,0.03);padding:11px 13px;border-radius:9px;">
+                            <div style="color:#94A3B8;font-size:11px;">Billed &amp; Delivered To</div>
+                            <div style="color:#FFF;font-weight:700;margin-top:2px;">${esc(del.recipient_name || 'Customer')}</div>
+                            <div style="color:#CBD5E1;font-size:11.5px;">${esc(del.recipient_email || '')}</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.03);padding:11px 13px;border-radius:9px;">
+                            <div style="color:#94A3B8;font-size:11px;">Transaction &amp; Payment Info</div>
+                            <div style="color:#FFF;font-weight:700;text-transform:uppercase;margin-top:2px;">${esc(inv.gateway)} • ${esc(inv.payment_method)}</div>
+                            <div style="color:#818CF8;font-family:monospace;font-size:11px;word-break:break-all;margin-top:2px;">TX: ${esc(inv.transaction_id || 'N/A')}</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.03);padding:11px 13px;border-radius:9px;">
+                            <div style="color:#94A3B8;font-size:11px;">Service Activation / Delivered At</div>
+                            <div style="color:#FFF;font-weight:700;margin-top:2px;">${esc(del.delivered_at || inv.paid_at || inv.created_at || 'N/A')}</div>
+                            <div style="color:#94A3B8;font-size:11px;">Starts: ${esc(del.service_starts_at || del.delivered_at || 'N/A')}</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.03);padding:11px 13px;border-radius:9px;">
+                            <div style="color:#94A3B8;font-size:11px;">Subscription Expiration Date</div>
+                            <div style="color:#2DD4BF;font-weight:800;margin-top:2px;">${esc(del.service_expires_at || 'N/A')}</div>
+                            <div style="color:#94A3B8;font-size:11px;">Grace Period: ${esc(del.grace_period_days || 3)} Days</div>
+                        </div>
+                    </div>
+
+                    <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:14px;margin-bottom:14px;">
+                        <div style="font-size:11px;color:#94A3B8;text-transform:uppercase;font-weight:700;margin-bottom:8px;">Service Entitlements &amp; Line Item</div>
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+                            <div>
+                                <div style="color:#FFF;font-weight:700;font-size:14px;">AntiProfiles ${esc(inv.plan_name)} Plan</div>
+                                <div style="color:#CBD5E1;font-size:12px;margin-top:3px;">${esc(inv.description)}</div>
+                                <div style="color:#2DD4BF;font-size:11.5px;margin-top:6px;">✓ Up to ${esc(inv.profile_limit)} Isolated Browser Profiles &nbsp;•&nbsp; ✓ Up to ${esc(inv.device_limit)} Active Devices &nbsp;•&nbsp; ✓ ${esc(inv.api_limit)}</div>
+                            </div>
+                            <div style="text-align:right;white-space:nowrap;">
+                                <div style="color:#FFF;font-weight:900;font-size:18px;">$${parseFloat(inv.amount || 0).toFixed(2)}</div>
+                                <div style="color:#94A3B8;font-size:11px;">${esc(inv.currency || 'USD')}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function printUserInvoiceReceipt() {
+            const box = document.getElementById('printableUserReceiptBox');
+            if (!box) return;
+            const win = window.open('', '_blank', 'width=800,height=900');
+            if (!win) { window.print(); return; }
+            win.document.write('<html><head><title>AntiProfiles Invoice & Delivery Receipt</title><style>body{font-family:system-ui,-apple-system,sans-serif;background:#0B0E17;color:#F1F5F9;padding:24px;margin:0;}button{display:none!important;}</style></head><body>' + box.outerHTML + '</body></html>');
+            win.document.close();
+            win.focus();
+            setTimeout(() => { win.print(); }, 250);
         }
 
         window._cachedPaymentRows = [];
