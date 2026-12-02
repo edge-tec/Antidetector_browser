@@ -6199,9 +6199,9 @@ if (!headers_sent()) {
                             <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
                                 <thead>
                                     <tr style="border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02);">
-                                        <th style="padding: 12px 16px; color: var(--text-muted);">Invoice #</th>
+                                        <th style="padding: 12px 16px; color: var(--text-muted);">Invoice &amp; Transaction ID</th>
                                         <th style="padding: 12px 16px; color: var(--text-muted);">Customer</th>
-                                        <th style="padding: 12px 16px; color: var(--text-muted);">Plan</th>
+                                        <th style="padding: 12px 16px; color: var(--text-muted);">Plan &amp; Description</th>
                                         <th style="padding: 12px 16px; color: var(--text-muted);">Gateway</th>
                                         <th style="padding: 12px 16px; color: var(--text-muted);">Amount</th>
                                         <th style="padding: 12px 16px; color: var(--text-muted);">Status</th>
@@ -11884,6 +11884,86 @@ if (!headers_sent()) {
             }
         }
 
+        window._cachedPaymentRows = [];
+
+        function openPaymentDetailsModal(idx) {
+            const p = window._cachedPaymentRows[idx];
+            if (!p) return;
+            const esc = (v) => (typeof window.escapeHtml === 'function' ? window.escapeHtml(v ?? '') : String(v ?? ''));
+            let modal = document.getElementById('paymentDetailsOverlay');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'paymentDetailsOverlay';
+                modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);';
+                modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
+                document.body.appendChild(modal);
+            }
+            const txId = p.transaction_id || p.invoice_transaction_id || 'N/A';
+            const provId = p.provider_payment_id || (p.parsed_invoice_metadata?.bachs?.session_id) || 'N/A';
+            const planLabel = p.plan_name || p.plan_id || p.package_id || 'Subscription';
+            const desc = p.description || ('AntiProfiles ' + planLabel + ' Subscription');
+            const subStatus = p.subscription_status ? String(p.subscription_status).toUpperCase() : 'ACTIVE';
+            const subExp = p.subscription_expires_at || 'N/A';
+            const rawMeta = JSON.stringify({ payment: p.parsed_metadata || {}, invoice: p.parsed_invoice_metadata || {} }, null, 2);
+
+            modal.innerHTML = `
+                <div style="background:#0F111A;border:1px solid rgba(45,212,191,0.35);border-radius:16px;max-width:660px;width:100%;max-height:88vh;overflow-y:auto;padding:24px;color:#F1F5F9;box-shadow:0 24px 60px rgba(0,0,0,0.7);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:12px;">
+                        <div>
+                            <h3 style="margin:0;font-size:18px;color:#FFF;">🧾 Payment &amp; Subscription Full Details</h3>
+                            <div style="font-size:12px;color:#818CF8;font-family:monospace;margin-top:4px;">${esc(p.invoice_number || ('INV-' + p.id))}</div>
+                        </div>
+                        <button onclick="document.getElementById('paymentDetailsOverlay')?.remove()" style="background:none;border:none;color:#94A3B8;font-size:22px;cursor:pointer;">✕</button>
+                    </div>
+                    <div style="background:rgba(45,212,191,0.08);border:1px solid rgba(45,212,191,0.25);border-radius:10px;padding:12px 14px;margin-bottom:16px;">
+                        <div style="font-size:11px;color:#2DD4BF;font-weight:700;text-transform:uppercase;margin-bottom:4px;">Subscription Description</div>
+                        <div style="font-size:13.5px;color:#FFF;font-weight:600;">${esc(desc)}</div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12.5px;margin-bottom:16px;">
+                        <div style="background:rgba(255,255,255,0.03);padding:10px 12px;border-radius:8px;">
+                            <div style="color:#94A3B8;font-size:11px;">Customer</div>
+                            <div style="color:#FFF;font-weight:700;">${esc(p.user_name || 'Customer')}</div>
+                            <div style="color:#94A3B8;font-size:11.5px;">${esc(p.user_email || '')}</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.03);padding:10px 12px;border-radius:8px;">
+                            <div style="color:#94A3B8;font-size:11px;">Plan &amp; Amount</div>
+                            <div style="color:#2DD4BF;font-weight:700;">${esc(planLabel)} (${esc(p.plan_id || p.package_id || '')})</div>
+                            <div style="color:#FFF;font-weight:800;font-size:15px;">$${parseFloat(p.amount || 0).toFixed(2)} ${esc(p.currency || 'USD')}</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.03);padding:10px 12px;border-radius:8px;">
+                            <div style="color:#94A3B8;font-size:11px;">Transaction ID</div>
+                            <div style="color:#E2E8F0;font-family:monospace;font-size:11.5px;word-break:break-all;">${esc(txId)}</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.03);padding:10px 12px;border-radius:8px;">
+                            <div style="color:#94A3B8;font-size:11px;">Provider Payment / Session ID</div>
+                            <div style="color:#E2E8F0;font-family:monospace;font-size:11.5px;word-break:break-all;">${esc(provId)}</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.03);padding:10px 12px;border-radius:8px;">
+                            <div style="color:#94A3B8;font-size:11px;">Gateway &amp; Payment Method</div>
+                            <div style="color:#FFF;font-weight:700;text-transform:uppercase;">${esc(p.gateway || 'N/A')} • ${esc(p.payment_method || 'card')}</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.03);padding:10px 12px;border-radius:8px;">
+                            <div style="color:#94A3B8;font-size:11px;">Subscription Status &amp; Expiry</div>
+                            <div style="color:#10B981;font-weight:700;">${esc(subStatus)}</div>
+                            <div style="color:#94A3B8;font-size:11.5px;">Expires: ${esc(subExp)}</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.03);padding:10px 12px;border-radius:8px;">
+                            <div style="color:#94A3B8;font-size:11px;">Payment Status</div>
+                            <div style="color:#10B981;font-weight:800;text-transform:uppercase;">${esc(p.status || 'paid')}</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.03);padding:10px 12px;border-radius:8px;">
+                            <div style="color:#94A3B8;font-size:11px;">Paid / Created At</div>
+                            <div style="color:#E2E8F0;">${esc(p.paid_at || p.created_at || '')}</div>
+                        </div>
+                    </div>
+                    <details style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 12px;">
+                        <summary style="cursor:pointer;font-size:12px;color:#94A3B8;font-weight:600;">Gateway &amp; Invoice Metadata (JSON)</summary>
+                        <pre style="margin:8px 0 0;font-size:11px;color:#94A3B8;white-space:pre-wrap;word-break:break-all;">${esc(rawMeta)}</pre>
+                    </details>
+                </div>
+            `;
+        }
+
         async function loadPaymentsTable() {
             const token = getAdminSessionToken();
             if (!token) return;
@@ -11905,7 +11985,7 @@ if (!headers_sent()) {
                         if (gatewayFilter && p.gateway !== gatewayFilter) return false;
                         if (statusFilter && p.status !== statusFilter) return false;
                         if (search) {
-                            const hay = `${p.invoice_number || ''} ${p.user_name || ''} ${p.user_email || ''} ${p.transaction_id || ''}`.toLowerCase();
+                            const hay = `${p.invoice_number || ''} ${p.user_name || ''} ${p.user_email || ''} ${p.transaction_id || ''} ${p.provider_payment_id || ''} ${p.plan_name || ''} ${p.description || ''}`.toLowerCase();
                             if (!hay.includes(search)) return false;
                         }
                         return true;
@@ -11916,23 +11996,40 @@ if (!headers_sent()) {
                         return;
                     }
 
-                    tbody.innerHTML = filtered.map(p => {
+                    window._cachedPaymentRows = filtered;
+                    tbody.innerHTML = filtered.map((p, idx) => {
                         const isPaid = p.status === 'paid';
                         const isRefunded = p.status === 'refunded';
                         const statusColor = isPaid ? '#10B981' : (isRefunded ? '#F59E0B' : '#EF4444');
                         const statusBg = isPaid ? 'rgba(16,185,129,0.15)' : (isRefunded ? 'rgba(245,158,11,0.15)' : 'rgba(239,68,68,0.15)');
+                        const txId = p.transaction_id || p.invoice_transaction_id || '';
+                        const provId = p.provider_payment_id || '';
+                        const planLabel = p.plan_name || p.plan_id || p.package_id || 'Subscription';
+                        const descText = p.description || ('AntiProfiles ' + planLabel + ' Subscription');
 
                         return `
                             <tr style="border-bottom: 1px solid var(--border);">
-                                <td style="padding: 12px 16px; font-weight:700; color:#818CF8; font-family:monospace;">${p.invoice_number || ('INV-' + p.id)}</td>
+                                <td style="padding: 12px 16px;">
+                                    <div style="font-weight:700; color:#818CF8; font-family:monospace;">${p.invoice_number || ('INV-' + p.id)}</div>
+                                    ${txId ? `<div style="font-size:11px; color:#94A3B8; font-family:monospace; margin-top:3px;" title="Transaction ID">TX: ${txId}</div>` : ''}
+                                    ${(provId && provId !== txId) ? `<div style="font-size:10.5px; color:#64748B; font-family:monospace;" title="Provider Payment ID">ID: ${provId}</div>` : ''}
+                                </td>
                                 <td style="padding: 12px 16px; font-weight:600; color:#FFF;">${p.user_name || 'Customer'} <br><span style="font-size:12px; color:var(--text-muted);">${p.user_email || ''}</span></td>
-                                <td style="padding: 12px 16px; color:#2DD4BF; font-weight:600; text-transform:capitalize;">${p.plan_id || 'Subscription'}</td>
-                                <td style="padding: 12px 16px; color:#FFF; font-weight:600; text-transform:uppercase;">${p.gateway || 'N/A'}</td>
+                                <td style="padding: 12px 16px; max-width: 260px;">
+                                    <div style="color:#2DD4BF; font-weight:700; text-transform:capitalize;">${planLabel}</div>
+                                    <div style="font-size:11.5px; color:#94A3B8; margin-top:2px; line-height:1.4;">${descText}</div>
+                                    ${p.subscription_expires_at ? `<div style="font-size:10.5px; color:#64748B; margin-top:2px;">Expires: ${p.subscription_expires_at}</div>` : ''}
+                                </td>
+                                <td style="padding: 12px 16px;">
+                                    <div style="color:#FFF; font-weight:700; text-transform:uppercase;">${p.gateway || 'N/A'}</div>
+                                    <div style="font-size:11px; color:var(--text-muted); text-transform:capitalize;">${p.payment_method || 'card'}</div>
+                                </td>
                                 <td style="padding: 12px 16px; color:#FFF; font-weight:800; font-size:15px;">$${parseFloat(p.amount).toFixed(2)}</td>
                                 <td style="padding: 12px 16px;"><span style="background:${statusBg}; color:${statusColor}; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:800; text-transform:uppercase;">${p.status}</span></td>
-                                <td style="padding: 12px 16px; color:var(--text-muted); font-size:12px;">${p.created_at || 'Recently'}</td>
-                                <td style="padding: 12px 16px;">
-                                    ${(isPaid && p.gateway === 'stripe') ? `<button class="btn btn-outline" style="padding:4px 8px; font-size:11px; color:#F87171;" onclick="refundPayment(${p.id})">Refund</button>` : `<span style="font-size:11px; color:var(--text-muted);">Verified</span>`}
+                                <td style="padding: 12px 16px; color:var(--text-muted); font-size:12px;">${p.paid_at || p.created_at || 'Recently'}</td>
+                                <td style="padding: 12px 16px; white-space:nowrap;">
+                                    <button class="btn btn-outline" style="padding:4px 10px; font-size:11px; color:#2DD4BF; border-color:rgba(45,212,191,0.4); margin-right:6px;" onclick="openPaymentDetailsModal(${idx})">👁️ Details</button>
+                                    ${(isPaid && p.gateway === 'stripe') ? `<button class="btn btn-outline" style="padding:4px 8px; font-size:11px; color:#F87171;" onclick="refundPayment('${p.id}')">Refund</button>` : ''}
                                 </td>
                             </tr>
                         `;
@@ -11946,14 +12043,16 @@ if (!headers_sent()) {
         }
 
         async function loadWebhookEventsTable() {
-            const token = localStorage.getItem('sessionToken');
+            const token = getAdminSessionToken();
             if (!token) return;
             const tbody = document.getElementById('webhookEventsTableBody');
             if (!tbody) return;
 
             tbody.innerHTML = '<tr><td colspan="5" style="padding:14px; text-align:center; color:var(--text-muted);">Loading webhook events...</td></tr>';
             try {
-                const res = await fetch('/api/admin/get-webhook-events', { headers: { 'Authorization': 'Bearer ' + token } });
+                const res = await fetch('/api/admin/get-webhook-events' + (token ? '?token=' + encodeURIComponent(token) : ''), {
+                    headers: { 'Authorization': 'Bearer ' + token, 'X-Auth-Token': token }
+                });
                 const data = await res.json();
                 if (data.success && Array.isArray(data.data) && data.data.length > 0) {
                     tbody.innerHTML = data.data.map(ev => `
@@ -11962,7 +12061,7 @@ if (!headers_sent()) {
                             <td style="padding: 8px 12px; font-family:monospace; color:#818CF8; font-size:12px;">${ev.event_id}</td>
                             <td style="padding: 8px 12px; color:#2DD4BF; font-weight:600;">${ev.event_type}</td>
                             <td style="padding: 8px 12px;"><span style="background:rgba(16,185,129,0.15); color:#10B981; padding:2px 6px; border-radius:4px; font-size:10px; font-weight:700;">${ev.status}</span></td>
-                            <td style="padding: 8px 12px; color:var(--text-muted); font-size:11px;">${ev.created_at}</td>
+                            <td style="padding: 8px 12px; color:var(--text-muted); font-size:11px;">${ev.received_at || ev.created_at || ''}</td>
                         </tr>
                     `).join('');
                 } else {

@@ -2342,16 +2342,32 @@ switch ($action) {
             $status = trim($_GET['status'] ?? '');
 
             $sql = "
-                SELECT p.*, u.name as user_name, u.email as user_email, i.invoice_number 
-                FROM payments p 
-                LEFT JOIN users u ON p.user_id = u.id 
+                SELECT p.*,
+                       u.name AS user_name,
+                       u.email AS user_email,
+                       i.invoice_number,
+                       i.plan_id AS invoice_plan_id,
+                       i.metadata AS invoice_metadata,
+                       i.transaction_id AS invoice_transaction_id,
+                       pl.name AS plan_name,
+                       pl.profile_limit AS plan_profile_limit,
+                       pl.team_limit AS plan_device_limit,
+                       s.status AS subscription_status,
+                       s.starts_at AS subscription_starts_at,
+                       s.expires_at AS subscription_expires_at
+                FROM payments p
+                LEFT JOIN users u ON p.user_id = u.id
                 LEFT JOIN invoices i ON p.invoice_id = i.id
+                LEFT JOIN pricing_plans pl ON pl.id = COALESCE(NULLIF(p.package_id, ''), i.plan_id)
+                LEFT JOIN subscriptions s ON s.user_id = p.user_id
                 WHERE 1=1
             ";
             $params = [];
 
             if ($search) {
-                $sql .= " AND (p.transaction_id LIKE ? OR u.email LIKE ? OR u.name LIKE ? OR i.invoice_number LIKE ?)";
+                $sql .= " AND (p.transaction_id LIKE ? OR p.provider_payment_id LIKE ? OR u.email LIKE ? OR u.name LIKE ? OR i.invoice_number LIKE ? OR pl.name LIKE ?)";
+                $params[] = "%$search%";
+                $params[] = "%$search%";
                 $params[] = "%$search%";
                 $params[] = "%$search%";
                 $params[] = "%$search%";
@@ -2370,6 +2386,28 @@ switch ($action) {
             $stmt = $db->prepare($sql);
             $stmt->execute($params);
             $pays = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+            foreach ($pays as &$row) {
+                $effPlanId = $row['package_id'] ?: ($row['invoice_plan_id'] ?? '');
+                $effPlanName = $row['plan_name'] ?: ($effPlanId ? ucfirst(str_replace('plan_', '', $effPlanId)) : 'Subscription');
+                $row['plan_id'] = $effPlanId;
+                $row['plan_name'] = $effPlanName;
+                $invMeta = json_decode((string)($row['invoice_metadata'] ?? ''), true);
+                $payMeta = json_decode((string)($row['metadata'] ?? ''), true);
+                $subDesc = '';
+                if (is_array($invMeta) && !empty($invMeta['subscription']['description'])) {
+                    $subDesc = (string)$invMeta['subscription']['description'];
+                } else {
+                    $profLim = !empty($row['plan_profile_limit']) ? " • {$row['plan_profile_limit']} Profiles" : '';
+                    $devLim = !empty($row['plan_device_limit']) ? " • {$row['plan_device_limit']} Devices" : '';
+                    $invNo = $row['invoice_number'] ?: ('INV-' . $row['id']);
+                    $subDesc = "AntiProfiles {$effPlanName} Plan Subscription{$profLim}{$devLim} (Invoice {$invNo})";
+                }
+                $row['description'] = $subDesc;
+                $row['parsed_metadata'] = is_array($payMeta) ? $payMeta : [];
+                $row['parsed_invoice_metadata'] = is_array($invMeta) ? $invMeta : [];
+            }
+            unset($row);
 
             respondJson(['success' => true, 'data' => $pays]);
         } catch (Throwable $e) {
