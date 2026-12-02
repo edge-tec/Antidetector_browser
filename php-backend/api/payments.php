@@ -1118,13 +1118,74 @@ switch ($action) {
                 }
             }
 
-            // Build clean official Bachs.io Checkout Session payload (POST /v1/checkout-sessions)
+            // Build rich Subscription & Invoice details so Bachs.io checkout + dashboard display them clearly
             $checkoutEndpoint = '/' . ltrim(trim((string)($bachsCfg['checkout_endpoint'] ?? '/v1/checkout-sessions')), '/');
             $productIdsMap = is_array($bachsCfg['product_ids'] ?? null) ? $bachsCfg['product_ids'] : [];
-            $mappedProductId = trim((string)($productIdsMap[$planId] ?? ($bachsCfg['default_product_id'] ?? '')));
-
+            $envPrefix = $isSandbox ? 'sandbox' : 'live';
             $amountStr = number_format($amount, 2, '.', '');
+            $planName = trim((string)($plan['name'] ?? $planId));
+            $billingCycle = strtolower(trim((string)($input['billing_cycle'] ?? $input['billingCycle'] ?? $plan['billing_cycle'] ?? 'monthly')));
+            $cycleLabel = ($billingCycle === 'yearly' || $billingCycle === 'annual') ? 'Yearly' : 'Monthly';
+            $durationDays = (int)($plan['duration_days'] ?? ($cycleLabel === 'Yearly' ? 365 : 30));
+            $maxProfiles = (int)($plan['max_profiles'] ?? $plan['profile_limit'] ?? 50);
+            $maxDevices = (int)($plan['max_devices'] ?? $plan['device_limit'] ?? 3);
+
+            $planSummary = "AntiProfiles {$planName} ({$cycleLabel} Subscription • {$durationDays} Days • {$maxProfiles} Profiles • Invoice {$invNumber})";
+            $planCacheKey = "{$envPrefix}:{$planId}:{$billingCycle}:{$amountStr}:{$currency}";
+            $mappedProductId = trim((string)(
+                $productIdsMap[$planCacheKey]
+                ?? $productIdsMap[$planId]
+                ?? ($bachsCfg['default_product_id'] ?? '')
+            ));
+
+            // Proactively auto-create & cache a Bachs.io Catalog Product so the hosted checkout page
+            // and Bachs.io merchant dashboard display full Subscription Plan & Invoice details instead of a blank amount
+            if ($mappedProductId === '') {
+                $productDesc = "AntiProfiles {$planName} — {$cycleLabel} Subscription ({$durationDays} days). Includes up to {$maxProfiles} isolated browser profiles & {$maxDevices} devices.";
+                $prodPayload = [
+                    'name' => "AntiProfiles {$planName} ({$cycleLabel} Subscription)",
+                    'description' => $productDesc,
+                    'type' => !empty($bachsCfg['enable_recurring']) ? 'recurring' : 'one_time',
+                    'pricing' => [
+                        'amount' => $amountStr,
+                        'currency' => $currency
+                    ],
+                    'metadata' => [
+                        'plan_id' => (string)$planId,
+                        'plan_name' => $planName,
+                        'billing_cycle' => $billingCycle,
+                        'duration_days' => (string)$durationDays,
+                        'max_profiles' => (string)$maxProfiles,
+                        'max_devices' => (string)$maxDevices
+                    ]
+                ];
+
+                $prodCreate = callBachsApi($secretKey, '/v1/products', 'POST', $prodPayload, $isSandbox, $bachsCfg, 'prod_' . substr(hash('sha256', $planCacheKey), 0, 16));
+                if (!$prodCreate['success'] && $prodPayload['type'] === 'recurring') {
+                    // Fallback to one_time product if recurring requires extra interval config on merchant account
+                    $prodPayload['type'] = 'one_time';
+                    $prodCreate = callBachsApi($secretKey, '/v1/products', 'POST', $prodPayload, $isSandbox, $bachsCfg, 'prod1_' . substr(hash('sha256', $planCacheKey), 0, 16));
+                }
+
+                if ($prodCreate['success'] && !empty($prodCreate['data'])) {
+                    $pData = is_array($prodCreate['data']['data'] ?? null) ? $prodCreate['data']['data'] : $prodCreate['data'];
+                    $autoProdId = trim((string)($pData['id'] ?? $pData['product_id'] ?? ''));
+                    if ($autoProdId !== '') {
+                        $mappedProductId = $autoProdId;
+                        // Persist product ID mapping in payment_gateways.config_json so subsequent orders reuse it instantly
+                        try {
+                            $productIdsMap[$planCacheKey] = $autoProdId;
+                            $bachsCfg['product_ids'] = $productIdsMap;
+                            $db->prepare("UPDATE payment_gateways SET config_json = ?, updated_at = CURRENT_TIMESTAMP WHERE gateway_key = 'bachs'")
+                               ->execute([json_encode($bachsCfg)]);
+                        } catch (Throwable $cacheErr) {}
+                    }
+                }
+            }
+
             $bachsPayload = [
+                'reference' => $invNumber,
+                'description' => $planSummary,
                 'customer' => [
                     'email' => (string)($user['email'] ?? ''),
                     'name' => (string)($user['name'] ?? 'AntiProfiles Customer')
@@ -1133,10 +1194,16 @@ switch ($action) {
                 'cancel_url' => $cancelUrl,
                 'metadata' => [
                     'user_id' => (string)$user['id'],
+                    'customer_email' => (string)($user['email'] ?? ''),
                     'invoice_id' => $invId,
                     'invoice_number' => $invNumber,
-                    'plan_id' => $planId,
-                    'plan_name' => (string)($plan['name'] ?? $planId)
+                    'plan_id' => (string)$planId,
+                    'plan_name' => $planName,
+                    'billing_cycle' => $billingCycle,
+                    'duration_days' => (string)$durationDays,
+                    'max_profiles' => (string)$maxProfiles,
+                    'max_devices' => (string)$maxDevices,
+                    'subscription_summary' => $planSummary
                 ]
             ];
 
@@ -1156,34 +1223,18 @@ switch ($action) {
 
             $bachsRes = callBachsApi($secretKey, $checkoutEndpoint, 'POST', $bachsPayload, $isSandbox, $bachsCfg, 'chk_' . $invId);
 
-            // Auto-fallback: if Bachs account requires product_cart instead of raw pricing, auto-create a product and retry
-            if (!$bachsRes['success'] && $mappedProductId === '') {
+            // Safety fallback: if Bachs strict schema rejects extra top-level fields (description/reference), retry cleanly
+            if (!$bachsRes['success'] && in_array((int)($bachsRes['httpCode'] ?? 0), [400, 422], true)) {
                 $errLower = strtolower((string)($bachsRes['error'] ?? '') . ' ' . json_encode($bachsRes['data'] ?? []));
-                if (strpos($errLower, 'product') !== false) {
-                    $prodCreate = callBachsApi($secretKey, '/v1/products', 'POST', [
-                        'name' => 'AntiProfiles ' . (string)($plan['name'] ?? $planId) . ' Plan',
-                        'description' => 'AntiProfiles Monthly Subscription (' . $invNumber . ')',
-                        'type' => 'one_time',
-                        'pricing' => [
-                            'amount' => $amountStr,
-                            'currency' => $currency
-                        ]
-                    ], $isSandbox, $bachsCfg, 'prod_' . $invId);
-
-                    if ($prodCreate['success'] && !empty($prodCreate['data'])) {
-                        $pData = is_array($prodCreate['data']['data'] ?? null) ? $prodCreate['data']['data'] : $prodCreate['data'];
-                        $autoProdId = (string)($pData['id'] ?? $pData['product_id'] ?? '');
-                        if ($autoProdId !== '') {
-                            unset($bachsPayload['pricing']);
-                            $bachsPayload['product_cart'] = [
-                                [
-                                    'product_id' => $autoProdId,
-                                    'quantity' => 1
-                                ]
-                            ];
-                            $bachsRes = callBachsApi($secretKey, $checkoutEndpoint, 'POST', $bachsPayload, $isSandbox, $bachsCfg, 'chk2_' . $invId);
-                        }
+                if (strpos($errLower, 'description') !== false || strpos($errLower, 'reference') !== false || strpos($errLower, 'unknown') !== false || strpos($errLower, 'additional') !== false) {
+                    $retryPayload = $bachsPayload;
+                    if (strpos($errLower, 'description') !== false || strpos($errLower, 'additional') !== false || strpos($errLower, 'unknown') !== false) {
+                        unset($retryPayload['description']);
                     }
+                    if (strpos($errLower, 'reference') !== false) {
+                        unset($retryPayload['reference']);
+                    }
+                    $bachsRes = callBachsApi($secretKey, $checkoutEndpoint, 'POST', $retryPayload, $isSandbox, $bachsCfg, 'chk2_' . $invId);
                 }
             }
 
@@ -1213,10 +1264,21 @@ switch ($action) {
             $bachsMeta = [
                 'bachs' => [
                     'session_id' => $sessionId,
+                    'product_id' => $mappedProductId,
                     'reference' => (string)($inner['reference'] ?? $invNumber),
                     'checkout_url' => $checkoutUrl,
                     'environment' => $isSandbox ? 'sandbox' : 'live',
                     'api_base_url' => $bachsRes['baseUrl'] ?? ''
+                ],
+                'subscription' => [
+                    'invoice_number' => $invNumber,
+                    'plan_id' => (string)$planId,
+                    'plan_name' => $planName,
+                    'billing_cycle' => $billingCycle,
+                    'duration_days' => $durationDays,
+                    'max_profiles' => $maxProfiles,
+                    'max_devices' => $maxDevices,
+                    'description' => $planSummary
                 ]
             ];
             $db->prepare("UPDATE invoices SET transaction_id = ?, metadata = ? WHERE id = ?")
@@ -1227,6 +1289,10 @@ switch ($action) {
                 'type' => 'redirect',
                 'gateway' => 'bachs',
                 'invoiceNumber' => $invNumber,
+                'planName' => $planName,
+                'billingCycle' => $billingCycle,
+                'description' => $planSummary,
+                'productId' => $mappedProductId,
                 'checkout_url' => $checkoutUrl,
                 'checkoutUrl' => $checkoutUrl,
                 'sessionId' => $sessionId,
@@ -1663,15 +1729,25 @@ switch ($action) {
             'checkout.session.completed',
             'checkout_session.completed',
             'payment.succeeded',
-            'payment.completed'
+            'payment.completed',
+            'invoice.paid',
+            'invoice.payment_succeeded',
+            'subscription.created',
+            'subscription.activated',
+            'subscription.renewed',
+            'customer.subscription.created'
         ];
         $refundEvents = ['collection.refunded', 'refund.succeeded', 'charge.refunded', 'payment.refunded'];
-        $failedEvents = ['collection.failed', 'payment.failed', 'checkout.expired'];
+        $failedEvents = ['collection.failed', 'payment.failed', 'checkout.expired', 'invoice.payment_failed'];
 
         if (in_array($eventType, $successEvents, true)) {
+            $invoiceObj = is_array($dataObj['invoice'] ?? null) ? $dataObj['invoice'] : [];
+            $subObj = is_array($dataObj['subscription'] ?? null) ? $dataObj['subscription'] : [];
             $invoiceRef = (string)(
                 $meta['invoice_number']
                 ?? $meta['invoice_id']
+                ?? ($invoiceObj['reference'] ?? null)
+                ?? ($subObj['metadata']['invoice_number'] ?? null)
                 ?? $dataObj['reference']
                 ?? $dataObj['checkout_session_id']
                 ?? $dataObj['session_id']
