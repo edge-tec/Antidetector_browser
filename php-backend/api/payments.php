@@ -841,14 +841,31 @@ $action = $_GET['action'] ?? '';
 
 try {
     ensureDatabaseTablesExist($db);
-    // Ensure newer columns exist on existing production tables
-    try {
-        $db->exec("ALTER TABLE invoices ADD COLUMN IF NOT EXISTS amount_cents INT NOT NULL DEFAULT 0");
-        $db->exec("ALTER TABLE invoices ADD COLUMN IF NOT EXISTS gateway VARCHAR(50) DEFAULT NULL");
-        $db->exec("ALTER TABLE invoices ADD COLUMN IF NOT EXISTS transaction_id VARCHAR(100) DEFAULT NULL");
-        $db->exec("ALTER TABLE invoices ADD COLUMN IF NOT EXISTS metadata TEXT DEFAULT NULL");
-        $db->exec("ALTER TABLE invoices ADD COLUMN IF NOT EXISTS expires_at DATETIME DEFAULT NULL");
-    } catch (Throwable $migErr) {}
+    // Ensure newer columns exist on existing production tables (compatible with both MySQL 8.0 and MariaDB)
+    $ensureCol = function(PDO $pdo, string $table, string $col, string $definition): void {
+        try {
+            $chk = $pdo->query("SHOW COLUMNS FROM `{$table}` LIKE " . $pdo->quote($col));
+            if ($chk && !$chk->fetch()) {
+                $pdo->exec("ALTER TABLE `{$table}` ADD COLUMN `{$col}` {$definition}");
+            }
+        } catch (Throwable $e) {}
+    };
+    $ensureCol($db, 'invoices', 'amount_cents', 'INT NOT NULL DEFAULT 0');
+    $ensureCol($db, 'invoices', 'gateway', 'VARCHAR(50) DEFAULT NULL');
+    $ensureCol($db, 'invoices', 'transaction_id', 'VARCHAR(100) DEFAULT NULL');
+    $ensureCol($db, 'invoices', 'metadata', 'TEXT DEFAULT NULL');
+    $ensureCol($db, 'invoices', 'expires_at', 'DATETIME DEFAULT NULL');
+    $ensureCol($db, 'invoices', 'paid_at', 'DATETIME DEFAULT NULL');
+
+    $ensureCol($db, 'payments', 'invoice_id', 'VARCHAR(100) DEFAULT NULL');
+    $ensureCol($db, 'payments', 'package_id', 'VARCHAR(100) DEFAULT NULL');
+    $ensureCol($db, 'payments', 'transaction_id', 'VARCHAR(191) DEFAULT NULL');
+    $ensureCol($db, 'payments', 'provider_payment_id', 'VARCHAR(191) DEFAULT NULL');
+    $ensureCol($db, 'payments', 'amount_cents', 'INT NOT NULL DEFAULT 0');
+    $ensureCol($db, 'payments', 'gateway', 'VARCHAR(50) DEFAULT NULL');
+    $ensureCol($db, 'payments', 'payment_method', 'VARCHAR(50) DEFAULT NULL');
+    $ensureCol($db, 'payments', 'metadata', 'TEXT DEFAULT NULL');
+    $ensureCol($db, 'payments', 'paid_at', 'DATETIME DEFAULT NULL');
 
 switch ($action) {
 
