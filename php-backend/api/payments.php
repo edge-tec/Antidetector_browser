@@ -340,23 +340,29 @@ function processSuccessfulPayment(
             json_encode($metadata)
         ]);
 
+        // Resolve exact gateway paid_at timestamp when provided (prevents clock skew on delayed verification)
+        $rawPaidAt = (string)($metadata['paid_at'] ?? $metadata['paid_at_bachs'] ?? '');
+        $paidAtSql = ($rawPaidAt !== '' && strtotime($rawPaidAt) !== false)
+            ? date('Y-m-d H:i:s', strtotime($rawPaidAt))
+            : date('Y-m-d H:i:s');
+
         // B. Update Invoice to 'paid'
         $updInv = $db->prepare("
             UPDATE invoices SET
                 status = 'paid',
-                paid_at = CURRENT_TIMESTAMP,
+                paid_at = ?,
                 transaction_id = ?,
                 gateway = ?
             WHERE id = ?
         ");
-        $updInv->execute([$transactionId, $provider, $invoice['id']]);
+        $updInv->execute([$paidAtSql, $transactionId, $provider, $invoice['id']]);
 
         // C. Record / Update Payment Record
         $payId = 'pay_' . bin2hex(random_bytes(8));
         $insPay = $db->prepare("
             INSERT INTO payments (id, user_id, invoice_id, package_id, transaction_id, provider_payment_id, amount, amount_cents, currency, gateway, status, payment_method, metadata, paid_at, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'paid', ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
-            ON DUPLICATE KEY UPDATE status = 'paid', paid_at = CURRENT_TIMESTAMP, transaction_id = VALUES(transaction_id)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'paid', ?, ?, ?, ?)
+            ON DUPLICATE KEY UPDATE status = 'paid', paid_at = VALUES(paid_at), transaction_id = VALUES(transaction_id), provider_payment_id = VALUES(provider_payment_id)
         ");
         $insPay->execute([
             $payId,
@@ -370,7 +376,9 @@ function processSuccessfulPayment(
             $currency,
             $provider,
             $metadata['payment_method'] ?? 'card',
-            json_encode($metadata)
+            json_encode($metadata),
+            $paidAtSql,
+            $paidAtSql
         ]);
 
         // D. Resolve Plan Details for Limits & Quotas
@@ -1792,6 +1800,7 @@ switch ($action) {
                     'payment_method' => $payMethod,
                     'customer_email' => $dataObj['customer']['email'] ?? ($dataObj['customer_email'] ?? ''),
                     'bachs_reference' => $dataObj['reference'] ?? '',
+                    'paid_at' => $dataObj['paid_at'] ?? $dataObj['completed_at'] ?? $dataObj['succeeded_at'] ?? $event['created_at'] ?? '',
                     'raw_event_type' => $eventType
                 ]
             );
@@ -1886,7 +1895,11 @@ switch ($action) {
                         $txId,
                         $amt,
                         $cur,
-                        ['payment_method' => $sObj['payment_method'] ?? 'bachs', 'verified_via' => 'bachs_auto_verify']
+                        [
+                            'payment_method' => $sObj['payment_method'] ?? 'bachs',
+                            'paid_at' => $sObj['paid_at'] ?? $sObj['completed_at'] ?? $sObj['succeeded_at'] ?? $sObj['updated_at'] ?? '',
+                            'verified_via' => 'bachs_auto_verify'
+                        ]
                     );
                     respondJson([
                         'success' => true,

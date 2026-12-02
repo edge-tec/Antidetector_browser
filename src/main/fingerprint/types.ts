@@ -79,6 +79,11 @@ export interface NavigatorFingerprint {
   sessionStorageEnabled: boolean
   indexedDBEnabled: boolean
   webSQLEnabled: boolean
+
+  // Extended identity metadata
+  languages?: string[]
+  oscpu?: string
+  clientHints?: Record<string, any>
 }
 
 // ═══════════════════════════════════════════

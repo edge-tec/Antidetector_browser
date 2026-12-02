@@ -108,28 +108,39 @@ class Logger {
     }
   }
 
-  log(level: LogLevel, category: LogCategory, message: string, details?: string): void {
-    this.writeToFile(level, category, message, details)
-    this.writeToDb(level, category, message, details)
+  private serializeDetails(details?: string | Record<string, any>): string | undefined {
+    if (details === undefined || details === null) return undefined
+    if (typeof details === 'string') return details
+    try {
+      return JSON.stringify(details)
+    } catch {
+      return String(details)
+    }
+  }
+
+  log(level: LogLevel, category: LogCategory, message: string, details?: string | Record<string, any>): void {
+    const detailStr = this.serializeDetails(details)
+    this.writeToFile(level, category, message, detailStr)
+    this.writeToDb(level, category, message, detailStr)
 
     // Also log to console in development
     if (process.env.NODE_ENV === 'development') {
       const prefix = `[${category}]`
-      if (level === 'error') console.error(prefix, message, details || '')
-      else if (level === 'warn') console.warn(prefix, message, details || '')
-      else console.log(prefix, message, details || '')
+      if (level === 'error') console.error(prefix, message, detailStr || '')
+      else if (level === 'warn') console.warn(prefix, message, detailStr || '')
+      else console.log(prefix, message, detailStr || '')
     }
   }
 
-  info(category: LogCategory, message: string, details?: string): void {
+  info(category: LogCategory, message: string, details?: string | Record<string, any>): void {
     this.log('info', category, message, details)
   }
 
-  warn(category: LogCategory, message: string, details?: string): void {
+  warn(category: LogCategory, message: string, details?: string | Record<string, any>): void {
     this.log('warn', category, message, details)
   }
 
-  error(category: LogCategory, message: string, details?: string): void {
+  error(category: LogCategory, message: string, details?: string | Record<string, any>): void {
     this.log('error', category, message, details)
   }
 }

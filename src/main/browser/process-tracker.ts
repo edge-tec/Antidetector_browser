@@ -174,7 +174,7 @@ class ProcessTracker {
    */
   getBrowser(profileId: string): Browser | null {
     const tracked = this.processes.get(profileId)
-    return (tracked && tracked.browser.connected) ? tracked.browser : null
+    return (tracked && tracked.browser && tracked.browser.connected) ? tracked.browser : null
   }
 
   /**

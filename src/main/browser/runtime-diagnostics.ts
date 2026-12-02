@@ -98,8 +98,8 @@ export class RuntimeDiagnosticsService {
           type: proxy.type,
           host: proxy.host,
           port: proxy.port,
-          status: proxy.status,
-          latencyMs: proxy.latencyMs
+          status: proxy.testStatus || (proxy as any).status || 'untested',
+          latencyMs: proxy.latency ?? (proxy as any).latencyMs ?? null
         }
       : { configured: false, type: 'direct' }
 
