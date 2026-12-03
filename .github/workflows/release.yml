@@ -16,7 +16,10 @@ on:
       - 'v*.*.*'
 
 permissions:
-  contents: read
+  contents: write
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
   verify:
@@ -40,10 +43,10 @@ jobs:
       matrix:
         include:
           - name: macOS-arm64
-            os: macos-14
+            os: macos-latest
             cmd: npm run package:mac:dmg:arm
           - name: macOS-x64
-            os: macos-13
+            os: macos-latest
             cmd: npm run package:mac:dmg:intel
           - name: Windows-x64
             os: windows-latest
@@ -58,6 +61,11 @@ jobs:
         with:
           node-version: '22'
           cache: 'npm'
+      - name: Install Linux Packaging Tools (rpm, fakeroot, libarchive)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rpm fakeroot dpkg libarchive-tools
       - run: npm ci
       - name: Build & Package Artifact
         env:
@@ -83,3 +91,34 @@ jobs:
             dist/*.rpm
             dist/SHA256SUMS.txt
           if-no-files-found: warn
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [verify, package]
+    if: always() && startsWith(github.ref, 'refs/tags/v') && needs.verify.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: downloaded-artifacts
+      - name: Collect Release Files & Combined Checksums
+        run: |
+          mkdir -p release-files
+          : > release-files/SHA256SUMS.txt
+          for f in downloaded-artifacts/release-*/SHA256SUMS.txt; do
+            [ -f "$f" ] && cat "$f" >> release-files/SHA256SUMS.txt
+          done
+          find downloaded-artifacts -type f \( -name '*.dmg' -o -name '*.zip' -o -name '*.exe' -o -name '*.AppImage' -o -name '*.deb' -o -name '*.rpm' \) -exec cp {} release-files/ \;
+          ls -lh release-files/
+      - name: Create or Update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${{ github.ref_name }}" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "${{ github.ref_name }}" release-files/* --repo "${{ github.repository }}" --clobber
+          else
+            gh release create "${{ github.ref_name }}" release-files/* \
+              --repo "${{ github.repository }}" \
+              --title "AntiProfiles ${{ github.ref_name }}" \
+              --generate-notes
+          fi
