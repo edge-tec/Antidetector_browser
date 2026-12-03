@@ -16,6 +16,7 @@ export interface ConsistencyResult {
   passedChecks: number
   warnings: number
   failures: number
+  contradictions?: string[]
   checks: ConsistencyCheck[]
 }
 

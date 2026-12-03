@@ -71,7 +71,8 @@ export const AdminAffiliateManager: React.FC = () => {
     cta_text: string
     badge_text: string
     trial_enabled: boolean
-    billing_interval: string
+    trial_days?: number
+    billing_interval?: string
     payout_type: 'percentage' | 'fixed'
     commission_rate: number
     fixed_payout_usd: number
@@ -696,11 +697,12 @@ export const AdminAffiliateManager: React.FC = () => {
           </button>
 
           <button
-            onClick={() => setOfferModal({
-              open: true, isEdit: false, title: '', description: '',
+            onClick={() => setOfferModal((prev) => ({
+              ...prev,
+              open: true, isEdit: false, id: undefined, title: '', description: '',
               target_url: 'https://antiprofiles.com', payout_type: 'percentage',
               commission_rate: 15, fixed_payout_usd: 10, status: 'active'
-            })}
+            }))}
             style={{ padding: '9px 16px', borderRadius: '8px', background: '#2563EB', color: '#FFF', fontWeight: 700, fontSize: '12px', border: 'none', cursor: 'pointer' }}
           >
             + Create CPA Offer

@@ -2208,7 +2208,7 @@ export const ProfileModal: React.FC<Props> = ({
         <div style={{
           padding: '20px 28px 12px',
           display: 'flex',
-          justify: 'space-between',
+          justifyContent: 'space-between',
           alignItems: 'center',
           backgroundColor: '#1C1C28'
         }}>
@@ -2245,7 +2245,7 @@ export const ProfileModal: React.FC<Props> = ({
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#FCA5A5' }}>
               <span>⚠️</span>
               <span>
-                <strong>Incompatible Configuration:</strong> {consistencyResult.contradictions?.[0] || consistencyResult.warnings?.[0] || 'Contradictory values detected.'}
+                <strong>Incompatible Configuration:</strong> {consistencyResult.contradictions?.[0] || consistencyResult.checks?.find((c) => c.status === 'fail' || c.status === 'warn')?.message || 'Contradictory values detected.'}
                 {((consistencyResult.contradictions?.length || 0) + (consistencyResult.failures || 0)) > 1 && (
                   <span style={{ opacity: 0.8, marginLeft: '4px' }}>
                     (+{((consistencyResult.contradictions?.length || 0) + (consistencyResult.failures || 0)) - 1} more issue{((consistencyResult.contradictions?.length || 0) + (consistencyResult.failures || 0)) > 2 ? 's' : ''})
@@ -4003,7 +4003,7 @@ export const ProfileModal: React.FC<Props> = ({
                               border: isAdded ? '1px solid #2DD4BF' : '1px solid #2C2C3E',
                               display: 'flex',
                               alignItems: 'center',
-                              justify: 'space-between',
+                              justifyContent: 'space-between',
                               gap: '10px'
                             }}
                           >
@@ -4772,9 +4772,9 @@ export const ProfileModal: React.FC<Props> = ({
                             onClick={async () => {
                               if (window.confirm('Are you sure you want to remove all cookies and wipe browser cache from this profile?')) {
                                 setCookies([])
-                                if (profile?.id) {
+                                if (initialProfile?.id) {
                                   try {
-                                    await (window as any).api?.clearProfileCookies?.(profile.id)
+                                    await (window as any).api?.clearProfileCookies?.(initialProfile.id)
                                   } catch {}
                                 }
                               }

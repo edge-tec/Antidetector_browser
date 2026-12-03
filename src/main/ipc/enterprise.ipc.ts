@@ -39,6 +39,8 @@ import { rpaEngine } from '../automation/rpa-engine'
 import { cloudSyncEngine } from '../storage/cloud-sync-engine'
 import { TeamService } from '../services/team.service'
 import { ProxyRotationManager } from '../network/proxy-rotation'
+import { centralApi } from '../services/api-client.service'
+import { profileRepo } from '../database/repositories/profile.repo'
 import { getPermissionsForRole, TeamRole } from '../security/rbac'
 
 export function registerEnterpriseHandlers(): void {
@@ -162,16 +164,80 @@ export function registerEnterpriseHandlers(): void {
     return cloudSyncEngine.restoreBackup(backupId, passphrase)
   })
 
-  // ── Team Workspace & RBAC ──
-  secureHandle('enterprise:team:create', (_e, name: string, ownerId: string, ownerEmail: string) => {
+  // ── Team Workspace & RBAC (Cloud-First with Offline Local SQLite Fallback) ──
+  secureHandle('enterprise:team:create', async (_e, name: string, ownerId: string, ownerEmail: string) => {
+    if (centralApi.getSessionToken()) {
+      const res = await centralApi.createCloudTeam(name)
+      if (res.success && res.workspace) {
+        return {
+          id: res.workspace.id,
+          name: res.workspace.name,
+          role: res.workspace.role || 'owner',
+          ownerId,
+          createdAt: new Date().toISOString()
+        }
+      }
+      if (res.error && !res.error.includes('Unable to connect')) {
+        throw new Error(res.error)
+      }
+    }
     return TeamService.createWorkspace(name, ownerId, ownerEmail)
   })
-  secureHandle('enterprise:team:list', (_e, userId: string) => TeamService.listWorkspacesForUser(userId))
-  secureHandle('enterprise:team:members', (_e, teamId: string) => TeamService.listMembers(teamId))
-  secureHandle('enterprise:team:invite', (_e, teamId: string, actorId: string, email: string, role: TeamRole) => {
+  secureHandle('enterprise:team:list', async (_e, userId: string) => {
+    if (centralApi.getSessionToken()) {
+      const res = await centralApi.listCloudTeams()
+      if (res.success && Array.isArray(res.workspaces)) {
+        return res.workspaces.map((w: any) => ({
+          id: w.id,
+          name: w.name,
+          role: w.role || 'operator',
+          ownerId: w.owner_id,
+          memberCount: Number(w.member_count || 1),
+          sharedProfileCount: Number(w.shared_profile_count || 0),
+          createdAt: w.created_at
+        }))
+      }
+    }
+    return TeamService.listWorkspacesForUser(userId)
+  })
+  secureHandle('enterprise:team:members', async (_e, teamId: string) => {
+    if (centralApi.getSessionToken()) {
+      const res = await centralApi.listCloudTeamMembers(teamId)
+      if (res.success && Array.isArray(res.members)) {
+        return res.members.map((m: any) => ({
+          id: m.id,
+          teamId: m.team_id,
+          userId: m.user_id,
+          email: m.email,
+          role: m.role,
+          joinedAt: m.joined_at
+        }))
+      }
+    }
+    return TeamService.listMembers(teamId)
+  })
+  secureHandle('enterprise:team:invite', async (_e, teamId: string, actorId: string, email: string, role: TeamRole) => {
+    if (centralApi.getSessionToken()) {
+      const res = await centralApi.inviteCloudTeamMember(teamId, email, role)
+      if (res.success && res.invitation) {
+        return res.invitation
+      }
+      if (res.error && !res.error.includes('Unable to connect')) {
+        throw new Error(res.error)
+      }
+    }
     return TeamService.inviteMember(teamId, actorId, email, role)
   })
-  secureHandle('enterprise:team:accept-invite', (_e, token: string, userId: string, email: string) => {
+  secureHandle('enterprise:team:accept-invite', async (_e, token: string, userId: string, email: string) => {
+    if (centralApi.getSessionToken()) {
+      const res = await centralApi.acceptCloudTeamInvite(token)
+      if (res.success) {
+        return { teamId: res.teamId, role: res.role }
+      }
+      if (res.error && !res.error.includes('Unable to connect')) {
+        throw new Error(res.error)
+      }
+    }
     return TeamService.acceptInvitation(token, userId, email)
   })
   secureHandle('enterprise:team:update-role', (_e, teamId: string, actorId: string, targetId: string, role: TeamRole) => {
@@ -180,7 +246,18 @@ export function registerEnterpriseHandlers(): void {
   secureHandle('enterprise:team:remove-member', (_e, teamId: string, actorId: string, targetId: string) => {
     return TeamService.removeMember(teamId, actorId, targetId)
   })
-  secureHandle('enterprise:team:share-profile', (_e, teamId: string, actorId: string, profileId: string, opts: any) => {
+  secureHandle('enterprise:team:share-profile', async (_e, teamId: string, actorId: string, profileId: string, opts: any) => {
+    if (centralApi.getSessionToken()) {
+      const p = profileRepo.getById(profileId)
+      const res = await centralApi.shareCloudTeamProfile(teamId, profileId, p?.name || profileId, p?.folder || 'Default')
+      if (res.success) {
+        try { TeamService.shareProfile(teamId, actorId, profileId, opts) } catch {}
+        return res
+      }
+      if (res.error && !res.error.includes('Unable to connect')) {
+        throw new Error(res.error)
+      }
+    }
     return TeamService.shareProfile(teamId, actorId, profileId, opts)
   })
   secureHandle('enterprise:team:permissions', (_e, role: TeamRole) => getPermissionsForRole(role))

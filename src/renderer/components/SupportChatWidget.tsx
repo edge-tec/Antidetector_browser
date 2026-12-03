@@ -111,7 +111,7 @@ export const SupportChatWidget: React.FC = () => {
 
     if (typeof (window as any).api.onSupportNewMessage === 'function') {
       unsubMsg = (window as any).api.onSupportNewMessage((_: any, data: any) => {
-        if (data?.conversationId === activeConvId) {
+        if (activeConvId && data?.conversationId === activeConvId) {
           loadActiveConversation(activeConvId)
         } else {
           loadConversations()
@@ -129,7 +129,7 @@ export const SupportChatWidget: React.FC = () => {
 
     if (typeof (window as any).api.onSupportStatusUpdated === 'function') {
       unsubStatus = (window as any).api.onSupportStatusUpdated((_: any, data: any) => {
-        if (data?.conversationId === activeConvId) {
+        if (activeConvId && data?.conversationId === activeConvId) {
           loadActiveConversation(activeConvId)
         }
         loadConversations()
@@ -204,8 +204,13 @@ export const SupportChatWidget: React.FC = () => {
       sender_type: 'user',
       sender_name: currentUser?.name || 'You',
       message: userMsgText,
-      attachment_name: filePayload?.name,
-      is_read: false,
+      message_type: filePayload ? 'attachment' : 'text',
+      attachment_path: null,
+      attachment_name: filePayload?.name ?? null,
+      attachment_size: null,
+      attachment_mime: null,
+      is_read: 0,
+      read_at: null,
       created_at: new Date().toISOString()
     }
 
@@ -295,8 +300,13 @@ export const SupportChatWidget: React.FC = () => {
           sender_type: 'user',
           sender_name: currentUser?.name || 'You',
           message: newMessage.trim(),
-          attachment_name: selectedFile?.name,
-          is_read: false,
+          message_type: selectedFile ? 'attachment' : 'text',
+          attachment_path: null,
+          attachment_name: selectedFile?.name ?? null,
+          attachment_size: null,
+          attachment_mime: null,
+          is_read: 0,
+          read_at: null,
           created_at: new Date().toISOString()
         }
 

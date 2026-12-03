@@ -124,7 +124,7 @@ export const TemplatesModal: React.FC<Props> = ({ isOpen, onClose, onSelectTempl
                   border: '1px solid #2E2E42',
                   display: 'flex',
                   flexDirection: 'column',
-                  justify: 'space-between',
+                  justifyContent: 'space-between',
                   gap: '12px'
                 }}
               >

@@ -356,7 +356,7 @@ function ProfileCardComponent({ profile, proxies, brandingConfig, isSyncingProxy
         </div>
       </div>
 
-      {profile.consistencyScore > 0 && (
+      {(profile.consistencyScore ?? 0) > 0 && (
         <div style={{ marginTop: 2, marginBottom: 2 }}>
           <ConsistencyBadge score={profile.consistencyScore} />
         </div>
@@ -484,7 +484,7 @@ function ProfileListRowComponent({ profile, proxies, brandingConfig, isSyncingPr
         <div style={{ minWidth: 0, flex: 1 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 2 }}>
             <span className="profile-list-name" title={profile.name}>{profile.name}</span>
-            {profile.consistencyScore > 0 && (
+            {(profile.consistencyScore ?? 0) > 0 && (
               <ConsistencyBadge score={profile.consistencyScore} />
             )}
           </div>
@@ -1405,7 +1405,8 @@ function ProxiesPage({ showToast, confirm, licenseInfo, onUpgrade }: { showToast
     setTesting(id)
     const r = await window.api.testProxy(id)
     if (r.success && r.data) {
-      setTestResults(prev => ({ ...prev, [id]: r.data }))
+      const testData = r.data
+      setTestResults(prev => ({ ...prev, [id]: testData }))
       if (r.data.success) showToast('success', `Proxy connected (${r.data.latency}ms)${r.data.ip ? ` — IP: ${r.data.ip}` : ''}`)
       else showToast('error', `Proxy test failed: ${r.data.error || 'Timed out'}`)
     } else {
@@ -3212,7 +3213,7 @@ function AppContent() {
   }
 
   // 4. Authenticated & Verified user dashboard
-  const navItems: { page: Page | 'admin' | 'launch_url'; icon: JSX.Element; label: string; section?: string }[] = [
+  const navItems: { page: Page | 'admin' | 'launch_url'; icon: React.ReactElement; label: string; section?: string }[] = [
     { page: 'dashboard', icon: Icons.dashboard, label: 'Dashboard' },
     { page: 'profiles', icon: Icons.profiles, label: 'Profiles', section: 'MANAGE' },
     { page: 'groups', icon: Icons.groups, label: 'Groups' },
@@ -3507,7 +3508,7 @@ function AppContent() {
                 {currentPage === 'proxies' && <ProxiesPage showToast={showToast} confirm={showConfirm} licenseInfo={licenseInfo} onUpgrade={() => setViewingPublicLanding(true)} />}
                 {currentPage === 'automation' && <AutomationPage showToast={showToast} licenseInfo={licenseInfo} onUpgrade={() => setViewingPublicLanding(true)} />}
                 {currentPage === 'synchronizer' && <SynchronizerPage showToast={showToast} />}
-                {currentPage === 'ultra-pro' && <UltraProSuitePage showToast={showToast} />}
+                {currentPage === 'ultra-pro' && <UltraProSuitePage showToast={(msg, type) => showToast(type || 'info', msg)} />}
                 {currentPage === 'extensions' && <ExtensionCenterPage showToast={showToast} />}
                 {currentPage === 'rpa' && <RpaBuilderPage showToast={showToast} />}
                 {currentPage === 'cookies' && <CookieManagerPage showToast={showToast} />}
@@ -3519,7 +3520,7 @@ function AppContent() {
                 {currentPage === 'settings' && (
                   <SettingsPage
                     theme={theme}
-                    setTheme={setTheme}
+                    setTheme={(t: string) => setTheme(t === 'light' ? 'light' : 'dark')}
                     showToast={showToast}
                     licenseInfo={licenseInfo}
                     onUpgrade={() => setViewingPublicLanding(true)}

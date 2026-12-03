@@ -42,21 +42,24 @@ export function buildGeolocationScript(geo: GeolocationFingerprint): string {
     timestamp: Date.now()
   };
 
+  const cloak = typeof __cloakFunction === 'function' ? __cloakFunction : function(f) { return f; };
+
+  // Zero-footprint live geolocation update channel (no window globals exposed)
   try {
-    Object.defineProperty(window, '__antiprofiles_set_geo', {
-      value: function(lat, lon, acc) {
-        if (typeof lat === 'number') GEO_POSITION.coords.latitude = lat;
-        if (typeof lon === 'number') GEO_POSITION.coords.longitude = lon;
-        if (typeof acc === 'number') GEO_POSITION.coords.accuracy = acc;
+    window.addEventListener('__geo_sync_evt', function(ev) {
+      try {
+        if (ev && typeof ev.stopImmediatePropagation === 'function') ev.stopImmediatePropagation();
+        const d = ev && ev.detail;
+        if (!d) return;
+        if (typeof d.lat === 'number') GEO_POSITION.coords.latitude = d.lat;
+        if (typeof d.lon === 'number') GEO_POSITION.coords.longitude = d.lon;
+        if (typeof d.acc === 'number') GEO_POSITION.coords.accuracy = d.acc;
         GEO_POSITION.timestamp = Date.now();
-      },
-      enumerable: false,
-      configurable: true,
-      writable: true
-    });
+      } catch(e) {}
+    }, true);
   } catch(e) {}
 
-  navigator.geolocation.getCurrentPosition = function(success, error, options) {
+  navigator.geolocation.getCurrentPosition = cloak(function getCurrentPosition(success, error, options) {
     setTimeout(function() {
       if (typeof success === 'function') {
         success({
@@ -65,10 +68,10 @@ export function buildGeolocationScript(geo: GeolocationFingerprint): string {
         });
       }
     }, 40 + Math.random() * 80);
-  };
+  }, 'getCurrentPosition');
 
   let watchId = 0;
-  navigator.geolocation.watchPosition = function(success, error, options) {
+  navigator.geolocation.watchPosition = cloak(function watchPosition(success, error, options) {
     const id = ++watchId;
     setTimeout(function() {
       if (typeof success === 'function') {
@@ -79,8 +82,8 @@ export function buildGeolocationScript(geo: GeolocationFingerprint): string {
       }
     }, 40 + Math.random() * 80);
     return id;
-  };
+  }, 'watchPosition');
 
-  navigator.geolocation.clearWatch = function(id) {};
+  navigator.geolocation.clearWatch = cloak(function clearWatch(id) {}, 'clearWatch');
 })();`
 }

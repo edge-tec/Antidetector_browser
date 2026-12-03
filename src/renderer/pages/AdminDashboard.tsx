@@ -1126,7 +1126,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ initialTab }) =>
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  justify: 'space-between',
+                  justifyContent: 'space-between',
                   backgroundColor: '#14141F',
                   padding: '14px 16px',
                   borderRadius: '10px',

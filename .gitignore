@@ -5,6 +5,9 @@ out/
 *.zip
 .DS_Store
 .env
+php-backend/.env
+signer-service/.env
+Antidetector_browser/
 *.log
 profilevault.db*
 *.sqlite*

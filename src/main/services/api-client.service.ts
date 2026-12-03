@@ -1,6 +1,6 @@
 // ──────────────────────────────────────────────
 // AntiProfiles — Central Backend HTTPS API Client
-// Connects Electron Desktop Application to Central Server (https://app.edgecash.net)
+// Connects Electron Desktop Application to Central Server (https://antiprofiles.com)
 // ──────────────────────────────────────────────
 
 import { logger } from '../logging/logger'
@@ -648,6 +648,68 @@ export class CentralApiClient {
         lock_token: lockToken || ''
       })
     })
+  }
+
+  // ── Cloud Team Workspaces & Shared Profiles API (/api/team/*) ──
+  public async listCloudTeams(): Promise<{ success: boolean; workspaces?: any[]; error?: string }> {
+    if (!this.token) return { success: false, error: 'Not signed in to central server' }
+    return await this.request('/api/team/workspaces', { method: 'GET' })
+  }
+
+  public async createCloudTeam(name: string): Promise<{ success: boolean; workspace?: any; error?: string }> {
+    if (!this.token) return { success: false, error: 'Not signed in to central server' }
+    return await this.request('/api/team/create', {
+      method: 'POST',
+      body: JSON.stringify({ name })
+    })
+  }
+
+  public async listCloudTeamMembers(teamId: string): Promise<{ success: boolean; members?: any[]; error?: string }> {
+    if (!this.token) return { success: false, error: 'Not signed in to central server' }
+    return await this.request(`/api/team/members?team_id=${encodeURIComponent(teamId)}`, { method: 'GET' })
+  }
+
+  public async inviteCloudTeamMember(
+    teamId: string,
+    email: string,
+    role: string
+  ): Promise<{ success: boolean; invitation?: any; error?: string }> {
+    if (!this.token) return { success: false, error: 'Not signed in to central server' }
+    return await this.request('/api/team/invite', {
+      method: 'POST',
+      body: JSON.stringify({ team_id: teamId, email, role })
+    })
+  }
+
+  public async acceptCloudTeamInvite(token: string): Promise<{ success: boolean; teamId?: string; role?: string; error?: string }> {
+    if (!this.token) return { success: false, error: 'Not signed in to central server' }
+    return await this.request('/api/team/accept', {
+      method: 'POST',
+      body: JSON.stringify({ token })
+    })
+  }
+
+  public async shareCloudTeamProfile(
+    teamId: string,
+    profileId: string,
+    profileName: string,
+    groupName: string = 'Default'
+  ): Promise<{ success: boolean; profileId?: string; teamId?: string; error?: string }> {
+    if (!this.token) return { success: false, error: 'Not signed in to central server' }
+    return await this.request('/api/team/share-profile', {
+      method: 'POST',
+      body: JSON.stringify({
+        team_id: teamId,
+        profile_id: profileId,
+        profile_name: profileName,
+        group_name: groupName
+      })
+    })
+  }
+
+  public async listCloudSharedProfiles(teamId: string): Promise<{ success: boolean; profiles?: any[]; error?: string }> {
+    if (!this.token) return { success: false, error: 'Not signed in to central server' }
+    return await this.request(`/api/team/shared-profiles?team_id=${encodeURIComponent(teamId)}`, { method: 'GET' })
   }
 }
 

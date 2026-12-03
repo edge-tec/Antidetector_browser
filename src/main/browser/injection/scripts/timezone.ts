@@ -109,13 +109,16 @@ export function buildTimezoneScript(tzFp?: TimezoneFingerprint | { timezone: str
       } catch(err) {}
     }
 
+    // Zero-footprint live timezone update channel (no window globals exposed)
     try {
-      Object.defineProperty(window, '__antiprofiles_set_tz', {
-        value: updateTargetTz,
-        enumerable: false,
-        configurable: true,
-        writable: true
-      });
+      window.addEventListener('__tz_sync_evt', function(ev) {
+        try {
+          if (ev && typeof ev.stopImmediatePropagation === 'function') ev.stopImmediatePropagation();
+          if (ev && ev.detail && typeof ev.detail.tz === 'string') {
+            updateTargetTz(ev.detail.tz);
+          }
+        } catch(e) {}
+      }, true);
     } catch(e) {}
 
     function getTargetDateParts(date) {

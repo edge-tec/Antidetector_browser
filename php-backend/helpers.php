@@ -1726,10 +1726,107 @@ function ensureDefaultAdminCredentials(PDO $db): void {
 
 ensureDatabaseTablesExist();
 
+// Send Baseline HTTP Security Headers (XSS/Clickjacking/MIME-sniffing/HSTS protection)
+function sendSecurityHeaders(): void {
+    if (headers_sent()) return;
+    header('X-Content-Type-Options: nosniff');
+    header('X-Frame-Options: SAMEORIGIN');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+    header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+        || ((int)($_SERVER['SERVER_PORT'] ?? 80) === 443);
+    if ($isHttps) {
+        header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
+    }
+}
+
+// Persistent DB-backed Rate Limiter for Auth, 2FA, and Sensitive Endpoints
+function enforceRateLimitPhp(PDO $db, string $bucket, int $maxHits = 10, int $windowSeconds = 300, ?string $customError = null): void {
+    try {
+        $db->exec("
+            CREATE TABLE IF NOT EXISTS `auth_rate_limits` (
+                `bucket_key` VARCHAR(191) NOT NULL PRIMARY KEY,
+                `hits` INT NOT NULL DEFAULT 1,
+                `reset_at` INT NOT NULL
+            )
+        ");
+        $now = time();
+        $key = hash('sha256', $bucket);
+
+        // Opportunistic cleanup (~5% of calls)
+        if (mt_rand(1, 20) === 1) {
+            $db->prepare("DELETE FROM `auth_rate_limits` WHERE `reset_at` < ?")->execute([$now]);
+        }
+
+        $st = $db->prepare("SELECT `hits`, `reset_at` FROM `auth_rate_limits` WHERE `bucket_key` = ? LIMIT 1");
+        $st->execute([$key]);
+        $row = $st->fetch(PDO::FETCH_ASSOC);
+
+        if (!$row || (int)$row['reset_at'] <= $now) {
+            $resetAt = $now + $windowSeconds;
+            $db->prepare("DELETE FROM `auth_rate_limits` WHERE `bucket_key` = ?")->execute([$key]);
+            $db->prepare("INSERT INTO `auth_rate_limits` (`bucket_key`, `hits`, `reset_at`) VALUES (?, 1, ?)")
+               ->execute([$key, $resetAt]);
+            return;
+        }
+
+        $newHits = (int)$row['hits'] + 1;
+        $db->prepare("UPDATE `auth_rate_limits` SET `hits` = ? WHERE `bucket_key` = ?")
+           ->execute([$newHits, $key]);
+
+        if ($newHits > $maxHits) {
+            $retryAfter = max(1, (int)$row['reset_at'] - $now);
+            if (!headers_sent()) {
+                header('Retry-After: ' . $retryAfter);
+            }
+            respondJson([
+                'success' => false,
+                'rateLimited' => true,
+                'retryAfterSeconds' => $retryAfter,
+                'error' => $customError ?: "Too many attempts. Please wait {$retryAfter} seconds and try again."
+            ], 429);
+        }
+    } catch (Throwable $e) {
+        // Fail open if DB lock prevents rate-limit table write
+    }
+}
+
+function getClientIpPhp(): string {
+    $candidates = [
+        $_SERVER['HTTP_CF_CONNECTING_IP'] ?? '',
+        $_SERVER['HTTP_X_REAL_IP'] ?? '',
+        explode(',', (string)($_SERVER['HTTP_X_FORWARDED_FOR'] ?? ''))[0],
+        $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0'
+    ];
+    foreach ($candidates as $ip) {
+        $ip = trim((string)$ip);
+        if ($ip !== '' && filter_var($ip, FILTER_VALIDATE_IP)) {
+            return $ip;
+        }
+    }
+    return '0.0.0.0';
+}
+
 // Set CORS and JSON Headers
 function sendJsonHeader() {
+    sendSecurityHeaders();
     header('Content-Type: application/json; charset=utf-8');
-    header('Access-Control-Allow-Origin: ' . CORS_ORIGIN);
+    $reqOrigin = $_SERVER['HTTP_ORIGIN'] ?? '';
+    $allowedOrigin = CORS_ORIGIN;
+    if ($allowedOrigin !== '*' && $reqOrigin !== '') {
+        $allowedList = array_map('trim', explode(',', $allowedOrigin));
+        $allowedList[] = 'https://antiprofiles.com';
+        $allowedList[] = 'https://www.antiprofiles.com';
+        if (in_array($reqOrigin, $allowedList, true)) {
+            header('Access-Control-Allow-Origin: ' . $reqOrigin);
+            header('Vary: Origin');
+        } else {
+            header('Access-Control-Allow-Origin: ' . $allowedList[0]);
+        }
+    } else {
+        header('Access-Control-Allow-Origin: ' . $allowedOrigin);
+    }
     header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
     header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With, X-Installation-ID, X-App-Version, X-Platform');
     
@@ -2255,14 +2352,14 @@ function getSmtpSettingsPhp(): array {
         ];
     } catch (Exception $e) {
         return [
-            'host' => 'mail.tolet24.com',
+            'host' => '',
             'port' => 587,
-            'user' => 'info@tolet24.com',
-            'password' => 'N4qg~F[3wQ}G',
+            'user' => '',
+            'password' => '',
             'fromEmail' => 'info@antiprofiles.com',
             'fromName' => 'AntiProfiles',
             'secure' => false,
-            'enabled' => true
+            'enabled' => false
         ];
     }
 }

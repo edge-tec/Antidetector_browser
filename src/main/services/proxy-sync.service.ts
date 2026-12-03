@@ -64,14 +64,12 @@ export class ProxySyncService {
           // 4. Clear HTTP & DNS browser caches to remove old location-bound cached resources
           await client.send('Network.clearBrowserCache').catch(() => {})
 
-          // 5. Live update in-page JavaScript APIs (Intl, Date, navigator.geolocation)
+          // 5. Live update in-page JavaScript APIs via zero-footprint private events
           await page.evaluate((lat, lon, tz) => {
             try {
-              if (typeof (window as any).__antiprofiles_set_geo === 'function') {
-                (window as any).__antiprofiles_set_geo(lat, lon, 50)
-              }
-              if (typeof (window as any).__antiprofiles_set_tz === 'function' && tz) {
-                (window as any).__antiprofiles_set_tz(tz)
+              window.dispatchEvent(new CustomEvent('__geo_sync_evt', { detail: { lat, lon, acc: 50 } }))
+              if (tz) {
+                window.dispatchEvent(new CustomEvent('__tz_sync_evt', { detail: { tz } }))
               }
             } catch {}
           }, geo.latitude, geo.longitude, geo.timezone).catch(() => {})

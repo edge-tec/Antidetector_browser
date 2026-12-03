@@ -50,12 +50,84 @@ const ERC20_ABI = [
   'function transfer(address to, uint256 amount) returns (bool)'
 ];
 
-const DEFAULT_RPCS = {
-  bsc: 'https://bsc-dataseed.binance.org',
-  ethereum: 'https://ethereum-rpc.publicnode.com',
-  polygon: 'https://polygon-bor-rpc.publicnode.com',
-  tron: 'https://api.trongrid.io'
+const DEFAULT_RPC_POOLS = {
+  bsc: [
+    'https://bsc-dataseed.binance.org',
+    'https://bsc-dataseed1.defibit.io',
+    'https://bsc-rpc.publicnode.com'
+  ],
+  ethereum: [
+    'https://ethereum-rpc.publicnode.com',
+    'https://eth.llamarpc.com',
+    'https://rpc.ankr.com/eth'
+  ],
+  polygon: [
+    'https://polygon-bor-rpc.publicnode.com',
+    'https://polygon-rpc.com',
+    'https://rpc.ankr.com/polygon'
+  ],
+  tron: [
+    'https://api.trongrid.io',
+    'https://tron-rpc.publicnode.com'
+  ]
 };
+
+async function withTimeout(promise, ms = 6000) {
+  let timer;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error(`RPC timeout after ${ms}ms`)), ms);
+      })
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function resolveHealthyEvmProvider(network, preferredRpc) {
+  const candidates = [];
+  if (preferredRpc && String(preferredRpc).trim()) {
+    candidates.push(String(preferredRpc).trim());
+  }
+  const pool = DEFAULT_RPC_POOLS[network] || [];
+  for (const url of pool) {
+    if (!candidates.includes(url)) candidates.push(url);
+  }
+  let lastErr = null;
+  for (const url of candidates) {
+    try {
+      const provider = new ethers.JsonRpcProvider(url);
+      await withTimeout(provider.getBlockNumber(), 6000);
+      return provider;
+    } catch (err) {
+      lastErr = err;
+      console.warn(`[Signer] RPC failover (${network}) skipped ${url}: ${err?.message || err}`);
+    }
+  }
+  throw new Error(`All ${network.toUpperCase()} RPC endpoints failed: ${lastErr?.message || 'unreachable'}`);
+}
+
+async function resolveHealthyTronHost(preferredRpc) {
+  const candidates = [];
+  if (preferredRpc && String(preferredRpc).trim()) {
+    candidates.push(String(preferredRpc).trim());
+  }
+  for (const url of DEFAULT_RPC_POOLS.tron) {
+    if (!candidates.includes(url)) candidates.push(url);
+  }
+  const headers = TRONGRID_API_KEY ? { 'TRON-PRO-API-KEY': TRONGRID_API_KEY } : {};
+  for (const url of candidates) {
+    try {
+      const res = await withTimeout(fetch(`${url.replace(/\/+$/, '')}/wallet/getnowblock`, { method: 'POST', headers }), 6000);
+      if (res.ok) return url;
+    } catch (err) {
+      console.warn(`[Signer] TRON RPC failover skipped ${url}: ${err?.message || err}`);
+    }
+  }
+  return candidates[0];
+}
 
 function constantTimeAuth(req) {
   const header = String(req.headers['authorization'] || '');
@@ -129,7 +201,7 @@ async function sweepEvm({ network, index, tokenStandard, contractAddress, decima
   const child = deriveChildWallet(network, index, mnemonicObj);
   const rootWallet = deriveChildWallet(network, 0, mnemonicObj);
   const treasury = assertTreasuryAllowed(network, toTreasuryAddress || rootWallet.address);
-  const provider = new ethers.JsonRpcProvider(rpcUrl || DEFAULT_RPCS[network]);
+  const provider = await resolveHealthyEvmProvider(network, rpcUrl);
   const wallet = new ethers.Wallet(child.privateKey, provider);
   const feeData = await provider.getFeeData();
   const gasPrice = feeData.gasPrice || ethers.parseUnits('3', 'gwei');
@@ -202,7 +274,7 @@ async function sweepTron({ index, tokenStandard, contractAddress, decimals, toTr
   const child = deriveChildWallet('tron', index, mnemonicObj);
   const rootWallet = deriveChildWallet('tron', 0, mnemonicObj);
   const treasury = assertTreasuryAllowed('tron', toTreasuryAddress || rootWallet.address);
-  const fullHost = rpcUrl || DEFAULT_RPCS.tron;
+  const fullHost = await resolveHealthyTronHost(rpcUrl);
   const headers = TRONGRID_API_KEY ? { 'TRON-PRO-API-KEY': TRONGRID_API_KEY } : undefined;
 
   const tronWeb = new TronWeb({ fullHost, headers, privateKey: child.privateKey });

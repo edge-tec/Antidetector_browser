@@ -26,7 +26,7 @@ function AddressQrPreview({ value }: { value: string }) {
     seed ^= value.charCodeAt(i)
     seed = Math.imul(seed, 16777619)
   }
-  const cells: JSX.Element[] = []
+  const cells: React.ReactElement[] = []
   const isFinder = (r: number, c: number) =>
     (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7)
 

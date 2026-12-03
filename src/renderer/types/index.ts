@@ -11,7 +11,7 @@ export type WebGLMode = 'default' | 'noise'
 export type LogLevel = 'info' | 'warn' | 'error'
 
 export type UserRole = 'admin' | 'user'
-export type AccountStatus = 'pending' | 'active' | 'suspended'
+export type AccountStatus = 'pending' | 'active' | 'suspended' | 'expired'
 
 export interface UserDisplay {
   id: string
@@ -54,6 +54,22 @@ export interface Profile {
   updatedAt: string
   lastUsedAt: string | null
   pid: number | null
+  // v2 fields
+  browserType?: string
+  osType?: string
+  fingerprint?: any
+  folder?: string
+  consistencyScore?: number
+  fingerprintSeed?: string
+  startUrl?: string
+  launchArgs?: string[]
+  saveHistory?: boolean
+  savePasswords?: boolean
+  googleServices?: boolean
+  systemExtensions?: boolean
+  customDns?: string
+  profileLocked?: boolean
+  lockDeviceId?: string | null
 }
 
 export interface ProxyDisplay {
@@ -69,6 +85,10 @@ export interface ProxyDisplay {
   city?: string
   isp?: string
   asn?: string
+  timezone?: string
+  latitude?: number
+  longitude?: number
+  publicIp?: string
   lastTested: string | null
   testStatus: ProxyTestStatus
   createdAt: string
@@ -125,6 +145,10 @@ export interface IpcResult<T = any> {
   success: boolean
   data?: T
   error?: string
+  message?: string
+  lockedFeature?: string
+  updatedProfilesCount?: number
+  [key: string]: any
 }
 
 export type Page =
@@ -220,20 +244,20 @@ export interface SupportSettingsMap {
 declare global {
   interface Window {
     api: {
-      getProfiles: (search?: string, groupId?: string, status?: string) => Promise<IpcResult<Profile[]>>
-      getProfile: (id: string) => Promise<IpcResult<Profile>>
-      createProfile: (input: any) => Promise<IpcResult<Profile>>
-      updateProfile: (id: string, input: any) => Promise<IpcResult<Profile>>
-      deleteProfile: (id: string) => Promise<IpcResult>
-      reloadProfile: (id: string) => Promise<IpcResult<Profile>>
-      refreshProfileProxy: (id: string) => Promise<IpcResult<Profile>>
-      duplicateProfile: (id: string) => Promise<IpcResult<Profile>>
-      exportProfile: (id: string) => Promise<IpcResult<any>>
-      importProfile: (data: any) => Promise<IpcResult<Profile>>
-      getProfileSize: (id: string) => Promise<IpcResult<number>>
-      startProfile: (id: string) => Promise<IpcResult<{ pid: number; wsEndpoint: string }>>
-      stopProfile: (id: string) => Promise<IpcResult>
-      getProfileStatus: (id: string) => Promise<IpcResult<any>>
+      getProfiles: (sessionTokenOrSearch?: string, maybeSearch?: string, groupId?: string, status?: string) => Promise<IpcResult<Profile[]>>
+      getProfile: (sessionTokenOrId: string, maybeId?: string) => Promise<IpcResult<Profile>>
+      createProfile: (sessionTokenOrInput: any, maybeInput?: any) => Promise<IpcResult<Profile>>
+      updateProfile: (sessionTokenOrId: string, idOrInput: any, maybeInput?: any) => Promise<IpcResult<Profile>>
+      deleteProfile: (sessionTokenOrId: string, maybeId?: string) => Promise<IpcResult>
+      reloadProfile: (sessionTokenOrId: string, maybeId?: string) => Promise<IpcResult<Profile>>
+      refreshProfileProxy: (sessionTokenOrId: string, maybeId?: string) => Promise<IpcResult<Profile>>
+      duplicateProfile: (sessionTokenOrId: string, maybeId?: string) => Promise<IpcResult<Profile>>
+      exportProfile: (sessionTokenOrId: string, maybeId?: string) => Promise<IpcResult<any>>
+      importProfile: (sessionTokenOrData: any, maybeData?: any) => Promise<IpcResult<Profile>>
+      getProfileSize: (sessionTokenOrId: string, maybeId?: string) => Promise<IpcResult<number>>
+      startProfile: (sessionTokenOrId: string, maybeId?: string) => Promise<IpcResult<{ pid: number; wsEndpoint: string }>>
+      stopProfile: (sessionTokenOrId: string, maybeId?: string) => Promise<IpcResult>
+      getProfileStatus: (sessionTokenOrId: string, maybeId?: string) => Promise<IpcResult<any>>
       getRunningCount: () => Promise<IpcResult<number>>
       getDashboardStats: () => Promise<IpcResult<DashboardStats>>
       getProxies: () => Promise<IpcResult<ProxyDisplay[]>>
@@ -255,7 +279,7 @@ declare global {
       setChromiumPath: (path: string) => Promise<IpcResult>
       autoDetectBrowser: () => Promise<IpcResult<{ detectedPath: string | null; allBrowsers: Array<{ name: string; engine: string; path: string; version: string }> }>>
       testBrowser: (executablePath: string) => Promise<IpcResult<{ valid: boolean; exists: boolean; isExecutable: boolean; version: string; engine: string; path: string; error?: string }>>
-      getBrowserDiagnostics: () => Promise<IpcResult<any>>
+      getBrowserDiagnostics: (executablePath?: string) => Promise<IpcResult<any>>
       getApiToken: () => Promise<IpcResult<string>>
       rotateApiToken: () => Promise<IpcResult<string>>
       startApi: () => Promise<IpcResult>

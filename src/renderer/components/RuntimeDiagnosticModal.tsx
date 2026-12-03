@@ -4,7 +4,32 @@
 // ──────────────────────────────────────────────────────────────────
 
 import React, { useState, useEffect } from 'react'
-import { RuntimeDiagnosticReport } from '../../main/fingerprint/types'
+
+interface RuntimeDiagnosticReport {
+  profileConfig: Record<string, any>
+  effectiveRuntime: Record<string, any>
+  networkIdentity: {
+    hasProxy: boolean
+    proxyType?: string
+    proxyHost?: string
+    proxyPort?: number
+    ipAddress?: string
+    webrtcIpPolicy: string
+    disclaimer: string
+  }
+  deviceTemplate?: Record<string, any> | null
+  consistencyValidation?: {
+    status?: 'pass' | 'warn' | 'fail'
+    score: number
+    totalChecks: number
+    passedChecks: number
+    warnings: number
+    failures: number
+    contradictions?: string[]
+    checks: Array<{ id: string; category: string; status: 'warn' | 'pass' | 'fail'; message: string; severity: number }>
+  }
+  [key: string]: any
+}
 
 interface Props {
   isOpen: boolean
@@ -533,7 +558,7 @@ export const RuntimeDiagnosticModal: React.FC<Props> = ({
                     </h3>
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px', marginBottom: '16px' }}>
-                    <Field label="Proxy Configuration" value={report.networkIdentity.hasProxy ? `${report.networkIdentity.proxyType.toUpperCase()} Proxy: ${report.networkIdentity.proxyHost}:${report.networkIdentity.proxyPort || 'default'}` : 'Direct Connection (No proxy configured)'} />
+                    <Field label="Proxy Configuration" value={report.networkIdentity.hasProxy ? `${(report.networkIdentity.proxyType || 'proxy').toUpperCase()} Proxy: ${report.networkIdentity.proxyHost}:${report.networkIdentity.proxyPort || 'default'}` : 'Direct Connection (No proxy configured)'} />
                     <Field label="WebRTC Interface Policy" value={report.networkIdentity.webrtcIpPolicy} />
                   </div>
 
@@ -661,7 +686,7 @@ export const RuntimeDiagnosticModal: React.FC<Props> = ({
                   </div>
 
                   {/* Contradictions */}
-                  {report.consistencyValidation.contradictions.length > 0 && (
+                  {(report.consistencyValidation.contradictions?.length ?? 0) > 0 && (
                     <div style={{
                       padding: '12px 16px',
                       borderRadius: '8px',
@@ -672,7 +697,7 @@ export const RuntimeDiagnosticModal: React.FC<Props> = ({
                       <div style={{ fontSize: '12px', fontWeight: 600, color: '#F87171', marginBottom: '6px' }}>
                         ⚠️ Contradictions Detected:
                       </div>
-                      {report.consistencyValidation.contradictions.map((c, i) => (
+                      {(report.consistencyValidation.contradictions || []).map((c, i) => (
                         <div key={i} style={{ fontSize: '12px', color: '#FCA5A5', padding: '2px 0' }}>
                           • {c}
                         </div>

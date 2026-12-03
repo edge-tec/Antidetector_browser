@@ -21,8 +21,8 @@ interface AuthContextType {
   login: (email: string, pass: string, totpCode?: string) => Promise<{ success: boolean; error?: string; requiresVerification?: boolean; verificationUrl?: string; requires2fa?: boolean; requires_2fa?: boolean; user?: UserDisplay; token?: string }>
   register: (name: string, email: string, pass: string, confirm: string, refCode?: string) => Promise<{ success: boolean; error?: string; verificationUrl?: string }>
   googleLogin: (payload?: any) => Promise<{ success: boolean; error?: string }>
-  verifyEmail: (token: string) => Promise<{ success: boolean; error?: string }>
-  resendVerification: (email: string) => Promise<{ success: boolean; error?: string; verificationUrl?: string }>
+  verifyEmail: (token: string) => Promise<{ success: boolean; error?: string; message?: string; alreadyVerified?: boolean }>
+  resendVerification: (email: string) => Promise<{ success: boolean; error?: string; message?: string; verificationUrl?: string; token?: string; cooldown?: boolean; cooldownSeconds?: number }>
   forgotPassword: (email: string) => Promise<{ success: boolean; error?: string; message?: string }>
   resetPassword: (token: string, newPassword: string) => Promise<{ success: boolean; error?: string; message?: string }>
   impersonateUser: (targetUser: UserDisplay) => Promise<{ success: boolean; error?: string }>

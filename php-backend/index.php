@@ -7,6 +7,7 @@
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/helpers.php';
+sendSecurityHeaders();
 
 // Parse Request URI
 $rawUri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
@@ -5206,6 +5207,32 @@ if (!headers_sent()) {
                                 </div>
                             </div>
                         </div>
+
+                        <!-- Cloud Team Workspaces & Distributed Profile Locks Card -->
+                        <div class="portal-card" style="margin-top: 20px;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <span class="portal-card-icon indigo"><svg class="lp-ico" width="18" height="18" aria-hidden="true"><use href="#lp-ico-layers"></use></svg></span>
+                                    <div>
+                                        <h4 style="color: #FFF; margin: 0; font-size: 15.5px; font-weight: 700;">Cloud Team Workspaces &amp; Distributed Locks</h4>
+                                        <p style="color: #94A3B8; font-size: 12px; margin: 2px 0 0 0;">Collaborate across PCs with RBAC roles and automatic 90s profile lock protection.</p>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="loadMyCloudTeams()" class="btn btn-outline" style="padding: 7px 14px; border-radius: 8px; font-size: 12px;">Refresh</button>
+                            </div>
+                            <div id="myCloudTeamMsg" style="display: none; padding: 10px 14px; border-radius: 10px; font-size: 12.5px; margin-bottom: 12px;"></div>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+                                <input type="text" id="myCloudTeamNameInput" placeholder="New workspace name (e.g. Media Buyers)" class="portal-input" style="flex: 1; min-width: 200px; margin: 0;">
+                                <button type="button" onclick="createMyCloudTeam()" class="btn btn-primary" style="padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 13px;">+ Create Workspace</button>
+                            </div>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;">
+                                <input type="text" id="myCloudTeamAcceptInput" placeholder="Paste team invitation token to join..." class="portal-input" style="flex: 1; min-width: 200px; margin: 0; font-family: monospace;">
+                                <button type="button" onclick="acceptMyCloudTeamInvite()" class="btn btn-outline" style="padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 13px;">Join Workspace</button>
+                            </div>
+                            <div id="myCloudTeamsList" style="display: flex; flex-direction: column; gap: 10px;">
+                                <p style="color: #64748B; font-size: 12.5px; margin: 0;">Loading cloud workspaces...</p>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- USER TAB 2: MY SUBSCRIPTION & QUOTA (Strictly Read-Only) -->
@@ -9760,7 +9787,116 @@ if (!headers_sent()) {
                 }
             } catch(e) {}
         }
-        window.addEventListener('DOMContentLoaded', () => { setTimeout(() => { if (localStorage.getItem('sessionToken')) loadMy2faStatus(); }, 1200); });
+        async function loadMyCloudTeams() {
+            const token = localStorage.getItem('sessionToken');
+            const box = document.getElementById('myCloudTeamsList');
+            if (!token || !box) return;
+            try {
+                const res = await fetch('/api/team/workspaces?token=' + encodeURIComponent(token), {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await res.json();
+                if (!data.success) {
+                    box.innerHTML = '<p style="color:#F87171;font-size:12.5px;margin:0;">' + (data.error || 'Could not load workspaces') + '</p>';
+                    return;
+                }
+                const list = data.workspaces || [];
+                if (!list.length) {
+                    box.innerHTML = '<p style="color:#64748B;font-size:12.5px;margin:0;">No cloud workspaces yet. Create one above or join with an invitation token.</p>';
+                    return;
+                }
+                box.innerHTML = list.map((w) => {
+                    const safeName = String(w.name || '').replace(/[<>&"]/g, (c) => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+                    const safeRole = String(w.role || 'operator').toUpperCase();
+                    return '<div style="padding:12px 14px;border-radius:10px;background:rgba(15,23,42,0.65);border:1px solid rgba(148,163,184,0.18);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">'
+                        + '<div><div style="color:#FFF;font-weight:700;font-size:13.5px;">' + safeName + ' <span style="margin-left:6px;font-size:10px;padding:2px 8px;border-radius:999px;background:rgba(99,102,241,0.2);color:#A5B4FC;">' + safeRole + '</span></div>'
+                        + '<div style="color:#94A3B8;font-size:11.5px;margin-top:3px;">Members: ' + (w.member_count || 1) + ' • Shared Profiles: ' + (w.shared_profile_count || 0) + '</div></div>'
+                        + '<div style="display:flex;gap:8px;flex-wrap:wrap;">'
+                        + '<button type="button" onclick="inviteMyCloudTeam(\'' + w.id + '\')" class="btn btn-outline" style="padding:6px 12px;font-size:11.5px;border-radius:8px;">Invite Member</button>'
+                        + '</div></div>';
+                }).join('');
+            } catch(e) {
+                box.innerHTML = '<p style="color:#64748B;font-size:12.5px;margin:0;">Unable to load workspaces right now.</p>';
+            }
+        }
+
+        function showMyCloudTeamMsg(ok, text) {
+            const msg = document.getElementById('myCloudTeamMsg');
+            if (!msg) return;
+            msg.style.display = 'block';
+            msg.style.background = ok ? 'rgba(16,185,129,0.16)' : 'rgba(239,68,68,0.16)';
+            msg.style.color = ok ? '#34D399' : '#F87171';
+            msg.innerText = (ok ? '✓ ' : '✗ ') + text;
+        }
+
+        async function createMyCloudTeam() {
+            const token = localStorage.getItem('sessionToken');
+            const inp = document.getElementById('myCloudTeamNameInput');
+            if (!token || !inp) return;
+            const name = inp.value.trim();
+            if (!name) return showMyCloudTeamMsg(false, 'Enter a workspace name first.');
+            try {
+                const res = await fetch('/api/team/create?token=' + encodeURIComponent(token), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ name })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    inp.value = '';
+                    showMyCloudTeamMsg(true, 'Workspace "' + name + '" created!');
+                    loadMyCloudTeams();
+                } else {
+                    showMyCloudTeamMsg(false, data.error || 'Failed to create workspace.');
+                }
+            } catch(e) { showMyCloudTeamMsg(false, 'Network error.'); }
+        }
+
+        async function inviteMyCloudTeam(teamId) {
+            const token = localStorage.getItem('sessionToken');
+            if (!token) return;
+            const email = prompt('Enter teammate email address to invite:');
+            if (!email || !email.trim()) return;
+            const role = (prompt('Role (admin, operator, viewer):', 'operator') || 'operator').trim().toLowerCase();
+            try {
+                const res = await fetch('/api/team/invite?token=' + encodeURIComponent(token), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ team_id: teamId, email: email.trim(), role })
+                });
+                const data = await res.json();
+                if (data.success && data.invitation) {
+                    showMyCloudTeamMsg(true, 'Invite token for ' + data.invitation.email + ': ' + data.invitation.token);
+                } else {
+                    showMyCloudTeamMsg(false, data.error || 'Could not create invitation.');
+                }
+            } catch(e) { showMyCloudTeamMsg(false, 'Network error.'); }
+        }
+
+        async function acceptMyCloudTeamInvite() {
+            const token = localStorage.getItem('sessionToken');
+            const inp = document.getElementById('myCloudTeamAcceptInput');
+            if (!token || !inp) return;
+            const invToken = inp.value.trim();
+            if (!invToken) return showMyCloudTeamMsg(false, 'Paste an invitation token first.');
+            try {
+                const res = await fetch('/api/team/accept?token=' + encodeURIComponent(token), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ token: invToken })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    inp.value = '';
+                    showMyCloudTeamMsg(true, 'Joined workspace as ' + (data.role || 'operator') + '!');
+                    loadMyCloudTeams();
+                } else {
+                    showMyCloudTeamMsg(false, data.error || 'Invalid or expired invitation token.');
+                }
+            } catch(e) { showMyCloudTeamMsg(false, 'Network error.'); }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => { setTimeout(() => { if (localStorage.getItem('sessionToken')) { loadMy2faStatus(); loadMyCloudTeams(); } }, 1200); });
 
         async function saveSmtpConfig() {
             const token = localStorage.getItem('sessionToken');

@@ -28,6 +28,9 @@ switch ($action) {
 
     // ── 1. User Login ──
     case 'login':
+        $clientIp = getClientIpPhp();
+        enforceRateLimitPhp($db, "login_ip:{$clientIp}", 20, 300, 'Too many login attempts from your IP. Please wait a few minutes.');
+
         $input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
         $email = trim($input['email'] ?? '');
         $password = $input['password'] ?? '';
@@ -35,6 +38,7 @@ switch ($action) {
         if (!$email || !$password) {
             respondJson(['success' => false, 'error' => 'Email and password are required.'], 400);
         }
+        enforceRateLimitPhp($db, "login_email:" . strtolower($email), 12, 300, 'Too many login attempts for this account. Please wait 5 minutes.');
 
         // Validate Captcha
         $captchaToken = $input['captcha_token'] ?? $input['captchaToken'] ?? $_POST['captcha_token'] ?? null;
@@ -78,6 +82,7 @@ switch ($action) {
                     'error' => 'Enter the 6-digit code from your Authenticator app to sign in.'
                 ], 200);
             }
+            enforceRateLimitPhp($db, "totp_verify:{$user['id']}", 6, 300, 'Too many invalid 2FA attempts. Please wait 5 minutes before trying again.');
             if (!totpVerifyCodePhp((string)$user['totp_secret'], $totpCode, 1)) {
                 recordSecurityEvent('LOGIN_2FA_FAILED', 'warning', $user['id'], "Invalid 2FA code for {$email}");
                 respondJson([
@@ -153,6 +158,9 @@ switch ($action) {
 
     // ── 2. User Registration ──
     case 'register':
+        $clientIp = getClientIpPhp();
+        enforceRateLimitPhp($db, "register_ip:{$clientIp}", 6, 900, 'Too many registration attempts from your IP. Please try again later.');
+
         $input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
         $name = trim($input['name'] ?? '');
         $email = trim($input['email'] ?? '');
@@ -188,7 +196,8 @@ switch ($action) {
 
         $userCount = (int)$db->query("SELECT COUNT(*) FROM users")->fetchColumn();
         $lowerEmail = strtolower($email);
-        $isAdmin = ($userCount === 0 || $lowerEmail === 'edge@gmail.com' || strpos($lowerEmail, 'admin') !== false || strpos($lowerEmail, 'mizanur') !== false);
+        // Security: Only the bootstrap first user on an empty DB is automatically promoted to admin.
+        $isAdmin = ($userCount === 0);
         $role = $isAdmin ? 'admin' : 'user';
         $emailVerified = $isAdmin ? 1 : 0;
         $accountStatus = $isAdmin ? 'active' : 'pending_verification';
@@ -387,8 +396,8 @@ switch ($action) {
             $passwordHash = hashUserPassword('google_oauth_' . bin2hex(random_bytes(16)));
 
             $userCount = (int)$db->query("SELECT COUNT(*) FROM users")->fetchColumn();
-            $lowerEmail = strtolower($email);
-            $role = ($userCount === 0 || $lowerEmail === 'edge@gmail.com' || strpos($lowerEmail, 'admin') !== false || strpos($lowerEmail, 'mizanur') !== false) ? 'admin' : 'user';
+            // Security: Only the bootstrap first user on an empty DB is automatically promoted to admin.
+            $role = ($userCount === 0) ? 'admin' : 'user';
 
             $refAffId = trim($input['aff_id'] ?? $input['ref'] ?? $_COOKIE['aff_id'] ?? $_COOKIE['ref'] ?? '');
             $refClickId = trim($input['click_id'] ?? $_COOKIE['click_id'] ?? '');
@@ -826,6 +835,9 @@ switch ($action) {
         if (!$email || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
             respondJson(['success' => false, 'error' => 'Please provide a valid email address.'], 400);
         }
+        $clientIp = getClientIpPhp();
+        enforceRateLimitPhp($db, "forgot_ip:{$clientIp}", 5, 900, 'Too many password reset requests. Please wait 15 minutes.');
+        enforceRateLimitPhp($db, "forgot_email:" . strtolower($email), 4, 900, 'Password reset recently requested for this email. Please check your inbox or wait 15 minutes.');
 
         $stmt = $db->prepare("SELECT * FROM users WHERE LOWER(email) = LOWER(?)");
         $stmt->execute([$email]);
@@ -988,6 +1000,7 @@ switch ($action) {
     case '2fa-enable':
         $authU = getAuthenticatedUser();
         if (!$authU) respondJson(['success' => false, 'error' => 'Authentication required.'], 401);
+        enforceRateLimitPhp($db, "totp_enable:{$authU['id']}", 6, 300, 'Too many 2FA verification attempts. Please wait 5 minutes.');
         ensureUser2faColumnsPhp($db);
         $in = json_decode(file_get_contents('php://input'), true) ?? $_POST;
         $code = trim((string)($in['code'] ?? $in['totp_code'] ?? ''));
@@ -1006,6 +1019,7 @@ switch ($action) {
     case '2fa-disable':
         $authU = getAuthenticatedUser();
         if (!$authU) respondJson(['success' => false, 'error' => 'Authentication required.'], 401);
+        enforceRateLimitPhp($db, "totp_disable:{$authU['id']}", 6, 300, 'Too many attempts. Please wait 5 minutes.');
         ensureUser2faColumnsPhp($db);
         $in = json_decode(file_get_contents('php://input'), true) ?? $_POST;
         $code = trim((string)($in['code'] ?? $in['totp_code'] ?? ''));
@@ -1044,6 +1058,29 @@ switch ($action) {
             'authVersion' => $newVer,
             'message' => 'All other logged-in browsers and desktop devices have been signed out immediately!'
         ]);
+        break;
+
+    case 'change-password':
+        $authU = getAuthenticatedUser();
+        if (!$authU) respondJson(['success' => false, 'error' => 'Authentication required.'], 401);
+        enforceRateLimitPhp($db, "change_pwd:{$authU['id']}", 6, 600, 'Too many password change attempts. Please wait 10 minutes.');
+        $in = json_decode(file_get_contents('php://input'), true) ?? $_POST;
+        $oldPassword = (string)($in['oldPassword'] ?? $in['currentPassword'] ?? '');
+        $newPassword = (string)($in['newPassword'] ?? '');
+        if (strlen($newPassword) < 6) {
+            respondJson(['success' => false, 'error' => 'New password must be at least 6 characters.'], 400);
+        }
+        $st = $db->prepare("SELECT password_hash FROM users WHERE id = ? LIMIT 1");
+        $st->execute([$authU['id']]);
+        $row = $st->fetch(PDO::FETCH_ASSOC);
+        if (!empty($row['password_hash']) && $oldPassword !== '' && !verifyUserPassword($oldPassword, (string)$row['password_hash'])) {
+            respondJson(['success' => false, 'error' => 'Current password is incorrect.'], 400);
+        }
+        $newHash = hashUserPassword($newPassword);
+        $db->prepare("UPDATE users SET password_hash = ?, auth_version = COALESCE(auth_version, 1) + 1, updated_at = CURRENT_TIMESTAMP WHERE id = ?")
+           ->execute([$newHash, $authU['id']]);
+        recordSecurityEvent('USER_PASSWORD_CHANGED', 'info', $authU['id'], "Password changed by {$authU['email']}");
+        respondJson(['success' => true, 'message' => 'Password updated successfully.']);
         break;
 
     default:
