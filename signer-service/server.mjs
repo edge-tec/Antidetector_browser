@@ -310,7 +310,7 @@ async function sweepTron({ index, tokenStandard, contractAddress, decimals, toTr
     return {
       success: Boolean(txId),
       sweepTxHash: String(txId),
-      sweptAmount: (Number(rawBal) / Math.pow(10, Number(decimals || 6))).toFixed(6),
+      sweptAmount: ethers.formatUnits(rawBal, Number(decimals || 6)),
       fromAddress: child.address,
       toTreasuryAddress: treasury
     };
@@ -337,18 +337,30 @@ async function sweepTron({ index, tokenStandard, contractAddress, decimals, toTr
 function readJsonBody(req) {
   return new Promise((resolve, reject) => {
     let data = '';
+    let settled = false;
     req.on('data', (chunk) => {
+      if (settled) return;
       data += chunk;
-      if (data.length > 1024 * 128) reject(new Error('Body too large'));
+      if (data.length > 1024 * 128) {
+        settled = true;
+        req.destroy();
+        reject(new Error('Body too large'));
+      }
     });
     req.on('end', () => {
+      if (settled) return;
+      settled = true;
       try {
         resolve(data ? JSON.parse(data) : {});
       } catch {
         reject(new Error('Invalid JSON payload'));
       }
     });
-    req.on('error', reject);
+    req.on('error', (err) => {
+      if (settled) return;
+      settled = true;
+      reject(err);
+    });
   });
 }
 

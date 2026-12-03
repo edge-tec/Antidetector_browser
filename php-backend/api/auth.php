@@ -11,8 +11,8 @@ $action = $_GET['action'] ?? ($parsedBody['action'] ?? ($_POST['action'] ?? ''))
 
 if (empty($action)) {
     $reqPath = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: '';
-    if (preg_match('#/api/auth(?:\\.php)?/([^/?]+)#i', $reqPath, $m)) {
-        $action = trim($m[1]);
+    if (preg_match('#/api/auth(?:\.php)?/(.+)$#i', $reqPath, $m)) {
+        $action = trim($m[1], '/');
     }
 }
 

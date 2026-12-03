@@ -1990,39 +1990,25 @@ function getAuthenticatedUser(): ?array {
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if ($user) {
-        $lowerEmail = strtolower(trim($user['email'] ?? ''));
-        $lowerName = strtolower(trim($user['name'] ?? ''));
         $userRole = strtolower(trim($user['role'] ?? 'user'));
-
-        // Auto-promote system administrator accounts
-        $shouldBeAdmin = ($userRole === 'admin' || $userRole === 'super_admin' || $userRole === 'administrator' || $userRole === 'owner' ||
-            $lowerEmail === 'edge@gmail.com' || strpos($lowerEmail, 'admin') !== false || strpos($lowerEmail, 'mizanur') !== false || strpos($lowerEmail, 'edgecash') !== false || strpos($lowerName, 'admin') !== false);
-
-        if ($shouldBeAdmin && $user['role'] !== 'admin' && $user['role'] !== 'super_admin') {
+        $isPrivilegedRole = in_array($userRole, ['admin', 'super_admin', 'administrator', 'owner'], true);
+        if ($isPrivilegedRole && $user['role'] !== 'admin' && $user['role'] !== 'super_admin') {
             $user['role'] = 'admin';
-            try {
-                $up = $db->prepare("UPDATE users SET role = 'admin', account_status = 'active', email_verified = 1 WHERE id = ?");
-                $up->execute([$user['id']]);
-            } catch (Throwable $e) {}
         }
     }
 
     return $user ?: null;
 }
 
-// Require Admin Privilege
+// Require Admin Privilege (strictly verified against database role column only)
 function requireAdmin(): array {
     $user = getAuthenticatedUser();
     if (!$user) {
         respondJson(['success' => false, 'error' => 'Authentication required. Please sign in.'], 401);
     }
 
-    $lowerEmail = strtolower(trim($user['email'] ?? ''));
-    $lowerName = strtolower(trim($user['name'] ?? ''));
     $userRole = strtolower(trim($user['role'] ?? 'user'));
-
-    $isAdmin = ($userRole === 'admin' || $userRole === 'super_admin' || $userRole === 'administrator' || $userRole === 'owner' ||
-        $lowerEmail === 'edge@gmail.com' || strpos($lowerEmail, 'admin') !== false || strpos($lowerEmail, 'mizanur') !== false || strpos($lowerEmail, 'edgecash') !== false || strpos($lowerName, 'admin') !== false);
+    $isAdmin = in_array($userRole, ['admin', 'super_admin', 'administrator', 'owner'], true);
 
     if ($isAdmin) {
         $user['role'] = 'admin';

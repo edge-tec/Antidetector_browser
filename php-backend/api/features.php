@@ -25,10 +25,8 @@ if ($method === 'GET') {
         $user = getAuthenticatedUser();
         $isAdmin = false;
         if ($user) {
-            $lowerEmail = strtolower(trim($user['email'] ?? ''));
             $userRole = strtolower(trim($user['role'] ?? 'user'));
-            $isAdmin = ($userRole === 'admin' || $userRole === 'super_admin' || $userRole === 'administrator' || $userRole === 'owner' ||
-                $lowerEmail === 'edge@gmail.com' || strpos($lowerEmail, 'admin') !== false || strpos($lowerEmail, 'mizanur') !== false);
+            $isAdmin = in_array($userRole, ['admin', 'super_admin', 'administrator', 'owner'], true);
         }
         if (!$isAdmin) {
             $enabledOnly = true; // Fallback to enabled only for public
