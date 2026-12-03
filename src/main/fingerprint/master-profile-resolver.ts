@@ -41,6 +41,7 @@ export interface MasterProfileInput {
   profileId?: string
   name?: string
   osType: OSType
+  osVersion?: string
   browserType: 'chrome' | 'firefox'
   browserVersion: string
   deviceTemplateId?: string
@@ -56,6 +57,7 @@ export interface MasterProfileInput {
     password?: string
   } | null
   customOverrides?: {
+    osVersion?: string
     processorGen?: string
     language?: string
     languages?: string[]
@@ -210,7 +212,7 @@ export function resolveMasterProfile(input: MasterProfileInput): MasterResolvedP
   // 4. Resolve Hardware (CPU / RAM)
   const proc = input.processorGen || input.customOverrides?.processorGen || ''
   let hardwareConcurrency = input.existingFingerprint?.navigator?.hardwareConcurrency || (isIos
-    ? (iosDev?.cpuCores || 6)
+    ? (iosDev?.cores || 6)
     : isAndroid
     ? (androidDev?.cores || 8)
     : template?.cpuThreads || (isMac ? 10 : 8))

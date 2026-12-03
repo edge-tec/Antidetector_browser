@@ -296,17 +296,18 @@ function testHttpConnectTunnel(
   timeout: number
 ): Promise<{ ip: string }> {
   return new Promise((resolve, reject) => {
+    const headers: Record<string, string> = {}
+    if (proxyAuth) {
+      headers['Proxy-Authorization'] = `Basic ${Buffer.from(proxyAuth).toString('base64')}`
+    }
+
     const options: http.RequestOptions = {
       host: proxyHost,
       port: proxyPort,
       method: 'CONNECT',
       path: `${targetHost}:${targetPort}`,
       timeout,
-      headers: {}
-    }
-
-    if (proxyAuth) {
-      options.headers!['Proxy-Authorization'] = `Basic ${Buffer.from(proxyAuth).toString('base64')}`
+      headers
     }
 
     const req = http.request(options)
@@ -506,8 +507,9 @@ export async function testRawProxyConnection(input: {
     type: (input.type as any) || 'socks5',
     host: input.host,
     port: input.port,
-    username: input.username || null,
+    username: input.username || '',
     encryptedPassword: null,
+    lastTested: null,
     testStatus: 'untested',
     createdAt: new Date().toISOString()
   }

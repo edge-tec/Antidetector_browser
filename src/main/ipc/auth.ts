@@ -152,16 +152,26 @@ export function setupAuthIPC(): void {
   // ── Login Handler (Central Server First) ──
   ipcMain.handle('auth:login', async (_event, input: any) => {
     try {
-      const { email, password, captchaToken, captcha_token } = input || {}
+      const { email, password, captchaToken, captcha_token, totpCode, totp_code } = input || {}
       if (!email || !password) {
         return { success: false, error: 'Email and password are required.' }
       }
 
       const cleanEmail = email.trim().toLowerCase()
       const cTok = captchaToken || captcha_token || ''
+      const cleanTotp = String(totpCode || totp_code || '').replace(/\s+/g, '')
 
       // 1. Try Central Server Login
-      const centralRes = await centralApi.login(cleanEmail, password, cTok)
+      const centralRes = await centralApi.login(cleanEmail, password, cTok, cleanTotp || undefined)
+      if (centralRes.requires_2fa || centralRes.requires2fa) {
+        return {
+          success: false,
+          requires2fa: true,
+          requires_2fa: true,
+          error: centralRes.error || 'Enter the 6-digit code from your Authenticator app to sign in.',
+          email: cleanEmail
+        }
+      }
       if (centralRes.success && centralRes.user) {
         const u = centralRes.user
         
@@ -285,7 +295,7 @@ export function setupAuthIPC(): void {
             userRepo.create({
               name: u.name || u.email.split('@')[0],
               email: u.email,
-              role: u.role || 'user',
+              role: (u.role as any) || 'user',
               emailVerified: true,
               accountStatus: u.accountStatus || 'active',
               googleId: payload.googleId || null
@@ -296,7 +306,7 @@ export function setupAuthIPC(): void {
               name: u.name || user.name,
               emailVerified: true,
               accountStatus: u.accountStatus || 'active',
-              role: u.role || user.role,
+              role: (u.role as any) || user.role,
               googleId: payload.googleId || user.googleId
             })
             user = userRepo.getById(user.id)
@@ -690,7 +700,7 @@ export function setupAuthIPC(): void {
         db.prepare('UPDATE users SET name = ?, updated_at = datetime(\'now\') WHERE id = ?').run(name.trim(), user.id)
       }
       try {
-        await centralApi.updateProfile({ name, avatarUrl })
+        await centralApi.updateUserProfile({ name, avatarUrl })
       } catch {}
       const updated = db.prepare('SELECT id, name, email, role, email_verified, created_at, updated_at FROM users WHERE id = ?').get(user.id) as any
       return { success: true, data: updated }

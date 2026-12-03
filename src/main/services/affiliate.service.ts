@@ -23,8 +23,11 @@ import {
 
 export interface AffiliateSettings {
   enabled: boolean
+  affiliate_system_enabled?: boolean
   commission_rate_percent: number
+  default_commission_rate?: number
   holding_period_days: number
+  cookie_duration_days?: number
   min_withdrawal_usd: number
   enabled_payout_methods: string[]
   attribution_model: string
@@ -474,9 +477,10 @@ export class AffiliateService {
             updated_at = datetime('now')
         `)
 
-        if (res?.data && Array.isArray(res.data)) {
+        const remoteOffers = res?.data
+        if (Array.isArray(remoteOffers)) {
           const tx = db.transaction(() => {
-            for (const off of res.data) {
+            for (const off of remoteOffers) {
             if (['offer_starter_bounty', 'offer_business_custom', 'offer_enterprise_trial', 'offer_pro_team', 'offer_free'].includes(off.id)) {
               continue
             }

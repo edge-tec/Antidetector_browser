@@ -11,6 +11,8 @@ export const LoginPage: React.FC<Props> = ({ onNavigateRegister, onNavigateVerif
   const { login, googleLogin, forgotPassword } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [requires2fa, setRequires2fa] = useState(false)
+  const [totpCode, setTotpCode] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
@@ -30,21 +32,36 @@ export const LoginPage: React.FC<Props> = ({ onNavigateRegister, onNavigateVerif
 
     const emailInputEl = document.getElementById('login-email-input') as HTMLInputElement | null
     const passwordInputEl = document.getElementById('login-password-input') as HTMLInputElement | null
+    const totpInputEl = document.getElementById('login-totp-input') as HTMLInputElement | null
 
     const emailVal = email.trim() || emailInputEl?.value?.trim() || ''
     const passwordVal = password || passwordInputEl?.value || ''
+    const totpVal = (totpCode || totpInputEl?.value || '').replace(/\s+/g, '')
 
     if (!emailVal || !passwordVal) {
       setError('Please enter both email and password.')
       return
     }
 
+    if (requires2fa && !/^\d{6}$/.test(totpVal)) {
+      setError('Please enter the 6-digit code from your Google Authenticator app.')
+      return
+    }
+
     setLoading(true)
 
     try {
-      const res = await login(emailVal, passwordVal)
+      const res = await login(emailVal, passwordVal, requires2fa ? totpVal : undefined)
       if (!res.success) {
-        if (res.requiresVerification) {
+        if (res.requires2fa || res.requires_2fa) {
+          const alreadyPrompted = requires2fa
+          setRequires2fa(true)
+          setError(alreadyPrompted ? (res.error || 'Invalid 6-digit Authenticator code. Please try again.') : '')
+          setTimeout(() => {
+            const el = document.getElementById('login-totp-input') as HTMLInputElement | null
+            el?.focus()
+          }, 50)
+        } else if (res.requiresVerification) {
           onNavigateVerify(emailVal, res.verificationUrl)
         } else {
           setError(res.error || 'Invalid email or password.')
@@ -297,6 +314,57 @@ export const LoginPage: React.FC<Props> = ({ onNavigateRegister, onNavigateVerif
                 />
               </div>
 
+              {requires2fa && (
+                <div style={{
+                  backgroundColor: 'rgba(45, 212, 191, 0.08)',
+                  border: '1px solid rgba(45, 212, 191, 0.35)',
+                  borderRadius: '10px',
+                  padding: '14px'
+                }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                    <label htmlFor="login-totp-input" style={{ fontSize: '12px', color: '#2DD4BF', fontWeight: 600 }}>
+                      Google Authenticator (6-Digit 2FA Code)
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => { setRequires2fa(false); setTotpCode(''); setError('') }}
+                      style={{ background: 'none', border: 'none', color: '#94A3B8', fontSize: '11px', cursor: 'pointer', padding: 0 }}
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                  <input
+                    id="login-totp-input"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    maxLength={6}
+                    required
+                    value={totpCode}
+                    onChange={e => setTotpCode(e.target.value.replace(/[^0-9]/g, '').slice(0, 6))}
+                    placeholder="000000"
+                    style={{
+                      width: '100%',
+                      padding: '12px 14px',
+                      borderRadius: '8px',
+                      backgroundColor: '#0F0F17',
+                      border: '1px solid #2DD4BF80',
+                      color: '#FFF',
+                      fontSize: '18px',
+                      fontWeight: 700,
+                      letterSpacing: '0.35em',
+                      textAlign: 'center',
+                      fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+                      outline: 'none',
+                      boxSizing: 'border-box'
+                    }}
+                  />
+                  <p style={{ margin: '8px 0 0', fontSize: '11px', color: '#94A3B8' }}>
+                    Open your Authenticator app and enter the 6-digit verification code for this account.
+                  </p>
+                </div>
+              )}
+
               <button
                 type="submit"
                 onClick={handleDoLogin}
@@ -316,7 +384,7 @@ export const LoginPage: React.FC<Props> = ({ onNavigateRegister, onNavigateVerif
                   transition: 'all 0.15s ease'
                 }}
               >
-                {loading ? 'Signing in...' : 'Sign In'}
+                {loading ? (requires2fa ? 'Verifying 2FA...' : 'Signing in...') : (requires2fa ? 'Verify & Sign In' : 'Sign In')}
               </button>
             </form>
 

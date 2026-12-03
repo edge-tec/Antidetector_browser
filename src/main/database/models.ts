@@ -33,7 +33,7 @@ export type LogCategory =
   | 'subscription'
 
 export type UserRole = 'admin' | 'user'
-export type AccountStatus = 'pending' | 'active' | 'suspended'
+export type AccountStatus = 'pending' | 'active' | 'suspended' | 'expired'
 
 export interface User {
   id: string
@@ -102,6 +102,7 @@ export interface Profile {
   notes: string
   color: string
   icon: string
+  browserType?: 'chrome' | 'firefox' | 'camoufox' | string
   browserVersion: string
   userAgent: string
   language: string
@@ -145,6 +146,7 @@ export interface ProfileCreateInput {
   notes?: string
   color?: string
   icon?: string
+  browserType?: 'chrome' | 'firefox' | 'camoufox' | string
   browserVersion?: string
   userAgent?: string
   language?: string

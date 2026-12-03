@@ -99,7 +99,7 @@ export class RuntimeDiagnosticsService {
           host: proxy.host,
           port: proxy.port,
           status: proxy.testStatus || (proxy as any).status || 'untested',
-          latencyMs: proxy.latency ?? (proxy as any).latencyMs ?? null
+          latencyMs: (proxy as any).latency ?? (proxy as any).latencyMs ?? null
         }
       : { configured: false, type: 'direct' }
 
@@ -122,7 +122,7 @@ export class RuntimeDiagnosticsService {
     } catch {}
 
     const overallHealth: 'healthy' | 'warning' | 'error' =
-      recentErrors.length > 0 || (proxyStatus.configured && proxyStatus.status === 'dead')
+      recentErrors.length > 0 || (proxyStatus.configured && (proxyStatus.status === 'failed' || (proxyStatus.status as string) === 'dead'))
         ? 'error'
         : !kernelCompatibility.compatible
           ? 'warning'

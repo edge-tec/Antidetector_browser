@@ -119,13 +119,14 @@ export class GmailAccountService {
     if (!account) return null
 
     // If expired or about to expire in next 60s, refresh
-    if (Date.now() >= (account.expiresAt - 60000)) {
+    if (!account.expiresAt || Date.now() >= (account.expiresAt - 60000)) {
       const refreshRes = await this.refreshAuthorization(profileId)
       if (refreshRes.success && refreshRes.accessToken) {
         return refreshRes.accessToken
       }
     }
 
+    if (!account.encryptedAccessToken) return null
     return decryptOAuthToken(account.encryptedAccessToken)
   }
 

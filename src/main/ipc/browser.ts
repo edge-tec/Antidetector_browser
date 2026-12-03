@@ -54,7 +54,7 @@ export function registerBrowserHandlers(): void {
       // ── Authoritative Trial / Subscription Expiration Lock Guard ──
       if (!isAdmin) {
         const liveLicense = centralApi.getCurrentLicense() || subscriptionRepo.validateLicense(auth.user.id)
-        if (liveLicense && (!liveLicense.valid || liveLicense.subscription_status === 'expired' || auth.user.account_status === 'expired')) {
+        if (liveLicense && (!liveLicense.valid || liveLicense.subscription_status === 'expired' || auth.user.accountStatus === 'expired')) {
           logger.warn('browser', `[BROWSER_LAUNCH_BLOCKED] User "${auth.user.email}" trial/subscription is expired. Launch locked.`)
           return {
             success: false,

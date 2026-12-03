@@ -46,6 +46,8 @@ export interface LinkedGoogleAccount {
   name: string
   picture?: string
   connectedAt: string
+  updatedAt?: string
+  expiresAt?: number
   encryptedAccessToken?: string
   encryptedRefreshToken?: string
 }

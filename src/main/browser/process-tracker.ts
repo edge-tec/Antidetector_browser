@@ -48,6 +48,14 @@ interface TrackedProcess {
 
 class ProcessTracker {
   private processes: Map<string, TrackedProcess> = new Map()
+  private disconnectListeners: Set<(profileId: string) => void> = new Set()
+
+  onDisconnect(listener: (profileId: string) => void): () => void {
+    this.disconnectListeners.add(listener)
+    return () => {
+      this.disconnectListeners.delete(listener)
+    }
+  }
 
   /**
    * Track a running browser process.
@@ -146,6 +154,11 @@ class ProcessTracker {
         profileRepo.setStatus(profileId, 'stopped', null)
       } catch {
         // DB may already be closing
+      }
+      for (const listener of this.disconnectListeners) {
+        try {
+          listener(profileId)
+        } catch {}
       }
     }
   }

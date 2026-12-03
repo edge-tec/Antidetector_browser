@@ -450,6 +450,7 @@ export function resolveFirefoxProfile(
 
   // Synchronize fingerprint with resolved properties
   fp.browser = {
+    ...fp.browser,
     name: 'Firefox',
     type: 'firefox',
     version: versionRes.version,

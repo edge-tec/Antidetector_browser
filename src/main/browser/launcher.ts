@@ -284,7 +284,7 @@ function setupFirefoxProfilePrefs(
   }
 
   // Geolocation Spoofing
-  if (fp?.geolocation && fp.geolocation.mode !== 'disabled') {
+  if (fp?.geolocation && fp.geolocation.mode !== 'block' && (fp.geolocation.mode as string) !== 'disabled') {
     const lat = fp.geolocation.latitude || 40.7128
     const lng = fp.geolocation.longitude || -74.006
     prefs.push('user_pref("geo.enabled", true);')
@@ -1058,7 +1058,7 @@ export async function launchBrowser(
         type: 'http' as any,
         host: '127.0.0.1',
         port: localPort,
-        username: null,
+        username: '',
         encryptedPassword: null
       }
     } catch (err: any) {
@@ -1099,7 +1099,7 @@ export async function launchBrowser(
         if (geo.ip) {
           if (!fingerprint.webrtc) {
             fingerprint.webrtc = {
-              mode: 'default',
+              mode: 'real',
               ipPolicy: 'default_public_interface_only',
               localIP: '',
               publicIP: geo.ip

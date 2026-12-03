@@ -25,6 +25,44 @@ import { getDatabase } from '../database/connection'
 class ProfileManager {
   private chromiumPath: string | null = null
   private firefoxPath: string | null = null
+  private cloudLocks: Map<string, { lockToken: string; heartbeatTimer: ReturnType<typeof setInterval> }> = new Map()
+
+  constructor() {
+    processTracker.onDisconnect((profileId) => {
+      try {
+        ProfileLockSystem.releaseLock(profileId)
+      } catch {}
+      this.releaseCloudLock(profileId)
+    })
+  }
+
+  private startCloudLockHeartbeat(profileId: string, lockToken: string): void {
+    this.clearCloudLockTimer(profileId)
+    const timer = setInterval(() => {
+      if (!processTracker.isRunning(profileId)) {
+        this.releaseCloudLock(profileId)
+        return
+      }
+      centralApi.heartbeatProfileLock(profileId, lockToken, 90).catch(() => {})
+    }, 40_000)
+    if (typeof (timer as any).unref === 'function') {
+      ;(timer as any).unref()
+    }
+    this.cloudLocks.set(profileId, { lockToken, heartbeatTimer: timer })
+  }
+
+  private clearCloudLockTimer(profileId: string): string | undefined {
+    const existing = this.cloudLocks.get(profileId)
+    if (!existing) return undefined
+    clearInterval(existing.heartbeatTimer)
+    this.cloudLocks.delete(profileId)
+    return existing.lockToken
+  }
+
+  public releaseCloudLock(profileId: string, fallbackToken?: string): void {
+    const token = this.clearCloudLockTimer(profileId) || fallbackToken
+    centralApi.unlockProfile(profileId, token).catch(() => {})
+  }
 
   /**
    * Initialize the profile manager (find Chromium & Firefox).
@@ -76,16 +114,24 @@ class ProfileManager {
     }
 
     // ── Distributed Team Profile Lock (Prevents concurrent multi-user session corruption) ──
+    let acquiredCloudLockToken: string | undefined
     try {
-      const lockRes = await centralApi.lockProfile(profileId)
-      if (lockRes && lockRes.success === false && lockRes.lockedBy) {
-        throw new Error(`Profile "${profile.name}" is currently open by team member ${lockRes.lockedBy}.`)
+      const lockRes = await centralApi.lockProfile(profileId, 90)
+      if (lockRes && lockRes.success === false && (lockRes.httpStatus === 423 || lockRes.locked)) {
+        const holder = lockRes.lockedBy || 'another team member'
+        throw new Error(lockRes.error || `Profile "${profile.name}" is currently open by team member ${holder}.`)
+      }
+      if (lockRes?.success && lockRes.lockToken) {
+        acquiredCloudLockToken = lockRes.lockToken
       }
     } catch (lockErr: any) {
-      if (lockErr.message && lockErr.message.includes('currently open by team member')) {
+      if (
+        lockErr.message &&
+        (lockErr.message.includes('currently open by') || lockErr.message.includes('currently in use by'))
+      ) {
         throw lockErr
       }
-      // Offline / non-team standalone mode continues gracefully
+      // Offline / non-team standalone mode continues gracefully (fail-open on network issues)
     }
 
     // ── Profile Storage Health Check & Auto-Repair ──
@@ -120,6 +166,7 @@ class ProfileManager {
     if (targetEngine === 'firefox' && !isCamoufox) {
       const resolved = resolveFirefoxProfile(profile)
       if (resolved.unsupportedAtRuntime) {
+        if (acquiredCloudLockToken) this.releaseCloudLock(profileId, acquiredCloudLockToken)
         throw new Error(`PROFILE_RUNTIME_MISMATCH: ${resolved.unsupportedReasons.join('; ')}`)
       }
     }
@@ -150,6 +197,7 @@ class ProfileManager {
     }
 
     if (!executablePath || !fs.existsSync(executablePath)) {
+      if (acquiredCloudLockToken) this.releaseCloudLock(profileId, acquiredCloudLockToken)
       throw new Error(`Failed to locate verified ${targetEngine.toUpperCase()} executable. Please check Settings > Browser Runtime.`)
     }
 
@@ -161,6 +209,7 @@ class ProfileManager {
         ensureProfileDataDir(profileId)
       }
     } catch (dirErr: any) {
+      if (acquiredCloudLockToken) this.releaseCloudLock(profileId, acquiredCloudLockToken)
       throw new Error(`Cannot access profile data directory: ${dirErr.message}`)
     }
 
@@ -174,6 +223,9 @@ class ProfileManager {
       // Acquire instance lock & track process
       ProfileLockSystem.acquireLock(profileId, result.pid)
       processTracker.track(profileId, profile.name, result.browser, result.pid, result.wsEndpoint, (result as any).childProcess)
+      if (acquiredCloudLockToken) {
+        this.startCloudLockHeartbeat(profileId, acquiredCloudLockToken)
+      }
 
       // Update status to running
       profileRepo.setStatus(profileId, 'running', result.pid)
@@ -182,6 +234,7 @@ class ProfileManager {
       return { pid: result.pid, wsEndpoint: result.wsEndpoint }
     } catch (err: any) {
       ProfileLockSystem.releaseLock(profileId)
+      if (acquiredCloudLockToken) this.releaseCloudLock(profileId, acquiredCloudLockToken)
       profileRepo.setStatus(profileId, 'error')
       logger.error('browser', `[BrowserLaunch] Failed to launch profile ${profileId}: ${err.message}`)
       throw err
@@ -203,7 +256,7 @@ class ProfileManager {
     CrashRecoveryManager.markCleanExit(profileId)
     ProfileLockSystem.releaseLock(profileId)
     await processTracker.stop(profileId)
-    centralApi.unlockProfile(profileId).catch(() => {})
+    this.releaseCloudLock(profileId)
   }
 
   /**

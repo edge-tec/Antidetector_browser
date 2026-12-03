@@ -5,6 +5,7 @@
 
 import { logger } from '../logging/logger'
 import { app } from 'electron'
+import os from 'os'
 
 export interface CentralUser {
   id: string
@@ -37,6 +38,8 @@ export interface CentralLicense {
     profile_templates: boolean
     team_management: boolean
     api_access: boolean
+    allowed_proxy_types?: string[]
+    [key: string]: any
   }
   limits?: {
     profiles: number
@@ -48,15 +51,28 @@ export interface CentralLicense {
     device_count: number
     max_devices: number
   }
+  launch_url_config?: {
+    enabled?: boolean
+    url?: string
+    forceOpen?: boolean
+    [key: string]: any
+  }
 }
 
 export interface AuthResponse {
   success: boolean
   sessionToken?: string
+  token?: string
   user?: CentralUser
   license?: CentralLicense
   error?: string
   message?: string
+  email?: string
+  requiresVerification?: boolean
+  verificationUrl?: string
+  emailSent?: boolean
+  requires2fa?: boolean
+  requires_2fa?: boolean
 }
 
 export class CentralApiClient {
@@ -142,6 +158,10 @@ export class CentralApiClient {
         data = { success: response.ok, raw: text, status: response.status }
       }
 
+      if (data && typeof data === 'object' && !Array.isArray(data)) {
+        data._httpStatus = response.status
+      }
+
       if (!response.ok && data && !data.error) {
         data.error = `HTTP Error ${response.status}: ${response.statusText}`
       }
@@ -157,10 +177,22 @@ export class CentralApiClient {
   }
 
   // ── Authentication APIs ──
-  public async login(email: string, password: string, captchaToken?: string): Promise<AuthResponse> {
+  public async login(email: string, password: string, captchaToken?: string, totpCode?: string): Promise<AuthResponse> {
+    const payload: Record<string, any> = {
+      email,
+      password,
+      captcha_token: captchaToken,
+      installationId: this.installationId,
+      platform: process.platform
+    }
+    if (totpCode && totpCode.trim()) {
+      payload.totp_code = totpCode.trim()
+      payload.totpCode = totpCode.trim()
+    }
+
     const res = await this.request<AuthResponse>('/api/auth/login', {
       method: 'POST',
-      body: JSON.stringify({ email, password, captcha_token: captchaToken, installationId: this.installationId, platform: process.platform })
+      body: JSON.stringify(payload)
     })
 
     if (res.success && res.sessionToken && res.user) {
@@ -262,6 +294,20 @@ export class CentralApiClient {
     return await this.request('/api/auth/verify-email', {
       method: 'POST',
       body: JSON.stringify({ token })
+    })
+  }
+
+  public async updateUserProfile(data: { name?: string; avatarUrl?: string }): Promise<{ success: boolean; user?: CentralUser; message?: string; error?: string }> {
+    return await this.request('/api/auth/update-profile', {
+      method: 'POST',
+      body: JSON.stringify(data)
+    })
+  }
+
+  public async changePassword(data: { oldPassword?: string; newPassword: string }): Promise<{ success: boolean; message?: string; error?: string }> {
+    return await this.request('/api/auth/change-password', {
+      method: 'POST',
+      body: JSON.stringify(data)
     })
   }
 
@@ -526,20 +572,81 @@ export class CentralApiClient {
     })
   }
 
-  // ── Distributed Team Profile Session Lock ──
-  public async lockProfile(profileId: string): Promise<{ success: boolean; locked?: boolean; lockedBy?: string; error?: string }> {
+  // ── Distributed Team Profile Session Lock (90s TTL Lease via /api/team/lock/*) ──
+  public async lockProfile(
+    profileId: string,
+    ttlSeconds: number = 90
+  ): Promise<{
+    success: boolean
+    locked?: boolean
+    lockedBy?: string
+    lockToken?: string
+    expiresAt?: string
+    httpStatus?: number
+    error?: string
+  }> {
     if (!this.token) return { success: true }
-    return await this.request('/api/profiles.php?action=lock', {
+    const deviceName = `${os.hostname() || 'Desktop'} (${process.platform})`
+    const res = await this.request<any>('/api/team/lock/acquire', {
       method: 'POST',
-      body: JSON.stringify({ id: profileId, device_id: this.installationId })
+      body: JSON.stringify({
+        profile_id: profileId,
+        device_name: deviceName,
+        ttl_seconds: ttlSeconds
+      })
+    })
+
+    const httpStatus = res?._httpStatus
+    if (httpStatus === 423 || (res?.success === false && res?.locked === true)) {
+      const lockedBy = res?.lock?.lockedByEmail
+        ? `${res.lock.lockedByEmail}${res.lock.deviceName ? ` (${res.lock.deviceName})` : ''}`
+        : (res?.lockedBy || 'another team member')
+      return {
+        success: false,
+        locked: true,
+        lockedBy,
+        httpStatus: 423,
+        error: res?.error || `Profile is currently open by ${lockedBy}.`
+      }
+    }
+
+    return {
+      success: Boolean(res?.success),
+      locked: Boolean(res?.locked),
+      lockToken: res?.lockToken,
+      expiresAt: res?.expiresAt,
+      httpStatus,
+      error: res?.error
+    }
+  }
+
+  public async heartbeatProfileLock(
+    profileId: string,
+    lockToken: string,
+    ttlSeconds: number = 90
+  ): Promise<{ success: boolean; expiresAt?: string; error?: string }> {
+    if (!this.token || !lockToken) return { success: true }
+    return await this.request('/api/team/lock/heartbeat', {
+      method: 'POST',
+      body: JSON.stringify({
+        profile_id: profileId,
+        lock_token: lockToken,
+        ttl_seconds: ttlSeconds
+      })
     })
   }
 
-  public async unlockProfile(profileId: string): Promise<{ success: boolean; unlocked?: boolean; error?: string }> {
-    if (!this.token) return { success: true }
-    return await this.request('/api/profiles.php?action=unlock', {
+  public async unlockProfile(
+    profileId: string,
+    lockToken?: string
+  ): Promise<{ success: boolean; released?: boolean; unlocked?: boolean; error?: string }> {
+    if (!this.token) return { success: true, released: true, unlocked: true }
+    return await this.request('/api/team/lock/release', {
       method: 'POST',
-      body: JSON.stringify({ id: profileId })
+      body: JSON.stringify({
+        profile_id: profileId,
+        lock_token: lockToken || ''
+      })
     })
   }
 }

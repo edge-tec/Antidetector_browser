@@ -270,6 +270,7 @@ export interface MediaDevicesFingerprint {
   microphoneLabels: string[]
   speakerLabels: string[]
   deviceIds: string[]           // generated stable IDs per profile
+  groupIds?: string[]           // optional generated stable group IDs per profile
 }
 
 // ═══════════════════════════════════════════

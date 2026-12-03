@@ -500,7 +500,7 @@ export async function setupBrowserInjection(browser: Browser, fingerprint: Finge
   // Inject into all future pages/tabs AND Dedicated/Service Workers
   browser.on('targetcreated', async (target) => {
     try {
-      const targetType = target.type()
+      const targetType = String(target.type())
       if (targetType === 'page') {
         const page = await target.page()
         if (page) {

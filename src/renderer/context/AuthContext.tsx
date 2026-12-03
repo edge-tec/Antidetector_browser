@@ -18,7 +18,7 @@ interface AuthContextType {
   isAuthenticated: boolean
   isVerified: boolean
   isAdmin: boolean
-  login: (email: string, pass: string) => Promise<{ success: boolean; error?: string; requiresVerification?: boolean; verificationUrl?: string; user?: UserDisplay; token?: string }>
+  login: (email: string, pass: string, totpCode?: string) => Promise<{ success: boolean; error?: string; requiresVerification?: boolean; verificationUrl?: string; requires2fa?: boolean; requires_2fa?: boolean; user?: UserDisplay; token?: string }>
   register: (name: string, email: string, pass: string, confirm: string, refCode?: string) => Promise<{ success: boolean; error?: string; verificationUrl?: string }>
   googleLogin: (payload?: any) => Promise<{ success: boolean; error?: string }>
   verifyEmail: (token: string) => Promise<{ success: boolean; error?: string }>
@@ -189,8 +189,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => { isMounted = false }
   }, [sessionToken])
 
-  const login = async (email: string, pass: string) => {
-    const res = await callIpc('auth:login', { email, password: pass })
+  const login = async (email: string, pass: string, totpCode?: string) => {
+    const payload: Record<string, any> = { email, password: pass }
+    if (totpCode && totpCode.trim()) {
+      payload.totpCode = totpCode.trim()
+      payload.totp_code = totpCode.trim()
+    }
+    const res = await callIpc('auth:login', payload)
     if (res?.success && res.token && res.user) {
       localStorage.setItem('pv_session_token', res.token)
       localStorage.removeItem('pv_impersonated_by')

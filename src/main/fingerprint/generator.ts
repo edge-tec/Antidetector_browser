@@ -251,10 +251,10 @@ export function recalculateDependentFields(
     }
   } else if (isAndroid) {
     if (deviceModelId) {
-      androidDev = getAndroidDeviceById(deviceModelId)
+      androidDev = getAndroidDeviceById(deviceModelId) ?? null
     }
     if (!androidDev && (currentFp?.navigator as any)?.deviceModelCode) {
-      androidDev = getAndroidDeviceById((currentFp.navigator as any).deviceModelCode)
+      androidDev = getAndroidDeviceById((currentFp.navigator as any).deviceModelCode) ?? null
     }
     if (!androidDev) {
       androidDev = ANDROID_DEVICES[0]
@@ -372,8 +372,9 @@ export function recalculateDependentFields(
   } else {
     // Desktop Screen Configuration
     const configs = screenConfigsData as any
-    const pool = osType.startsWith('macos') ? configs['macos-retina'] || configs.desktop : configs.desktop
-    const selected = rng.pickWeighted(pool) || { width: 1920, height: 1080, dpr: 1, viewport: [1920, 969] }
+    const pool: Array<{ width: number; height: number; dpr: number; viewport?: [number, number]; weight: number }> =
+      osType.startsWith('macos') ? configs['macos-retina'] || configs.desktop : configs.desktop
+    const selected = rng.pickWeighted(pool) || { width: 1920, height: 1080, dpr: 1, viewport: [1920, 969] as [number, number], weight: 1 }
     const taskbarHeight = (configs.taskbar_heights as any)[osType] || 40
 
     screen = {
@@ -448,7 +449,7 @@ export function recalculateDependentFields(
     } else {
       vKey = rng.pick(vendorKeys)
     }
-    const gpuList = osGpus[vKey] || osGpus[vendorKeys[0]]
+    const gpuList: Array<{ vendor: string; renderer: string; gpu: string; maxTexture?: number }> = osGpus[vKey] || osGpus[vendorKeys[0]]
     let gpu = rng.pick(gpuList)
 
     if (osType === 'macos-arm' && processorGen) {
