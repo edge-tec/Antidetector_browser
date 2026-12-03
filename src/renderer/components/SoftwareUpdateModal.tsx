@@ -107,12 +107,11 @@ export const SoftwareUpdateModal: React.FC<SoftwareUpdateModalProps> = ({
   }
 
   const handleInstallAndRestart = async () => {
-    if (!downloadedFilePath) return
     setInstalling(true)
     setErrorMsg(null)
     try {
       if ((window as any).api?.updaterInstallUpdate) {
-        const res = await (window as any).api.updaterInstallUpdate(downloadedFilePath)
+        const res = await (window as any).api.updaterInstallUpdate(downloadedFilePath || '')
         if (res.success) {
           setSuccessMsg(res.message || 'Installer launched successfully. Please follow on-screen prompts.')
         } else {
@@ -189,11 +188,11 @@ export const SoftwareUpdateModal: React.FC<SoftwareUpdateModalProps> = ({
                 </h3>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '6px' }}>
                   <span style={{ fontSize: '12px', color: '#94A3B8', padding: '2px 8px', background: '#0F172A', borderRadius: '4px', border: '1px solid #334155' }}>
-                    Current: v{currentVersion}
+                    Current: v{(currentVersion || '').replace(/^.*?v+/i, '')}
                   </span>
                   <span style={{ color: '#2DD4BF', fontSize: '12px', fontWeight: 700 }}>➔</span>
                   <span style={{ fontSize: '12px', color: '#0F172A', background: '#2DD4BF', fontWeight: 800, padding: '2px 8px', borderRadius: '4px' }}>
-                    Latest: v{updateInfo.version}
+                    Latest: v{(updateInfo.version || '').replace(/^.*?v+/i, '')}
                   </span>
                   {pkg && (
                     <span style={{ fontSize: '11px', color: '#CBD5E1', background: '#1E293B', padding: '2px 8px', borderRadius: '4px' }}>

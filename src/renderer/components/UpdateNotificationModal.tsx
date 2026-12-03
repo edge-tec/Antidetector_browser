@@ -37,10 +37,19 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
   onClose,
   onOpenChangelog
 }) => {
+  const cleanVersion = (raw?: string): string => {
+    const s = (raw || '0.0.0').trim()
+    const m = s.match(/(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)/)
+    if (m) return m[1]
+    return s.replace(/^v+/i, '').trim() || '0.0.0'
+  }
+  const displayCurrentVersion = cleanVersion(currentVersion)
+  const displayLatestVersion = cleanVersion(updateInfo?.version)
+
   const isStrictlyNewer = (() => {
     if (!updateInfo?.version) return false
-    const cleanA = (updateInfo.version || '').replace(/^v/i, '').trim()
-    const cleanB = (currentVersion || '').replace(/^v/i, '').trim()
+    const cleanA = displayLatestVersion
+    const cleanB = displayCurrentVersion
     const partsA = cleanA.split(/[-+.]/).map(p => isNaN(Number(p)) ? p : Number(p))
     const partsB = cleanB.split(/[-+.]/).map(p => isNaN(Number(p)) ? p : Number(p))
     const maxLen = Math.max(partsA.length, partsB.length)
@@ -106,6 +115,7 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
           error: data.error
         })
 
+        if (data.filePath) setDownloadedFilePath(data.filePath)
         if (data.status === 'downloading') setDownloadState('downloading')
         else if (data.status === 'paused') setDownloadState('paused')
         else if (data.status === 'verifying') setDownloadState('verifying')
@@ -221,10 +231,14 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
   }
 
   const handleInstall = async () => {
-    if (!downloadedFilePath) return
+    setAutoInstallCountdown(null)
     setDownloadState('installing')
     try {
-      await (window as any).api?.updaterInstallUpdate?.(downloadedFilePath)
+      const res = await (window as any).api?.updaterInstallUpdate?.(downloadedFilePath || '')
+      if (res && res.success === false) {
+        setDownloadState('error')
+        setProgress(prev => ({ ...prev, error: res.error || 'Installer failed to launch.' }))
+      }
     } catch (err: any) {
       setDownloadState('error')
       setProgress(prev => ({ ...prev, error: `Installation failed: ${err.message}` }))
@@ -314,7 +328,7 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
                 )}
               </div>
               <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#94A3B8' }}>
-                {updateInfo.releaseTitle || `AntiProfiles v${updateInfo.version}`}
+                {updateInfo.releaseTitle || `AntiProfiles v${displayLatestVersion}`}
               </p>
             </div>
           </div>
@@ -353,17 +367,17 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
           >
             <div>
               <div style={{ fontSize: '11px', color: '#64748B', fontWeight: 600 }}>CURRENT VERSION</div>
-              <div style={{ fontSize: '14px', fontWeight: 700, color: '#94A3B8' }}>v{currentVersion}</div>
+              <div style={{ fontSize: '14px', fontWeight: 700, color: '#94A3B8' }}>v{displayCurrentVersion}</div>
             </div>
             <div style={{ fontSize: '18px', color: '#2DD4BF' }}>➔</div>
             <div>
               <div style={{ fontSize: '11px', color: '#2DD4BF', fontWeight: 600 }}>LATEST VERSION</div>
-              <div style={{ fontSize: '15px', fontWeight: 800, color: '#FFF' }}>v{updateInfo.version}</div>
+              <div style={{ fontSize: '15px', fontWeight: 800, color: '#FFF' }}>v{displayLatestVersion}</div>
             </div>
             <div>
               <div style={{ fontSize: '11px', color: '#64748B', fontWeight: 600 }}>PACKAGE SIZE</div>
               <div style={{ fontSize: '13px', fontWeight: 600, color: '#E2E8F0' }}>
-                {formatSize(updateInfo.packageInfo?.fileSize || 0)}
+                {formatSize(progress.total || updateInfo.packageInfo?.fileSize || 0)}
               </div>
             </div>
           </div>
@@ -609,22 +623,42 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
             )}
 
             {downloadState === 'error' && (
-              <button
-                type="button"
-                onClick={handleStartDownload}
-                style={{
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  border: 'none',
-                  backgroundColor: '#2DD4BF',
-                  color: '#0F172A',
-                  fontWeight: 700,
-                  fontSize: '13px',
-                  cursor: 'pointer'
-                }}
-              >
-                🔄 Retry Download
-              </button>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                {updateInfo.packageInfo?.downloadUrl && (
+                  <button
+                    type="button"
+                    onClick={() => (window as any).api?.openExternal?.(updateInfo.packageInfo?.downloadUrl)}
+                    style={{
+                      padding: '8px 14px',
+                      borderRadius: '8px',
+                      border: '1px solid #334155',
+                      backgroundColor: 'transparent',
+                      color: '#CBD5E1',
+                      fontWeight: 600,
+                      fontSize: '12px',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    🌐 Download in Browser
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={handleStartDownload}
+                  style={{
+                    padding: '8px 16px',
+                    borderRadius: '8px',
+                    border: 'none',
+                    backgroundColor: '#2DD4BF',
+                    color: '#0F172A',
+                    fontWeight: 700,
+                    fontSize: '13px',
+                    cursor: 'pointer'
+                  }}
+                >
+                  🔄 Retry Download
+                </button>
+              </div>
             )}
 
             {downloadState === 'idle' && (

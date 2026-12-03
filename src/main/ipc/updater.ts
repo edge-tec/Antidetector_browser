@@ -95,7 +95,7 @@ export function registerUpdaterHandlers(): void {
   })
 
   // ── 4. Install Update Package ──
-  ipcMain.handle('updater:installUpdate', async (_event, filePath: string) => {
+  ipcMain.handle('updater:installUpdate', async (_event, filePath?: string) => {
     try {
       const result = await updaterService.installUpdate(filePath)
       return result

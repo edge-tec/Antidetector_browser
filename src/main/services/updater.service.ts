@@ -4,6 +4,7 @@
 
 import { BrowserWindow, app, shell } from 'electron'
 import fs from 'fs'
+import os from 'os'
 import path from 'path'
 import http from 'http'
 import https from 'https'
@@ -78,15 +79,23 @@ export interface DownloadProgress {
   speed: number // bytes per second
   remainingSeconds: number
   status: 'idle' | 'downloading' | 'paused' | 'verifying' | 'completed' | 'error'
+  filePath?: string
   error?: string
+}
+
+export function normalizeVersionString(raw: string): string {
+  const s = (raw || '0.0.0').trim()
+  const semverMatch = s.match(/(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)/)
+  if (semverMatch) return semverMatch[1]
+  return s.replace(/^v+/i, '').trim() || '0.0.0'
 }
 
 /**
  * Compare two semver strings: returns 1 if vA > vB, -1 if vA < vB, 0 if equal
  */
 export function compareSemver(vA: string, vB: string): number {
-  const cleanA = (vA || '0.0.0').replace(/^v/i, '').trim()
-  const cleanB = (vB || '0.0.0').replace(/^v/i, '').trim()
+  const cleanA = normalizeVersionString(vA)
+  const cleanB = normalizeVersionString(vB)
 
   const partsA = cleanA.split(/[-+.]/).map(p => isNaN(Number(p)) ? p : Number(p))
   const partsB = cleanB.split(/[-+.]/).map(p => isNaN(Number(p)) ? p : Number(p))
@@ -118,6 +127,7 @@ export class UpdaterService {
   // Active Download State
   private activeRequest: http.ClientRequest | null = null
   private activeDownloadPath: string | null = null
+  private lastDownloadedFilePath: string | null = null
   private activeDownloadUrl: string | null = null
   private activeDownloadSha256: string | null = null
   private isPaused: boolean = false
@@ -896,9 +906,11 @@ export class UpdaterService {
       let bytesSinceLastCheck = 0
 
       const req = protocol.get(urlStr, options, (res) => {
-        // Handle Redirects
+        // Handle Redirects (resolves both absolute and relative Location URLs)
         if (res.statusCode && [301, 302, 307, 308].includes(res.statusCode) && res.headers.location) {
-          this.downloadUpdatePackage(res.headers.location, expectedSha256, onProgress, isResume).then(resolve)
+          const nextUrl = new URL(res.headers.location, urlStr).toString()
+          res.resume()
+          this.downloadUpdatePackage(nextUrl, expectedSha256, onProgress, isResume).then(resolve)
           return
         }
 
@@ -1021,13 +1033,46 @@ export class UpdaterService {
               logger.info('updater', '[UpdaterService] SHA-256 verification skipped (placeholder or empty release checksum).')
             }
 
+            // Guard against HTML error pages or tiny placeholder text files masquerading as an installer
+            try {
+              const stat = fs.statSync(destPath)
+              const headBuf = Buffer.alloc(Math.min(256, stat.size))
+              const fd = fs.openSync(destPath, 'r')
+              fs.readSync(fd, headBuf, 0, headBuf.length, 0)
+              fs.closeSync(fd)
+              const headText = headBuf.toString('utf8').trimStart().toLowerCase()
+              const looksLikeHtmlOrPlaceholder =
+                stat.size < 50_000 ||
+                headText.startsWith('<!doctype html') ||
+                headText.startsWith('<html') ||
+                headText.startsWith('antiprofiles anti-detect browser installer package')
+              if (looksLikeHtmlOrPlaceholder) {
+                try { fs.unlinkSync(destPath) } catch {}
+                const msg = `Downloaded file is not a valid installer binary (${stat.size} bytes). Please verify the release URL in Admin Panel.`
+                this.sendProgress({
+                  percent: 0,
+                  transferred: 0,
+                  total: 0,
+                  speed: 0,
+                  remainingSeconds: 0,
+                  status: 'error',
+                  error: msg
+                }, onProgress)
+                resolve({ success: false, error: msg })
+                return
+              }
+            } catch {}
+
+            this.lastDownloadedFilePath = destPath
+
             this.sendProgress({
               percent: 100,
               transferred: this.downloadedBytes,
               total: this.downloadedBytes,
               speed: 0,
               remainingSeconds: 0,
-              status: 'completed'
+              status: 'completed',
+              filePath: destPath
             }, onProgress)
 
             resolve({
@@ -1116,27 +1161,31 @@ export class UpdaterService {
   /**
    * One-Click Native Installer Execution with Rollback Support & Graceful Profile Shutdown
    */
-  public async installUpdate(filePath: string): Promise<{ success: boolean; message?: string; error?: string; stoppedProfiles?: number }> {
-    if (!filePath || !fs.existsSync(filePath)) {
-      return { success: false, error: 'Update installer file does not exist.' }
+  public async installUpdate(filePath?: string): Promise<{ success: boolean; message?: string; error?: string; stoppedProfiles?: number }> {
+    const resolvedPath = (filePath && fs.existsSync(filePath))
+      ? filePath
+      : (this.lastDownloadedFilePath && fs.existsSync(this.lastDownloadedFilePath) ? this.lastDownloadedFilePath : '')
+
+    if (!resolvedPath) {
+      return { success: false, error: 'Update installer file does not exist. Please download the update again.' }
     }
 
     try {
-      logger.info('updater', `[UpdaterService] Preparing and installing update from package: ${filePath}`)
+      logger.info('updater', `[UpdaterService] Preparing and installing update from package: ${resolvedPath}`)
       const prep = await this.prepareForUpdateInstall()
       const platform = process.platform
 
       if (platform === 'darwin') {
         // ── macOS One-Click Installer Engine ──
-        const res = await this.installMacDmg(filePath)
+        const res = await this.installMacDmg(resolvedPath)
         return { ...res, stoppedProfiles: prep.stoppedProfiles }
       } else if (platform === 'win32') {
         // ── Windows One-Click NSIS Installer Engine ──
-        const res = await this.installWindowsExe(filePath)
+        const res = await this.installWindowsExe(resolvedPath)
         return { ...res, stoppedProfiles: prep.stoppedProfiles }
       } else {
         // ── Linux AppImage / Deb Installer Engine ──
-        const res = await this.installLinuxPackage(filePath)
+        const res = await this.installLinuxPackage(resolvedPath)
         return { ...res, stoppedProfiles: prep.stoppedProfiles }
       }
     } catch (err: any) {
@@ -1146,99 +1195,180 @@ export class UpdaterService {
   }
 
   /**
-   * macOS: Supports both .dmg and .zip update packages, swaps app bundle into /Applications, clears quarantine, and restarts
+   * Resolve the running .app bundle path on macOS (falls back to /Applications/AntiProfiles.app)
+   */
+  private resolveMacTargetAppPath(appBundleName: string): string {
+    const execPath = process.execPath || ''
+    const marker = '.app/Contents/'
+    const idx = execPath.indexOf(marker)
+    if (idx > 0) {
+      const runningApp = execPath.slice(0, idx + 4)
+      // Only overwrite in-place when running from a standard writable install (not /Volumes/ DMG or Electron dev binary)
+      if (!runningApp.startsWith('/Volumes/') && !runningApp.includes('/node_modules/')) {
+        return runningApp
+      }
+    }
+    return `/Applications/${appBundleName}`
+  }
+
+  /**
+   * macOS: Mounts DMG/ZIP inside user-writable tmpdir (avoids macOS 15 /Volumes EACCES),
+   * stages bundle via `ditto` (preserving Electron Framework symlinks), clears quarantine,
+   * atomically swaps after app exit, and relaunches the updated version.
    */
   private async installMacDmg(dmgOrZipPath: string): Promise<{ success: boolean; message?: string; error?: string }> {
+    const ts = Date.now()
+    const tmpBase = os.tmpdir()
+    const mountPoint = path.join(tmpBase, `AntiProfiles_Mount_${ts}`)
+    const stageDir = path.join(tmpBase, `AntiProfiles_Stage_${ts}`)
+    let mounted = false
+
     try {
+      fs.mkdirSync(stageDir, { recursive: true })
+      let sourceApp = ''
+      let appName = 'AntiProfiles.app'
+
       if (dmgOrZipPath.toLowerCase().endsWith('.zip')) {
-        const extractDir = `/tmp/AntiProfiles_ZipUpdate_${Date.now()}`
-        fs.mkdirSync(extractDir, { recursive: true })
-        execSync(`ditto -x -k "${dmgOrZipPath}" "${extractDir}"`)
-        const entries = fs.readdirSync(extractDir)
-        const appName = entries.find(e => e.endsWith('.app'))
-        if (appName) {
-          const sourceApp = path.join(extractDir, appName)
-          const targetApp = `/Applications/${appName}`
-          execSync(`rm -rf "${targetApp}" && cp -R "${sourceApp}" "${targetApp}"`)
-          try { execSync(`xattr -cr "${targetApp}"`) } catch {}
-          try { fs.rmSync(extractDir, { recursive: true, force: true }) } catch {}
-          setTimeout(() => {
-            spawn('open', ['-n', targetApp], { detached: true, stdio: 'ignore' }).unref()
-            app.quit()
-          }, 800)
-          return { success: true, message: 'Update installed from ZIP bundle. Restarting AntiProfiles...' }
+        execSync(`ditto -x -k "${dmgOrZipPath}" "${stageDir}"`, { timeout: 120_000 })
+        const entries = fs.readdirSync(stageDir)
+        const found = entries.find((e) => e.endsWith('.app'))
+        if (found) {
+          appName = found
+          sourceApp = path.join(stageDir, found)
+        }
+      } else {
+        fs.mkdirSync(mountPoint, { recursive: true })
+        logger.info('updater', `[macOS Installer] Attaching DMG ${dmgOrZipPath} to ${mountPoint}`)
+        execSync(`hdiutil attach "${dmgOrZipPath}" -mountpoint "${mountPoint}" -nobrowse -noverify -quiet`, {
+          timeout: 120_000
+        })
+        mounted = true
+
+        const entries = fs.readdirSync(mountPoint)
+        const found = entries.find((e) => e.endsWith('.app'))
+        if (found) {
+          appName = found
+          const mountedApp = path.join(mountPoint, found)
+          const stagedApp = path.join(stageDir, found)
+          logger.info('updater', `[macOS Installer] Staging ${mountedApp} -> ${stagedApp} via ditto`)
+          execSync(`ditto "${mountedApp}" "${stagedApp}"`, { timeout: 180_000 })
+          sourceApp = stagedApp
         }
       }
 
-      const mountPoint = `/Volumes/AntiProfiles_Update_${Date.now()}`
-      fs.mkdirSync(mountPoint, { recursive: true })
+      if (mounted) {
+        try { execSync(`hdiutil detach "${mountPoint}" -force -quiet`, { timeout: 30_000 }) } catch {}
+        try { fs.rmdirSync(mountPoint) } catch {}
+        mounted = false
+      }
 
-      logger.info('updater', `[macOS Installer] Attaching DMG ${dmgOrZipPath} to ${mountPoint}`)
-      execSync(`hdiutil attach "${dmgOrZipPath}" -mountpoint "${mountPoint}" -nobrowse -quiet`)
-
-      // Find .app inside mountpoint
-      const entries = fs.readdirSync(mountPoint)
-      const appName = entries.find(e => e.endsWith('.app'))
-
-      if (!appName) {
-        try { execSync(`hdiutil detach "${mountPoint}" -force -quiet`) } catch {}
-        // Fallback: open DMG in Finder for standard manual drag-and-drop
+      if (!sourceApp || !fs.existsSync(sourceApp)) {
         await shell.openPath(dmgOrZipPath)
-        return { success: true, message: 'Mounted installer DMG. Please drag AntiProfiles to Applications.' }
-      }
-
-      const sourceApp = path.join(mountPoint, appName)
-      const targetApp = `/Applications/${appName}`
-      const backupApp = `/tmp/${appName}.backup.${Date.now()}`
-
-      // Create backup for rollback safety
-      if (fs.existsSync(targetApp)) {
-        try {
-          execSync(`cp -R "${targetApp}" "${backupApp}"`)
-        } catch {}
-      }
-
-      logger.info('updater', `[macOS Installer] Copying ${sourceApp} to ${targetApp}`)
-      
-      // Perform atomic copy & clear quarantine
-      try {
-        execSync(`rm -rf "${targetApp}" && cp -R "${sourceApp}" "${targetApp}"`)
-        try { execSync(`xattr -cr "${targetApp}"`) } catch {}
-      } catch (copyErr: any) {
-        // Rollback if copy failed
-        if (fs.existsSync(backupApp)) {
-          execSync(`rm -rf "${targetApp}" && cp -R "${backupApp}" "${targetApp}"`)
+        return {
+          success: true,
+          message: 'Opened installer package in Finder. Please drag AntiProfiles into Applications.'
         }
-        throw new Error(`Failed to copy updated application: ${copyErr.message}`)
       }
 
-      // Detach DMG
-      try { execSync(`hdiutil detach "${mountPoint}" -force -quiet`) } catch {}
+      // Clear Gatekeeper quarantine & ensure valid code signature on macOS Sequoia/Apple Silicon
+      try { execSync(`xattr -cr "${sourceApp}"`, { timeout: 30_000 }) } catch {}
+      try {
+        // Check if already Apple-signed; if not, apply clean deep ad-hoc signature
+        let appleSigned = false
+        try {
+          const out = execSync(`codesign -dvv "${sourceApp}" 2>&1`).toString()
+          appleSigned = out.includes('Authority=Developer ID Application')
+        } catch {}
+        if (!appleSigned) {
+          execSync(`codesign --force --deep --sign - "${sourceApp}"`, { timeout: 60_000 })
+        }
+      } catch (signErr: any) {
+        logger.warn('updater', `[macOS Installer] Ad-hoc codesign warning: ${signErr.message}`)
+      }
 
-      logger.info('updater', `[macOS Installer] ✓ Update applied successfully. Relaunching application...`)
+      const targetApp = this.resolveMacTargetAppPath(appName)
+      const backupApp = path.join(tmpBase, `${appName}.backup.${ts}`)
+      const scriptPath = path.join(tmpBase, `antiprofiles-swap-${ts}.sh`)
+      const pid = process.pid
 
-      // Relaunch new version and quit
+      const swapScript = `#!/bin/sh
+set -e
+OLD_PID=${pid}
+STAGED="${sourceApp.replace(/"/g, '\\"')}"
+TARGET="${targetApp.replace(/"/g, '\\"')}"
+BACKUP="${backupApp.replace(/"/g, '\\"')}"
+STAGE_DIR="${stageDir.replace(/"/g, '\\"')}"
+
+# Wait up to 15s for the running app to exit cleanly
+i=0
+while kill -0 "$OLD_PID" 2>/dev/null && [ $i -lt 30 ]; do
+  sleep 0.5
+  i=$((i + 1))
+done
+
+# Backup existing bundle
+if [ -d "$TARGET" ]; then
+  rm -rf "$BACKUP" 2>/dev/null || true
+  mv "$TARGET" "$BACKUP"
+fi
+
+# Move/copy staged bundle into target location (with rollback on error)
+if ! mv "$STAGED" "$TARGET" 2>/dev/null; then
+  if ! ditto "$STAGED" "$TARGET"; then
+    if [ -d "$BACKUP" ]; then
+      rm -rf "$TARGET" 2>/dev/null || true
+      mv "$BACKUP" "$TARGET" 2>/dev/null || true
+    fi
+    exit 1
+  fi
+fi
+
+xattr -cr "$TARGET" 2>/dev/null || true
+rm -rf "$BACKUP" "$STAGE_DIR" 2>/dev/null || true
+
+# Launch newly installed AntiProfiles
+open -n "$TARGET"
+rm -f "$0" 2>/dev/null || true
+`
+      fs.writeFileSync(scriptPath, swapScript, { mode: 0o755 })
+
+      logger.info('updater', `[macOS Installer] Spawning atomic swap script (${scriptPath}) -> ${targetApp}`)
+      const helper = spawn('/bin/sh', [scriptPath], {
+        detached: true,
+        stdio: 'ignore'
+      })
+      helper.unref()
+
       setTimeout(() => {
-        spawn('open', ['-n', targetApp], { detached: true, stdio: 'ignore' }).unref()
-        app.quit()
-      }, 800)
+        app.exit(0)
+      }, 450)
 
-      return { success: true, message: 'Update installed successfully. AntiProfiles is restarting...' }
+      return { success: true, message: 'Update installed! AntiProfiles is restarting with the new version...' }
     } catch (err: any) {
-      logger.warn('updater', `Automated macOS install encountered issue, falling back to shell open: ${err.message}`)
-      await shell.openPath(dmgOrZipPath)
-      return { success: true, message: 'Opened installer package. Please complete installation and restart.' }
+      if (mounted) {
+        try { execSync(`hdiutil detach "${mountPoint}" -force -quiet`, { timeout: 15_000 }) } catch {}
+      }
+      logger.warn('updater', `[macOS Installer] Automated install error: ${err.message} — opening DMG in Finder`)
+      try {
+        await shell.openPath(dmgOrZipPath)
+        shell.showItemInFolder(dmgOrZipPath)
+        return {
+          success: true,
+          message: `Opened installer DMG in Finder (${err.message}). Drag AntiProfiles to Applications to finish.`
+        }
+      } catch {
+        return { success: false, error: `macOS install failed: ${err.message}` }
+      }
     }
   }
 
   /**
-   * Windows: Executes NSIS installer silently and auto-relaunches app after update
+   * Windows: Executes NSIS installer and force-exits current process so files aren't locked
    */
   private async installWindowsExe(exePath: string): Promise<{ success: boolean; message?: string; error?: string }> {
     try {
-      logger.info('updater', `[Windows Installer] Launching silent NSIS installer: ${exePath}`)
+      logger.info('updater', `[Windows Installer] Launching NSIS installer: ${exePath}`)
 
-      // Spawn NSIS installer with --updated and /S (silent install) + /FORCE-RUN to auto-reopen
       const child = spawn(exePath, ['/S', '--force-run', '--updated'], {
         detached: true,
         stdio: 'ignore',
@@ -1247,17 +1377,23 @@ export class UpdaterService {
       child.unref()
 
       setTimeout(() => {
-        app.quit()
-      }, 900)
+        app.exit(0)
+      }, 600)
 
       return { success: true, message: 'Installing update & restarting AntiProfiles automatically...' }
     } catch (err: any) {
-      return { success: false, error: err.message }
+      try {
+        await shell.openPath(exePath)
+        setTimeout(() => app.exit(0), 800)
+        return { success: true, message: 'Launched Windows installer. Please follow the setup wizard.' }
+      } catch {
+        return { success: false, error: err.message }
+      }
     }
   }
 
   /**
-   * Linux: Supports .AppImage (with in-place APPIMAGE replacement), .deb, and .rpm packages
+   * Linux: Supports .AppImage (atomic rename replacement avoiding ETXTBSY), .deb, and .rpm packages
    */
   private async installLinuxPackage(pkgPath: string): Promise<{ success: boolean; message?: string; error?: string }> {
     try {
@@ -1268,7 +1404,7 @@ export class UpdaterService {
         } catch {
           await shell.openPath(pkgPath)
         }
-        setTimeout(() => app.quit(), 1200)
+        setTimeout(() => app.exit(0), 800)
         return { success: true, message: 'Installing Debian (.deb) update package...' }
       }
 
@@ -1278,19 +1414,23 @@ export class UpdaterService {
         } catch {
           await shell.openPath(pkgPath)
         }
-        setTimeout(() => app.quit(), 1200)
+        setTimeout(() => app.exit(0), 800)
         return { success: true, message: 'Installing RPM (.rpm) update package...' }
       }
 
-      // Default: AppImage
+      // Default: AppImage (atomic copy + rename avoids ETXTBSY while current AppImage is running)
       fs.chmodSync(pkgPath, 0o755)
       let launchTarget = pkgPath
       if (process.env.APPIMAGE && fs.existsSync(process.env.APPIMAGE)) {
         try {
-          fs.copyFileSync(pkgPath, process.env.APPIMAGE)
-          fs.chmodSync(process.env.APPIMAGE, 0o755)
+          const tempTarget = `${process.env.APPIMAGE}.new`
+          fs.copyFileSync(pkgPath, tempTarget)
+          fs.chmodSync(tempTarget, 0o755)
+          fs.renameSync(tempTarget, process.env.APPIMAGE)
           launchTarget = process.env.APPIMAGE
-        } catch {}
+        } catch (copyErr: any) {
+          logger.warn('updater', `[Linux Installer] In-place AppImage swap skipped: ${copyErr.message}`)
+        }
       }
 
       logger.info('updater', `[Linux Installer] Launching updated AppImage: ${launchTarget}`)
@@ -1301,8 +1441,8 @@ export class UpdaterService {
       child.unref()
 
       setTimeout(() => {
-        app.quit()
-      }, 1000)
+        app.exit(0)
+      }, 600)
 
       return { success: true, message: 'Launching updated Linux AppImage package.' }
     } catch (err: any) {
