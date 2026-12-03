@@ -162,7 +162,7 @@ if (strpos($requestUri, '/api/') === 0 || strpos($requestUri, 'api/') === 0) {
         exit();
     }
 
-    // Auth APIs (/api/auth/login, /api/auth/register, /api/auth/google, /api/auth/me)
+    // Auth APIs (/api/auth/login, /api/auth/register, /api/auth/google, /api/auth/me, /api/auth/2fa/*)
     if (strpos($requestUri, '/api/auth') === 0) {
         $action = str_replace('/api/auth/', '', $requestUri);
         $action = str_replace('/api/auth', '', $action);
@@ -171,6 +171,18 @@ if (strpos($requestUri, '/api/') === 0 || strpos($requestUri, 'api/') === 0) {
             $_GET['action'] = $action;
         }
         require_once __DIR__ . '/api/auth.php';
+        exit();
+    }
+
+    // Cloud Team Workspace & Distributed Profile Lock API (/api/team/*)
+    if (strpos($requestUri, '/api/team') === 0) {
+        $action = str_replace('/api/team/', '', $requestUri);
+        $action = str_replace('/api/team', '', $action);
+        $action = trim($action, '/');
+        if (!empty($action)) {
+            $_GET['action'] = $action;
+        }
+        require_once __DIR__ . '/api/team.php';
         exit();
     }
 
@@ -4729,6 +4741,11 @@ if (!headers_sent()) {
                     </div>
                     <input type="password" id="loginPassword" placeholder="••••••••" required style="width: 100%; background: #0A0B10; border: 1px solid #272A3B; border-radius: 8px; padding: 12px; color: #FFF; font-size: 14px;">
                 </div>
+
+                <div class="form-group" id="login2faGroup" style="display: none; margin-bottom: 18px; background: rgba(45, 212, 191, 0.08); border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 10px; padding: 12px;">
+                    <label style="font-size: 12px; color: #2DD4BF; font-weight: 700; display: block; margin-bottom: 6px;">Authenticator 6-Digit 2FA Code</label>
+                    <input type="text" id="loginTotpCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456" style="width: 100%; background: #0A0B10; border: 1px solid #272A3B; border-radius: 8px; padding: 11px; color: #FFF; font-size: 16px; font-family: monospace; letter-spacing: 0.25em; text-align: center;">
+                </div>
                 
                 <div id="loginTurnstileContainer" style="margin-bottom: 16px; display: flex; justify-content: center; min-height: 0;"></div>
 
@@ -5144,6 +5161,49 @@ if (!headers_sent()) {
                                         <span>Update Security Password</span>
                                     </button>
                                 </form>
+                            </div>
+                        </div>
+
+                        <!-- Two-Factor Authentication (2FA) & Active Devices Security Card -->
+                        <div class="portal-card" style="margin-top: 22px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <span class="portal-card-icon emerald"><svg class="lp-ico" width="18" height="18" aria-hidden="true"><use href="#lp-ico-lock"></use></svg></span>
+                                    <div>
+                                        <h4 style="color: #FFF; margin: 0; font-size: 15.5px; font-weight: 700;">Two-Factor Authentication (2FA) &amp; Active Devices</h4>
+                                        <span style="font-size: 12px; color: #64748B;">Protect your account with Google Authenticator / Authy TOTP and manage active login sessions</span>
+                                    </div>
+                                </div>
+                                <span id="my2faStatusBadge" style="padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(148,163,184,0.16); color: #94A3B8;">CHECKING...</span>
+                            </div>
+
+                            <div id="my2faMessageBox" style="display: none; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 12.5px; font-weight: 600;"></div>
+
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                                <button type="button" id="btnStart2faSetup" onclick="startMy2faSetup()" class="btn btn-primary" style="padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 13px; background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #04131A;">
+                                    Enable Google Authenticator 2FA
+                                </button>
+                                <button type="button" id="btnDisable2faToggle" onclick="disableMy2fa()" class="btn btn-outline" style="display: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 13px; border-color: rgba(248,113,113,0.5); color: #F87171;">
+                                    Disable 2FA
+                                </button>
+                                <button type="button" onclick="revokeAllOtherSessions()" class="btn btn-outline" style="padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 13px; border-color: rgba(245,158,11,0.45); color: #FBBF24;">
+                                    Log Out All Other Devices
+                                </button>
+                            </div>
+
+                            <!-- 2FA QR Setup Panel (Hidden until user clicks Enable) -->
+                            <div id="my2faSetupPanel" style="display: none; margin-top: 16px; padding: 16px; border-radius: 12px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(45, 212, 191, 0.3);">
+                                <div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: center;">
+                                    <img id="my2faQrImg" src="" alt="2FA QR Code" style="width: 150px; height: 150px; border-radius: 10px; border: 4px solid #FFF; background: #FFF;">
+                                    <div style="flex: 1; min-width: 220px;">
+                                        <p style="font-size: 12.5px; color: #E2E8F0; margin: 0 0 8px 0;">1. Scan this QR code with <strong>Google Authenticator</strong>, <strong>Authy</strong>, or <strong>1Password</strong>.</p>
+                                        <p style="font-size: 11.5px; color: #94A3B8; margin: 0 0 10px 0;">Manual Secret Key: <code id="my2faSecretText" style="color: #2DD4BF; background: rgba(45,212,191,0.12); padding: 2px 6px; border-radius: 4px;"></code></p>
+                                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                            <input type="text" id="my2faVerifyCodeInput" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit code" class="portal-input" style="max-width: 180px; margin: 0; font-family: monospace; letter-spacing: 0.2em; text-align: center;">
+                                            <button type="button" onclick="confirmMy2faEnable()" class="btn btn-primary" style="padding: 10px 18px; border-radius: 10px; font-weight: 700;">Verify &amp; Activate 2FA</button>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -6838,6 +6898,46 @@ if (!headers_sent()) {
                                 </div>
 
                                 <div id="smtpDiagResults" style="display: none; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 12px; line-height: 1.6;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Telegram Real-Time Admin Alerts Section -->
+                        <div style="background: var(--bg-card); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 14px; padding: 22px; margin-top: 24px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+                                <div>
+                                    <h4 style="color: #38BDF8; font-size: 16px; margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px;">
+                                        <span>📲</span> Telegram Bot Real-Time Admin Alerts
+                                    </h4>
+                                    <p style="color: var(--text-muted); font-size: 12.5px; margin: 0;">Receive instant Telegram messages on every confirmed payment, HD Crypto Auto-Sweep to Trust Wallet, new signup, and support inquiry.</p>
+                                </div>
+                                <label style="display: inline-flex; align-items: center; gap: 8px; color: #FFF; font-size: 13px; font-weight: 700; cursor: pointer;">
+                                    <input type="checkbox" id="tgAlertsEnabled"> Enable Telegram Alerts
+                                </label>
+                            </div>
+
+                            <div id="tgAdminMsg" style="display: none; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 12.5px; font-weight: 600;"></div>
+
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 14px;">
+                                <div>
+                                    <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">Telegram Bot Token (from @BotFather)</label>
+                                    <input type="password" id="tgBotToken" placeholder="123456789:AAH... (leave blank to keep saved)" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-size: 12.5px; font-family: monospace;">
+                                </div>
+                                <div>
+                                    <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">Admin Chat ID / Channel ID</label>
+                                    <input type="text" id="tgChatId" placeholder="e.g. 512345678 or -1001234567890" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-size: 12.5px; font-family: monospace;">
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; font-size: 12.5px; color: #E2E8F0;">
+                                <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" id="tgNotifyPayments" checked> 💳 Confirmed Payments</label>
+                                <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" id="tgNotifySweeps" checked> 🔐 HD Crypto Sweeps</label>
+                                <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" id="tgNotifySignups" checked> 👤 New Signups</label>
+                                <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" id="tgNotifySupport" checked> 🎫 Support Inquiries</label>
+                            </div>
+
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <button type="button" class="btn btn-primary" onclick="saveTelegramConfig()" style="padding: 10px 18px; font-weight: 700; font-size: 13px;">💾 Save Telegram Alerts</button>
+                                <button type="button" class="btn btn-outline" onclick="testTelegramAlert()" style="padding: 10px 18px; font-weight: 700; font-size: 13px; border-color: rgba(56,189,248,0.5); color: #38BDF8;">📨 Send Test Telegram Alert</button>
                             </div>
                         </div>
 
@@ -9455,7 +9555,212 @@ if (!headers_sent()) {
             } catch(e) {
                 console.warn('[SMTP Config] Failed to load:', e);
             }
+            if (typeof loadTelegramConfig === 'function') loadTelegramConfig();
         }
+
+        async function loadTelegramConfig() {
+            const token = localStorage.getItem('sessionToken');
+            if (!token) return;
+            try {
+                const res = await fetch('/api/admin/get-telegram-config?token=' + encodeURIComponent(token), {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await res.json();
+                if (data.success && data.config) {
+                    const c = data.config;
+                    const en = document.getElementById('tgAlertsEnabled');
+                    const tk = document.getElementById('tgBotToken');
+                    const ch = document.getElementById('tgChatId');
+                    if (en) en.checked = !!c.enabled;
+                    if (tk) { tk.value = ''; tk.placeholder = c.hasBotToken ? (c.botTokenMasked + ' (Saved)') : '123456789:AAH...'; }
+                    if (ch) ch.value = c.chatId || '';
+                    const p = document.getElementById('tgNotifyPayments'); if (p) p.checked = !!c.notifyPayments;
+                    const s = document.getElementById('tgNotifySweeps'); if (s) s.checked = !!c.notifySweeps;
+                    const u = document.getElementById('tgNotifySignups'); if (u) u.checked = !!c.notifySignups;
+                    const t = document.getElementById('tgNotifySupport'); if (t) t.checked = !!c.notifySupport;
+                }
+            } catch(e) {}
+        }
+
+        async function saveTelegramConfig() {
+            const token = localStorage.getItem('sessionToken');
+            if (!token) return;
+            const msg = document.getElementById('tgAdminMsg');
+            try {
+                const res = await fetch('/api/admin/save-telegram-config?token=' + encodeURIComponent(token), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({
+                        enabled: !!document.getElementById('tgAlertsEnabled')?.checked,
+                        botToken: (document.getElementById('tgBotToken')?.value || '').trim(),
+                        chatId: (document.getElementById('tgChatId')?.value || '').trim(),
+                        notifyPayments: !!document.getElementById('tgNotifyPayments')?.checked,
+                        notifySweeps: !!document.getElementById('tgNotifySweeps')?.checked,
+                        notifySignups: !!document.getElementById('tgNotifySignups')?.checked,
+                        notifySupport: !!document.getElementById('tgNotifySupport')?.checked
+                    })
+                });
+                const data = await res.json();
+                if (msg) {
+                    msg.style.display = 'block';
+                    msg.style.background = data.success ? 'rgba(16,185,129,0.16)' : 'rgba(239,68,68,0.16)';
+                    msg.style.color = data.success ? '#34D399' : '#F87171';
+                    msg.innerText = data.success ? ('✓ ' + (data.message || 'Saved!')) : ('✗ ' + (data.error || 'Failed to save'));
+                }
+                if (data.success) loadTelegramConfig();
+            } catch(e) {}
+        }
+
+        async function testTelegramAlert() {
+            const token = localStorage.getItem('sessionToken');
+            if (!token) return;
+            const msg = document.getElementById('tgAdminMsg');
+            if (msg) {
+                msg.style.display = 'block';
+                msg.style.background = 'rgba(56,189,248,0.14)';
+                msg.style.color = '#38BDF8';
+                msg.innerText = '⏳ Sending test alert to Telegram...';
+            }
+            try {
+                const res = await fetch('/api/admin/test-telegram-alert?token=' + encodeURIComponent(token), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({
+                        botToken: (document.getElementById('tgBotToken')?.value || '').trim(),
+                        chatId: (document.getElementById('tgChatId')?.value || '').trim()
+                    })
+                });
+                const data = await res.json();
+                if (msg) {
+                    msg.style.background = data.success ? 'rgba(16,185,129,0.16)' : 'rgba(239,68,68,0.16)';
+                    msg.style.color = data.success ? '#34D399' : '#F87171';
+                    msg.innerText = data.success ? ('✓ ' + (data.message || 'Alert sent!')) : ('✗ ' + (data.error || 'Failed'));
+                }
+            } catch(e) {}
+        }
+
+        async function loadMy2faStatus() {
+            const token = localStorage.getItem('sessionToken');
+            if (!token) return;
+            try {
+                const res = await fetch('/api/auth/2fa/status?token=' + encodeURIComponent(token), {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await res.json();
+                const badge = document.getElementById('my2faStatusBadge');
+                const btnEnable = document.getElementById('btnStart2faSetup');
+                const btnDisable = document.getElementById('btnDisable2faToggle');
+                if (data.success) {
+                    if (badge) {
+                        badge.innerText = data.enabled ? 'ENABLED' : 'DISABLED';
+                        badge.style.background = data.enabled ? 'rgba(16,185,129,0.18)' : 'rgba(245,158,11,0.16)';
+                        badge.style.color = data.enabled ? '#34D399' : '#FBBF24';
+                    }
+                    if (btnEnable) btnEnable.style.display = data.enabled ? 'none' : 'inline-flex';
+                    if (btnDisable) btnDisable.style.display = data.enabled ? 'inline-flex' : 'none';
+                }
+            } catch(e) {}
+        }
+
+        async function startMy2faSetup() {
+            const token = localStorage.getItem('sessionToken');
+            if (!token) return;
+            const msg = document.getElementById('my2faMessageBox');
+            try {
+                const res = await fetch('/api/auth/2fa/setup?token=' + encodeURIComponent(token), {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    const panel = document.getElementById('my2faSetupPanel');
+                    const qr = document.getElementById('my2faQrImg');
+                    const sec = document.getElementById('my2faSecretText');
+                    if (qr) qr.src = data.qrUrl;
+                    if (sec) sec.innerText = data.secret;
+                    if (panel) panel.style.display = 'block';
+                } else if (msg) {
+                    msg.style.display = 'block';
+                    msg.style.background = 'rgba(239,68,68,0.16)';
+                    msg.style.color = '#F87171';
+                    msg.innerText = data.error || 'Could not initialize 2FA setup.';
+                }
+            } catch(e) {}
+        }
+
+        async function confirmMy2faEnable() {
+            const token = localStorage.getItem('sessionToken');
+            const code = (document.getElementById('my2faVerifyCodeInput')?.value || '').trim();
+            const msg = document.getElementById('my2faMessageBox');
+            if (!token || !code) return;
+            try {
+                const res = await fetch('/api/auth/2fa/enable?token=' + encodeURIComponent(token), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ code })
+                });
+                const data = await res.json();
+                if (msg) {
+                    msg.style.display = 'block';
+                    msg.style.background = data.success ? 'rgba(16,185,129,0.16)' : 'rgba(239,68,68,0.16)';
+                    msg.style.color = data.success ? '#34D399' : '#F87171';
+                    msg.innerText = data.success ? ('✓ ' + data.message) : ('✗ ' + (data.error || 'Verification failed'));
+                }
+                if (data.success) {
+                    const panel = document.getElementById('my2faSetupPanel');
+                    if (panel) panel.style.display = 'none';
+                    loadMy2faStatus();
+                }
+            } catch(e) {}
+        }
+
+        async function disableMy2fa() {
+            const token = localStorage.getItem('sessionToken');
+            if (!token) return;
+            const codeOrPass = prompt('Enter your current 6-digit 2FA code (or account password) to disable 2FA:');
+            if (!codeOrPass) return;
+            const isSixDigits = /^\d{6}$/.test(codeOrPass.trim());
+            const msg = document.getElementById('my2faMessageBox');
+            try {
+                const res = await fetch('/api/auth/2fa/disable?token=' + encodeURIComponent(token), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify(isSixDigits ? { code: codeOrPass.trim() } : { password: codeOrPass })
+                });
+                const data = await res.json();
+                if (msg) {
+                    msg.style.display = 'block';
+                    msg.style.background = data.success ? 'rgba(16,185,129,0.16)' : 'rgba(239,68,68,0.16)';
+                    msg.style.color = data.success ? '#34D399' : '#F87171';
+                    msg.innerText = data.success ? ('✓ ' + data.message) : ('✗ ' + (data.error || 'Could not disable 2FA'));
+                }
+                if (data.success) loadMy2faStatus();
+            } catch(e) {}
+        }
+
+        async function revokeAllOtherSessions() {
+            const token = localStorage.getItem('sessionToken');
+            if (!token) return;
+            if (!confirm('Sign out all other browsers and desktop devices immediately?')) return;
+            const msg = document.getElementById('my2faMessageBox');
+            try {
+                const res = await fetch('/api/auth/sessions/revoke-all?token=' + encodeURIComponent(token), {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await res.json();
+                if (data.success && data.sessionToken) {
+                    localStorage.setItem('sessionToken', data.sessionToken);
+                }
+                if (msg) {
+                    msg.style.display = 'block';
+                    msg.style.background = data.success ? 'rgba(16,185,129,0.16)' : 'rgba(239,68,68,0.16)';
+                    msg.style.color = data.success ? '#34D399' : '#F87171';
+                    msg.innerText = data.success ? ('✓ ' + data.message) : ('✗ ' + (data.error || 'Failed to revoke sessions'));
+                }
+            } catch(e) {}
+        }
+        window.addEventListener('DOMContentLoaded', () => { setTimeout(() => { if (localStorage.getItem('sessionToken')) loadMy2faStatus(); }, 1200); });
 
         async function saveSmtpConfig() {
             const token = localStorage.getItem('sessionToken');
@@ -14326,10 +14631,12 @@ if (!headers_sent()) {
             msg.innerText = 'Authenticating credentials...';
 
             try {
+                const totpInput = document.getElementById('loginTotpCode');
+                const totpCode = totpInput ? totpInput.value.trim() : '';
                 const res = await fetch('/api/auth/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, password, captcha_token: captchaToken })
+                    body: JSON.stringify({ email, password, totp_code: totpCode, captcha_token: captchaToken })
                 });
 
                 if (!res.ok && res.status >= 500) {
@@ -14370,6 +14677,15 @@ if (!headers_sent()) {
                             <div style="font-size: 12.5px; color: #CBD5E1; margin-bottom: 10px;">Please verify your email address before continuing.</div>
                             <button type="button" class="btn btn-outline" style="font-size: 11.5px; padding: 6px 12px; border-color: #2DD4BF; color: #2DD4BF;" onclick="resendVerificationEmail('${safeEmail}', this)">🔄 Resend Verification Email</button>
                         `;
+                    } else if (data.requires_2fa || data.requires2fa) {
+                        const grp2fa = document.getElementById('login2faGroup');
+                        const inp2fa = document.getElementById('loginTotpCode');
+                        if (grp2fa) grp2fa.style.display = 'block';
+                        if (inp2fa) inp2fa.focus();
+                        msg.style.background = 'rgba(45,212,191,0.16)';
+                        msg.style.color = '#2DD4BF';
+                        msg.style.border = '1px solid rgba(45,212,191,0.35)';
+                        msg.innerText = data.error || 'Enter your 6-digit Authenticator code and click Sign In.';
                     } else {
                         msg.style.background = 'rgba(239,68,68,0.2)';
                         msg.style.color = '#F87171';

@@ -67,6 +67,28 @@ switch ($action) {
             ], 403);
         }
 
+        // Enforce 2FA (Google Authenticator TOTP) if enabled on this account
+        if (!empty($user['totp_enabled']) && !empty($user['totp_secret'])) {
+            $totpCode = trim((string)($input['totp_code'] ?? $input['totpCode'] ?? ''));
+            if ($totpCode === '') {
+                respondJson([
+                    'success' => false,
+                    'requires_2fa' => true,
+                    'requires2fa' => true,
+                    'error' => 'Enter the 6-digit code from your Authenticator app to sign in.'
+                ], 200);
+            }
+            if (!totpVerifyCodePhp((string)$user['totp_secret'], $totpCode, 1)) {
+                recordSecurityEvent('LOGIN_2FA_FAILED', 'warning', $user['id'], "Invalid 2FA code for {$email}");
+                respondJson([
+                    'success' => false,
+                    'requires_2fa' => true,
+                    'requires2fa' => true,
+                    'error' => 'Invalid 6-digit Authenticator code. Please try again.'
+                ], 401);
+            }
+        }
+
         // Update last login timestamp
         $updateStmt = $db->prepare("UPDATE users SET last_login_at = CURRENT_TIMESTAMP WHERE id = ?");
         $updateStmt->execute([$user['id']]);
@@ -213,6 +235,13 @@ switch ($action) {
         } catch (Throwable $e) {}
 
         recordSecurityEvent('USER_REGISTERED', 'info', $userId, "User registered with email {$email}. Mandatory email verification: " . ($emailVerified ? 'Admin Auto-verified' : 'Pending Verification'));
+        try {
+            sendTelegramAdminAlert('signups', '👤 New User Registered', [
+                'Name' => $name,
+                'Email' => strtolower($email),
+                'Role' => $role
+            ]);
+        } catch (Throwable $e) {}
 
         if (!$emailVerified) {
             respondJson([
@@ -917,6 +946,103 @@ switch ($action) {
         respondJson([
             'success' => true,
             'message' => 'Password reset successfully! You can now log in with your new password.'
+        ]);
+        break;
+
+    // ── Account 2FA (Google Authenticator / RFC-6238 TOTP) & Active Sessions Control ──
+    case '2fa/status':
+    case '2fa-status':
+        $authU = getAuthenticatedUser();
+        if (!$authU) respondJson(['success' => false, 'error' => 'Authentication required.'], 401);
+        ensureUser2faColumnsPhp($db);
+        $st = $db->prepare("SELECT totp_enabled, auth_version, last_login_at FROM users WHERE id = ? LIMIT 1");
+        $st->execute([$authU['id']]);
+        $row = $st->fetch(PDO::FETCH_ASSOC) ?: [];
+        respondJson([
+            'success' => true,
+            'enabled' => !empty($row['totp_enabled']),
+            'authVersion' => (int)($row['auth_version'] ?? 1),
+            'lastLoginAt' => $row['last_login_at'] ?? null
+        ]);
+        break;
+
+    case '2fa/setup':
+    case '2fa-setup':
+        $authU = getAuthenticatedUser();
+        if (!$authU) respondJson(['success' => false, 'error' => 'Authentication required.'], 401);
+        ensureUser2faColumnsPhp($db);
+        $secret = totpGenerateSecretPhp(16);
+        $db->prepare("UPDATE users SET totp_secret = ?, totp_enabled = 0 WHERE id = ?")->execute([$secret, $authU['id']]);
+        $emailLabel = rawurlencode((string)($authU['email'] ?? 'user'));
+        $otpauth = "otpauth://totp/AntiProfiles:{$emailLabel}?secret={$secret}&issuer=AntiProfiles";
+        $qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" . urlencode($otpauth);
+        respondJson([
+            'success' => true,
+            'secret' => $secret,
+            'otpauthUrl' => $otpauth,
+            'qrUrl' => $qrUrl
+        ]);
+        break;
+
+    case '2fa/enable':
+    case '2fa-enable':
+        $authU = getAuthenticatedUser();
+        if (!$authU) respondJson(['success' => false, 'error' => 'Authentication required.'], 401);
+        ensureUser2faColumnsPhp($db);
+        $in = json_decode(file_get_contents('php://input'), true) ?? $_POST;
+        $code = trim((string)($in['code'] ?? $in['totp_code'] ?? ''));
+        $st = $db->prepare("SELECT totp_secret FROM users WHERE id = ? LIMIT 1");
+        $st->execute([$authU['id']]);
+        $secret = (string)($st->fetchColumn() ?: '');
+        if (!$secret || !totpVerifyCodePhp($secret, $code, 1)) {
+            respondJson(['success' => false, 'error' => 'Invalid 6-digit code. Scan the QR in Google Authenticator and enter the current code.'], 400);
+        }
+        $db->prepare("UPDATE users SET totp_enabled = 1 WHERE id = ?")->execute([$authU['id']]);
+        recordSecurityEvent('USER_2FA_ENABLED', 'info', $authU['id'], "2FA TOTP enabled by {$authU['email']}");
+        respondJson(['success' => true, 'enabled' => true, 'message' => 'Two-Factor Authentication (2FA) is now ENABLED on your account!']);
+        break;
+
+    case '2fa/disable':
+    case '2fa-disable':
+        $authU = getAuthenticatedUser();
+        if (!$authU) respondJson(['success' => false, 'error' => 'Authentication required.'], 401);
+        ensureUser2faColumnsPhp($db);
+        $in = json_decode(file_get_contents('php://input'), true) ?? $_POST;
+        $code = trim((string)($in['code'] ?? $in['totp_code'] ?? ''));
+        $pwd = (string)($in['password'] ?? '');
+        $st = $db->prepare("SELECT password_hash, totp_secret FROM users WHERE id = ? LIMIT 1");
+        $st->execute([$authU['id']]);
+        $row = $st->fetch(PDO::FETCH_ASSOC);
+        $ok = ($code !== '' && !empty($row['totp_secret']) && totpVerifyCodePhp((string)$row['totp_secret'], $code, 1))
+            || ($pwd !== '' && !empty($row['password_hash']) && verifyUserPassword($pwd, (string)$row['password_hash']));
+        if (!$ok) {
+            respondJson(['success' => false, 'error' => 'Enter your current 6-digit 2FA code or account password to disable 2FA.'], 400);
+        }
+        $db->prepare("UPDATE users SET totp_enabled = 0, totp_secret = NULL WHERE id = ?")->execute([$authU['id']]);
+        recordSecurityEvent('USER_2FA_DISABLED', 'warning', $authU['id'], "2FA TOTP disabled by {$authU['email']}");
+        respondJson(['success' => true, 'enabled' => false, 'message' => 'Two-Factor Authentication (2FA) has been disabled.']);
+        break;
+
+    case 'sessions/revoke-all':
+    case 'revoke-other-sessions':
+        $authU = getAuthenticatedUser();
+        if (!$authU) respondJson(['success' => false, 'error' => 'Authentication required.'], 401);
+        ensureUser2faColumnsPhp($db);
+        $db->prepare("UPDATE users SET auth_version = COALESCE(auth_version, 1) + 1 WHERE id = ?")->execute([$authU['id']]);
+        try {
+            $db->prepare("DELETE FROM user_sessions WHERE user_id = ?")->execute([$authU['id']]);
+        } catch (Throwable $e) {}
+        $freshToken = createSessionToken($authU['id']);
+        $newVer = (int)($db->query("SELECT auth_version FROM users WHERE id = " . $db->quote($authU['id']))->fetchColumn() ?: 2);
+        try {
+            registerUserSession($db, $authU['id'], $freshToken, 'web', 'Current Browser', $newVer);
+        } catch (Throwable $e) {}
+        recordSecurityEvent('SESSIONS_REVOKED_ALL', 'info', $authU['id'], "All other active devices logged out by {$authU['email']}");
+        respondJson([
+            'success' => true,
+            'sessionToken' => $freshToken,
+            'authVersion' => $newVer,
+            'message' => 'All other logged-in browsers and desktop devices have been signed out immediately!'
         ]);
         break;
 

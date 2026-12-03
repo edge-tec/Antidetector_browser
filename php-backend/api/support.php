@@ -763,6 +763,13 @@ try {
             // 1. Dispatch Email to info@antiprofiles.com
             $targetInbox = 'info@antiprofiles.com';
             $emailResult = sendContactFormNotificationPhp($name, $email, $subject, $message, $targetInbox);
+            try {
+                sendTelegramAdminAlert('support', '🎫 New Website Contact / Support Inquiry', [
+                    'From' => "{$name} ({$email})",
+                    'Subject' => $subject,
+                    'Preview' => substr($message, 0, 140)
+                ]);
+            } catch (Throwable $e) {}
 
             // 2. Also register in Support Conversation & Messages for Admin Inbox tracking
             try {

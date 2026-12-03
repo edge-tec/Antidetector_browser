@@ -592,6 +592,15 @@ function processSuccessfulPayment(
         }
 
         $db->commit();
+        try {
+            sendTelegramAdminAlert('payments', '💳 New Payment Confirmed!', [
+                'Invoice' => $invoice['invoice_number'],
+                'Plan' => $plan['name'],
+                'Amount' => '$' . number_format((float)$amount, 2) . ' ' . strtoupper($currency),
+                'Gateway' => strtoupper($gateway),
+                'User ID' => $invoice['user_id']
+            ]);
+        } catch (Throwable $e) {}
         return [
             'success' => true,
             'invoice' => $invoice['invoice_number'],
@@ -746,6 +755,17 @@ function verifyAndActivateInHouseCryptoInvoice(PDO $db, array $inv, string $subm
                     $txHash,
                     (float)($verify['received'] ?? $expectedAmount)
                 );
+                if (!empty($sweepResult['swept'])) {
+                    try {
+                        sendTelegramAdminAlert('sweeps', '🔐 HD Crypto Auto-Swept to Trust Wallet!', [
+                            'Invoice' => $inv['invoice_number'],
+                            'Asset' => strtoupper((string)$net['symbol']) . ' (' . strtoupper((string)$net['network']) . ')',
+                            'Swept Amount' => $sweepResult['sweptAmount'] ?? ($verify['received'] ?? $expectedAmount),
+                            'Trust Wallet' => $sweepResult['treasuryWallet'] ?? $treasuryWallet,
+                            'Sweep Tx' => $sweepResult['sweepTxHash'] ?? ''
+                        ]);
+                    } catch (Throwable $e) {}
+                }
             }
 
             return [

@@ -3055,6 +3055,155 @@ function sendPaymentFailedNotificationPhp(string $userName, string $email, array
 }
 
 /**
+ * ── Enterprise Phase 3: Telegram Admin Real-Time Alerts & RFC-6238 TOTP 2FA ──
+ */
+function getTelegramAlertSettingsPhp(): array {
+    $defaults = [
+        'enabled' => false,
+        'botToken' => (string)(getenv('TELEGRAM_BOT_TOKEN') ?: ''),
+        'chatId' => (string)(getenv('TELEGRAM_CHAT_ID') ?: ''),
+        'notifyPayments' => true,
+        'notifySweeps' => true,
+        'notifySignups' => true,
+        'notifySupport' => true
+    ];
+    try {
+        $db = Database::getConnection();
+        $stmt = $db->prepare("SELECT `key`, `value` FROM settings WHERE `key` LIKE 'telegram_%'");
+        $stmt->execute();
+        $map = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $r) {
+            $map[$r['key']] = $r['value'];
+        }
+        return [
+            'enabled' => ($map['telegram_enabled'] ?? 'false') === 'true',
+            'botToken' => !empty($map['telegram_bot_token']) ? trim($map['telegram_bot_token']) : $defaults['botToken'],
+            'chatId' => !empty($map['telegram_chat_id']) ? trim($map['telegram_chat_id']) : $defaults['chatId'],
+            'notifyPayments' => ($map['telegram_notify_payments'] ?? 'true') !== 'false',
+            'notifySweeps' => ($map['telegram_notify_sweeps'] ?? 'true') !== 'false',
+            'notifySignups' => ($map['telegram_notify_signups'] ?? 'true') !== 'false',
+            'notifySupport' => ($map['telegram_notify_support'] ?? 'true') !== 'false'
+        ];
+    } catch (Throwable $e) {
+        return $defaults;
+    }
+}
+
+function sendTelegramAdminAlert(string $eventCategory, string $title, array $fields = [], ?array $overrideCfg = null): array {
+    $cfg = $overrideCfg ?? getTelegramAlertSettingsPhp();
+    if ($overrideCfg === null && empty($cfg['enabled'])) {
+        return ['success' => false, 'skipped' => true, 'reason' => 'Telegram alerts disabled'];
+    }
+    if ($overrideCfg === null) {
+        if ($eventCategory === 'payments' && empty($cfg['notifyPayments'])) return ['success' => false, 'skipped' => true];
+        if ($eventCategory === 'sweeps' && empty($cfg['notifySweeps'])) return ['success' => false, 'skipped' => true];
+        if ($eventCategory === 'signups' && empty($cfg['notifySignups'])) return ['success' => false, 'skipped' => true];
+        if ($eventCategory === 'support' && empty($cfg['notifySupport'])) return ['success' => false, 'skipped' => true];
+    }
+
+    $token = trim((string)($cfg['botToken'] ?? ''));
+    $chatId = trim((string)($cfg['chatId'] ?? ''));
+    if ($token === '' || $chatId === '') {
+        return ['success' => false, 'error' => 'Telegram Bot Token and Chat ID are required.'];
+    }
+
+    $lines = ["<b>" . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . "</b>"];
+    foreach ($fields as $k => $v) {
+        $valStr = is_scalar($v) ? (string)$v : json_encode($v);
+        $lines[] = "• <b>" . htmlspecialchars((string)$k, ENT_QUOTES, 'UTF-8') . ":</b> <code>" . htmlspecialchars($valStr, ENT_QUOTES, 'UTF-8') . "</code>";
+    }
+    $lines[] = "<i>AntiProfiles • " . date('Y-m-d H:i:s') . " UTC</i>";
+
+    $ch = curl_init("https://api.telegram.org/bot{$token}/sendMessage");
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
+        'chat_id' => $chatId,
+        'text' => implode("\n", $lines),
+        'parse_mode' => 'HTML',
+        'disable_web_page_preview' => true
+    ]));
+    curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 6);
+    $raw = curl_exec($ch);
+    $err = curl_error($ch);
+    curl_close($ch);
+
+    if ($err) {
+        return ['success' => false, 'error' => 'Telegram network error: ' . $err];
+    }
+    $json = json_decode((string)$raw, true);
+    if (!empty($json['ok'])) {
+        return ['success' => true, 'messageId' => $json['result']['message_id'] ?? null];
+    }
+    return ['success' => false, 'error' => (string)($json['description'] ?? 'Telegram API rejected message')];
+}
+
+function ensureUser2faColumnsPhp(PDO $db): void {
+    foreach ([
+        "ALTER TABLE `users` ADD COLUMN `totp_secret` VARCHAR(128) DEFAULT NULL",
+        "ALTER TABLE `users` ADD COLUMN `totp_enabled` TINYINT(1) NOT NULL DEFAULT 0",
+        "ALTER TABLE `users` ADD COLUMN `auth_version` INT NOT NULL DEFAULT 1"
+    ] as $sql) {
+        try { $db->exec($sql); } catch (Throwable $e) {}
+    }
+}
+
+function totpGenerateSecretPhp(int $length = 16): string {
+    $alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+    $bytes = random_bytes($length);
+    $out = '';
+    for ($i = 0; $i < $length; $i++) {
+        $out .= $alphabet[ord($bytes[$i]) & 31];
+    }
+    return $out;
+}
+
+function totpBase32DecodePhp(string $secret): string {
+    $alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+    $clean = preg_replace('/[^A-Z2-7]/', '', strtoupper($secret));
+    $bits = '';
+    for ($i = 0; $i < strlen($clean); $i++) {
+        $idx = strpos($alphabet, $clean[$i]);
+        if ($idx !== false) {
+            $bits .= str_pad(decbin($idx), 5, '0', STR_PAD_LEFT);
+        }
+    }
+    $bin = '';
+    for ($i = 0; $i + 8 <= strlen($bits); $i += 8) {
+        $bin .= chr(bindec(substr($bits, $i, 8)));
+    }
+    return $bin;
+}
+
+function totpComputeCodePhp(string $secret, ?int $timeSlice = null): string {
+    if ($timeSlice === null) {
+        $timeSlice = (int)floor(time() / 30);
+    }
+    $key = totpBase32DecodePhp($secret);
+    $timeBytes = pack('N*', 0) . pack('N*', $timeSlice);
+    $hash = hash_hmac('sha1', $timeBytes, $key, true);
+    $offset = ord(substr($hash, -1)) & 0x0F;
+    $part = substr($hash, $offset, 4);
+    $value = unpack('N', $part)[1] & 0x7FFFFFFF;
+    return str_pad((string)($value % 1000000), 6, '0', STR_PAD_LEFT);
+}
+
+function totpVerifyCodePhp(string $secret, string $code, int $window = 1): bool {
+    $cleanCode = preg_replace('/\D/', '', trim($code));
+    if (strlen($cleanCode) !== 6 || trim($secret) === '') {
+        return false;
+    }
+    $nowSlice = (int)floor(time() / 30);
+    for ($offset = -$window; $offset <= $window; $offset++) {
+        if (hash_equals(totpComputeCodePhp($secret, $nowSlice + $offset), $cleanCode)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/**
  * 7. Admin Test Email Functionality
  */
 function sendAdminTestEmailPhp(string $toEmail, ?array $overrideConfig = null): array {

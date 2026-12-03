@@ -1636,6 +1636,68 @@ switch ($action) {
         }
         break;
 
+    case 'get-telegram-config':
+        $tg = getTelegramAlertSettingsPhp();
+        $tok = $tg['botToken'];
+        $masked = $tok ? (substr($tok, 0, 8) . '••••••••••••' . substr($tok, -4)) : '';
+        respondJson([
+            'success' => true,
+            'config' => [
+                'enabled' => (bool)$tg['enabled'],
+                'botTokenMasked' => $masked,
+                'hasBotToken' => $tok !== '',
+                'chatId' => $tg['chatId'],
+                'notifyPayments' => (bool)$tg['notifyPayments'],
+                'notifySweeps' => (bool)$tg['notifySweeps'],
+                'notifySignups' => (bool)$tg['notifySignups'],
+                'notifySupport' => (bool)$tg['notifySupport']
+            ]
+        ]);
+        break;
+
+    case 'save-telegram-config':
+        $input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
+        $curr = getTelegramAlertSettingsPhp();
+        $incomingTok = trim((string)($input['botToken'] ?? ''));
+        $finalTok = ($incomingTok !== '' && strpos($incomingTok, '••••') === false) ? $incomingTok : $curr['botToken'];
+
+        $pairs = [
+            'telegram_enabled' => !empty($input['enabled']) ? 'true' : 'false',
+            'telegram_bot_token' => $finalTok,
+            'telegram_chat_id' => trim((string)($input['chatId'] ?? '')),
+            'telegram_notify_payments' => !isset($input['notifyPayments']) || !empty($input['notifyPayments']) ? 'true' : 'false',
+            'telegram_notify_sweeps' => !isset($input['notifySweeps']) || !empty($input['notifySweeps']) ? 'true' : 'false',
+            'telegram_notify_signups' => !isset($input['notifySignups']) || !empty($input['notifySignups']) ? 'true' : 'false',
+            'telegram_notify_support' => !isset($input['notifySupport']) || !empty($input['notifySupport']) ? 'true' : 'false'
+        ];
+        $stmt = $db->prepare("INSERT INTO settings (`key`, `value`) VALUES (?, ?) ON DUPLICATE KEY UPDATE `value` = VALUES(`value`)");
+        foreach ($pairs as $k => $v) {
+            $stmt->execute([$k, $v]);
+        }
+        logAdminAction($adminUser['id'], $adminUser['email'], 'UPDATE_TELEGRAM_ALERTS', null, "Enabled: {$pairs['telegram_enabled']}, ChatID: {$pairs['telegram_chat_id']}");
+        respondJson(['success' => true, 'message' => 'Telegram Admin Alert settings saved successfully!']);
+        break;
+
+    case 'test-telegram-alert':
+        $input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
+        $curr = getTelegramAlertSettingsPhp();
+        $incomingTok = trim((string)($input['botToken'] ?? ''));
+        $override = [
+            'enabled' => true,
+            'botToken' => ($incomingTok !== '' && strpos($incomingTok, '••••') === false) ? $incomingTok : $curr['botToken'],
+            'chatId' => trim((string)($input['chatId'] ?? $curr['chatId']))
+        ];
+        $tgRes = sendTelegramAdminAlert('test', '✅ AntiProfiles Telegram Alert Connected!', [
+            'Admin' => $adminUser['email'] ?? 'Admin',
+            'Status' => 'Live Notifications Active',
+            'Channels' => 'Payments, HD Crypto Sweeps, Signups, Support'
+        ], $override);
+        if (!empty($tgRes['success'])) {
+            respondJson(['success' => true, 'message' => 'Test alert delivered to your Telegram!']);
+        }
+        respondJson(['success' => false, 'error' => $tgRes['error'] ?? 'Failed to send Telegram alert. Check Bot Token & Chat ID.'], 400);
+        break;
+
     case 'get-email-logs':
         try {
             $page = max(1, (int)($_GET['page'] ?? 1));
