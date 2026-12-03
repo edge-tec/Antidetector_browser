@@ -14,6 +14,7 @@ import { getDatabase } from '../database/connection'
 import { getProfileDataDir } from '../browser/chromium-resolver'
 import { getBaseUserDataDir } from '../browser/runtime-provisioner'
 import { createS3ProviderFromEnv } from './s3-r2-provider'
+import { encryptPassword, decryptPassword } from '../security/encryption'
 import { logger } from '../logging/logger'
 
 export interface CloudStorageProvider {
@@ -232,6 +233,7 @@ function restoreProfileSnapshot(profileId: string, compressed: Buffer): number {
 
 class CloudSyncEngine {
   private provider: CloudStorageProvider = createS3ProviderFromEnv() || new LocalVaultStorageProvider()
+  private activeAutoSyncProfiles: Set<string> = new Set()
 
   setProvider(provider: CloudStorageProvider): void {
     this.provider = provider
@@ -241,6 +243,122 @@ class CloudSyncEngine {
     return {
       provider: this.provider.name,
       s3Configured: !!(process.env.ANTIPROFILES_S3_ENDPOINT && process.env.ANTIPROFILES_S3_BUCKET && process.env.ANTIPROFILES_S3_ACCESS_KEY)
+    }
+  }
+
+  getAutoSyncConfig(): {
+    enabled: boolean
+    autoPullOnStart: boolean
+    autoPushOnStop: boolean
+    hasPassphrase: boolean
+    provider: string
+    s3Configured: boolean
+  } {
+    const db = getDatabase()
+    const read = (key: string): string => {
+      try {
+        const row = db.prepare('SELECT value FROM settings WHERE key = ?').get(key) as { value?: string } | undefined
+        return row?.value || ''
+      } catch {
+        return ''
+      }
+    }
+    const status = this.getProviderStatus()
+    return {
+      enabled: read('cloud_auto_sync_enabled') === '1',
+      autoPullOnStart: read('cloud_auto_pull_on_start') !== '0',
+      autoPushOnStop: read('cloud_auto_push_on_stop') !== '0',
+      hasPassphrase: Boolean(read('cloud_auto_sync_passphrase_enc')),
+      provider: status.provider,
+      s3Configured: status.s3Configured
+    }
+  }
+
+  setAutoSyncConfig(input: {
+    enabled?: boolean
+    autoPullOnStart?: boolean
+    autoPushOnStop?: boolean
+    passphrase?: string
+  }): ReturnType<CloudSyncEngine['getAutoSyncConfig']> {
+    const db = getDatabase()
+    const upsert = db.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)")
+    if (typeof input.enabled === 'boolean') {
+      upsert.run('cloud_auto_sync_enabled', input.enabled ? '1' : '0')
+    }
+    if (typeof input.autoPullOnStart === 'boolean') {
+      upsert.run('cloud_auto_pull_on_start', input.autoPullOnStart ? '1' : '0')
+    }
+    if (typeof input.autoPushOnStop === 'boolean') {
+      upsert.run('cloud_auto_push_on_stop', input.autoPushOnStop ? '1' : '0')
+    }
+    if (typeof input.passphrase === 'string' && input.passphrase.trim().length > 0) {
+      if (input.passphrase.trim().length < 8) {
+        throw new Error('Auto-sync encryption passphrase must be at least 8 characters.')
+      }
+      const encBuf = encryptPassword(input.passphrase.trim())
+      upsert.run('cloud_auto_sync_passphrase_enc', encBuf.toString('base64'))
+    }
+    return this.getAutoSyncConfig()
+  }
+
+  private getStoredAutoSyncPassphrase(): string | null {
+    try {
+      const db = getDatabase()
+      const row = db.prepare("SELECT value FROM settings WHERE key = 'cloud_auto_sync_passphrase_enc'").get() as { value?: string } | undefined
+      if (!row?.value) return null
+      return decryptPassword(Buffer.from(row.value, 'base64'))
+    } catch {
+      return null
+    }
+  }
+
+  async autoPullIfEnabled(profileId: string): Promise<{ synced: boolean; restoredFiles?: number; versionNum?: number }> {
+    const cfg = this.getAutoSyncConfig()
+    if (!cfg.enabled || !cfg.autoPullOnStart) return { synced: false }
+    const passphrase = this.getStoredAutoSyncPassphrase()
+    if (!passphrase) return { synced: false }
+
+    const backups = this.listBackups(profileId)
+    if (!backups.length) return { synced: false }
+    const latest = backups[0]
+    try {
+      const res = await this.restoreBackup(latest.id, passphrase)
+      logger.info('sync', `[AutoCloudSync] Pulled v${res.versionNum} (${res.restoredFiles} files) before starting profile ${profileId}`)
+      return { synced: true, restoredFiles: res.restoredFiles, versionNum: res.versionNum }
+    } catch (err: any) {
+      logger.warn('sync', `[AutoCloudSync] Auto-pull skipped for ${profileId}: ${err.message}`)
+      return { synced: false }
+    }
+  }
+
+  async autoPushIfEnabled(profileId: string): Promise<{ synced: boolean; versionNum?: number; sizeBytes?: number }> {
+    if (this.activeAutoSyncProfiles.has(profileId)) return { synced: false }
+    const cfg = this.getAutoSyncConfig()
+    if (!cfg.enabled || !cfg.autoPushOnStop) return { synced: false }
+    const passphrase = this.getStoredAutoSyncPassphrase()
+    if (!passphrase) return { synced: false }
+
+    this.activeAutoSyncProfiles.add(profileId)
+    try {
+      const meta = await this.backupProfile(profileId, passphrase, 'auto-sync')
+      // Retain latest 10 encrypted versions per profile to prevent unbounded storage growth
+      const all = this.listBackups(profileId)
+      if (all.length > 10) {
+        const db = getDatabase()
+        for (const stale of all.slice(10)) {
+          try {
+            await this.provider.deleteObject(stale.remoteKey)
+            db.prepare('DELETE FROM cloud_backups WHERE id = ?').run(stale.id)
+          } catch {}
+        }
+      }
+      logger.info('sync', `[AutoCloudSync] Pushed v${meta.versionNum} (${meta.sizeBytes} bytes) after stopping profile ${profileId}`)
+      return { synced: true, versionNum: meta.versionNum, sizeBytes: meta.sizeBytes }
+    } catch (err: any) {
+      logger.warn('sync', `[AutoCloudSync] Auto-push failed for ${profileId}: ${err.message}`)
+      return { synced: false }
+    } finally {
+      this.activeAutoSyncProfiles.delete(profileId)
     }
   }
 

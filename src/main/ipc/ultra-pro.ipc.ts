@@ -31,6 +31,17 @@ import { exportProfileBundle, importProfileBundle } from '../storage/profile-tra
 import { getOrCreateApiToken } from '../security/api-auth'
 import { buildCamoufoxEnvConfig } from '../browser/multi-kernel-manager'
 import { ProfileRepository } from '../database/repositories/profile.repo'
+import { cloudSyncEngine } from '../storage/cloud-sync-engine'
+import {
+  parseBatchProfileCsv,
+  importProfilesFromCsv,
+  bulkStartProfiles,
+  bulkStopProfiles,
+  bulkAssignProxy,
+  bulkMoveGroup,
+  bulkDeleteProfiles
+} from '../services/bulk-profile.service'
+import { rpaScheduler } from '../automation/rpa-scheduler.service'
 
 export function registerUltraProHandlers(): void {
   // ── 2FA (TOTP) & Account Vault ──
@@ -297,6 +308,145 @@ driver = webdriver.Chrome(options=opts)
 driver.get("https://pixelscan.net")`
         }
       }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  // ── Phase 6: Automatic Cloud Session Sync Controls ──
+  ipcMain.handle('ultrapro:autosync:get-config', () => {
+    try {
+      return { success: true, config: cloudSyncEngine.getAutoSyncConfig() }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  ipcMain.handle('ultrapro:autosync:set-config', (_e, input: any) => {
+    try {
+      return { success: true, config: cloudSyncEngine.setAutoSyncConfig(input || {}) }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  // ── Phase 6: Agency Bulk CSV Importer & Multi-Profile Bulk Actions ──
+  ipcMain.handle('ultrapro:bulk:parse-csv', (_e, csvText: string) => {
+    try {
+      const rows = parseBatchProfileCsv(csvText)
+      return { success: true, rows, count: rows.length }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  ipcMain.handle('ultrapro:bulk:import-csv', (_e, csvText: string, userId?: string) => {
+    try {
+      const result = importProfilesFromCsv(csvText, userId)
+      return { success: true, ...result }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  ipcMain.handle('ultrapro:bulk:start', async (_e, profileIds: string[], concurrency?: number) => {
+    try {
+      const result = await bulkStartProfiles(profileIds || [], concurrency || 3)
+      return { success: true, ...result }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  ipcMain.handle('ultrapro:bulk:stop', async (_e, profileIds: string[]) => {
+    try {
+      const result = await bulkStopProfiles(profileIds || [])
+      return { success: true, ...result }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  ipcMain.handle('ultrapro:bulk:assign-proxy', (_e, profileIds: string[], proxyId: string | null) => {
+    try {
+      const result = bulkAssignProxy(profileIds || [], proxyId ?? null)
+      return { success: true, ...result }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  ipcMain.handle('ultrapro:bulk:move-group', (_e, profileIds: string[], groupId: string | null) => {
+    try {
+      const result = bulkMoveGroup(profileIds || [], groupId ?? null)
+      return { success: true, ...result }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  ipcMain.handle('ultrapro:bulk:delete', async (_e, profileIds: string[]) => {
+    try {
+      const result = await bulkDeleteProfiles(profileIds || [])
+      return { success: true, ...result }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  // ── Phase 6: Prebuilt RPA Warmup Templates & Cron Scheduler ──
+  rpaScheduler.start()
+
+  ipcMain.handle('ultrapro:rpa:templates', () => {
+    return { success: true, templates: rpaScheduler.listTemplates() }
+  })
+
+  ipcMain.handle('ultrapro:rpa:run-template', async (_e, templateId: string, profileId: string, options?: any) => {
+    try {
+      const res = await rpaScheduler.runTemplateOnProfile(templateId, profileId, options || {})
+      return res
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  ipcMain.handle('ultrapro:rpa:schedules:list', () => {
+    try {
+      return { success: true, tasks: rpaScheduler.listTasks() }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  ipcMain.handle('ultrapro:rpa:schedules:create', (_e, input: any) => {
+    try {
+      const task = rpaScheduler.createTask(input)
+      return { success: true, task }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  ipcMain.handle('ultrapro:rpa:schedules:toggle', (_e, taskId: string, active: boolean) => {
+    try {
+      return { success: true, updated: rpaScheduler.toggleTask(taskId, active) }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  ipcMain.handle('ultrapro:rpa:schedules:delete', (_e, taskId: string) => {
+    try {
+      return { success: true, deleted: rpaScheduler.deleteTask(taskId) }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  ipcMain.handle('ultrapro:rpa:schedules:run-now', async (_e, taskId: string) => {
+    try {
+      const res = await rpaScheduler.runTaskNow(taskId)
+      return { success: true, ...res }
     } catch (err: any) {
       return { success: false, error: err.message }
     }

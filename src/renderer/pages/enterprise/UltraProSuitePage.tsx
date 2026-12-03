@@ -5,9 +5,50 @@ interface Props {
 }
 
 export const UltraProSuitePage: React.FC<Props> = ({ showToast }) => {
-  const [activeTab, setActiveTab] = useState<'cookie-robot' | 'vault' | 'stealth' | 'bulk-proxy' | 'power-tools'>('cookie-robot')
+  const [activeTab, setActiveTab] = useState<
+    'cookie-robot' | 'vault' | 'stealth' | 'bulk-proxy' | 'power-tools' | 'bulk-sync' | 'rpa-cron'
+  >('cookie-robot')
   const [profiles, setProfiles] = useState<any[]>([])
+  const [groupsList, setGroupsList] = useState<any[]>([])
   const [selectedProfileId, setSelectedProfileId] = useState<string>('')
+
+  // Phase 6: Agency Bulk Actions, CSV Batch Importer, Auto Cloud Sync, RPA Templates & Cron Scheduler
+  const [bulkSelectedIds, setBulkSelectedIds] = useState<string[]>([])
+  const [bulkProxyAssignId, setBulkProxyAssignId] = useState<string>('')
+  const [bulkGroupAssignId, setBulkGroupAssignId] = useState<string>('')
+  const [bulkBusy, setBulkBusy] = useState<boolean>(false)
+  const [csvBatchText, setCsvBatchText] = useState<string>(
+    'name,os,browser,group,proxy,start_url,tags,notes\nFB Ad Buyer #01,windows-11,chrome,MediaBuyers,,https://www.facebook.com,fb;ads,Warmup account 1\nTikTok Shop #02,macos-arm,camoufox,TikTokTeam,,https://www.tiktok.com,tiktok;shop,US store profile'
+  )
+  const [importingCsv, setImportingCsv] = useState<boolean>(false)
+
+  const [autoSyncCfg, setAutoSyncCfg] = useState<{
+    enabled: boolean
+    autoPullOnStart: boolean
+    autoPushOnStop: boolean
+    hasPassphrase: boolean
+    provider: string
+    s3Configured: boolean
+  }>({
+    enabled: false,
+    autoPullOnStart: true,
+    autoPushOnStop: true,
+    hasPassphrase: false,
+    provider: 'local-vault',
+    s3Configured: false
+  })
+  const [autoSyncPassphrase, setAutoSyncPassphrase] = useState<string>('')
+  const [savingAutoSync, setSavingAutoSync] = useState<boolean>(false)
+
+  const [rpaTemplates, setRpaTemplates] = useState<any[]>([])
+  const [rpaSchedules, setRpaSchedules] = useState<any[]>([])
+  const [runningTplId, setRunningTplId] = useState<string>('')
+  const [schedName, setSchedName] = useState<string>('')
+  const [schedTemplateId, setSchedTemplateId] = useState<string>('tpl_google_warmup')
+  const [schedCron, setSchedCron] = useState<string>('0 9 * * *')
+  const [schedAutoLaunch, setSchedAutoLaunch] = useState<boolean>(true)
+  const [schedAutoStop, setSchedAutoStop] = useState<boolean>(true)
+  const [savingSchedule, setSavingSchedule] = useState<boolean>(false)
 
   // Power Tools State (Humanized Smart Paste, Encrypted Profile Transfer, Mobile Proxy Rotate, Dev SDK)
   const [humanText, setHumanText] = useState<string>('')
@@ -75,13 +116,34 @@ export const UltraProSuitePage: React.FC<Props> = ({ showToast }) => {
 
       try {
         const px = await api?.getProxies?.()
-        const pxList = Array.isArray(px) ? px : px?.proxies || []
+        const pxList = Array.isArray(px) ? px : px?.proxies || px?.data || []
         setProxiesList(pxList)
         if (pxList.length > 0) {
           setSelectedProxyId(pxList[0].id)
           setMobileRotationUrl(pxList[0].rotationUrl || pxList[0].rotation_url || '')
           setAutoRotateOnLaunch(Boolean(pxList[0].autoRotateOnLaunch || pxList[0].auto_rotate_on_launch))
         }
+      } catch {}
+
+      try {
+        const gr = await api?.getGroups?.()
+        const grList = Array.isArray(gr) ? gr : gr?.data || gr?.groups || []
+        setGroupsList(grList)
+      } catch {}
+
+      try {
+        const asRes = await api?.ultraPro?.getAutoSyncConfig?.()
+        if (asRes?.success && asRes.config) setAutoSyncCfg(asRes.config)
+      } catch {}
+
+      try {
+        const tplRes = await api?.ultraPro?.listRpaTemplates?.()
+        if (tplRes?.success && Array.isArray(tplRes.templates)) setRpaTemplates(tplRes.templates)
+      } catch {}
+
+      try {
+        const schRes = await api?.ultraPro?.listRpaSchedules?.()
+        if (schRes?.success && Array.isArray(schRes.tasks)) setRpaSchedules(schRes.tasks)
       } catch {}
     })()
   }, [])
@@ -371,6 +433,145 @@ export const UltraProSuitePage: React.FC<Props> = ({ showToast }) => {
     }
   }
 
+  const refreshProfilesList = async () => {
+    try {
+      const profs = await api?.getProfiles?.()
+      const list = Array.isArray(profs) ? profs : profs?.data || profs?.profiles || []
+      setProfiles(list)
+    } catch {}
+  }
+
+  const toggleBulkSelect = (pid: string) => {
+    setBulkSelectedIds((prev) => (prev.includes(pid) ? prev.filter((id) => id !== pid) : [...prev, pid]))
+  }
+
+  const handleBulkAction = async (action: 'start' | 'stop' | 'proxy' | 'group' | 'delete') => {
+    if (bulkSelectedIds.length === 0) return showToast('Select at least one profile first', 'error')
+    if (action === 'delete' && !window.confirm(`Permanently delete ${bulkSelectedIds.length} selected profiles?`)) return
+    setBulkBusy(true)
+    try {
+      let res: any
+      if (action === 'start') res = await api.ultraPro.bulkStartProfiles(bulkSelectedIds, 3)
+      else if (action === 'stop') res = await api.ultraPro.bulkStopProfiles(bulkSelectedIds)
+      else if (action === 'proxy') res = await api.ultraPro.bulkAssignProxy(bulkSelectedIds, bulkProxyAssignId || null)
+      else if (action === 'group') res = await api.ultraPro.bulkMoveGroup(bulkSelectedIds, bulkGroupAssignId || null)
+      else if (action === 'delete') res = await api.ultraPro.bulkDeleteProfiles(bulkSelectedIds)
+
+      if (res?.success) {
+        showToast(`Bulk ${action}: ${res.succeeded}/${res.total} succeeded${res.failed ? ` (${res.failed} failed)` : ''}`, res.failed ? 'info' : 'success')
+        if (action === 'delete') setBulkSelectedIds([])
+        await refreshProfilesList()
+      } else {
+        showToast(res?.error || `Bulk ${action} failed`, 'error')
+      }
+    } finally {
+      setBulkBusy(false)
+    }
+  }
+
+  const handleImportCsvBatch = async () => {
+    if (!csvBatchText.trim()) return showToast('Paste CSV rows first', 'error')
+    setImportingCsv(true)
+    try {
+      const res = await api.ultraPro.importBatchCsv(csvBatchText)
+      if (res?.success) {
+        showToast(`Batch CSV created ${res.created}/${res.total} profiles${res.failed ? ` (${res.failed} failed)` : ''}!`, 'success')
+        await refreshProfilesList()
+      } else {
+        showToast(res?.error || 'CSV import failed', 'error')
+      }
+    } finally {
+      setImportingCsv(false)
+    }
+  }
+
+  const handleSaveAutoSync = async () => {
+    setSavingAutoSync(true)
+    try {
+      const res = await api.ultraPro.setAutoSyncConfig({
+        enabled: autoSyncCfg.enabled,
+        autoPullOnStart: autoSyncCfg.autoPullOnStart,
+        autoPushOnStop: autoSyncCfg.autoPushOnStop,
+        passphrase: autoSyncPassphrase.trim() || undefined
+      })
+      if (res?.success && res.config) {
+        setAutoSyncCfg(res.config)
+        setAutoSyncPassphrase('')
+        showToast('Auto Cloud Session Sync settings saved!', 'success')
+      } else {
+        showToast(res?.error || 'Failed to save auto-sync settings', 'error')
+      }
+    } finally {
+      setSavingAutoSync(false)
+    }
+  }
+
+  const handleRunRpaTemplateNow = async (tplId: string) => {
+    if (!selectedProfileId) return showToast('Select a target profile in the top-right dropdown first', 'error')
+    setRunningTplId(tplId)
+    try {
+      const res = await api.ultraPro.runRpaTemplate(tplId, selectedProfileId, { autoLaunch: true, autoStopAfter: false })
+      if (res?.success) {
+        showToast('Warmup template completed successfully!', 'success')
+      } else {
+        showToast(res?.error || `Template ended with status: ${res?.status || 'failed'}`, 'error')
+      }
+    } finally {
+      setRunningTplId('')
+    }
+  }
+
+  const handleCreateSchedule = async () => {
+    const targetIds = bulkSelectedIds.length > 0 ? bulkSelectedIds : selectedProfileId ? [selectedProfileId] : []
+    if (targetIds.length === 0) return showToast('Select at least one profile (top selector or Bulk tab checkboxes)', 'error')
+    setSavingSchedule(true)
+    try {
+      const res = await api.ultraPro.createRpaSchedule({
+        name: schedName.trim() || 'Scheduled Warmup',
+        templateId: schedTemplateId,
+        profileIds: targetIds,
+        cronExpression: schedCron.trim(),
+        autoLaunch: schedAutoLaunch,
+        autoStopAfter: schedAutoStop
+      })
+      if (res?.success) {
+        setSchedName('')
+        showToast(`Scheduled cron task for ${targetIds.length} profile(s)!`, 'success')
+        const listRes = await api.ultraPro.listRpaSchedules()
+        if (listRes?.tasks) setRpaSchedules(listRes.tasks)
+      } else {
+        showToast(res?.error || 'Could not create scheduled task', 'error')
+      }
+    } finally {
+      setSavingSchedule(false)
+    }
+  }
+
+  const handleToggleSchedule = async (taskId: string, active: boolean) => {
+    await api.ultraPro.toggleRpaSchedule(taskId, active)
+    const listRes = await api.ultraPro.listRpaSchedules()
+    if (listRes?.tasks) setRpaSchedules(listRes.tasks)
+  }
+
+  const handleDeleteSchedule = async (taskId: string) => {
+    await api.ultraPro.deleteRpaSchedule(taskId)
+    const listRes = await api.ultraPro.listRpaSchedules()
+    if (listRes?.tasks) setRpaSchedules(listRes.tasks)
+    showToast('Scheduled task deleted', 'info')
+  }
+
+  const handleRunScheduleNow = async (taskId: string) => {
+    showToast('Running scheduled warmup task...', 'info')
+    const res = await api.ultraPro.runRpaScheduleNow(taskId)
+    const listRes = await api.ultraPro.listRpaSchedules()
+    if (listRes?.tasks) setRpaSchedules(listRes.tasks)
+    if (res?.success) {
+      showToast(`Scheduled run finished: ${res.succeeded}/${res.total} succeeded`, 'success')
+    } else {
+      showToast(res?.error || 'Scheduled run failed', 'error')
+    }
+  }
+
   return (
     <div style={{ padding: 24, maxWidth: 1120, margin: '0 auto' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, flexWrap: 'wrap', gap: 12 }}>
@@ -396,7 +597,7 @@ export const UltraProSuitePage: React.FC<Props> = ({ showToast }) => {
       </div>
 
       {/* Tabs */}
-      <div style={{ display: 'flex', gap: 10, marginBottom: 20 }}>
+      <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
         <button
           className={`btn ${activeTab === 'cookie-robot' ? 'btn-primary' : 'btn-secondary'}`}
           onClick={() => setActiveTab('cookie-robot')}
@@ -426,6 +627,18 @@ export const UltraProSuitePage: React.FC<Props> = ({ showToast }) => {
           onClick={() => setActiveTab('power-tools')}
         >
           ⚡ Smart Paste • Transfer • SDK
+        </button>
+        <button
+          className={`btn ${activeTab === 'bulk-sync' ? 'btn-primary' : 'btn-secondary'}`}
+          onClick={() => setActiveTab('bulk-sync')}
+        >
+          📦 Agency Bulk & Auto-Sync
+        </button>
+        <button
+          className={`btn ${activeTab === 'rpa-cron' ? 'btn-primary' : 'btn-secondary'}`}
+          onClick={() => setActiveTab('rpa-cron')}
+        >
+          🤖 RPA Templates & Cron
         </button>
       </div>
 
@@ -830,6 +1043,272 @@ export const UltraProSuitePage: React.FC<Props> = ({ showToast }) => {
             >
               📋 Copy {sdkLang.toUpperCase()} Code
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 6: AGENCY BULK ACTIONS, BATCH CSV IMPORTER & AUTO CLOUD SESSION SYNC */}
+      {activeTab === 'bulk-sync' && (
+        <div style={{ display: 'grid', gap: 18 }}>
+          {/* 1. Multi-Select Bulk Action Center */}
+          <div className="card" style={{ padding: 20 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 12 }}>
+              <div>
+                <h3 style={{ margin: 0 }}>📦 Agency Multi-Select Bulk Action Center ({bulkSelectedIds.length} selected)</h3>
+                <p style={{ margin: '4px 0 0', fontSize: 12.5, opacity: 0.75 }}>
+                  Batch start/stop with staggered concurrency, assign proxies, move groups, or bulk clean profiles like AdsPower &amp; ixBrowser.
+                </p>
+              </div>
+              <div style={{ display: 'flex', gap: 6 }}>
+                <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => setBulkSelectedIds(profiles.map((p) => p.id))}>
+                  Select All ({profiles.length})
+                </button>
+                <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => setBulkSelectedIds([])}>
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <div style={{ maxHeight: 200, overflowY: 'auto', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, padding: 8, marginBottom: 14, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 6 }}>
+              {profiles.map((p) => {
+                const checked = bulkSelectedIds.includes(p.id)
+                return (
+                  <label
+                    key={p.id}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 8,
+                      padding: '6px 10px',
+                      borderRadius: 6,
+                      background: checked ? 'rgba(99,102,241,0.18)' : 'rgba(255,255,255,0.03)',
+                      border: checked ? '1px solid rgba(99,102,241,0.5)' : '1px solid transparent',
+                      cursor: 'pointer',
+                      fontSize: 12.5
+                    }}
+                  >
+                    <input type="checkbox" checked={checked} onChange={() => toggleBulkSelect(p.id)} />
+                    <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name}</span>
+                  </label>
+                )
+              })}
+            </div>
+
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+              <button className="btn btn-primary" disabled={bulkBusy} onClick={() => handleBulkAction('start')}>
+                ▶ Bulk Start
+              </button>
+              <button className="btn btn-secondary" disabled={bulkBusy} onClick={() => handleBulkAction('stop')}>
+                ⏹ Bulk Stop
+              </button>
+              <select value={bulkProxyAssignId} onChange={(e) => setBulkProxyAssignId(e.target.value)} style={{ padding: '7px 10px', borderRadius: 6, fontSize: 12 }}>
+                <option value="">Direct (Clear Proxy)</option>
+                {proxiesList.map((px) => (
+                  <option key={px.id} value={px.id}>{px.name || px.host}:{px.port}</option>
+                ))}
+              </select>
+              <button className="btn btn-secondary" disabled={bulkBusy} onClick={() => handleBulkAction('proxy')}>
+                🌐 Assign Proxy
+              </button>
+              <select value={bulkGroupAssignId} onChange={(e) => setBulkGroupAssignId(e.target.value)} style={{ padding: '7px 10px', borderRadius: 6, fontSize: 12 }}>
+                <option value="">Ungrouped</option>
+                {groupsList.map((g) => (
+                  <option key={g.id} value={g.id}>{g.name}</option>
+                ))}
+              </select>
+              <button className="btn btn-secondary" disabled={bulkBusy} onClick={() => handleBulkAction('group')}>
+                📁 Move Group
+              </button>
+              <button className="btn btn-secondary" style={{ color: '#F87171', borderColor: 'rgba(239,68,68,0.4)' }} disabled={bulkBusy} onClick={() => handleBulkAction('delete')}>
+                🗑️ Bulk Delete
+              </button>
+            </div>
+          </div>
+
+          {/* 2. Batch CSV / Excel Profile Importer */}
+          <div className="card" style={{ padding: 20 }}>
+            <h3 style={{ marginTop: 0 }}>📄 Batch CSV / TSV Profile Importer (Up to 500 Profiles)</h3>
+            <p style={{ fontSize: 12.5, opacity: 0.75 }}>
+              Columns: <code>name,os,browser,group,proxy,start_url,tags,notes</code> — automatically creates groups, parses <code>http://user:pass@host:port</code> or <code>socks5://...</code> proxies, and generates unique consistent fingerprints.
+            </p>
+            <textarea
+              rows={5}
+              value={csvBatchText}
+              onChange={(e) => setCsvBatchText(e.target.value)}
+              style={{ width: '100%', padding: 10, borderRadius: 8, fontFamily: 'monospace', fontSize: 12, marginBottom: 10 }}
+            />
+            <button className="btn btn-primary" disabled={importingCsv} onClick={handleImportCsvBatch}>
+              {importingCsv ? '⏳ Importing Profiles...' : '📥 Import Batch CSV Profiles'}
+            </button>
+          </div>
+
+          {/* 3. Automatic Multi-PC Cloud Session Sync */}
+          <div className="card" style={{ padding: 20 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 10 }}>
+              <h3 style={{ margin: 0 }}>☁️ Automatic Multi-PC Cloud Session Sync (GoLogin / AdsPower Mode)</h3>
+              <span style={{ fontSize: 11.5, padding: '4px 10px', borderRadius: 999, background: autoSyncCfg.s3Configured ? 'rgba(16,185,129,0.2)' : 'rgba(99,102,241,0.2)', color: autoSyncCfg.s3Configured ? '#34D399' : '#A5B4FC' }}>
+                Provider: {autoSyncCfg.provider} {autoSyncCfg.s3Configured ? '(S3/R2 Cloud Active)' : '(Local Encrypted Vault)'}
+              </span>
+            </div>
+            <p style={{ fontSize: 12.5, opacity: 0.75 }}>
+              Automatically pulls the latest AES-256-GCM encrypted session snapshot before launching a profile, and pushes updated cookies/IndexedDB/LocalStorage right after closing it.
+            </p>
+            <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 12, fontSize: 13 }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <input
+                  type="checkbox"
+                  checked={autoSyncCfg.enabled}
+                  onChange={(e) => setAutoSyncCfg({ ...autoSyncCfg, enabled: e.target.checked })}
+                />
+                Enable Auto Cloud Sync
+              </label>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <input
+                  type="checkbox"
+                  checked={autoSyncCfg.autoPullOnStart}
+                  onChange={(e) => setAutoSyncCfg({ ...autoSyncCfg, autoPullOnStart: e.target.checked })}
+                />
+                Auto-Pull on Profile Start
+              </label>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <input
+                  type="checkbox"
+                  checked={autoSyncCfg.autoPushOnStop}
+                  onChange={(e) => setAutoSyncCfg({ ...autoSyncCfg, autoPushOnStop: e.target.checked })}
+                />
+                Auto-Push on Profile Stop / Close
+              </label>
+            </div>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+              <input
+                type="password"
+                value={autoSyncPassphrase}
+                onChange={(e) => setAutoSyncPassphrase(e.target.value)}
+                placeholder={autoSyncCfg.hasPassphrase ? 'Passphrase saved (enter new to rotate)' : 'Set E2E encryption passphrase (min 8 chars)'}
+                style={{ flex: 1, minWidth: 260, padding: 10, borderRadius: 8 }}
+              />
+              <button className="btn btn-primary" disabled={savingAutoSync} onClick={handleSaveAutoSync}>
+                {savingAutoSync ? 'Saving...' : '💾 Save Auto-Sync Policy'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 7: PREBUILT RPA WARMUP TEMPLATES & RECURRING CRON SCHEDULER */}
+      {activeTab === 'rpa-cron' && (
+        <div style={{ display: 'grid', gap: 18 }}>
+          {/* 1. Prebuilt Warmup Template Marketplace */}
+          <div className="card" style={{ padding: 20 }}>
+            <h3 style={{ marginTop: 0 }}>🤖 Prebuilt Account Warmup Templates (AdsPower-Style)</h3>
+            <p style={{ fontSize: 12.5, opacity: 0.75 }}>
+              One-click human warmup workflows for Google, Facebook, TikTok, E-Commerce, and Web3/Crypto accounts.
+            </p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 12 }}>
+              {rpaTemplates.map((tpl) => (
+                <div key={tpl.id} style={{ padding: 14, borderRadius: 10, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 10 }}>
+                  <div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
+                      <strong style={{ fontSize: 14 }}>{tpl.name}</strong>
+                      <span style={{ fontSize: 10.5, padding: '2px 8px', borderRadius: 999, background: 'rgba(45,212,191,0.15)', color: '#2DD4BF', textTransform: 'uppercase' }}>
+                        {tpl.category}
+                      </span>
+                    </div>
+                    <p style={{ margin: 0, fontSize: 12, opacity: 0.75, lineHeight: 1.45 }}>{tpl.description}</p>
+                    <div style={{ marginTop: 6, fontSize: 11, opacity: 0.6 }}>~{tpl.estimatedSeconds}s • {tpl.steps?.length || 0} steps</div>
+                  </div>
+                  <button
+                    className="btn btn-primary"
+                    style={{ fontSize: 12 }}
+                    disabled={runningTplId === tpl.id}
+                    onClick={() => handleRunRpaTemplateNow(tpl.id)}
+                  >
+                    {runningTplId === tpl.id ? '⏳ Running Warmup...' : '▶ Run Now on Selected Profile'}
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 2. Recurring Cron Task Scheduler */}
+          <div className="card" style={{ padding: 20 }}>
+            <h3 style={{ marginTop: 0 }}>⏰ Recurring Cron Task Scheduler</h3>
+            <p style={{ fontSize: 12.5, opacity: 0.75 }}>
+              Schedule automatic recurring warmups across {bulkSelectedIds.length > 0 ? `${bulkSelectedIds.length} bulk-selected profiles` : 'the currently selected profile'} using standard 5-field cron schedules.
+            </p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10, marginBottom: 12 }}>
+              <input
+                value={schedName}
+                onChange={(e) => setSchedName(e.target.value)}
+                placeholder="Schedule name (e.g. Morning Warmup)"
+                style={{ padding: 9, borderRadius: 8 }}
+              />
+              <select value={schedTemplateId} onChange={(e) => setSchedTemplateId(e.target.value)} style={{ padding: 9, borderRadius: 8 }}>
+                {rpaTemplates.map((t) => (
+                  <option key={t.id} value={t.id}>{t.name}</option>
+                ))}
+              </select>
+              <input
+                value={schedCron}
+                onChange={(e) => setSchedCron(e.target.value)}
+                placeholder="Cron: 0 9 * * *"
+                style={{ padding: 9, borderRadius: 8, fontFamily: 'monospace' }}
+              />
+              <select
+                value=""
+                onChange={(e) => { if (e.target.value) setSchedCron(e.target.value) }}
+                style={{ padding: 9, borderRadius: 8 }}
+              >
+                <option value="">-- Quick Cron Preset --</option>
+                <option value="*/30 * * * *">Every 30 Minutes</option>
+                <option value="0 */6 * * *">Every 6 Hours</option>
+                <option value="0 9 * * *">Daily at 09:00</option>
+                <option value="0 2 * * *">Daily at 02:00</option>
+              </select>
+            </div>
+            <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'center', marginBottom: 14, fontSize: 13 }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <input type="checkbox" checked={schedAutoLaunch} onChange={(e) => setSchedAutoLaunch(e.target.checked)} />
+                Auto-Launch stopped profiles
+              </label>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <input type="checkbox" checked={schedAutoStop} onChange={(e) => setSchedAutoStop(e.target.checked)} />
+                Auto-Stop profiles after warmup
+              </label>
+              <button className="btn btn-primary" disabled={savingSchedule} onClick={handleCreateSchedule}>
+                {savingSchedule ? 'Creating...' : '+ Create Cron Schedule'}
+              </button>
+            </div>
+
+            {rpaSchedules.length === 0 ? (
+              <div style={{ fontSize: 12.5, opacity: 0.65 }}>No scheduled tasks yet. Create one above to run unattended daily warmups.</div>
+            ) : (
+              <div style={{ display: 'grid', gap: 8 }}>
+                {rpaSchedules.map((t) => (
+                  <div key={t.id} style={{ padding: 12, borderRadius: 8, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: 13.5 }}>
+                        {t.name} <code style={{ marginLeft: 8, fontSize: 11.5, color: '#2DD4BF' }}>{t.cronExpression}</code>
+                      </div>
+                      <div style={{ fontSize: 11.5, opacity: 0.7, marginTop: 3 }}>
+                        Profiles: {t.profileIds?.length || 0} • Runs: {t.runCount} • Status: {t.lastStatus} {t.lastRunAt ? `• Last: ${new Date(t.lastRunAt).toLocaleString()}` : ''}
+                      </div>
+                    </div>
+                    <div style={{ display: 'flex', gap: 6 }}>
+                      <button className="btn btn-secondary" style={{ fontSize: 11.5 }} onClick={() => handleRunScheduleNow(t.id)}>
+                        ▶ Run Now
+                      </button>
+                      <button className="btn btn-secondary" style={{ fontSize: 11.5 }} onClick={() => handleToggleSchedule(t.id, !t.active)}>
+                        {t.active ? '⏸ Pause' : '▶ Resume'}
+                      </button>
+                      <button className="btn btn-secondary" style={{ fontSize: 11.5, color: '#F87171' }} onClick={() => handleDeleteSchedule(t.id)}>
+                        🗑️
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}

@@ -57,13 +57,21 @@ export interface KernelCompatibilityReport {
  */
 export const KERNEL_CATALOG: KernelRelease[] = [
   {
+    id: 'chromium-137',
+    engine: 'chromium',
+    channel: 'stable',
+    version: '137.0.7151.68',
+    major: 137,
+    label: 'Chrome for Testing 137 (Latest Stable)',
+    recommended: true
+  },
+  {
     id: 'chromium-136',
     engine: 'chromium',
     channel: 'stable',
     version: '136.0.7103.92',
     major: 136,
-    label: 'Chrome for Testing 136 (Latest Stable)',
-    recommended: true
+    label: 'Chrome for Testing 136 (Stable)'
   },
   {
     id: 'chromium-134',

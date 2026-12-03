@@ -19,6 +19,7 @@ import { centralApi } from '../services/api-client.service'
 import { updaterService } from '../services/updater.service'
 import { CrashRecoveryManager } from './crash-recovery-manager'
 import { BackupIntegrityService } from '../storage/backup-integrity'
+import { cloudSyncEngine } from '../storage/cloud-sync-engine'
 import { logger } from '../logging/logger'
 import { getDatabase } from '../database/connection'
 
@@ -33,6 +34,7 @@ class ProfileManager {
         ProfileLockSystem.releaseLock(profileId)
       } catch {}
       this.releaseCloudLock(profileId)
+      cloudSyncEngine.autoPushIfEnabled(profileId).catch(() => {})
     })
   }
 
@@ -213,6 +215,11 @@ class ProfileManager {
       throw new Error(`Cannot access profile data directory: ${dirErr.message}`)
     }
 
+    // ── Auto Cloud Session Pull (GoLogin/AdsPower-style Multi-PC Sync) ──
+    try {
+      await cloudSyncEngine.autoPullIfEnabled(profileId)
+    } catch {}
+
     // Update status to launching
     profileRepo.setStatus(profileId, 'launching')
     logger.info('browser', `[BrowserLaunch] Launching profile "${profile.name}" (${profileId}) with ${browserType.toUpperCase()} at: ${executablePath}`)
@@ -256,6 +263,7 @@ class ProfileManager {
     CrashRecoveryManager.markCleanExit(profileId)
     ProfileLockSystem.releaseLock(profileId)
     await processTracker.stop(profileId)
+    await cloudSyncEngine.autoPushIfEnabled(profileId).catch(() => {})
     this.releaseCloudLock(profileId)
   }
 

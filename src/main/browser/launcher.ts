@@ -225,7 +225,12 @@ function setupFirefoxProfilePrefs(
     'user_pref("toolkit.startup.max_resumed_crashes", -1);',
     'user_pref("extensions.autoDisableScopes", 0);',
     'user_pref("xpinstall.signatures.required", false);',
-    'user_pref("extensions.experiments.enabled", true);'
+    'user_pref("extensions.experiments.enabled", true);',
+    'user_pref("network.dns.disablePrefetch", true);',
+    'user_pref("network.prefetch-next", false);',
+    'user_pref("network.http.http3.enabled", false);',
+    'user_pref("network.trr.mode", 5);',
+    'user_pref("network.proxy.socks_remote_dns", true);'
   ]
 
   // User-Agent, AppVersion, Platform, and OSCPU Overrides
@@ -679,11 +684,18 @@ function buildLaunchArgs(profile: Profile, fingerprint: Fingerprint, proxy: Prox
     lang = fingerprint.locale.displayLanguage
   }
 
+  const hasCustomDns = fingerprint?.browser?.dnsMode === 'custom' && Boolean(fingerprint.browser.primaryDns)
+  const isProxied = Boolean(proxy && proxy.type !== 'direct' && proxy.host)
+
   const disabledFeatures = [
     'ProfilePickerOnStartup',
     'AppBoundEncryptionProvider',
     'AppBoundEncryption',
-    'AutomationControlled'
+    'AutomationControlled',
+    'MediaRouter',
+    'DialMediaRouteProvider',
+    'OptimizationHints',
+    ...(isProxied && !hasCustomDns ? ['DnsOverHttps'] : [])
   ].join(',')
 
   // Mobile / Touch Presentation flags & OS-appropriate window dimensions

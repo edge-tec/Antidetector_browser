@@ -675,7 +675,23 @@ const api = {
     configureProxyRotation: (proxyId: string, config: any) => ipcRenderer.invoke('ultrapro:proxy:configure-rotation', proxyId, config),
     rotateProxyIp: (proxyId: string) => ipcRenderer.invoke('ultrapro:proxy:rotate', proxyId),
     getSdkSnippets: (profileId: string) => ipcRenderer.invoke('ultrapro:sdk:snippets', profileId),
-    getCamoufoxConfig: (profileId: string) => ipcRenderer.invoke('ultrapro:camoufox:config', profileId)
+    getCamoufoxConfig: (profileId: string) => ipcRenderer.invoke('ultrapro:camoufox:config', profileId),
+    getAutoSyncConfig: () => ipcRenderer.invoke('ultrapro:autosync:get-config'),
+    setAutoSyncConfig: (input: any) => ipcRenderer.invoke('ultrapro:autosync:set-config', input),
+    parseBatchCsv: (csvText: string) => ipcRenderer.invoke('ultrapro:bulk:parse-csv', csvText),
+    importBatchCsv: (csvText: string, userId?: string) => ipcRenderer.invoke('ultrapro:bulk:import-csv', csvText, userId),
+    bulkStartProfiles: (profileIds: string[], concurrency?: number) => ipcRenderer.invoke('ultrapro:bulk:start', profileIds, concurrency),
+    bulkStopProfiles: (profileIds: string[]) => ipcRenderer.invoke('ultrapro:bulk:stop', profileIds),
+    bulkAssignProxy: (profileIds: string[], proxyId: string | null) => ipcRenderer.invoke('ultrapro:bulk:assign-proxy', profileIds, proxyId),
+    bulkMoveGroup: (profileIds: string[], groupId: string | null) => ipcRenderer.invoke('ultrapro:bulk:move-group', profileIds, groupId),
+    bulkDeleteProfiles: (profileIds: string[]) => ipcRenderer.invoke('ultrapro:bulk:delete', profileIds),
+    listRpaTemplates: () => ipcRenderer.invoke('ultrapro:rpa:templates'),
+    runRpaTemplate: (templateId: string, profileId: string, options?: any) => ipcRenderer.invoke('ultrapro:rpa:run-template', templateId, profileId, options),
+    listRpaSchedules: () => ipcRenderer.invoke('ultrapro:rpa:schedules:list'),
+    createRpaSchedule: (input: any) => ipcRenderer.invoke('ultrapro:rpa:schedules:create', input),
+    toggleRpaSchedule: (taskId: string, active: boolean) => ipcRenderer.invoke('ultrapro:rpa:schedules:toggle', taskId, active),
+    deleteRpaSchedule: (taskId: string) => ipcRenderer.invoke('ultrapro:rpa:schedules:delete', taskId),
+    runRpaScheduleNow: (taskId: string) => ipcRenderer.invoke('ultrapro:rpa:schedules:run-now', taskId)
   }
 }
 
