@@ -64,7 +64,7 @@ export function buildWorkerConsistencyScript(
 // ═══ OffscreenCanvas & Worker WebGL Consistency ═══
 (function() {
   'use strict';
-  const cloak = window.__cloakFunction || function(f) { return f; };
+  const cloak = typeof __cloakFunction === 'function' ? __cloakFunction : function(f) { return f; };
 
   // 1. Main-thread & Worker-thread OffscreenCanvas WebGL Vendor/Renderer override
   try {

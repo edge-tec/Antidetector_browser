@@ -696,12 +696,17 @@ function buildLaunchArgs(profile: Profile, fingerprint: Fingerprint, proxy: Prox
     ? Math.max(740, Math.min(targetScreenH + 120, 960))
     : Math.max(600, Math.min(targetScreenH, 900))
 
+  // Deterministic per-profile natural window position (avoids identical 100,60 signature across all profiles)
+  const posSeed = crypto.createHash('sha256').update(String(profile.id || profile.name || 'default')).digest()
+  const winPosX = 36 + (posSeed[0] % 160)
+  const winPosY = 28 + (posSeed[1] % 96)
+
   const args: string[] = [
     '--no-first-run',
     '--no-default-browser-check',
     '--profile-directory=Default',
     `--window-size=${winW},${winH}`,
-    '--window-position=100,60',
+    `--window-position=${winPosX},${winPosY}`,
     `--disable-features=${disabledFeatures}`,
     '--disable-blink-features=AutomationControlled',
     '--disable-infobars',

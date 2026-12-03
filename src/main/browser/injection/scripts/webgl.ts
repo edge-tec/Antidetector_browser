@@ -39,7 +39,7 @@ export function buildWebGLScript(webgl: WebGLFingerprint): string {
 // ═══ WebGL Override — WebGL & WebGL2 Capability Override ═══
 (function() {
   'use strict';
-  const cloak = window.__cloakFunction || function(f) { return f; };
+  const cloak = typeof __cloakFunction === 'function' ? __cloakFunction : function(f) { return f; };
   const UNMASKED_VENDOR = ${JSON.stringify(safeWebgl.unmaskedVendor)};
   const UNMASKED_RENDERER = ${JSON.stringify(safeWebgl.unmaskedRenderer)};
   const SHADING_LANG = ${JSON.stringify(safeWebgl.shadingLanguageVersion)};

@@ -174,6 +174,58 @@ export function buildInjectionScript(fingerprint: Fingerprint, browserType?: 'ch
     if (!isProtectedAuthDomain()) {
       ${noiseScripts.join('\n\n      ')}
     }
+
+    // ── Same-Origin Iframe Stealth Guard (Prevents about:blank / srcdoc iframe prototype leaks) ──
+    try {
+      var iframeDesc = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, 'contentWindow');
+      if (iframeDesc && typeof iframeDesc.get === 'function') {
+        var origContentWindowGet = iframeDesc.get;
+        var patchedFrames = new WeakSet();
+        var fpPlatform = ${JSON.stringify(fingerprint.navigator?.platform || 'Win32')};
+        var fpCores = ${JSON.stringify(fingerprint.navigator?.hardwareConcurrency || 8)};
+        var fpMem = ${JSON.stringify(fingerprint.navigator?.deviceMemory || 8)};
+        var fpLangs = ${JSON.stringify(fingerprint.navigator?.languages || ['en-US', 'en'])};
+        var fpWebglVendor = ${JSON.stringify(fingerprint.webgl?.unmaskedVendor || 'Google Inc. (NVIDIA)')};
+        var fpWebglRenderer = ${JSON.stringify(fingerprint.webgl?.unmaskedRenderer || 'ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 Direct3D11 vs_5_0 ps_5_0, D3D11)')};
+        var patchIframeWin = function(win) {
+          if (!win || patchedFrames.has(win)) return;
+          patchedFrames.add(win);
+          try {
+            var navProto = win.Navigator && win.Navigator.prototype;
+            if (navProto) {
+              Object.defineProperty(navProto, 'webdriver', { get: function() { return false; }, configurable: true });
+              Object.defineProperty(navProto, 'platform', { get: function() { return fpPlatform; }, configurable: true });
+              Object.defineProperty(navProto, 'hardwareConcurrency', { get: function() { return fpCores; }, configurable: true });
+              if ('deviceMemory' in navProto) {
+                Object.defineProperty(navProto, 'deviceMemory', { get: function() { return fpMem; }, configurable: true });
+              }
+              Object.defineProperty(navProto, 'languages', { get: function() { return Object.freeze(fpLangs.slice()); }, configurable: true });
+            }
+            var patchGl = function(glProto) {
+              if (!glProto || !glProto.getParameter) return;
+              var origGp = glProto.getParameter;
+              glProto.getParameter = function(p) {
+                if (p === 0x9245 || p === 37445) return fpWebglVendor;
+                if (p === 0x9246 || p === 37446) return fpWebglRenderer;
+                return origGp.apply(this, arguments);
+              };
+            };
+            if (win.WebGLRenderingContext) patchGl(win.WebGLRenderingContext.prototype);
+            if (win.WebGL2RenderingContext) patchGl(win.WebGL2RenderingContext.prototype);
+          } catch (ie) {}
+        };
+        var cloakGetterFn = typeof __cloakGetter === 'function' ? __cloakGetter : function(f) { return f; };
+        Object.defineProperty(HTMLIFrameElement.prototype, 'contentWindow', {
+          get: cloakGetterFn(function() {
+            var win = origContentWindowGet.call(this);
+            try { if (win && win.location && (win.location.href === 'about:blank' || win.location.origin === window.location.origin)) patchIframeWin(win); } catch (ce) {}
+            return win;
+          }, 'contentWindow'),
+          configurable: true,
+          enumerable: true
+        });
+      }
+    } catch (iframeErr) {}
   } catch(e) {
     // Silent failure — don't let injection errors break the page
   }

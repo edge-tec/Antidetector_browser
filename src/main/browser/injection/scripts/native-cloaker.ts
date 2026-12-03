@@ -7,35 +7,32 @@
 
 export function buildNativeCloakerScript(): string {
   return `
-// ═══ Native Function Cloaking Engine ═══
+// ═══ Native Function Cloaking Engine (Zero Window Global Footprint) ═══
+var __cloakFunction = function(f) { return f; };
+var __cloakGetter = function(f) { return f; };
 (function() {
   'use strict';
 
-    var loc = (typeof window !== 'undefined' ? window.location : null) || {};
-    var rawH = (loc.hostname || '').toLowerCase();
-    var h = rawH.split(':')[0];
-    var isTrustedAuthHost = (
-      h === 'x.com' || h.endsWith('.x.com') ||
-      h === 'twitter.com' || h.endsWith('.twitter.com') ||
-      h === 'google.com' || h.endsWith('.google.com') ||
-      h === 'facebook.com' || h.endsWith('.facebook.com') ||
-      h === 'instagram.com' || h.endsWith('.instagram.com') ||
-      h === 'linkedin.com' || h.endsWith('.linkedin.com') ||
-      h === 'github.com' || h.endsWith('.github.com') ||
-      h === 'apple.com' || h.endsWith('.apple.com')
-    );
+  var loc = (typeof window !== 'undefined' ? window.location : null) || {};
+  var rawH = (loc.hostname || '').toLowerCase();
+  var h = rawH.split(':')[0];
+  var isTrustedAuthHost = (
+    h === 'x.com' || h.endsWith('.x.com') ||
+    h === 'twitter.com' || h.endsWith('.twitter.com') ||
+    h === 'google.com' || h.endsWith('.google.com') ||
+    h === 'facebook.com' || h.endsWith('.facebook.com') ||
+    h === 'instagram.com' || h.endsWith('.instagram.com') ||
+    h === 'linkedin.com' || h.endsWith('.linkedin.com') ||
+    h === 'github.com' || h.endsWith('.github.com') ||
+    h === 'apple.com' || h.endsWith('.apple.com')
+  );
 
-    if (isTrustedAuthHost) {
-      window.__cloakFunction = function(f) { return f; };
-      window.__cloakGetter = function(f) { return f; };
-      return;
-    }
+  if (isTrustedAuthHost) {
+    return;
+  }
 
-  if (window.__antiprofiles_cloaker_installed) return;
-  window.__antiprofiles_cloaker_installed = true;
-
-  const nativeToString = Function.prototype.toString;
-  const cloakedFunctions = new WeakMap();
+  var nativeToString = Function.prototype.toString;
+  var cloakedFunctions = new WeakMap();
 
   function makeNativeString(name) {
     return 'function ' + (name || '') + '() { [native code] }';
@@ -45,8 +42,8 @@ export function buildNativeCloakerScript(): string {
     return 'function get ' + (name || '') + '() { [native code] }';
   }
 
-  function customToString() {
-    if (this === customToString) {
+  function toString() {
+    if (this === toString) {
       return 'function toString() { [native code] }';
     }
     if (cloakedFunctions.has(this)) {
@@ -57,23 +54,23 @@ export function buildNativeCloakerScript(): string {
 
   try {
     Object.defineProperty(Function.prototype, 'toString', {
-      value: customToString,
+      value: toString,
       writable: true,
       configurable: true,
       enumerable: false
     });
-    cloakedFunctions.set(customToString, 'function toString() { [native code] }');
+    cloakedFunctions.set(toString, 'function toString() { [native code] }');
   } catch (e) {}
 
-  // Expose global helper within page context
-  window.__cloakFunction = function(fn, name) {
+  // Closure-scoped helpers ONLY (never attached to window to defeat Object.getOwnPropertyNames(window) scans)
+  __cloakFunction = function(fn, name) {
     if (typeof fn === 'function') {
       cloakedFunctions.set(fn, makeNativeString(name || fn.name));
     }
     return fn;
   };
 
-  window.__cloakGetter = function(fn, name) {
+  __cloakGetter = function(fn, name) {
     if (typeof fn === 'function') {
       cloakedFunctions.set(fn, makeNativeGetterString(name || fn.name));
     }

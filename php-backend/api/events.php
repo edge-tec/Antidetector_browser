@@ -8,6 +8,41 @@ require_once __DIR__ . '/../helpers.php';
 $action = $_GET['action'] ?? '';
 $db = Database::getConnection();
 
+// Ensure realtime_events table exists (compatible with both MySQL and SQLite)
+try {
+    $driver = $db->getAttribute(PDO::ATTR_DRIVER_NAME);
+    if ($driver === 'sqlite') {
+        $db->exec("
+            CREATE TABLE IF NOT EXISTS realtime_events (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                event_id TEXT NOT NULL,
+                event_type TEXT NOT NULL,
+                user_id TEXT DEFAULT NULL,
+                target_role TEXT DEFAULT NULL,
+                payload TEXT DEFAULT NULL,
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            )
+        ");
+    } else {
+        $db->exec("
+            CREATE TABLE IF NOT EXISTS `realtime_events` (
+                `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                `event_id` VARCHAR(64) NOT NULL,
+                `event_type` VARCHAR(80) NOT NULL,
+                `user_id` VARCHAR(64) DEFAULT NULL,
+                `target_role` VARCHAR(32) DEFAULT NULL,
+                `payload` LONGTEXT DEFAULT NULL,
+                `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+                KEY `idx_re_event_id` (`event_id`),
+                KEY `idx_re_user` (`user_id`),
+                KEY `idx_re_role` (`target_role`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+        ");
+    }
+} catch (Throwable $e) {
+    // Non-fatal; allow graceful SSE fallback
+}
+
 switch ($action) {
 
     // ── 1. SSE Real-Time Event Stream ──

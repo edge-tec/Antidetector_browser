@@ -71,8 +71,8 @@ export function buildNavigatorScript(
 (function() {
   'use strict';
 
-  const cloak = window.__cloakFunction || function(f) { return f; };
-  const cloakGetter = window.__cloakGetter || function(f) { return f; };
+  const cloak = typeof __cloakFunction === 'function' ? __cloakFunction : function(f) { return f; };
+  const cloakGetter = typeof __cloakGetter === 'function' ? __cloakGetter : function(f) { return f; };
 
   // 1. Prototype Property Traps
   const protoOverrides = {

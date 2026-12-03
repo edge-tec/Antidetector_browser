@@ -663,18 +663,51 @@ function ensureDatabaseTablesExist() {
             CREATE TABLE IF NOT EXISTS `email_logs` (
               `id` VARCHAR(50) NOT NULL PRIMARY KEY,
               `recipient` VARCHAR(191) NOT NULL,
-              `email_type` VARCHAR(50) NOT NULL,
+              `email_type` VARCHAR(50) NOT NULL DEFAULT 'transactional',
               `subject` VARCHAR(255) NOT NULL,
               `status` VARCHAR(20) NOT NULL,
               `delivery_method` VARCHAR(50) DEFAULT 'smtp',
               `error_message` TEXT DEFAULT NULL,
               `user_id` VARCHAR(36) DEFAULT NULL,
               `metadata_json` LONGTEXT DEFAULT NULL,
+              `html_body` LONGTEXT DEFAULT NULL,
+              `retry_count` INT NOT NULL DEFAULT 0,
               `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+              `last_attempt_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
               KEY `idx_el_recipient` (`recipient`),
               KEY `idx_el_type` (`email_type`),
               KEY `idx_el_status` (`status`),
               KEY `idx_el_created` (`created_at`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+        ");
+
+        // Auto-migrate legacy email_logs tables missing newer columns
+        foreach ([
+            "ALTER TABLE `email_logs` ADD COLUMN `email_type` VARCHAR(50) NOT NULL DEFAULT 'transactional'",
+            "ALTER TABLE `email_logs` ADD COLUMN `delivery_method` VARCHAR(50) DEFAULT 'smtp'",
+            "ALTER TABLE `email_logs` ADD COLUMN `error_message` TEXT DEFAULT NULL",
+            "ALTER TABLE `email_logs` ADD COLUMN `user_id` VARCHAR(36) DEFAULT NULL",
+            "ALTER TABLE `email_logs` ADD COLUMN `metadata_json` LONGTEXT DEFAULT NULL",
+            "ALTER TABLE `email_logs` ADD COLUMN `html_body` LONGTEXT DEFAULT NULL",
+            "ALTER TABLE `email_logs` ADD COLUMN `retry_count` INT NOT NULL DEFAULT 0",
+            "ALTER TABLE `email_logs` ADD COLUMN `last_attempt_at` DATETIME DEFAULT CURRENT_TIMESTAMP"
+        ] as $alterSql) {
+            try { $db->exec($alterSql); } catch (Throwable $e) {}
+        }
+
+        // Real-Time SSE Event Stream Table
+        $db->exec("
+            CREATE TABLE IF NOT EXISTS `realtime_events` (
+              `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+              `event_id` VARCHAR(64) NOT NULL,
+              `event_type` VARCHAR(80) NOT NULL,
+              `user_id` VARCHAR(64) DEFAULT NULL,
+              `target_role` VARCHAR(32) DEFAULT NULL,
+              `payload` LONGTEXT DEFAULT NULL,
+              `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+              KEY `idx_re_event_id` (`event_id`),
+              KEY `idx_re_user` (`user_id`),
+              KEY `idx_re_role` (`target_role`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
         ");
 
@@ -2169,13 +2202,21 @@ function verifyCaptchaTokenPhp(?string $token, string $action = 'submit', ?strin
 function logEmailDispatch(string $recipient, string $type, string $subject, string $status, ?string $error = null, string $method = 'smtp', ?string $userId = null, ?array $meta = null, ?string $htmlBody = null): void {
     try {
         $db = Database::getConnection();
-        $stmt = $db->prepare("
-            INSERT INTO email_logs (id, recipient, email_type, subject, status, delivery_method, error_message, user_id, metadata_json, html_body, retry_count, created_at, last_attempt_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
-        ");
         $logId = 'elog_' . bin2hex(random_bytes(10));
         $metaJson = $meta ? json_encode($meta, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) : null;
-        $stmt->execute([$logId, $recipient, $type, $subject, $status, $method, $error, $userId, $metaJson, $htmlBody]);
+        $insertSql = "
+            INSERT INTO email_logs (id, recipient, email_type, subject, status, delivery_method, error_message, user_id, metadata_json, html_body, retry_count, created_at, last_attempt_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+        ";
+        try {
+            $stmt = $db->prepare($insertSql);
+            $stmt->execute([$logId, $recipient, $type, $subject, $status, $method, $error, $userId, $metaJson, $htmlBody]);
+        } catch (Throwable $colErr) {
+            // Self-heal legacy email_logs schema once on Unknown column / missing table errors
+            ensureDatabaseTablesExist();
+            $stmt = $db->prepare($insertSql);
+            $stmt->execute([$logId, $recipient, $type, $subject, $status, $method, $error, $userId, $metaJson, $htmlBody]);
+        }
     } catch (Throwable $e) {
         error_log("[AntiProfiles EmailLogger Error] " . $e->getMessage());
     }
@@ -2193,10 +2234,10 @@ function getSmtpSettingsPhp(): array {
         $map = [];
         foreach ($rows as $r) { $map[$r['key']] = $r['value']; }
 
-        $host = !empty($map['smtp_host']) ? trim($map['smtp_host']) : (getenv('SMTP_HOST') ?: 'mail.tolet24.com');
+        $host = !empty($map['smtp_host']) ? trim($map['smtp_host']) : (getenv('SMTP_HOST') ?: '');
         $port = !empty($map['smtp_port']) ? (int)$map['smtp_port'] : (int)(getenv('SMTP_PORT') ?: 587);
-        $user = !empty($map['smtp_user']) ? trim($map['smtp_user']) : (getenv('SMTP_USER') ?: 'info@tolet24.com');
-        $pass = !empty($map['smtp_password']) ? (string)$map['smtp_password'] : (getenv('SMTP_PASSWORD') ?: 'N4qg~F[3wQ}G');
+        $user = !empty($map['smtp_user']) ? trim($map['smtp_user']) : (getenv('SMTP_USER') ?: '');
+        $pass = !empty($map['smtp_password']) ? (string)$map['smtp_password'] : (getenv('SMTP_PASSWORD') ?: '');
         $from = !empty($map['smtp_from_email']) ? trim($map['smtp_from_email']) : (getenv('SMTP_FROM_EMAIL') ?: 'info@antiprofiles.com');
         $fromName = !empty($map['smtp_from_name']) ? trim($map['smtp_from_name']) : (getenv('SMTP_FROM_NAME') ?: 'AntiProfiles');
         $secure = ($map['smtp_secure'] ?? (getenv('SMTP_SECURE') ?: 'false')) === 'true';

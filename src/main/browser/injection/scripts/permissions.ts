@@ -35,7 +35,7 @@ export function buildPermissionsScript(perms: PermissionsFingerprint): string {
 // ═══ Permissions Override ═══
 (function() {
   'use strict';
-  const cloak = window.__cloakFunction || function(f) { return f; };
+  const cloak = typeof __cloakFunction === 'function' ? __cloakFunction : function(f) { return f; };
   const PERM_MAP = ${JSON.stringify(permMap)};
 
   if (typeof navigator !== 'undefined' && navigator.permissions && navigator.permissions.query) {

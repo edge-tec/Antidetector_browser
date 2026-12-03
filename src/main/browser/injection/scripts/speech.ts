@@ -67,7 +67,7 @@ export function buildSpeechSynthesisScript(nav?: NavigatorFingerprint, locale?: 
 // ═══ SpeechSynthesis Voices Consistency ═══
 (function() {
   'use strict';
-  const cloak = window.__cloakFunction || function(f) { return f; };
+  const cloak = typeof __cloakFunction === 'function' ? __cloakFunction : function(f) { return f; };
   try {
     if (typeof window === 'undefined' || !window.speechSynthesis) return;
     const rawVoices = ${JSON.stringify(voices)};
