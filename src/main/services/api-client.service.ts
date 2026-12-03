@@ -711,6 +711,64 @@ export class CentralApiClient {
     if (!this.token) return { success: false, error: 'Not signed in to central server' }
     return await this.request(`/api/team/shared-profiles?team_id=${encodeURIComponent(teamId)}`, { method: 'GET' })
   }
+
+  // ── Zero-Config Central E2E Cloud Session Vault API (/api/cloud-sync/*) ──
+  public async uploadCloudSnapshot(payload: {
+    profileId: string
+    remoteKey: string
+    versionNum: number
+    ivHex: string
+    saltHex: string
+    authTagHex: string
+    dataBase64: string
+  }): Promise<{ success: boolean; remoteKey?: string; sha256?: string; sizeBytes?: number; error?: string }> {
+    if (!this.token) return { success: false, error: 'Not signed in to central server' }
+    return await this.request('/api/cloud-sync/upload', {
+      method: 'POST',
+      body: JSON.stringify({
+        profile_id: payload.profileId,
+        remote_key: payload.remoteKey,
+        version_num: payload.versionNum,
+        iv_hex: payload.ivHex,
+        salt_hex: payload.saltHex,
+        auth_tag_hex: payload.authTagHex,
+        data_base64: payload.dataBase64
+      })
+    })
+  }
+
+  public async downloadCloudSnapshot(remoteKey: string): Promise<{
+    success: boolean
+    remoteKey?: string
+    sha256?: string
+    ivHex?: string
+    saltHex?: string
+    authTagHex?: string
+    versionNum?: number
+    dataBase64?: string
+    error?: string
+  }> {
+    if (!this.token) return { success: false, error: 'Not signed in to central server' }
+    return await this.request(`/api/cloud-sync/download?remote_key=${encodeURIComponent(remoteKey)}`, { method: 'GET' })
+  }
+
+  public async listCloudSnapshots(profileId: string): Promise<{ success: boolean; snapshots?: any[]; error?: string }> {
+    if (!this.token) return { success: false, error: 'Not signed in to central server' }
+    return await this.request(`/api/cloud-sync/list?profile_id=${encodeURIComponent(profileId)}`, { method: 'GET' })
+  }
+
+  public async deleteCloudSnapshot(remoteKey: string): Promise<{ success: boolean; deleted?: boolean; error?: string }> {
+    if (!this.token) return { success: false, error: 'Not signed in to central server' }
+    return await this.request('/api/cloud-sync/delete', {
+      method: 'POST',
+      body: JSON.stringify({ remote_key: remoteKey })
+    })
+  }
+
+  // ── Dynamic Remote Browser Kernel Catalog (/api/public/kernels) ──
+  public async getRemoteKernelCatalog(): Promise<{ success: boolean; kernels?: any[]; updatedAt?: string; error?: string }> {
+    return await this.request('/api/public/kernels', { method: 'GET' })
+  }
 }
 
 export const centralApi = new CentralApiClient()

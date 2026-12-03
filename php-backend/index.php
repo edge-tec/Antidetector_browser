@@ -148,6 +148,35 @@ if (strpos($requestUri, '/api/') === 0 || strpos($requestUri, 'api/') === 0) {
         exit();
     }
 
+    // Public Dynamic Browser Kernel Catalog API (/api/public/kernels)
+    if ($requestUri === '/api/public/kernels' || $requestUri === '/api/kernels') {
+        respondJson([
+            'success' => true,
+            'updatedAt' => date('c'),
+            'kernels' => [
+                ['id' => 'chromium-137', 'engine' => 'chromium', 'channel' => 'stable', 'version' => '137.0.7151.68', 'major' => 137, 'label' => 'Chrome for Testing 137 (Latest Stable)', 'recommended' => true],
+                ['id' => 'chromium-136', 'engine' => 'chromium', 'channel' => 'stable', 'version' => '136.0.7103.92', 'major' => 136, 'label' => 'Chrome for Testing 136 (Stable)'],
+                ['id' => 'chromium-134', 'engine' => 'chromium', 'channel' => 'stable', 'version' => '134.0.6998.165', 'major' => 134, 'label' => 'Chrome for Testing 134 (Stable)'],
+                ['id' => 'chromium-131', 'engine' => 'chromium', 'channel' => 'stable', 'version' => '131.0.6778.264', 'major' => 131, 'label' => 'Chrome for Testing 131 (LTS Compatible)'],
+                ['id' => 'firefox-128-esr', 'engine' => 'firefox', 'channel' => 'esr', 'version' => '128.10.0esr', 'major' => 128, 'label' => 'Firefox 128 ESR (Enterprise Extended Support)', 'recommended' => true],
+                ['id' => 'firefox-devedition-138', 'engine' => 'firefox', 'channel' => 'devedition', 'version' => '138.0b9', 'major' => 138, 'label' => 'Firefox Developer Edition 138'],
+                ['id' => 'camoufox-135', 'engine' => 'camoufox', 'channel' => 'stealth', 'version' => '135.0.1-beta.24', 'major' => 135, 'label' => 'Camoufox 135 (C++ Native Anti-Detect Kernel)', 'recommended' => true]
+            ]
+        ]);
+    }
+
+    // Zero-Config Central E2E Cloud Session Vault API (/api/cloud-sync/*)
+    if (strpos($requestUri, '/api/cloud-sync') === 0) {
+        $action = str_replace('/api/cloud-sync/', '', $requestUri);
+        $action = str_replace('/api/cloud-sync', '', $action);
+        $action = trim($action, '/');
+        if (!empty($action)) {
+            $_GET['action'] = $action;
+        }
+        require_once __DIR__ . '/api/cloud-sync.php';
+        exit();
+    }
+
     // Public Landing Page Database-Driven CMS Data API
     if ($requestUri === '/api/public/landing-data') {
         require_once __DIR__ . '/api/landing.php';

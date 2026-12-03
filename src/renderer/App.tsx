@@ -289,11 +289,13 @@ function DashboardPage({ onNavigate, showToast, brandingConfig, proxies }: { onN
 // Profile Card Component
 // ═══════════════════════════════════════════
 
-function ProfileCardComponent({ profile, proxies, brandingConfig, isSyncingProxy, onStart, onStop, onClearCookies, onRefreshProxy, onConnectGoogle, onOpenGmail, onTestGmailApi, onDisconnectGoogle, onEdit, onDuplicate, onDelete }: {
+function ProfileCardComponent({ profile, proxies, brandingConfig, isSyncingProxy, selected, onToggleSelect, onStart, onStop, onClearCookies, onRefreshProxy, onConnectGoogle, onOpenGmail, onTestGmailApi, onDisconnectGoogle, onEdit, onDuplicate, onDelete }: {
   profile: Profile
   proxies?: ProxyDisplay[]
   brandingConfig?: any
   isSyncingProxy?: boolean
+  selected?: boolean
+  onToggleSelect?: () => void
   onStart?: () => void
   onStop?: () => void
   onClearCookies?: () => void
@@ -316,8 +318,17 @@ function ProfileCardComponent({ profile, proxies, brandingConfig, isSyncingProxy
     : (brandingConfig?.chromium?.previewUrl || defaultChromeImg)
 
   return (
-    <div className="profile-card">
+    <div className="profile-card" style={selected ? { borderColor: '#6366F1', boxShadow: '0 0 0 1px rgba(99,102,241,0.55)' } : undefined}>
       <div className="profile-card-header">
+        {onToggleSelect && (
+          <input
+            type="checkbox"
+            checked={Boolean(selected)}
+            onChange={onToggleSelect}
+            title="Select for bulk actions"
+            style={{ width: 15, height: 15, cursor: 'pointer', accentColor: '#6366F1', flexShrink: 0 }}
+          />
+        )}
         <div
           className="profile-card-icon"
           style={{
@@ -425,11 +436,13 @@ function ProfileCardComponent({ profile, proxies, brandingConfig, isSyncingProxy
   )
 }
 
-function ProfileListRowComponent({ profile, proxies, brandingConfig, isSyncingProxy, onStart, onStop, onClearCookies, onRefreshProxy, onConnectGoogle, onOpenGmail, onTestGmailApi, onDisconnectGoogle, onEdit, onDuplicate, onDelete }: {
+function ProfileListRowComponent({ profile, proxies, brandingConfig, isSyncingProxy, selected, onToggleSelect, onStart, onStop, onClearCookies, onRefreshProxy, onConnectGoogle, onOpenGmail, onTestGmailApi, onDisconnectGoogle, onEdit, onDuplicate, onDelete }: {
   profile: Profile
   proxies?: ProxyDisplay[]
   brandingConfig?: any
   isSyncingProxy?: boolean
+  selected?: boolean
+  onToggleSelect?: () => void
   onStart?: () => void
   onStop?: () => void
   onClearCookies?: () => void
@@ -452,8 +465,17 @@ function ProfileListRowComponent({ profile, proxies, brandingConfig, isSyncingPr
     : (brandingConfig?.chromium?.previewUrl || defaultChromeImg)
 
   return (
-    <div className="profile-list-row">
+    <div className="profile-list-row" style={selected ? { borderColor: '#6366F1', background: 'rgba(99,102,241,0.08)' } : undefined}>
       <div className="profile-list-cell-name">
+        {onToggleSelect && (
+          <input
+            type="checkbox"
+            checked={Boolean(selected)}
+            onChange={onToggleSelect}
+            title="Select for bulk actions"
+            style={{ width: 15, height: 15, cursor: 'pointer', accentColor: '#6366F1', flexShrink: 0, marginRight: 6 }}
+          />
+        )}
         <div
           className="profile-card-icon"
           style={{
@@ -588,6 +610,59 @@ function ProfilesPage({ showToast, confirm, licenseInfo, onUpgrade, brandingConf
   const [editId, setEditId] = useState<string | null>(null)
   const [editProfile, setEditProfile] = useState<Profile | null>(null)
   const [syncingProfileId, setSyncingProfileId] = useState<string | null>(null)
+  const [selectedIds, setSelectedIds] = useState<string[]>([])
+  const [bulkProxyId, setBulkProxyId] = useState<string>('')
+  const [bulkGroupId, setBulkGroupId] = useState<string>('')
+  const [bulkBusy, setBulkBusy] = useState<boolean>(false)
+
+  const toggleSelectProfile = (pid: string) => {
+    setSelectedIds((prev) => (prev.includes(pid) ? prev.filter((id) => id !== pid) : [...prev, pid]))
+  }
+
+  const runMainBulkAction = async (action: 'start' | 'stop' | 'proxy' | 'group' | 'delete') => {
+    const ultraPro = (window.api as any)?.ultraPro
+    if (!ultraPro || selectedIds.length === 0) return
+    if (action === 'delete') {
+      confirm({
+        title: `Delete ${selectedIds.length} Profiles`,
+        message: `Are you sure you want to permanently delete ${selectedIds.length} selected profiles and their browser data?`,
+        confirmLabel: 'Delete All',
+        danger: true,
+        onConfirm: async () => {
+          setBulkBusy(true)
+          try {
+            const res = await ultraPro.bulkDeleteProfiles(selectedIds)
+            if (res?.success) {
+              showToast('success', `Deleted ${res.succeeded}/${res.total} profiles`)
+              setSelectedIds([])
+              loadProfiles()
+            } else {
+              showToast('error', res?.error || 'Bulk delete failed')
+            }
+          } finally {
+            setBulkBusy(false)
+          }
+        }
+      })
+      return
+    }
+    setBulkBusy(true)
+    try {
+      let res: any
+      if (action === 'start') res = await ultraPro.bulkStartProfiles(selectedIds, 3)
+      else if (action === 'stop') res = await ultraPro.bulkStopProfiles(selectedIds)
+      else if (action === 'proxy') res = await ultraPro.bulkAssignProxy(selectedIds, bulkProxyId || null)
+      else if (action === 'group') res = await ultraPro.bulkMoveGroup(selectedIds, bulkGroupId || null)
+      if (res?.success) {
+        showToast(res.failed ? 'info' : 'success', `Bulk ${action}: ${res.succeeded}/${res.total} succeeded${res.failed ? ` (${res.failed} failed)` : ''}`)
+        loadProfiles()
+      } else {
+        showToast('error', res?.error || `Bulk ${action} failed`)
+      }
+    } finally {
+      setBulkBusy(false)
+    }
+  }
 
   const handleRefreshProxy = async (p: Profile) => {
     if (!p.proxyId) {
@@ -957,7 +1032,19 @@ function ProfilesPage({ showToast, confirm, licenseInfo, onUpgrade, brandingConf
             style={{ paddingLeft: 32 }}
           />
         </div>
-        <div style={{ display: 'inline-flex', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', padding: 3, gap: 4 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          {profiles.length > 0 && (
+            <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--color-text-secondary)', cursor: 'pointer' }}>
+              <input
+                type="checkbox"
+                checked={profiles.length > 0 && selectedIds.length === profiles.length}
+                onChange={(e) => setSelectedIds(e.target.checked ? profiles.map((p) => p.id) : [])}
+                style={{ accentColor: '#6366F1' }}
+              />
+              Select All ({profiles.length})
+            </label>
+          )}
+          <div style={{ display: 'inline-flex', background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', padding: 3, gap: 4 }}>
           <button
             className={`btn btn-sm ${viewMode === 'grid' ? 'btn-secondary' : 'btn-ghost'}`}
             style={{ padding: '5px 12px', display: 'flex', alignItems: 'center', gap: 6, borderRadius: 'calc(var(--radius-md) - 2px)', fontWeight: viewMode === 'grid' ? 600 : 400 }}
@@ -974,8 +1061,60 @@ function ProfilesPage({ showToast, confirm, licenseInfo, onUpgrade, brandingConf
           >
             <span style={{ width: 14, height: 14, display: 'flex' }}>{Icons.list}</span> List
           </button>
+          </div>
         </div>
       </div>
+
+      {selectedIds.length > 0 && (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: 10,
+            padding: '10px 14px',
+            marginBottom: 16,
+            borderRadius: 'var(--radius-md)',
+            background: 'rgba(99, 102, 241, 0.12)',
+            border: '1px solid rgba(99, 102, 241, 0.45)'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, fontWeight: 600 }}>
+            <span>✅ {selectedIds.length} selected</span>
+            <button className="btn btn-sm btn-ghost" onClick={() => setSelectedIds([])}>Clear</button>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
+            <button className="btn btn-sm btn-primary" disabled={bulkBusy} onClick={() => runMainBulkAction('start')}>▶ Bulk Start</button>
+            <button className="btn btn-sm btn-secondary" disabled={bulkBusy} onClick={() => runMainBulkAction('stop')}>⏹ Bulk Stop</button>
+            <select
+              className="form-input"
+              value={bulkProxyId}
+              onChange={(e) => setBulkProxyId(e.target.value)}
+              style={{ width: 160, padding: '4px 8px', fontSize: 12, height: 30 }}
+            >
+              <option value="">Direct (Clear Proxy)</option>
+              {proxies.map((px) => (
+                <option key={px.id} value={px.id}>{px.name || `${px.host}:${px.port}`}</option>
+              ))}
+            </select>
+            <button className="btn btn-sm btn-secondary" disabled={bulkBusy} onClick={() => runMainBulkAction('proxy')}>🌐 Assign Proxy</button>
+            <select
+              className="form-input"
+              value={bulkGroupId}
+              onChange={(e) => setBulkGroupId(e.target.value)}
+              style={{ width: 140, padding: '4px 8px', fontSize: 12, height: 30 }}
+            >
+              <option value="">Ungrouped</option>
+              {groups.map((g) => (
+                <option key={g.id} value={g.id}>{g.name}</option>
+              ))}
+            </select>
+            <button className="btn btn-sm btn-secondary" disabled={bulkBusy} onClick={() => runMainBulkAction('group')}>📁 Move Group</button>
+            <button className="btn btn-sm btn-secondary" style={{ color: '#F87171', borderColor: 'rgba(239,68,68,0.45)' }} disabled={bulkBusy} onClick={() => runMainBulkAction('delete')}>🗑️ Delete</button>
+          </div>
+        </div>
+      )}
 
       {loading ? (
         <div className="loading-state"><div className="loading-spinner" /></div>
@@ -1013,6 +1152,8 @@ function ProfilesPage({ showToast, confirm, licenseInfo, onUpgrade, brandingConf
               proxies={proxies}
               brandingConfig={brandingConfig}
               isSyncingProxy={syncingProfileId === p.id}
+              selected={selectedIds.includes(p.id)}
+              onToggleSelect={() => toggleSelectProfile(p.id)}
               onStart={() => handleStartProfile(p)}
               onStop={async () => {
                 if (!sessionToken) return
@@ -1073,6 +1214,8 @@ function ProfilesPage({ showToast, confirm, licenseInfo, onUpgrade, brandingConf
               proxies={proxies}
               brandingConfig={brandingConfig}
               isSyncingProxy={syncingProfileId === p.id}
+              selected={selectedIds.includes(p.id)}
+              onToggleSelect={() => toggleSelectProfile(p.id)}
               onStart={() => handleStartProfile(p)}
               onStop={async () => {
                 if (!sessionToken) return

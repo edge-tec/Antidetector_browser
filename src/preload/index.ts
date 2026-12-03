@@ -691,7 +691,9 @@ const api = {
     createRpaSchedule: (input: any) => ipcRenderer.invoke('ultrapro:rpa:schedules:create', input),
     toggleRpaSchedule: (taskId: string, active: boolean) => ipcRenderer.invoke('ultrapro:rpa:schedules:toggle', taskId, active),
     deleteRpaSchedule: (taskId: string) => ipcRenderer.invoke('ultrapro:rpa:schedules:delete', taskId),
-    runRpaScheduleNow: (taskId: string) => ipcRenderer.invoke('ultrapro:rpa:schedules:run-now', taskId)
+    runRpaScheduleNow: (taskId: string) => ipcRenderer.invoke('ultrapro:rpa:schedules:run-now', taskId),
+    syncRemoteKernelCatalog: () => ipcRenderer.invoke('ultrapro:kernels:sync'),
+    setZeroCdpStealth: (profileId: string, enabled: boolean) => ipcRenderer.invoke('ultrapro:stealth:set-zero-cdp', profileId, enabled)
   }
 }
 

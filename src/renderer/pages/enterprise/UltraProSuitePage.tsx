@@ -1190,7 +1190,51 @@ export const UltraProSuitePage: React.FC<Props> = ({ showToast }) => {
               <button className="btn btn-primary" disabled={savingAutoSync} onClick={handleSaveAutoSync}>
                 {savingAutoSync ? 'Saving...' : '💾 Save Auto-Sync Policy'}
               </button>
+              <button
+                className="btn btn-secondary"
+                onClick={async () => {
+                  const res = await api?.ultraPro?.syncRemoteKernelCatalog?.()
+                  if (res?.success) showToast(`Synced ${res.total || 0} browser kernels from antiprofiles.com!`, 'success')
+                  else showToast(res?.error || 'Could not sync kernel catalog', 'error')
+                }}
+              >
+                🔄 Sync Latest Kernels
+              </button>
             </div>
+            {selectedProfileId && (
+              <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+                <div style={{ fontSize: 12.5 }}>
+                  <strong>🛡️ Zero-CDP Ultra-Stealth Mode (Selected Profile):</strong>{' '}
+                  <span style={{ opacity: 0.75 }}>
+                    Launches Chromium with MV3 stealth extension only — NO remote debugging port, ZERO <code>Runtime.enable</code> footprint for Cloudflare Turnstile / DataDome / TikTok.
+                  </span>
+                </div>
+                <div style={{ display: 'flex', gap: 8 }}>
+                  <button
+                    className="btn btn-primary"
+                    style={{ fontSize: 12 }}
+                    onClick={async () => {
+                      const res = await api?.ultraPro?.setZeroCdpStealth?.(selectedProfileId, true)
+                      if (res?.success) showToast('Zero-CDP Ultra-Stealth Mode ENABLED for selected profile!', 'success')
+                      else showToast(res?.error || 'Failed to update mode', 'error')
+                    }}
+                  >
+                    Enable Zero-CDP
+                  </button>
+                  <button
+                    className="btn btn-secondary"
+                    style={{ fontSize: 12 }}
+                    onClick={async () => {
+                      const res = await api?.ultraPro?.setZeroCdpStealth?.(selectedProfileId, false)
+                      if (res?.success) showToast('Standard CDP + Automation Mode restored for selected profile.', 'info')
+                      else showToast(res?.error || 'Failed to update mode', 'error')
+                    }}
+                  >
+                    Standard CDP
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}

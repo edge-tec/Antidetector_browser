@@ -15,6 +15,7 @@ import { getProfileDataDir } from '../browser/chromium-resolver'
 import { getBaseUserDataDir } from '../browser/runtime-provisioner'
 import { createS3ProviderFromEnv } from './s3-r2-provider'
 import { encryptPassword, decryptPassword } from '../security/encryption'
+import { centralApi } from '../services/api-client.service'
 import { logger } from '../logging/logger'
 
 export interface CloudStorageProvider {
@@ -231,18 +232,65 @@ function restoreProfileSnapshot(profileId: string, compressed: Buffer): number {
   return restoredCount
 }
 
-class CloudSyncEngine {
-  private provider: CloudStorageProvider = createS3ProviderFromEnv() || new LocalVaultStorageProvider()
-  private activeAutoSyncProfiles: Set<string> = new Set()
+/**
+ * Zero-Config Central Server Cloud Vault Provider (antiprofiles.com/api/cloud-sync/*).
+ * Stores client-side AES-256-GCM encrypted blobs so any logged-in user gets multi-PC sync
+ * out of the box without configuring S3/R2 buckets.
+ */
+class CentralCloudStorageProvider implements CloudStorageProvider {
+  name = 'antiprofiles-cloud'
 
-  setProvider(provider: CloudStorageProvider): void {
-    this.provider = provider
+  async uploadObject(key: string, data: Buffer): Promise<void> {
+    const res = await centralApi.uploadCloudSnapshot({
+      profileId: key.split('_v')[0] || 'unknown',
+      remoteKey: key,
+      versionNum: 1,
+      ivHex: '',
+      saltHex: '',
+      authTagHex: '',
+      dataBase64: data.toString('base64')
+    })
+    if (!res.success) {
+      throw new Error(res.error || 'Central cloud upload failed')
+    }
   }
 
-  getProviderStatus(): { provider: string; s3Configured: boolean } {
+  async downloadObject(key: string): Promise<Buffer> {
+    const res = await centralApi.downloadCloudSnapshot(key)
+    if (!res.success || !res.dataBase64) {
+      throw new Error(res.error || `Central cloud snapshot not found: ${key}`)
+    }
+    return Buffer.from(res.dataBase64, 'base64')
+  }
+
+  async deleteObject(key: string): Promise<void> {
+    await centralApi.deleteCloudSnapshot(key).catch(() => {})
+  }
+}
+
+class CloudSyncEngine {
+  private customProvider: CloudStorageProvider | null = createS3ProviderFromEnv()
+  private centralProvider: CentralCloudStorageProvider = new CentralCloudStorageProvider()
+  private localProvider: LocalVaultStorageProvider = new LocalVaultStorageProvider()
+  private activeAutoSyncProfiles: Set<string> = new Set()
+
+  private get provider(): CloudStorageProvider {
+    if (this.customProvider) return this.customProvider
+    if (centralApi.getSessionToken()) return this.centralProvider
+    return this.localProvider
+  }
+
+  setProvider(provider: CloudStorageProvider): void {
+    this.customProvider = provider
+  }
+
+  getProviderStatus(): { provider: string; s3Configured: boolean; centralCloudActive?: boolean } {
+    const s3Configured = !!(process.env.ANTIPROFILES_S3_ENDPOINT && process.env.ANTIPROFILES_S3_BUCKET && process.env.ANTIPROFILES_S3_ACCESS_KEY)
+    const centralCloudActive = !s3Configured && Boolean(centralApi.getSessionToken())
     return {
       provider: this.provider.name,
-      s3Configured: !!(process.env.ANTIPROFILES_S3_ENDPOINT && process.env.ANTIPROFILES_S3_BUCKET && process.env.ANTIPROFILES_S3_ACCESS_KEY)
+      s3Configured: s3Configured || centralCloudActive,
+      centralCloudActive
     }
   }
 
@@ -318,6 +366,36 @@ class CloudSyncEngine {
     const passphrase = this.getStoredAutoSyncPassphrase()
     if (!passphrase) return { synced: false }
 
+    // 1. Check Central Cloud Server for newer cross-PC snapshots first when signed in
+    if (!this.customProvider && centralApi.getSessionToken()) {
+      try {
+        const remoteList = await centralApi.listCloudSnapshots(profileId)
+        if (remoteList.success && Array.isArray(remoteList.snapshots) && remoteList.snapshots.length > 0) {
+          const newest = remoteList.snapshots[0]
+          const localBackups = this.listBackups(profileId)
+          const localTopVer = localBackups[0]?.versionNum || 0
+          if (Number(newest.version_num || 0) >= localTopVer && newest.remote_key) {
+            const dl = await centralApi.downloadCloudSnapshot(newest.remote_key)
+            if (dl.success && dl.dataBase64 && dl.ivHex && dl.saltHex && dl.authTagHex && dl.sha256) {
+              const aad = `${profileId}:v${dl.versionNum || newest.version_num || 1}`
+              const compressed = decryptProfilePayload(
+                Buffer.from(dl.dataBase64, 'base64'),
+                passphrase,
+                { ivHex: dl.ivHex, saltHex: dl.saltHex, authTagHex: dl.authTagHex, sha256: dl.sha256 },
+                aad
+              )
+              const restoredFiles = restoreProfileSnapshot(profileId, compressed)
+              logger.info('sync', `[AutoCloudSync] Cross-PC pull v${dl.versionNum} (${restoredFiles} files) from antiprofiles-cloud for ${profileId}`)
+              return { synced: true, restoredFiles, versionNum: dl.versionNum }
+            }
+          }
+        }
+      } catch (err: any) {
+        logger.warn('sync', `[AutoCloudSync] Remote cloud pull skipped for ${profileId}: ${err.message}`)
+      }
+    }
+
+    // 2. Fallback to local/S3 tracked backups
     const backups = this.listBackups(profileId)
     if (!backups.length) return { synced: false }
     const latest = backups[0]
@@ -375,7 +453,24 @@ class CloudSyncEngine {
 
     const id = uuidv4()
     const remoteKey = `${profileId}_v${versionNum}_${id.slice(0, 8)}.apenc`
-    await this.provider.uploadObject(remoteKey, encrypted.ciphertext)
+    const activeProvider = this.provider
+    if (activeProvider === this.centralProvider) {
+      const up = await centralApi.uploadCloudSnapshot({
+        profileId,
+        remoteKey,
+        versionNum,
+        ivHex: encrypted.ivHex,
+        saltHex: encrypted.saltHex,
+        authTagHex: encrypted.authTagHex,
+        dataBase64: encrypted.ciphertext.toString('base64')
+      })
+      if (!up.success) {
+        // Fallback to local vault if central server is temporarily unreachable
+        await this.localProvider.uploadObject(remoteKey, encrypted.ciphertext)
+      }
+    } else {
+      await activeProvider.uploadObject(remoteKey, encrypted.ciphertext)
+    }
 
     const now = new Date().toISOString()
     db.prepare(`

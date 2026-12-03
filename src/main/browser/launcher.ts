@@ -1274,15 +1274,17 @@ export async function launchBrowser(
       browserVersion: effectiveBrowserVer
     })
 
-    // ── Allocate Dedicated Local CDP Port for Engine-Level OS/Device Emulation ──
-    const debugPort = await getFreePort()
+    // ── Zero-CDP Ultra-Stealth Mode (Defeats Cloudflare Turnstile / DataDome / TikTok Runtime.enable CDP Detection) ──
+    const zeroCdpStealth = Boolean((fingerprint?.browser as any)?.noCdpStealth || (profile as any)?.noCdpStealth)
 
-    // ── Enterprise Chromium Launch (No --enable-automation, Full CDP + MV3 Isolation) ──
+    // ── Allocate Dedicated Local CDP Port only when standard CDP automation mode is active ──
+    const debugPort = zeroCdpStealth ? 0 : await getFreePort()
+
+    // ── Enterprise Chromium Launch (No --enable-automation, Full MV3 Isolation + Optional Zero-CDP Stealth) ──
     const finalArgs: string[] = [
       `--user-data-dir=${userDataDir}`,
       '--profile-directory=Default',
-      `--remote-debugging-port=${debugPort}`,
-      '--remote-allow-origins=*',
+      ...(!zeroCdpStealth ? [`--remote-debugging-port=${debugPort}`, '--remote-allow-origins=*'] : []),
       ...args.filter(a => !a.startsWith('--user-data-dir=') && !a.startsWith('--profile-directory='))
     ]
 
@@ -1296,20 +1298,31 @@ export async function launchBrowser(
     }
     if (loadedExtensionPaths.length > 0) {
       const joinedExtPaths = loadedExtensionPaths.join(',')
-      finalArgs.push('--enable-unsafe-extension-debugging')
+      if (!zeroCdpStealth) {
+        finalArgs.push('--enable-unsafe-extension-debugging')
+      }
       finalArgs.push(`--load-extension=${joinedExtPaths}`)
       finalArgs.push(`--disable-extensions-except=${joinedExtPaths}`)
     }
 
-    // Start on about:blank so CDP OS/Device/Client-Hints emulation attaches BEFORE any website loads
-    finalArgs.push('about:blank')
+    if (zeroCdpStealth) {
+      if (startUrls.length > 0) {
+        finalArgs.push(...startUrls)
+      }
+    } else {
+      // Start on about:blank so CDP OS/Device/Client-Hints emulation attaches BEFORE any website loads
+      finalArgs.push('about:blank')
+    }
 
     const env: NodeJS.ProcessEnv = {
       ...process.env,
       ...(effectiveTz ? { TZ: effectiveTz } : {})
     }
 
-    logger.info('browser', `[ChromiumLaunch] Spawning enterprise Chromium process: ${executablePath} (CDP port: ${debugPort}, OS: ${profile.osType || 'windows-10'})`)
+    logger.info(
+      'browser',
+      `[ChromiumLaunch] Spawning enterprise Chromium process: ${executablePath} (${zeroCdpStealth ? 'ZERO-CDP STEALTH MODE' : `CDP port: ${debugPort}`}, OS: ${profile.osType || 'windows-10'})`
+    )
     const child = spawn(executablePath, finalArgs, {
       detached: process.platform !== 'win32',
       stdio: 'ignore',
@@ -1317,32 +1330,36 @@ export async function launchBrowser(
     })
     const pid = child.pid || 0
 
-    // Connect Puppeteer via CDP and apply full OS, Device, Mobile Viewport, Client Hints, Hardware & Timezone emulation
+    // Connect Puppeteer via CDP only when Zero-CDP Stealth mode is OFF
     let browser: Browser | null = null
     let wsEndpoint = ''
-    try {
-      wsEndpoint = await waitForDebuggerReady(debugPort, 12000)
-      browser = await puppeteer.connect({
-        browserWSEndpoint: wsEndpoint,
-        defaultViewport: null
-      })
+    if (!zeroCdpStealth) {
+      try {
+        wsEndpoint = await waitForDebuggerReady(debugPort, 12000)
+        browser = await puppeteer.connect({
+          browserWSEndpoint: wsEndpoint,
+          defaultViewport: null
+        })
 
-      await setupBrowserInjection(browser, fingerprint)
-      logger.info('browser', `[ChromiumLaunch] CDP OS/Device fingerprint emulation active for "${profile.name}" (OS: ${profile.osType}, Platform: ${fingerprint.navigator?.platform}, Screen: ${fingerprint.screen?.width}x${fingerprint.screen?.height})`)
+        await setupBrowserInjection(browser, fingerprint)
+        logger.info('browser', `[ChromiumLaunch] CDP OS/Device fingerprint emulation active for "${profile.name}" (OS: ${profile.osType}, Platform: ${fingerprint.navigator?.platform}, Screen: ${fingerprint.screen?.width}x${fingerprint.screen?.height})`)
 
-      // Navigate initial tab (and any extra start URLs) AFTER CDP overrides are armed
-      if (startUrls.length > 0) {
-        const existingPages = await browser.pages()
-        const firstPage = existingPages[0] || await browser.newPage()
-        firstPage.goto(startUrls[0], { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {})
+        // Navigate initial tab (and any extra start URLs) AFTER CDP overrides are armed
+        if (startUrls.length > 0) {
+          const existingPages = await browser.pages()
+          const firstPage = existingPages[0] || await browser.newPage()
+          firstPage.goto(startUrls[0], { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {})
 
-        for (let i = 1; i < startUrls.length; i++) {
-          const extraPage = await browser.newPage()
-          extraPage.goto(startUrls[i], { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {})
+          for (let i = 1; i < startUrls.length; i++) {
+            const extraPage = await browser.newPage()
+            extraPage.goto(startUrls[i], { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {})
+          }
         }
+      } catch (cdpErr: any) {
+        logger.warn('browser', `[ChromiumLaunch] CDP attach warning for "${profile.name}": ${cdpErr.message}. Extension + CLI isolation remains active.`)
       }
-    } catch (cdpErr: any) {
-      logger.warn('browser', `[ChromiumLaunch] CDP attach warning for "${profile.name}": ${cdpErr.message}. Extension + CLI isolation remains active.`)
+    } else {
+      logger.info('browser', `[ChromiumLaunch] Zero-CDP Extension Stealth active for "${profile.name}" (No remote debugging port, zero Runtime.enable footprint).`)
     }
 
     logger.info('browser', `[ChromiumLaunch] Chromium started for "${profile.name}" (PID: ${pid})`)

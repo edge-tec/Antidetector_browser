@@ -29,7 +29,7 @@ import { ProxyRotationManager } from '../network/proxy-rotation'
 import { humanTypeIntoProfile, type HumanTypeOptions } from '../browser/human-typing.service'
 import { exportProfileBundle, importProfileBundle } from '../storage/profile-transfer.service'
 import { getOrCreateApiToken } from '../security/api-auth'
-import { buildCamoufoxEnvConfig } from '../browser/multi-kernel-manager'
+import { buildCamoufoxEnvConfig, multiKernelManager } from '../browser/multi-kernel-manager'
 import { ProfileRepository } from '../database/repositories/profile.repo'
 import { cloudSyncEngine } from '../storage/cloud-sync-engine'
 import {
@@ -389,6 +389,32 @@ driver.get("https://pixelscan.net")`
     try {
       const result = await bulkDeleteProfiles(profileIds || [])
       return { success: true, ...result }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  // ── Phase 7: Dynamic Remote Kernel Catalog Sync + Zero-CDP Stealth Toggle ──
+  multiKernelManager.syncRemoteKernelCatalog().catch(() => {})
+
+  ipcMain.handle('ultrapro:kernels:sync', async () => {
+    try {
+      const res = await multiKernelManager.syncRemoteKernelCatalog()
+      return { success: true, ...res, kernels: multiKernelManager.listRuntimes() }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  ipcMain.handle('ultrapro:stealth:set-zero-cdp', (_e, profileId: string, enabled: boolean) => {
+    try {
+      const repo = new ProfileRepository()
+      const p = repo.getById(profileId)
+      if (!p) return { success: false, error: 'Profile not found' }
+      const fp = (typeof p.fingerprint === 'string' ? JSON.parse(p.fingerprint) : p.fingerprint) || {}
+      fp.browser = { ...(fp.browser || {}), noCdpStealth: Boolean(enabled) }
+      repo.update(profileId, { fingerprint: fp })
+      return { success: true, profileId, noCdpStealth: Boolean(enabled) }
     } catch (err: any) {
       return { success: false, error: err.message }
     }

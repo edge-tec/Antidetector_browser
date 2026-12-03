@@ -16,6 +16,7 @@ import {
   verifyManagedExecutable
 } from './runtime-provisioner'
 import { logger } from '../logging/logger'
+import { centralApi } from '../services/api-client.service'
 
 export type KernelEngine = 'chromium' | 'firefox' | 'camoufox'
 export type FirefoxChannel = 'esr' | 'devedition'
@@ -532,6 +533,44 @@ class MultiKernelManager {
       return
     }
     throw new Error(`Unsupported kernel archive format: ${archivePath}`)
+  }
+
+  /**
+   * Dynamically sync latest Chrome/Firefox/Camoufox kernel releases from antiprofiles.com/api/public/kernels
+   * without requiring a full Electron app rebuild.
+   */
+  async syncRemoteKernelCatalog(): Promise<{ synced: boolean; total: number }> {
+    try {
+      const res = await centralApi.getRemoteKernelCatalog()
+      if (res?.success && Array.isArray(res.kernels) && res.kernels.length > 0) {
+        let added = 0
+        for (const k of res.kernels) {
+          if (!k?.id || !k?.engine || !k?.version) continue
+          const idx = KERNEL_CATALOG.findIndex((existing) => existing.id === k.id)
+          const normalized: KernelRelease = {
+            id: String(k.id),
+            engine: k.engine,
+            channel: k.channel || 'stable',
+            version: String(k.version),
+            major: Number(k.major) || parseInt(String(k.version), 10) || 137,
+            label: String(k.label || `${k.engine} ${k.version}`),
+            recommended: Boolean(k.recommended),
+            sha256: k.sha256
+          }
+          if (idx === -1) {
+            KERNEL_CATALOG.unshift(normalized)
+            added++
+          } else {
+            KERNEL_CATALOG[idx] = normalized
+          }
+        }
+        logger.info('browser', `[MultiKernel] Synced remote kernel catalog (${KERNEL_CATALOG.length} total, ${added} new)`)
+        return { synced: true, total: KERNEL_CATALOG.length }
+      }
+    } catch (err: any) {
+      logger.warn('browser', `[MultiKernel] Remote kernel catalog sync skipped: ${err?.message || err}`)
+    }
+    return { synced: false, total: KERNEL_CATALOG.length }
   }
 }
 
