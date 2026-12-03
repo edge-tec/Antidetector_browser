@@ -252,10 +252,13 @@ switch ($action) {
             respondJson(['success' => false, 'error' => 'Failed to complete proxy order: ' . $txErr->getMessage()], 500);
         }
 
-        if (function_exists('sendTelegramAdminAlertPhp')) {
-            @sendTelegramAdminAlertPhp(
-                "🌐 <b>New Proxy Store Order</b>\nUser: " . ($authU['email'] ?? $userId) . "\nPackage: {$pkg['name']} ({$country})\nPaid: \${$price}"
-            );
+        if (function_exists('sendTelegramAdminAlert')) {
+            @sendTelegramAdminAlert('payment', 'New Proxy Store Order', [
+                'User' => (string)($authU['email'] ?? $userId),
+                'Package' => (string)$pkg['name'],
+                'Country' => $country,
+                'Paid' => '$' . number_format($price, 2)
+            ]);
         }
 
         $newOrder = $db->prepare("SELECT * FROM `proxy_store_orders` WHERE `id` = ? LIMIT 1");

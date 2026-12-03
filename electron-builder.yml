@@ -8,6 +8,8 @@ files:
   - resources/**/*
   - package.json
   - '!php-backend/**'
+  - '!signer-service/**'
+  - '!Antidetector_browser/**'
   - '!aaPanel-deployment/**'
   - '!dist/**'
   - '!scratch/**'
