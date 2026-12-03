@@ -29,6 +29,7 @@ asarUnpack:
   - resources/**
 
 # ── macOS Packaging ──
+afterPack: scripts/adhoc-sign-mac.cjs
 mac:
   icon: resources/icon.icns
   category: public.app-category.developer-tools

@@ -3979,6 +3979,22 @@ if (!headers_sent()) {
             </div>
         </div>
 
+        <!-- macOS Gatekeeper First-Launch Guide (Landing Page) -->
+        <div style="margin-top: 22px; padding: 18px 20px; background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.28); border-radius: 14px; font-size: 13px; color: #CBD5E1; line-height: 1.6;">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <svg class="lp-ico" width="17" height="17" style="color:#60A5FA;" aria-hidden="true"><use href="#lp-ico-terminal"></use></svg>
+                    <strong style="color: #93C5FD; font-size: 14px;">macOS Install Guide (Sequoia / Sonoma Gatekeeper Tip)</strong>
+                </div>
+                <span style="font-size: 11px; color: #94A3B8;">Only needed once after dragging AntiProfiles to Applications</span>
+            </div>
+            If macOS shows <em>"AntiProfiles is damaged and can't be opened"</em>, open <strong>Terminal</strong>, paste this command, and press <strong>Enter</strong>:
+            <div style="margin-top: 10px; padding: 10px 14px; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.12); border-radius: 9px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #34D399; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <code style="word-break: break-all;">xattr -cr /Applications/AntiProfiles.app &amp;&amp; open /Applications/AntiProfiles.app</code>
+                <button type="button" onclick="(function(btn){var cmd='xattr -cr /Applications/AntiProfiles.app && open /Applications/AntiProfiles.app'; if(navigator.clipboard){navigator.clipboard.writeText(cmd);} btn.textContent='Copied ✓'; setTimeout(function(){btn.textContent='Copy Command';},2000);})(this)" style="background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #04131A; border: none; border-radius: 7px; padding: 6px 12px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;">Copy Command</button>
+            </div>
+        </div>
+
         <script>
         (function() {
             var PLATFORM_SPECS = {
@@ -5875,12 +5891,12 @@ if (!headers_sent()) {
                         <div style="margin-top: 18px; margin-bottom: 20px; padding: 15px 18px; background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 14px; font-size: 12px; color: #94A3B8; line-height: 1.6;">
                             <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
                                 <svg class="lp-ico" width="16" height="16" style="color:#60A5FA;" aria-hidden="true"><use href="#lp-ico-terminal"></use></svg>
-                                <strong style="color: #60A5FA; font-size: 13px;">macOS Installation Guide (If blocked by Gatekeeper)</strong>
+                                <strong style="color: #60A5FA; font-size: 13px;">macOS Installation Guide (Sequoia / Sonoma Gatekeeper Tip)</strong>
                             </div>
-                            If macOS displays <em>"AntiProfiles is damaged and can't be opened. You should move it to the Trash."</em>, open <strong>Terminal</strong> and run:
-                            <div style="margin-top: 8px; padding: 9px 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; font-family: monospace; color: #34D399; font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
-                                <code>xattr -cr /Applications/AntiProfiles.app</code>
-                                <button type="button" onclick="navigator.clipboard.writeText('xattr -cr /Applications/AntiProfiles.app'); alert('Command copied to clipboard!');" style="background: rgba(255,255,255,0.12); color: #FFF; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;"><svg class="lp-ico" width="12" height="12" aria-hidden="true"><use href="#lp-ico-copy"></use></svg><span>Copy</span></button>
+                            If macOS displays <em>"AntiProfiles is damaged and can't be opened. You should move it to the Trash."</em>, drag <strong>AntiProfiles</strong> to <strong>Applications</strong>, open <strong>Terminal</strong>, and run:
+                            <div style="margin-top: 8px; padding: 9px 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; font-family: monospace; color: #34D399; font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+                                <code style="word-break: break-all;">xattr -cr /Applications/AntiProfiles.app &amp;&amp; open /Applications/AntiProfiles.app</code>
+                                <button type="button" onclick="(function(btn){var cmd='xattr -cr /Applications/AntiProfiles.app && open /Applications/AntiProfiles.app'; if(navigator.clipboard){navigator.clipboard.writeText(cmd);} var s=btn.querySelector('span'); if(s){s.textContent='Copied ✓'; setTimeout(function(){s.textContent='Copy';},2000);}})(this)" style="background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #04131A; border: none; border-radius: 6px; padding: 5px 11px; font-size: 11px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;"><svg class="lp-ico" width="12" height="12" aria-hidden="true"><use href="#lp-ico-copy"></use></svg><span>Copy</span></button>
                             </div>
                         </div>
 
