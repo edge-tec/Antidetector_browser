@@ -306,9 +306,15 @@ switch ($action) {
         requireAdmin();
         $input = json_decode(file_get_contents('php://input'), true) ?: $_POST;
         $targetUserId = trim((string)($input['user_id'] ?? $input['userId'] ?? ''));
+        $targetEmail = strtolower(trim((string)($input['email'] ?? '')));
         $amount = round((float)($input['amount_usd'] ?? $input['amount'] ?? 0), 2);
+        if (!$targetUserId && $targetEmail !== '') {
+            $uSt = $db->prepare("SELECT `id` FROM `users` WHERE LOWER(`email`) = ? LIMIT 1");
+            $uSt->execute([$targetEmail]);
+            $targetUserId = (string)($uSt->fetchColumn() ?: '');
+        }
         if (!$targetUserId || $amount <= 0) {
-            respondJson(['success' => false, 'error' => 'Valid user_id and positive amount_usd are required.'], 400);
+            respondJson(['success' => false, 'error' => 'Valid user email (or user_id) and positive USD amount are required.'], 400);
         }
         $db->prepare("
             INSERT INTO `proxy_store_wallets` (`user_id`, `balance_usd`) VALUES (?, ?)
@@ -317,7 +323,8 @@ switch ($action) {
         respondJson([
             'success' => true,
             'userId' => $targetUserId,
-            'newBalanceUsd' => getUserProxyWalletBalancePhp($db, $targetUserId)
+            'newBalanceUsd' => getUserProxyWalletBalancePhp($db, $targetUserId),
+            'message' => 'Credited $' . number_format($amount, 2) . ' to user Proxy Wallet!'
         ]);
         break;
 

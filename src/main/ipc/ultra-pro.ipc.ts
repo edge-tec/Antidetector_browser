@@ -23,6 +23,7 @@ import {
   type BatchCookieRobotOptions
 } from '../automation/cookie-robot.service'
 import { auditProfileStealthScore } from '../browser/stealth-score.service'
+import { runLiveStealthVerification } from '../browser/live-stealth-verifier.service'
 import { windowSynchronizer, type SyncHumanizeConfig } from '../browser/window-synchronizer'
 import { parseBulkProxies, importBulkProxies, checkIpFraudScore } from '../network/proxy-bulk-fraud.service'
 import { ProxyRotationManager } from '../network/proxy-rotation'
@@ -417,6 +418,39 @@ driver.get("https://pixelscan.net")`
       fp.browser = { ...(fp.browser || {}), noCdpStealth: Boolean(enabled) }
       repo.update(profileId, { fingerprint: fp })
       return { success: true, profileId, noCdpStealth: Boolean(enabled) }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  // ── Phase 9: Live Anti-Bot Stealth Verifier + Quick Workflow Status / Inline Notes ──
+  ipcMain.handle('ultrapro:stealth:verify-live', async (_e, profileId: string, options?: { openBenchmarkSites?: boolean }) => {
+    try {
+      const result = await runLiveStealthVerification(profileId, options || {})
+      return { success: true, result }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  ipcMain.handle('ultrapro:profile:quick-meta', (_e, profileId: string, patch: { workflowStatus?: string; notes?: string }) => {
+    try {
+      const repo = new ProfileRepository()
+      const p = repo.getById(profileId)
+      if (!p) return { success: false, error: 'Profile not found' }
+      const updatePayload: Record<string, any> = {}
+      if (typeof patch?.notes === 'string') {
+        updatePayload.notes = patch.notes
+      }
+      if (typeof patch?.workflowStatus === 'string') {
+        const cleanTags = (Array.isArray(p.tags) ? p.tags : []).filter((t) => !String(t).startsWith('status:'))
+        if (patch.workflowStatus.trim()) {
+          cleanTags.unshift(`status:${patch.workflowStatus.trim().toLowerCase()}`)
+        }
+        updatePayload.tags = cleanTags
+      }
+      const updated = repo.update(profileId, updatePayload)
+      return { success: true, profile: updated }
     } catch (err: any) {
       return { success: false, error: err.message }
     }

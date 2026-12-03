@@ -289,13 +289,29 @@ function DashboardPage({ onNavigate, showToast, brandingConfig, proxies }: { onN
 // Profile Card Component
 // ═══════════════════════════════════════════
 
-function ProfileCardComponent({ profile, proxies, brandingConfig, isSyncingProxy, selected, onToggleSelect, onStart, onStop, onClearCookies, onRefreshProxy, onConnectGoogle, onOpenGmail, onTestGmailApi, onDisconnectGoogle, onEdit, onDuplicate, onDelete }: {
+const WORKFLOW_STATUS_OPTIONS = [
+  { id: '', label: 'No Status', color: '#64748B', bg: 'rgba(100,116,139,0.16)' },
+  { id: 'new', label: 'New', color: '#38BDF8', bg: 'rgba(56,189,248,0.16)' },
+  { id: 'warmup', label: 'Warmup', color: '#FBBF24', bg: 'rgba(251,191,36,0.16)' },
+  { id: 'active', label: 'Active Ads', color: '#34D399', bg: 'rgba(52,211,153,0.16)' },
+  { id: 'ready', label: 'Ready to Sell', color: '#A78BFA', bg: 'rgba(167,139,250,0.16)' },
+  { id: 'paused', label: 'Paused', color: '#94A3B8', bg: 'rgba(148,163,184,0.16)' },
+  { id: 'banned', label: 'Banned', color: '#F87171', bg: 'rgba(248,113,113,0.16)' }
+]
+
+function extractWorkflowStatus(tags: string[] | undefined): string {
+  const found = (tags || []).find((t) => String(t).startsWith('status:'))
+  return found ? String(found).slice(7).toLowerCase() : ''
+}
+
+function ProfileCardComponent({ profile, proxies, brandingConfig, isSyncingProxy, selected, onToggleSelect, onQuickMetaUpdate, onStart, onStop, onClearCookies, onRefreshProxy, onConnectGoogle, onOpenGmail, onTestGmailApi, onDisconnectGoogle, onEdit, onDuplicate, onDelete }: {
   profile: Profile
   proxies?: ProxyDisplay[]
   brandingConfig?: any
   isSyncingProxy?: boolean
   selected?: boolean
   onToggleSelect?: () => void
+  onQuickMetaUpdate?: (patch: { workflowStatus?: string; notes?: string }) => void
   onStart?: () => void
   onStop?: () => void
   onClearCookies?: () => void
@@ -373,6 +389,60 @@ function ProfileCardComponent({ profile, proxies, brandingConfig, isSyncingProxy
         </div>
       )}
 
+      {onQuickMetaUpdate && (() => {
+        const wfStatus = extractWorkflowStatus(profile.tags)
+        const wfMeta = WORKFLOW_STATUS_OPTIONS.find((o) => o.id === wfStatus) || WORKFLOW_STATUS_OPTIONS[0]
+        return (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', margin: '4px 0' }}>
+            <select
+              value={wfStatus}
+              onChange={(e) => onQuickMetaUpdate({ workflowStatus: e.target.value })}
+              title="Workflow status label"
+              style={{
+                fontSize: 11,
+                fontWeight: 700,
+                padding: '2px 8px',
+                borderRadius: 999,
+                background: wfMeta.bg,
+                color: wfMeta.color,
+                border: `1px solid ${wfMeta.color}55`,
+                cursor: 'pointer',
+                outline: 'none'
+              }}
+            >
+              {WORKFLOW_STATUS_OPTIONS.map((opt) => (
+                <option key={opt.id || 'none'} value={opt.id} style={{ background: '#0F172A', color: '#E2E8F0' }}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              onClick={() => {
+                const next = window.prompt(`Quick Note for "${profile.name}":`, profile.notes || '')
+                if (next !== null) onQuickMetaUpdate({ notes: next })
+              }}
+              title={profile.notes ? `Note: ${profile.notes}` : 'Add quick note'}
+              style={{
+                fontSize: 11,
+                padding: '2px 8px',
+                borderRadius: 999,
+                background: 'rgba(255,255,255,0.05)',
+                color: profile.notes ? '#E2E8F0' : '#94A3B8',
+                border: '1px solid rgba(255,255,255,0.1)',
+                cursor: 'pointer',
+                maxWidth: 180,
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap'
+              }}
+            >
+              📝 {profile.notes ? profile.notes : 'Add note'}
+            </button>
+          </div>
+        )
+      })()}
+
       <div style={{ margin: '4px 0' }}>
         <FingerprintPreview osType={profile.osType || 'windows-10'} fingerprint={profile.fingerprint} proxy={matchedProxy} />
       </div>
@@ -436,13 +506,14 @@ function ProfileCardComponent({ profile, proxies, brandingConfig, isSyncingProxy
   )
 }
 
-function ProfileListRowComponent({ profile, proxies, brandingConfig, isSyncingProxy, selected, onToggleSelect, onStart, onStop, onClearCookies, onRefreshProxy, onConnectGoogle, onOpenGmail, onTestGmailApi, onDisconnectGoogle, onEdit, onDuplicate, onDelete }: {
+function ProfileListRowComponent({ profile, proxies, brandingConfig, isSyncingProxy, selected, onToggleSelect, onQuickMetaUpdate, onStart, onStop, onClearCookies, onRefreshProxy, onConnectGoogle, onOpenGmail, onTestGmailApi, onDisconnectGoogle, onEdit, onDuplicate, onDelete }: {
   profile: Profile
   proxies?: ProxyDisplay[]
   brandingConfig?: any
   isSyncingProxy?: boolean
   selected?: boolean
   onToggleSelect?: () => void
+  onQuickMetaUpdate?: (patch: { workflowStatus?: string; notes?: string }) => void
   onStart?: () => void
   onStop?: () => void
   onClearCookies?: () => void
@@ -510,8 +581,58 @@ function ProfileListRowComponent({ profile, proxies, brandingConfig, isSyncingPr
               <ConsistencyBadge score={profile.consistencyScore} />
             )}
           </div>
-          <div className="profile-card-meta">
-            {profile.lastUsedAt ? `Last used ${new Date(profile.lastUsedAt).toLocaleDateString()}` : 'Never used'}
+          <div className="profile-card-meta" style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+            <span>{profile.lastUsedAt ? `Last used ${new Date(profile.lastUsedAt).toLocaleDateString()}` : 'Never used'}</span>
+            {onQuickMetaUpdate && (() => {
+              const wfStatus = extractWorkflowStatus(profile.tags)
+              const wfMeta = WORKFLOW_STATUS_OPTIONS.find((o) => o.id === wfStatus) || WORKFLOW_STATUS_OPTIONS[0]
+              return (
+                <>
+                  <select
+                    value={wfStatus}
+                    onChange={(e) => onQuickMetaUpdate({ workflowStatus: e.target.value })}
+                    style={{
+                      fontSize: 10.5,
+                      fontWeight: 700,
+                      padding: '1px 6px',
+                      borderRadius: 999,
+                      background: wfMeta.bg,
+                      color: wfMeta.color,
+                      border: `1px solid ${wfMeta.color}55`,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    {WORKFLOW_STATUS_OPTIONS.map((opt) => (
+                      <option key={opt.id || 'none'} value={opt.id} style={{ background: '#0F172A', color: '#E2E8F0' }}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const next = window.prompt(`Quick Note for "${profile.name}":`, profile.notes || '')
+                      if (next !== null) onQuickMetaUpdate({ notes: next })
+                    }}
+                    style={{
+                      fontSize: 10.5,
+                      padding: '1px 6px',
+                      borderRadius: 999,
+                      background: 'rgba(255,255,255,0.05)',
+                      color: profile.notes ? '#E2E8F0' : '#94A3B8',
+                      border: '1px solid rgba(255,255,255,0.1)',
+                      cursor: 'pointer',
+                      maxWidth: 160,
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      whiteSpace: 'nowrap'
+                    }}
+                  >
+                    📝 {profile.notes || 'Note'}
+                  </button>
+                </>
+              )
+            })()}
           </div>
         </div>
       </div>
@@ -1154,6 +1275,13 @@ function ProfilesPage({ showToast, confirm, licenseInfo, onUpgrade, brandingConf
               isSyncingProxy={syncingProfileId === p.id}
               selected={selectedIds.includes(p.id)}
               onToggleSelect={() => toggleSelectProfile(p.id)}
+              onQuickMetaUpdate={async (patch) => {
+                const res = await (window.api as any)?.ultraPro?.updateProfileQuickMeta?.(p.id, patch)
+                if (res?.success) {
+                  showToast('success', `Updated "${p.name}"`)
+                  loadProfiles()
+                }
+              }}
               onStart={() => handleStartProfile(p)}
               onStop={async () => {
                 if (!sessionToken) return
@@ -1216,6 +1344,13 @@ function ProfilesPage({ showToast, confirm, licenseInfo, onUpgrade, brandingConf
               isSyncingProxy={syncingProfileId === p.id}
               selected={selectedIds.includes(p.id)}
               onToggleSelect={() => toggleSelectProfile(p.id)}
+              onQuickMetaUpdate={async (patch) => {
+                const res = await (window.api as any)?.ultraPro?.updateProfileQuickMeta?.(p.id, patch)
+                if (res?.success) {
+                  showToast('success', `Updated "${p.name}"`)
+                  loadProfiles()
+                }
+              }}
               onStart={() => handleStartProfile(p)}
               onStop={async () => {
                 if (!sessionToken) return

@@ -103,9 +103,11 @@ export const UltraProSuitePage: React.FC<Props> = ({ showToast }) => {
   const [password, setPassword] = useState('')
   const [totpSecret, setTotpSecret] = useState('')
 
-  // Stealth Audit State
+  // Stealth Audit & Live Verifier State
   const [auditReport, setAuditReport] = useState<any>(null)
   const [auditing, setAuditing] = useState(false)
+  const [liveStealthResult, setLiveStealthResult] = useState<any>(null)
+  const [verifyingLive, setVerifyingLive] = useState(false)
 
   const api = (window as any).api
 
@@ -895,6 +897,81 @@ export const UltraProSuitePage: React.FC<Props> = ({ showToast }) => {
               </div>
             </div>
           )}
+
+          {/* Phase 9: Live In-Browser Anti-Bot Stealth Verifier & QA Benchmark Launcher */}
+          <div style={{ marginTop: 22, paddingTop: 18, borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 12 }}>
+              <div>
+                <h4 style={{ margin: 0, fontSize: 15 }}>🧪 Live Runtime Anti-Bot Verifier (Running Profile QA)</h4>
+                <p style={{ margin: '4px 0 0', fontSize: 12, opacity: 0.75 }}>
+                  Evaluates real in-page JS telemetry (<code>navigator.webdriver</code>, zero window globals, Canvas determinism, WebGL GPU, native toString cloaking) and optionally opens Pixelscan, BrowserLeaks &amp; CreepJS tabs.
+                </p>
+              </div>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <button
+                  className="btn btn-primary"
+                  disabled={verifyingLive || !selectedProfileId}
+                  onClick={async () => {
+                    if (!selectedProfileId) return
+                    setVerifyingLive(true)
+                    try {
+                      const res = await api?.ultraPro?.verifyLiveStealth?.(selectedProfileId, { openBenchmarkSites: false })
+                      if (res?.success && res.result) {
+                        setLiveStealthResult(res.result)
+                        showToast(`Live Stealth Score: ${res.result.score}% (${res.result.passed} passed, ${res.result.failed} failed)`, res.result.failed ? 'error' : 'success')
+                      } else {
+                        showToast(res?.error || 'Start the profile first to run Live Verification', 'error')
+                      }
+                    } finally {
+                      setVerifyingLive(false)
+                    }
+                  }}
+                >
+                  {verifyingLive ? '⏳ Testing Live...' : '🧪 Run Live JS Leak Test'}
+                </button>
+                <button
+                  className="btn btn-secondary"
+                  disabled={verifyingLive || !selectedProfileId}
+                  onClick={async () => {
+                    if (!selectedProfileId) return
+                    setVerifyingLive(true)
+                    try {
+                      const res = await api?.ultraPro?.verifyLiveStealth?.(selectedProfileId, { openBenchmarkSites: true })
+                      if (res?.success && res.result) {
+                        setLiveStealthResult(res.result)
+                        showToast('Opened Pixelscan, BrowserLeaks & CreepJS benchmark tabs in running profile!', 'success')
+                      } else {
+                        showToast(res?.error || 'Start the profile first to launch benchmarks', 'error')
+                      }
+                    } finally {
+                      setVerifyingLive(false)
+                    }
+                  }}
+                >
+                  🌐 Launch Pixelscan + CreepJS + BrowserLeaks
+                </button>
+              </div>
+            </div>
+
+            {liveStealthResult && (
+              <div style={{ display: 'grid', gap: 8 }}>
+                <div style={{ padding: 12, borderRadius: 10, background: 'rgba(99,102,241,0.1)', border: '1px solid rgba(99,102,241,0.35)', fontSize: 13, fontWeight: 700 }}>
+                  Live Runtime Score: {liveStealthResult.score}% — {liveStealthResult.passed} Pass • {liveStealthResult.warnings} Warn • {liveStealthResult.failed} Fail
+                </div>
+                {liveStealthResult.checks?.map((c: any) => (
+                  <div key={c.id} style={{ padding: 10, borderRadius: 8, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: 12.5 }}>
+                        {c.status === 'pass' ? '✅' : c.status === 'warn' ? '⚠️' : '❌'} {c.label}
+                      </div>
+                      <div style={{ fontSize: 11.5, opacity: 0.75 }}>{c.detail}</div>
+                    </div>
+                    <code style={{ fontSize: 11, color: '#2DD4BF' }}>{c.value}</code>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       )}
 

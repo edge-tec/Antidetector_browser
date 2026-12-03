@@ -22,7 +22,8 @@ export function installChromiumRuntimeExtension(
   profileInfo?: { id: string; name: string; browserVersion?: string }
 ): string {
   const resolvedDir = path.resolve(userDataDir)
-  const extensionDir = path.join(resolvedDir, 'antiprofiles-guard-extension')
+  // Neutral extension directory name (no anti-detect brand strings exposed)
+  const extensionDir = path.join(resolvedDir, 'browser-runtime-helper')
 
   try {
     if (!fs.existsSync(extensionDir)) {
@@ -114,12 +115,12 @@ export function installChromiumRuntimeExtension(
       } catch {}
     }
 
-    // 4. Manifest V3 unpacked extension
+    // 4. Manifest V3 unpacked extension (neutral branding + full sandboxed/blob/data iframe coverage)
     const manifest: any = {
       manifest_version: 3,
-      name: 'AntiProfiles Runtime Isolation Guard',
+      name: 'Browser Compatibility Helper',
       version: '1.0.0',
-      description: 'Applies resolved profile fingerprint parameters to web pages at runtime',
+      description: 'Provides compatibility utilities for modern web pages',
       content_scripts: [
         {
           matches: ['<all_urls>'],
@@ -137,6 +138,7 @@ export function installChromiumRuntimeExtension(
           run_at: 'document_start',
           all_frames: true,
           match_about_blank: true,
+          match_origin_as_fallback: true,
           world: 'MAIN'
         }
       ]

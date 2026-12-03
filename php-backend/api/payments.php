@@ -381,7 +381,25 @@ function processSuccessfulPayment(
             $paidAtSql
         ]);
 
-        // D. Resolve Plan Details for Limits & Quotas
+        // D. Resolve Plan Details (or Auto-Credit Proxy Store Wallet Top-Up)
+        $isProxyWalletTopup = ($planId === 'proxy_wallet_topup' || strpos((string)$planId, 'proxy_wallet') === 0);
+        if ($isProxyWalletTopup) {
+            $db->exec("
+                CREATE TABLE IF NOT EXISTS `proxy_store_wallets` (
+                    `user_id` VARCHAR(64) NOT NULL PRIMARY KEY,
+                    `balance_usd` DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+                    `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+                )
+            ");
+            $db->prepare("
+                INSERT INTO `proxy_store_wallets` (`user_id`, `balance_usd`) VALUES (?, ?)
+                ON DUPLICATE KEY UPDATE `balance_usd` = `balance_usd` + VALUES(`balance_usd`)
+            ")->execute([$userId, round((float)$amount, 2)]);
+
+            $plan = ['id' => $planId, 'name' => 'Proxy Store Wallet Top-Up'];
+            $newExpiry = date('Y-m-d H:i:s', strtotime('+30 days'));
+            $targetDeviceLimit = 1;
+        } else {
         $planStmt = $db->prepare("SELECT * FROM pricing_plans WHERE id = ?");
         $planStmt->execute([$planId]);
         $plan = $planStmt->fetch(PDO::FETCH_ASSOC) ?: [
@@ -423,6 +441,7 @@ function processSuccessfulPayment(
             $updSub->execute([$planId, $newExpiry, $targetDeviceLimit, $userId]);
         }
 
+        }
         // F. Bump User Auth Version for Real-time Sync
         $db->prepare("UPDATE users SET auth_version = auth_version + 1 WHERE id = ?")->execute([$userId]);
         $verStmt = $db->prepare("SELECT auth_version FROM users WHERE id = ?");
@@ -973,13 +992,25 @@ switch ($action) {
             respondJson(['success' => false, 'error' => 'Plan selection is required.'], 400);
         }
 
-        // Fetch Plan Details
-        $planStmt = $db->prepare("SELECT * FROM pricing_plans WHERE id = ?");
-        $planStmt->execute([$planId]);
-        $plan = $planStmt->fetch(PDO::FETCH_ASSOC);
+        // Fetch Plan Details (or allow Proxy Store Wallet Top-Up)
+        if ($planId === 'proxy_wallet_topup') {
+            $topupUsd = round((float)($input['amount'] ?? $input['amount_usd'] ?? 20.00), 2);
+            if ($topupUsd < 5.00 || $topupUsd > 2000.00) {
+                respondJson(['success' => false, 'error' => 'Proxy Wallet top-up must be between $5.00 and $2000.00.'], 400);
+            }
+            $plan = [
+                'id' => 'proxy_wallet_topup',
+                'name' => "Proxy Wallet Top-Up (\${$topupUsd})",
+                'monthly_price' => $topupUsd
+            ];
+        } else {
+            $planStmt = $db->prepare("SELECT * FROM pricing_plans WHERE id = ?");
+            $planStmt->execute([$planId]);
+            $plan = $planStmt->fetch(PDO::FETCH_ASSOC);
 
-        if (!$plan) {
-            respondJson(['success' => false, 'error' => 'Selected pricing plan is invalid.'], 404);
+            if (!$plan) {
+                respondJson(['success' => false, 'error' => 'Selected pricing plan is invalid.'], 404);
+            }
         }
 
         $amount = (float)($plan['monthly_price'] ?? 19.00);

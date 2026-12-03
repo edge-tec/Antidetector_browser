@@ -699,7 +699,11 @@ const api = {
     purchaseProxyStorePackage: (packageId: string, country?: string, protocol?: string) =>
       ipcRenderer.invoke('ultrapro:proxy-store:purchase', packageId, country, protocol),
     importProxyStoreOrder: (order: any, assignProfileId?: string) =>
-      ipcRenderer.invoke('ultrapro:proxy-store:import-order', order, assignProfileId)
+      ipcRenderer.invoke('ultrapro:proxy-store:import-order', order, assignProfileId),
+    verifyLiveStealth: (profileId: string, options?: { openBenchmarkSites?: boolean }) =>
+      ipcRenderer.invoke('ultrapro:stealth:verify-live', profileId, options),
+    updateProfileQuickMeta: (profileId: string, patch: { workflowStatus?: string; notes?: string }) =>
+      ipcRenderer.invoke('ultrapro:profile:quick-meta', profileId, patch)
   }
 }
 

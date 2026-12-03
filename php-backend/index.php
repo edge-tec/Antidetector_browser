@@ -7039,6 +7039,53 @@ if (!headers_sent()) {
                             </div>
                         </div>
 
+                        <!-- Admin Proxy Marketplace Reseller Gateway & Wallet Credit Card -->
+                        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-top: 24px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+                                <div>
+                                    <h4 style="color: #FFF; font-size: 16px; margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px;">
+                                        <span>🛒</span> Proxy Marketplace Reseller Gateway &amp; Wallet Credit
+                                    </h4>
+                                    <p style="color: var(--text-muted); font-size: 13px; margin: 0;">Connect your upstream Residential / ISP / 4G Mobile proxy reseller (IPRoyal, Webshare, Smartproxy, Oxylabs) or credit a user&apos;s Proxy Wallet.</p>
+                                </div>
+                                <button type="button" class="btn btn-outline" onclick="loadProxyStoreAdminConfig()" style="padding: 7px 14px; font-size: 12px;">🔄 Load Current Config</button>
+                            </div>
+                            <div id="pxStoreAdminMsg" style="display: none; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 12.5px; font-weight: 600;"></div>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 14px;">
+                                <div>
+                                    <label style="font-size: 11.5px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 5px;">Upstream Gateway Host</label>
+                                    <input type="text" id="pxGwHost" placeholder="geo.iproyal.com" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF; font-size: 12.5px; font-family: monospace;">
+                                </div>
+                                <div>
+                                    <label style="font-size: 11.5px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 5px;">HTTP Port</label>
+                                    <input type="number" id="pxGwHttpPort" value="12321" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF; font-size: 12.5px; font-family: monospace;">
+                                </div>
+                                <div>
+                                    <label style="font-size: 11.5px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 5px;">SOCKS5 Port</label>
+                                    <input type="number" id="pxGwSocksPort" value="12324" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF; font-size: 12.5px; font-family: monospace;">
+                                </div>
+                                <div>
+                                    <label style="font-size: 11.5px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 5px;">Username Template</label>
+                                    <input type="text" id="pxGwUserTpl" placeholder="ap_{user}_country-{country}_session-{session}" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF; font-size: 12.5px; font-family: monospace;">
+                                </div>
+                                <div>
+                                    <label style="font-size: 11.5px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 5px;">Master Password (optional)</label>
+                                    <input type="password" id="pxGwMasterPass" placeholder="Reseller password (optional)" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF; font-size: 12.5px; font-family: monospace;">
+                                </div>
+                                <div>
+                                    <label style="font-size: 11.5px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 5px;">Mobile Rotation URL Template</label>
+                                    <input type="text" id="pxGwRotateTpl" placeholder="https://.../rotate?order={order_id}&token={session}" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF; font-size: 12.5px; font-family: monospace;">
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="saveProxyStoreAdminConfig()" style="padding: 9px 18px; font-weight: 700; font-size: 13px; margin-bottom: 18px;">💾 Save Reseller Gateway</button>
+
+                            <div style="border-top: 1px solid var(--border); padding-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                                <input type="email" id="pxCreditEmail" placeholder="User Email (e.g. client@gmail.com)" style="flex: 1; min-width: 210px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF; font-size: 12.5px;">
+                                <input type="number" id="pxCreditUsd" placeholder="Amount USD (e.g. 25)" min="1" step="0.01" style="width: 160px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF; font-size: 12.5px;">
+                                <button type="button" class="btn btn-outline" onclick="creditUserProxyWalletAdmin()" style="padding: 9px 16px; font-weight: 700; font-size: 12.5px; border-color: rgba(16,185,129,0.5); color: #34D399;">💵 Credit User Proxy Wallet</button>
+                            </div>
+                        </div>
+
                         <!-- Email Logs Audit Section -->
                         <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-top: 24px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
@@ -9733,6 +9780,76 @@ if (!headers_sent()) {
                     msg.style.background = data.success ? 'rgba(16,185,129,0.16)' : 'rgba(239,68,68,0.16)';
                     msg.style.color = data.success ? '#34D399' : '#F87171';
                     msg.innerText = data.success ? ('✓ ' + (data.message || 'Alert sent!')) : ('✗ ' + (data.error || 'Failed'));
+                }
+            } catch(e) {}
+        }
+
+        async function loadProxyStoreAdminConfig() {
+            const token = localStorage.getItem('sessionToken');
+            if (!token) return;
+            try {
+                const res = await fetch('/api/proxy-store/admin/provider?token=' + encodeURIComponent(token), {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await res.json();
+                if (data.success && data.provider) {
+                    const p = data.provider;
+                    if (document.getElementById('pxGwHost')) document.getElementById('pxGwHost').value = p.host || '';
+                    if (document.getElementById('pxGwHttpPort')) document.getElementById('pxGwHttpPort').value = p.http_port || 12321;
+                    if (document.getElementById('pxGwSocksPort')) document.getElementById('pxGwSocksPort').value = p.socks5_port || 12324;
+                    if (document.getElementById('pxGwUserTpl')) document.getElementById('pxGwUserTpl').value = p.username_template || '';
+                    if (document.getElementById('pxGwRotateTpl')) document.getElementById('pxGwRotateTpl').value = p.rotation_url_template || '';
+                }
+            } catch(e) {}
+        }
+
+        async function saveProxyStoreAdminConfig() {
+            const token = localStorage.getItem('sessionToken');
+            const msg = document.getElementById('pxStoreAdminMsg');
+            if (!token) return;
+            const payload = {
+                host: (document.getElementById('pxGwHost')?.value || '').trim(),
+                http_port: parseInt(document.getElementById('pxGwHttpPort')?.value || '12321', 10),
+                socks5_port: parseInt(document.getElementById('pxGwSocksPort')?.value || '12324', 10),
+                username_template: (document.getElementById('pxGwUserTpl')?.value || '').trim(),
+                rotation_url_template: (document.getElementById('pxGwRotateTpl')?.value || '').trim()
+            };
+            const mp = (document.getElementById('pxGwMasterPass')?.value || '').trim();
+            if (mp) payload.master_password = mp;
+            try {
+                const res = await fetch('/api/proxy-store/admin/save-provider?token=' + encodeURIComponent(token), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (msg) {
+                    msg.style.display = 'block';
+                    msg.style.background = data.success ? 'rgba(16,185,129,0.16)' : 'rgba(239,68,68,0.16)';
+                    msg.style.color = data.success ? '#34D399' : '#F87171';
+                    msg.innerText = data.success ? ('✓ ' + (data.message || 'Saved!')) : ('✗ ' + (data.error || 'Failed'));
+                }
+            } catch(e) {}
+        }
+
+        async function creditUserProxyWalletAdmin() {
+            const token = localStorage.getItem('sessionToken');
+            const msg = document.getElementById('pxStoreAdminMsg');
+            const email = (document.getElementById('pxCreditEmail')?.value || '').trim();
+            const amount = parseFloat(document.getElementById('pxCreditUsd')?.value || '0');
+            if (!token || !email || !amount || amount <= 0) return;
+            try {
+                const res = await fetch('/api/proxy-store/admin/credit-wallet?token=' + encodeURIComponent(token), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ email, amount_usd: amount })
+                });
+                const data = await res.json();
+                if (msg) {
+                    msg.style.display = 'block';
+                    msg.style.background = data.success ? 'rgba(16,185,129,0.16)' : 'rgba(239,68,68,0.16)';
+                    msg.style.color = data.success ? '#34D399' : '#F87171';
+                    msg.innerText = data.success ? ('✓ ' + (data.message || 'Credited!') + ' New Balance: $' + Number(data.newBalanceUsd || 0).toFixed(2)) : ('✗ ' + (data.error || 'Failed'));
                 }
             } catch(e) {}
         }
