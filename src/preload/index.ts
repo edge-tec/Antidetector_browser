@@ -693,7 +693,13 @@ const api = {
     deleteRpaSchedule: (taskId: string) => ipcRenderer.invoke('ultrapro:rpa:schedules:delete', taskId),
     runRpaScheduleNow: (taskId: string) => ipcRenderer.invoke('ultrapro:rpa:schedules:run-now', taskId),
     syncRemoteKernelCatalog: () => ipcRenderer.invoke('ultrapro:kernels:sync'),
-    setZeroCdpStealth: (profileId: string, enabled: boolean) => ipcRenderer.invoke('ultrapro:stealth:set-zero-cdp', profileId, enabled)
+    setZeroCdpStealth: (profileId: string, enabled: boolean) => ipcRenderer.invoke('ultrapro:stealth:set-zero-cdp', profileId, enabled),
+    getProxyStorePackages: () => ipcRenderer.invoke('ultrapro:proxy-store:packages'),
+    getProxyStoreOrders: () => ipcRenderer.invoke('ultrapro:proxy-store:orders'),
+    purchaseProxyStorePackage: (packageId: string, country?: string, protocol?: string) =>
+      ipcRenderer.invoke('ultrapro:proxy-store:purchase', packageId, country, protocol),
+    importProxyStoreOrder: (order: any, assignProfileId?: string) =>
+      ipcRenderer.invoke('ultrapro:proxy-store:import-order', order, assignProfileId)
   }
 }
 

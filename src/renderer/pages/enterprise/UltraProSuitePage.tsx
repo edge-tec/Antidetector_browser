@@ -6,11 +6,20 @@ interface Props {
 
 export const UltraProSuitePage: React.FC<Props> = ({ showToast }) => {
   const [activeTab, setActiveTab] = useState<
-    'cookie-robot' | 'vault' | 'stealth' | 'bulk-proxy' | 'power-tools' | 'bulk-sync' | 'rpa-cron'
+    'cookie-robot' | 'vault' | 'stealth' | 'bulk-proxy' | 'power-tools' | 'bulk-sync' | 'rpa-cron' | 'proxy-store'
   >('cookie-robot')
   const [profiles, setProfiles] = useState<any[]>([])
   const [groupsList, setGroupsList] = useState<any[]>([])
   const [selectedProfileId, setSelectedProfileId] = useState<string>('')
+
+  // Phase 8: Built-in Proxy Marketplace (Reseller Store) State
+  const [storePackages, setStorePackages] = useState<any[]>([])
+  const [storeOrders, setStoreOrders] = useState<any[]>([])
+  const [storeCountries, setStoreCountries] = useState<string[]>(['US', 'GB', 'DE', 'CA', 'NL', 'FR', 'SG', 'AU', 'JP', 'BR'])
+  const [storeWalletUsd, setStoreWalletUsd] = useState<number>(0)
+  const [storeCountry, setStoreCountry] = useState<string>('US')
+  const [storeProtocol, setStoreProtocol] = useState<'socks5' | 'http'>('socks5')
+  const [buyingPkgId, setBuyingPkgId] = useState<string>('')
 
   // Phase 6: Agency Bulk Actions, CSV Batch Importer, Auto Cloud Sync, RPA Templates & Cron Scheduler
   const [bulkSelectedIds, setBulkSelectedIds] = useState<string[]>([])
@@ -144,6 +153,20 @@ export const UltraProSuitePage: React.FC<Props> = ({ showToast }) => {
       try {
         const schRes = await api?.ultraPro?.listRpaSchedules?.()
         if (schRes?.success && Array.isArray(schRes.tasks)) setRpaSchedules(schRes.tasks)
+      } catch {}
+
+      try {
+        const pkgRes = await api?.ultraPro?.getProxyStorePackages?.()
+        if (pkgRes?.success) {
+          if (Array.isArray(pkgRes.packages)) setStorePackages(pkgRes.packages)
+          if (Array.isArray(pkgRes.countries) && pkgRes.countries.length) setStoreCountries(pkgRes.countries)
+          if (typeof pkgRes.walletBalanceUsd === 'number') setStoreWalletUsd(pkgRes.walletBalanceUsd)
+        }
+        const ordRes = await api?.ultraPro?.getProxyStoreOrders?.()
+        if (ordRes?.success) {
+          if (Array.isArray(ordRes.orders)) setStoreOrders(ordRes.orders)
+          if (typeof ordRes.walletBalanceUsd === 'number') setStoreWalletUsd(ordRes.walletBalanceUsd)
+        }
       } catch {}
     })()
   }, [])
@@ -572,6 +595,57 @@ export const UltraProSuitePage: React.FC<Props> = ({ showToast }) => {
     }
   }
 
+  const refreshProxyStore = async () => {
+    try {
+      const [pkgRes, ordRes] = await Promise.all([
+        api?.ultraPro?.getProxyStorePackages?.(),
+        api?.ultraPro?.getProxyStoreOrders?.()
+      ])
+      if (pkgRes?.success && Array.isArray(pkgRes.packages)) setStorePackages(pkgRes.packages)
+      if (ordRes?.success && Array.isArray(ordRes.orders)) setStoreOrders(ordRes.orders)
+      if (typeof ordRes?.walletBalanceUsd === 'number') setStoreWalletUsd(ordRes.walletBalanceUsd)
+      else if (typeof pkgRes?.walletBalanceUsd === 'number') setStoreWalletUsd(pkgRes.walletBalanceUsd)
+    } catch {}
+  }
+
+  const handleBuyProxyPackage = async (pkgId: string) => {
+    setBuyingPkgId(pkgId)
+    try {
+      const res = await api.ultraPro.purchaseProxyStorePackage(pkgId, storeCountry, storeProtocol)
+      if (res?.success && res.order) {
+        showToast(res.message || 'Proxy provisioned! Importing into Proxy Manager...', 'success')
+        const imp = await api.ultraPro.importProxyStoreOrder(res.order, selectedProfileId || undefined)
+        if (imp?.success) {
+          showToast(
+            imp.assigned
+              ? `Imported & assigned "${imp.proxy?.name}" to selected profile!`
+              : `Imported "${imp.proxy?.name}" into Proxy Manager!`,
+            'success'
+          )
+        }
+        await refreshProxyStore()
+      } else {
+        showToast(res?.error || 'Proxy purchase failed', 'error')
+      }
+    } finally {
+      setBuyingPkgId('')
+    }
+  }
+
+  const handleImportStoreOrder = async (order: any, assignToProfile: boolean) => {
+    const res = await api.ultraPro.importProxyStoreOrder(order, assignToProfile ? selectedProfileId || undefined : undefined)
+    if (res?.success) {
+      showToast(
+        res.assigned
+          ? `Imported & assigned "${res.proxy?.name}" to selected profile!`
+          : `Imported "${res.proxy?.name}" into Proxy Manager!`,
+        'success'
+      )
+    } else {
+      showToast(res?.error || 'Import failed', 'error')
+    }
+  }
+
   return (
     <div style={{ padding: 24, maxWidth: 1120, margin: '0 auto' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, flexWrap: 'wrap', gap: 12 }}>
@@ -639,6 +713,12 @@ export const UltraProSuitePage: React.FC<Props> = ({ showToast }) => {
           onClick={() => setActiveTab('rpa-cron')}
         >
           🤖 RPA Templates & Cron
+        </button>
+        <button
+          className={`btn ${activeTab === 'proxy-store' ? 'btn-primary' : 'btn-secondary'}`}
+          onClick={() => { setActiveTab('proxy-store'); refreshProxyStore() }}
+        >
+          🛒 Proxy Store
         </button>
       </div>
 
@@ -1348,6 +1428,110 @@ export const UltraProSuitePage: React.FC<Props> = ({ showToast }) => {
                       <button className="btn btn-secondary" style={{ fontSize: 11.5, color: '#F87171' }} onClick={() => handleDeleteSchedule(t.id)}>
                         🗑️
                       </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 8: BUILT-IN PROXY MARKETPLACE (GOLOGIN / ADSPOWER STYLE RESELLER STORE) */}
+      {activeTab === 'proxy-store' && (
+        <div style={{ display: 'grid', gap: 18 }}>
+          <div className="card" style={{ padding: 20 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 14 }}>
+              <div>
+                <h3 style={{ margin: 0 }}>🛒 Built-in Residential, ISP &amp; 4G/5G Mobile Proxy Store</h3>
+                <p style={{ margin: '4px 0 0', fontSize: 12.5, opacity: 0.75 }}>
+                  1-click geo-matched proxies provisioned directly into your AntiProfiles Proxy Manager and selected browser profile.
+                </p>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                <span style={{ padding: '6px 12px', borderRadius: 999, background: 'rgba(16,185,129,0.16)', color: '#34D399', fontWeight: 700, fontSize: 12.5 }}>
+                  Proxy Wallet: ${storeWalletUsd.toFixed(2)}
+                </span>
+                <select value={storeCountry} onChange={(e) => setStoreCountry(e.target.value)} style={{ padding: '7px 10px', borderRadius: 8, fontSize: 12.5 }}>
+                  {storeCountries.map((c) => (
+                    <option key={c} value={c}>Country: {c}</option>
+                  ))}
+                </select>
+                <select value={storeProtocol} onChange={(e) => setStoreProtocol(e.target.value as any)} style={{ padding: '7px 10px', borderRadius: 8, fontSize: 12.5 }}>
+                  <option value="socks5">SOCKS5</option>
+                  <option value="http">HTTP/HTTPS</option>
+                </select>
+                <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={refreshProxyStore}>🔄 Refresh</button>
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
+              {storePackages.map((pkg) => {
+                const priceNum = Number(pkg.price_usd || 0)
+                return (
+                  <div key={pkg.id} style={{ padding: 16, borderRadius: 10, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 10 }}>
+                    <div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginBottom: 6 }}>
+                        <strong style={{ fontSize: 14 }}>{pkg.name}</strong>
+                        {pkg.badge && (
+                          <span style={{ fontSize: 10, padding: '2px 8px', borderRadius: 999, background: 'rgba(99,102,241,0.22)', color: '#A5B4FC', fontWeight: 700 }}>
+                            {pkg.badge}
+                          </span>
+                        )}
+                      </div>
+                      <div style={{ fontSize: 22, fontWeight: 800, color: '#2DD4BF', marginBottom: 6 }}>
+                        {priceNum <= 0 ? 'FREE' : `$${priceNum.toFixed(2)}`}
+                        <span style={{ fontSize: 11.5, fontWeight: 500, color: '#94A3B8', marginLeft: 6 }}>
+                          / {pkg.duration_days}d • {Number(pkg.traffic_gb) >= 999 ? 'Unlimited' : `${pkg.traffic_gb} GB`}
+                        </span>
+                      </div>
+                      <p style={{ margin: 0, fontSize: 12, opacity: 0.75, lineHeight: 1.45 }}>{pkg.description}</p>
+                    </div>
+                    <button
+                      className="btn btn-primary"
+                      disabled={buyingPkgId === pkg.id}
+                      onClick={() => handleBuyProxyPackage(pkg.id)}
+                    >
+                      {buyingPkgId === pkg.id
+                        ? '⏳ Provisioning...'
+                        : priceNum <= 0
+                          ? `🎁 Claim Free (${storeCountry}) & Auto-Import`
+                          : `⚡ Buy (${storeCountry}) & Auto-Import`}
+                    </button>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+
+          <div className="card" style={{ padding: 20 }}>
+            <h3 style={{ marginTop: 0 }}>🔑 My Purchased Store Proxies ({storeOrders.length})</h3>
+            {storeOrders.length === 0 ? (
+              <div style={{ fontSize: 12.5, opacity: 0.65 }}>No store proxies yet. Claim your Free 200 MB Residential Trial or buy a package above.</div>
+            ) : (
+              <div style={{ display: 'grid', gap: 8 }}>
+                {storeOrders.map((ord) => (
+                  <div key={ord.id} style={{ padding: 12, borderRadius: 8, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: 13 }}>
+                        {ord.package_name} <span style={{ color: '#2DD4BF', marginLeft: 6 }}>[{ord.country}]</span>
+                      </div>
+                      <div style={{ fontSize: 11.5, fontFamily: 'monospace', opacity: 0.8, marginTop: 3 }}>
+                        {ord.protocol}://{ord.username}:••••@{ord.host}:{ord.port}
+                      </div>
+                      <div style={{ fontSize: 11, opacity: 0.6, marginTop: 2 }}>
+                        Expires: {ord.expires_at} • Status: {ord.status}
+                      </div>
+                    </div>
+                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                      <button className="btn btn-secondary" style={{ fontSize: 11.5 }} onClick={() => handleImportStoreOrder(ord, false)}>
+                        📥 Import to Proxy Manager
+                      </button>
+                      {selectedProfileId && (
+                        <button className="btn btn-primary" style={{ fontSize: 11.5 }} onClick={() => handleImportStoreOrder(ord, true)}>
+                          ⚡ Import &amp; Assign to Profile
+                        </button>
+                      )}
                     </div>
                   </div>
                 ))}

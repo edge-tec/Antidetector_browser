@@ -177,6 +177,18 @@ if (strpos($requestUri, '/api/') === 0 || strpos($requestUri, 'api/') === 0) {
         exit();
     }
 
+    // Built-in Proxy Marketplace & Reseller Store API (/api/proxy-store/*)
+    if (strpos($requestUri, '/api/proxy-store') === 0) {
+        $action = str_replace('/api/proxy-store/', '', $requestUri);
+        $action = str_replace('/api/proxy-store', '', $action);
+        $action = trim($action, '/');
+        if (!empty($action)) {
+            $_GET['action'] = $action;
+        }
+        require_once __DIR__ . '/api/proxy-store.php';
+        exit();
+    }
+
     // Public Landing Page Database-Driven CMS Data API
     if ($requestUri === '/api/public/landing-data') {
         require_once __DIR__ . '/api/landing.php';
@@ -5262,6 +5274,36 @@ if (!headers_sent()) {
                                 <p style="color: #64748B; font-size: 12.5px; margin: 0;">Loading cloud workspaces...</p>
                             </div>
                         </div>
+
+                        <!-- Built-in Proxy Marketplace & Reseller Store Card -->
+                        <div class="portal-card" style="margin-top: 20px;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <span class="portal-card-icon"><svg class="lp-ico" width="18" height="18" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg></span>
+                                    <div>
+                                        <h4 style="color: #FFF; margin: 0; font-size: 15.5px; font-weight: 700;">Built-in Proxy Store (Residential • ISP • 4G/5G Mobile)</h4>
+                                        <p style="color: #94A3B8; font-size: 12px; margin: 2px 0 0 0;">Buy clean geo-matched proxies and sync them directly to your AntiProfiles Desktop App.</p>
+                                    </div>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                    <span id="myProxyWalletBadge" style="padding: 5px 12px; border-radius: 999px; background: rgba(16,185,129,0.16); color: #34D399; font-size: 12px; font-weight: 700;">Wallet: $0.00</span>
+                                    <select id="myProxyStoreCountry" class="portal-input" style="width: auto; margin: 0; padding: 6px 10px; font-size: 12px;">
+                                        <option value="US">Country: US</option>
+                                        <option value="GB">Country: GB</option>
+                                        <option value="DE">Country: DE</option>
+                                        <option value="CA">Country: CA</option>
+                                        <option value="NL">Country: NL</option>
+                                        <option value="SG">Country: SG</option>
+                                    </select>
+                                    <button type="button" onclick="loadMyProxyStore()" class="btn btn-outline" style="padding: 6px 12px; border-radius: 8px; font-size: 12px;">Refresh</button>
+                                </div>
+                            </div>
+                            <div id="myProxyStoreMsg" style="display: none; padding: 10px 14px; border-radius: 10px; font-size: 12.5px; margin-bottom: 12px;"></div>
+                            <div id="myProxyStorePackages" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px;">
+                                <p style="color: #64748B; font-size: 12.5px; margin: 0;">Loading proxy packages...</p>
+                            </div>
+                            <div id="myProxyStoreOrders" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                        </div>
                     </div>
 
                     <!-- USER TAB 2: MY SUBSCRIPTION & QUOTA (Strictly Read-Only) -->
@@ -9925,7 +9967,68 @@ if (!headers_sent()) {
             } catch(e) { showMyCloudTeamMsg(false, 'Network error.'); }
         }
 
-        window.addEventListener('DOMContentLoaded', () => { setTimeout(() => { if (localStorage.getItem('sessionToken')) { loadMy2faStatus(); loadMyCloudTeams(); } }, 1200); });
+        async function loadMyProxyStore() {
+            const token = localStorage.getItem('sessionToken');
+            const pkgBox = document.getElementById('myProxyStorePackages');
+            const ordBox = document.getElementById('myProxyStoreOrders');
+            const balBadge = document.getElementById('myProxyWalletBadge');
+            if (!pkgBox) return;
+            try {
+                const headers = token ? { 'Authorization': 'Bearer ' + token } : {};
+                const res = await fetch('/api/proxy-store/packages' + (token ? '?token=' + encodeURIComponent(token) : ''), { headers });
+                const data = await res.json();
+                if (balBadge && typeof data.walletBalanceUsd === 'number') {
+                    balBadge.innerText = 'Wallet: $' + Number(data.walletBalanceUsd).toFixed(2);
+                }
+                const pkgs = data.packages || [];
+                pkgBox.innerHTML = pkgs.map((p) => {
+                    const price = Number(p.price_usd || 0);
+                    const safeName = String(p.name || '').replace(/[<>&"]/g, (c) => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+                    const safeDesc = String(p.description || '').replace(/[<>&"]/g, (c) => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+                    return '<div style="padding:14px;border-radius:10px;background:rgba(15,23,42,0.65);border:1px solid rgba(148,163,184,0.18);display:flex;flex-direction:column;justify-content:space-between;gap:10px;">'
+                        + '<div><div style="color:#FFF;font-weight:700;font-size:13px;">' + safeName + '</div>'
+                        + '<div style="color:#2DD4BF;font-weight:800;font-size:18px;margin:4px 0;">' + (price <= 0 ? 'FREE' : ('$' + price.toFixed(2))) + '</div>'
+                        + '<div style="color:#94A3B8;font-size:11.5px;line-height:1.4;">' + safeDesc + '</div></div>'
+                        + '<button type="button" onclick="buyMyProxyPackage(\'' + p.id + '\')" class="btn btn-primary" style="padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700;">' + (price <= 0 ? 'Claim Free Trial' : 'Buy Proxy') + '</button></div>';
+                }).join('');
+
+                if (token && ordBox) {
+                    const oRes = await fetch('/api/proxy-store/orders?token=' + encodeURIComponent(token), { headers });
+                    const oData = await oRes.json();
+                    const orders = oData.orders || [];
+                    if (orders.length > 0) {
+                        ordBox.innerHTML = '<div style="color:#E2E8F0;font-weight:700;font-size:12.5px;margin-top:4px;">Active Purchased Proxies (' + orders.length + ')</div>'
+                            + orders.slice(0, 6).map((o) => '<div style="padding:10px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.15);font-size:12px;color:#CBD5E1;font-family:monospace;">'
+                                + o.package_name + ' [' + o.country + '] — ' + o.protocol + '://' + o.username + ':' + o.password + '@' + o.host + ':' + o.port
+                                + '</div>').join('');
+                    }
+                }
+            } catch(e) {}
+        }
+
+        async function buyMyProxyPackage(pkgId) {
+            const token = localStorage.getItem('sessionToken');
+            const msg = document.getElementById('myProxyStoreMsg');
+            const country = document.getElementById('myProxyStoreCountry')?.value || 'US';
+            if (!token) return;
+            try {
+                const res = await fetch('/api/proxy-store/purchase?token=' + encodeURIComponent(token), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ package_id: pkgId, country, protocol: 'socks5' })
+                });
+                const data = await res.json();
+                if (msg) {
+                    msg.style.display = 'block';
+                    msg.style.background = data.success ? 'rgba(16,185,129,0.16)' : 'rgba(239,68,68,0.16)';
+                    msg.style.color = data.success ? '#34D399' : '#F87171';
+                    msg.innerText = data.success ? ('✓ ' + (data.message || 'Proxy provisioned!')) : ('✗ ' + (data.error || 'Purchase failed'));
+                }
+                if (data.success) loadMyProxyStore();
+            } catch(e) {}
+        }
+
+        window.addEventListener('DOMContentLoaded', () => { setTimeout(() => { if (localStorage.getItem('sessionToken')) { loadMy2faStatus(); loadMyCloudTeams(); loadMyProxyStore(); } }, 1200); });
 
         async function saveSmtpConfig() {
             const token = localStorage.getItem('sessionToken');

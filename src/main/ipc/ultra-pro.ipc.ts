@@ -31,6 +31,8 @@ import { exportProfileBundle, importProfileBundle } from '../storage/profile-tra
 import { getOrCreateApiToken } from '../security/api-auth'
 import { buildCamoufoxEnvConfig, multiKernelManager } from '../browser/multi-kernel-manager'
 import { ProfileRepository } from '../database/repositories/profile.repo'
+import { proxyRepo } from '../database/repositories/proxy.repo'
+import { centralApi } from '../services/api-client.service'
 import { cloudSyncEngine } from '../storage/cloud-sync-engine'
 import {
   parseBatchProfileCsv,
@@ -473,6 +475,73 @@ driver.get("https://pixelscan.net")`
     try {
       const res = await rpaScheduler.runTaskNow(taskId)
       return { success: true, ...res }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  // ── Phase 8: Built-in Proxy Marketplace & 1-Click Auto-Import ──
+  ipcMain.handle('ultrapro:proxy-store:packages', async () => {
+    try {
+      return await centralApi.getProxyStorePackages()
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  ipcMain.handle('ultrapro:proxy-store:orders', async () => {
+    try {
+      return await centralApi.getProxyStoreOrders()
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  ipcMain.handle('ultrapro:proxy-store:purchase', async (_e, packageId: string, country?: string, protocol?: string) => {
+    try {
+      return await centralApi.purchaseProxyStorePackage(packageId, country || 'US', protocol || 'socks5')
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  ipcMain.handle('ultrapro:proxy-store:import-order', (_e, order: any, assignProfileId?: string) => {
+    try {
+      if (!order?.host || !order?.port) {
+        return { success: false, error: 'Invalid proxy order details' }
+      }
+      const proxyType = (['http', 'https', 'socks4', 'socks5'].includes(String(order.protocol || '').toLowerCase())
+        ? String(order.protocol).toLowerCase()
+        : 'socks5') as any
+
+      const created = proxyRepo.create({
+        name: `${order.package_name || 'Store Proxy'} (${order.country || 'US'})`,
+        type: proxyType,
+        host: String(order.host),
+        port: Number(order.port),
+        username: String(order.username || ''),
+        password: String(order.password || ''),
+        country: String(order.country || 'US')
+      })
+
+      if (order.rotation_url) {
+        try {
+          ProxyRotationManager.configureProxyEnterprise(created.id, {
+            rotationUrl: String(order.rotation_url),
+            autoRotateOnLaunch: order.category === 'mobile'
+          })
+        } catch {}
+      }
+
+      let assigned = false
+      if (assignProfileId) {
+        const repo = new ProfileRepository()
+        if (repo.update(assignProfileId, { proxyId: created.id })) {
+          assigned = true
+        }
+      }
+
+      return { success: true, proxy: created, assigned }
     } catch (err: any) {
       return { success: false, error: err.message }
     }

@@ -769,6 +769,46 @@ export class CentralApiClient {
   public async getRemoteKernelCatalog(): Promise<{ success: boolean; kernels?: any[]; updatedAt?: string; error?: string }> {
     return await this.request('/api/public/kernels', { method: 'GET' })
   }
+
+  // ── Built-in Proxy Marketplace & Reseller Store (/api/proxy-store/*) ──
+  public async getProxyStorePackages(): Promise<{
+    success: boolean
+    packages?: any[]
+    walletBalanceUsd?: number | null
+    countries?: string[]
+    error?: string
+  }> {
+    return await this.request('/api/proxy-store/packages', { method: 'GET' })
+  }
+
+  public async getProxyStoreOrders(): Promise<{
+    success: boolean
+    orders?: any[]
+    walletBalanceUsd?: number
+    error?: string
+  }> {
+    if (!this.token) return { success: false, error: 'Sign in to view your purchased proxies.' }
+    return await this.request('/api/proxy-store/orders', { method: 'GET' })
+  }
+
+  public async purchaseProxyStorePackage(
+    packageId: string,
+    country: string = 'US',
+    protocol: string = 'socks5'
+  ): Promise<{
+    success: boolean
+    order?: any
+    walletBalanceUsd?: number
+    insufficientBalance?: boolean
+    message?: string
+    error?: string
+  }> {
+    if (!this.token) return { success: false, error: 'Sign in to purchase proxies.' }
+    return await this.request('/api/proxy-store/purchase', {
+      method: 'POST',
+      body: JSON.stringify({ package_id: packageId, country, protocol })
+    })
+  }
 }
 
 export const centralApi = new CentralApiClient()
