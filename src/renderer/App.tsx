@@ -3504,7 +3504,7 @@ function AppContent() {
     { page: 'cookies', icon: <span style={{ fontSize: 15 }}>🍪</span>, label: 'Cookie Manager' },
     { page: 'cloud-sync', icon: <span style={{ fontSize: 15 }}>☁️</span>, label: 'Cloud Sync' },
     { page: 'team', icon: <span style={{ fontSize: 15 }}>👥</span>, label: 'Team Workspace' },
-    { page: 'crypto-deposit', icon: <span style={{ fontSize: 15 }}>₿</span>, label: 'Crypto Deposit' },
+    { page: 'crypto-deposit', icon: <span style={{ fontSize: 15 }}>💳</span>, label: 'Billing & Deposit' },
     ...(isAdmin ? [{ page: 'crypto-admin' as Page, icon: <span style={{ fontSize: 15 }}>🏦</span>, label: 'Crypto Gateway Admin' }] : []),
     { page: 'trash', icon: Icons.trash, label: 'Trash' },
     { page: 'settings', icon: Icons.settings, label: 'Settings', section: 'SYSTEM' },
@@ -3792,7 +3792,9 @@ function AppContent() {
                 {currentPage === 'cookies' && <CookieManagerPage showToast={showToast} />}
                 {currentPage === 'cloud-sync' && <CloudSyncPage showToast={showToast} />}
                 {currentPage === 'team' && <TeamWorkspacePage showToast={showToast} />}
-                {currentPage === 'crypto-deposit' && <CryptoDepositPage showToast={showToast} />}
+                {currentPage === 'crypto-deposit' && (
+                  <CryptoDepositPage showToast={showToast} onLicenseUpdated={checkLicense} />
+                )}
                 {currentPage === 'crypto-admin' && isAdmin && <AdminCryptoPage showToast={showToast} />}
                 {currentPage === 'trash' && <TrashPage showToast={showToast} />}
                 {currentPage === 'settings' && (
@@ -3826,8 +3828,8 @@ function AppContent() {
           </div>
         </main>
 
-        {/* ── Server License Lockout Overlay (Non-Bypassable) ── */}
-        {licenseInfo && !licenseInfo.valid && (
+        {/* ── Server License Lockout Overlay (Allows Billing & Renewal Page when expired) ── */}
+        {licenseInfo && !licenseInfo.valid && !(currentPage === 'crypto-deposit' && licenseInfo.subscription_status !== 'suspended') && (
           <div style={{
             position: 'fixed',
             inset: 0,
@@ -3862,7 +3864,9 @@ function AppContent() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <button
                   type="button"
-                  onClick={() => setViewingPublicLanding(true)}
+                  onClick={() => {
+                    setCurrentPage('crypto-deposit')
+                  }}
                   style={{
                     padding: '12px 20px',
                     borderRadius: '10px',

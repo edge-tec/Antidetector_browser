@@ -11,6 +11,47 @@ require_once __DIR__ . '/../crypto/HdWalletSweepService.php';
 
 $db = Database::getConnection();
 
+// Helper: Ensure Cloud User USD Wallet & Ledger Tables Exist
+function ensureUserWalletSchema(PDO $db): void {
+    static $done = false;
+    if ($done) return;
+    try {
+        $db->exec("
+            CREATE TABLE IF NOT EXISTS `user_wallets` (
+                `user_id` VARCHAR(64) NOT NULL PRIMARY KEY,
+                `balance_usd` DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+                `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+        ");
+        $db->exec("
+            CREATE TABLE IF NOT EXISTS `user_wallet_ledger` (
+                `id` VARCHAR(64) NOT NULL PRIMARY KEY,
+                `user_id` VARCHAR(64) NOT NULL,
+                `type` VARCHAR(40) NOT NULL,
+                `amount_usd` DECIMAL(12,2) NOT NULL,
+                `description` VARCHAR(255) NOT NULL DEFAULT '',
+                `reference_id` VARCHAR(128) DEFAULT NULL,
+                `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+                KEY `idx_uwl_user` (`user_id`, `created_at`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+        ");
+        $done = true;
+    } catch (Throwable $e) {}
+}
+
+// Helper: Resolve Plan Total Price for Monthly vs Yearly Billing Cycle
+function computePlanBillingAmount(array $plan, string $billingCycle = 'monthly'): array {
+    $cycle = strtolower(trim($billingCycle));
+    $isYearly = ($cycle === 'yearly' || $cycle === 'annual' || $cycle === 'year');
+    $monthly = round((float)($plan['monthly_price'] ?? 0), 2);
+    $rawYearly = round((float)($plan['yearly_price'] ?? round($monthly * 0.8, 2)), 2);
+    $annualTotal = ($rawYearly > 0 && $rawYearly <= $monthly * 2) ? round($rawYearly * 12, 2) : $rawYearly;
+    if ($isYearly && $annualTotal > 0) {
+        return ['cycle' => 'yearly', 'amount' => $annualTotal, 'duration_days' => 365];
+    }
+    return ['cycle' => 'monthly', 'amount' => $monthly, 'duration_days' => 30];
+}
+
 // Helper: Fetch Gateway Configuration
 function getPaymentGatewayConfig(PDO $db, string $key): ?array {
     $stmt = $db->prepare("SELECT * FROM payment_gateways WHERE gateway_key = ?");
@@ -381,9 +422,39 @@ function processSuccessfulPayment(
             $paidAtSql
         ]);
 
-        // D. Resolve Plan Details (or Auto-Credit Proxy Store Wallet Top-Up)
+        // D. Resolve Plan Details (Wallet Deposit, Proxy Store Wallet Top-Up, or Subscription Plan)
+        $invMetaDecoded = json_decode((string)($invoice['metadata'] ?? ''), true);
+        if (!is_array($invMetaDecoded)) $invMetaDecoded = [];
+        $durationDays = (int)($invMetaDecoded['duration_days'] ?? ($invMetaDecoded['subscription']['duration_days'] ?? 30));
+        if ($durationDays < 1 || $durationDays > 3650) $durationDays = 30;
+
+        $isUserWalletDeposit = ($planId === 'wallet_deposit');
         $isProxyWalletTopup = ($planId === 'proxy_wallet_topup' || strpos((string)$planId, 'proxy_wallet') === 0);
-        if ($isProxyWalletTopup) {
+
+        if ($isUserWalletDeposit) {
+            ensureUserWalletSchema($db);
+            $creditUsd = round((float)$amount, 2);
+            $db->prepare("
+                INSERT INTO `user_wallets` (`user_id`, `balance_usd`) VALUES (?, ?)
+                ON DUPLICATE KEY UPDATE `balance_usd` = `balance_usd` + VALUES(`balance_usd`), `updated_at` = CURRENT_TIMESTAMP
+            ")->execute([$userId, $creditUsd]);
+            try {
+                $db->prepare("
+                    INSERT INTO `user_wallet_ledger` (`id`, `user_id`, `type`, `amount_usd`, `description`, `reference_id`, `created_at`)
+                    VALUES (?, ?, 'deposit', ?, ?, ?, CURRENT_TIMESTAMP)
+                ")->execute([
+                    'uwl_' . bin2hex(random_bytes(8)),
+                    $userId,
+                    $creditUsd,
+                    'Wallet Deposit via ' . strtoupper($provider) . ' (' . $invoice['invoice_number'] . ')',
+                    $invoice['invoice_number']
+                ]);
+            } catch (Throwable $le) {}
+
+            $plan = ['id' => 'wallet_deposit', 'name' => 'Account Wallet Deposit ($' . number_format($creditUsd, 2) . ')'];
+            $newExpiry = null;
+            $targetDeviceLimit = 1;
+        } elseif ($isProxyWalletTopup) {
             $db->exec("
                 CREATE TABLE IF NOT EXISTS `proxy_store_wallets` (
                     `user_id` VARCHAR(64) NOT NULL PRIMARY KEY,
@@ -409,12 +480,12 @@ function processSuccessfulPayment(
             'team_limit' => 2
         ];
 
-        // E. Activate / Extend User Subscription
+        // E. Activate / Extend User Subscription (preserves remaining days on same-plan renewal)
         $subStmt = $db->prepare("SELECT * FROM subscriptions WHERE user_id = ? FOR UPDATE");
         $subStmt->execute([$userId]);
         $sub = $subStmt->fetch(PDO::FETCH_ASSOC);
 
-        $newExpiry = date('Y-m-d H:i:s', strtotime('+30 days'));
+        $newExpiry = date('Y-m-d H:i:s', strtotime("+{$durationDays} days"));
         $targetDeviceLimit = (int)($plan['team_limit'] ?? 2);
 
         if (!$sub) {
@@ -425,9 +496,9 @@ function processSuccessfulPayment(
             ");
             $insSub->execute([$subId, $userId, $planId, $newExpiry, $targetDeviceLimit]);
         } else {
-            // If already active and not expired, extend from current expiry
-            if ($sub['status'] === 'active' && strtotime($sub['expires_at']) > time()) {
-                $newExpiry = date('Y-m-d H:i:s', strtotime($sub['expires_at'] . ' +30 days'));
+            // If renewing the same active non-expired plan, extend from current expiry; on upgrade or expired, start fresh
+            if ($sub['status'] === 'active' && !empty($sub['expires_at']) && strtotime($sub['expires_at']) > time() && ($sub['plan_id'] === $planId)) {
+                $newExpiry = date('Y-m-d H:i:s', strtotime($sub['expires_at'] . " +{$durationDays} days"));
             }
             $updSub = $db->prepare("
                 UPDATE subscriptions SET
@@ -884,7 +955,7 @@ if (defined('PAYMENTS_LIB_ONLY') && PAYMENTS_LIB_ONLY) {
 // ──────────────────────────────────────────────
 // API REQUEST DISPATCHER
 // ──────────────────────────────────────────────
-$action = $_GET['action'] ?? '';
+$action = trim(explode('?', (string)($_GET['action'] ?? ''))[0], '/');
 
 try {
     ensureDatabaseTablesExist($db);
@@ -992,17 +1063,35 @@ switch ($action) {
             respondJson(['success' => false, 'error' => 'Plan selection is required.'], 400);
         }
 
-        // Fetch Plan Details (or allow Proxy Store Wallet Top-Up)
-        if ($planId === 'proxy_wallet_topup') {
-            $topupUsd = round((float)($input['amount'] ?? $input['amount_usd'] ?? 20.00), 2);
+        $billingCycleInput = strtolower(trim((string)($input['billing_cycle'] ?? $input['billingCycle'] ?? 'monthly')));
+        $durationDays = 30;
+        $billingCycleResolved = 'monthly';
+
+        // Fetch Plan Details (Account Wallet Deposit, Proxy Store Wallet Top-Up, or Subscription Plan)
+        if ($planId === 'wallet_deposit') {
+            $depositUsd = round((float)($input['amount'] ?? $input['amount_usd'] ?? $input['amountUsd'] ?? 50.00), 2);
+            if ($depositUsd < 1.00 || $depositUsd > 10000.00) {
+                respondJson(['success' => false, 'error' => 'Wallet deposit amount must be between $1.00 and $10,000.00 USD.'], 400);
+            }
+            $plan = [
+                'id' => 'wallet_deposit',
+                'name' => 'Account Wallet Deposit ($' . number_format($depositUsd, 2) . ')',
+                'monthly_price' => $depositUsd,
+                'yearly_price' => $depositUsd
+            ];
+            $amount = $depositUsd;
+        } elseif ($planId === 'proxy_wallet_topup') {
+            $topupUsd = round((float)($input['amount'] ?? $input['amount_usd'] ?? $input['amountUsd'] ?? 20.00), 2);
             if ($topupUsd < 5.00 || $topupUsd > 2000.00) {
                 respondJson(['success' => false, 'error' => 'Proxy Wallet top-up must be between $5.00 and $2000.00.'], 400);
             }
             $plan = [
                 'id' => 'proxy_wallet_topup',
                 'name' => "Proxy Wallet Top-Up (\${$topupUsd})",
-                'monthly_price' => $topupUsd
+                'monthly_price' => $topupUsd,
+                'yearly_price' => $topupUsd
             ];
+            $amount = $topupUsd;
         } else {
             $planStmt = $db->prepare("SELECT * FROM pricing_plans WHERE id = ?");
             $planStmt->execute([$planId]);
@@ -1011,9 +1100,15 @@ switch ($action) {
             if (!$plan) {
                 respondJson(['success' => false, 'error' => 'Selected pricing plan is invalid.'], 404);
             }
+            $calc = computePlanBillingAmount($plan, $billingCycleInput);
+            $billingCycleResolved = $calc['cycle'];
+            $durationDays = $calc['duration_days'];
+            $amount = $calc['amount'];
+            if ($amount <= 0) {
+                respondJson(['success' => false, 'error' => 'Selected plan is free and does not require checkout.'], 400);
+            }
         }
 
-        $amount = (float)($plan['monthly_price'] ?? 19.00);
         $amountCents = (int)round($amount * 100);
 
         // Fetch Gateway Configuration
@@ -1025,10 +1120,15 @@ switch ($action) {
         // Generate Unique Invoice
         $invId = 'inv_' . bin2hex(random_bytes(8));
         $invNumber = 'INV-' . date('Y') . '-' . strtoupper(bin2hex(random_bytes(3)));
+        $baseInvMeta = [
+            'billing_cycle' => $billingCycleResolved,
+            'duration_days' => $durationDays,
+            'plan_name' => $plan['name'] ?? $planId
+        ];
 
         $insInv = $db->prepare("
-            INSERT INTO invoices (id, invoice_number, user_id, plan_id, amount, amount_cents, currency, status, gateway, created_at, expires_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?, CURRENT_TIMESTAMP, DATE_ADD(CURRENT_TIMESTAMP, INTERVAL 2 HOUR))
+            INSERT INTO invoices (id, invoice_number, user_id, plan_id, amount, amount_cents, currency, status, gateway, metadata, created_at, expires_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, CURRENT_TIMESTAMP, DATE_ADD(CURRENT_TIMESTAMP, INTERVAL 2 HOUR))
         ");
         $insInv->execute([
             $invId,
@@ -1038,7 +1138,8 @@ switch ($action) {
             $amount,
             $amountCents,
             $gw['currency'] ?: 'USD',
-            $gatewayKey
+            $gatewayKey,
+            json_encode($baseInvMeta)
         ]);
 
         // Route to Provider Implementation
@@ -1094,8 +1195,12 @@ switch ($action) {
                         'price_data' => [
                             'currency' => strtolower($gw['currency'] ?: 'usd'),
                             'product_data' => [
-                                'name' => 'AntiProfiles ' . $plan['name'] . ' Subscription',
-                                'description' => 'Anti-detect browser profiles & fingerprints quota',
+                                'name' => ($planId === 'wallet_deposit' || $planId === 'proxy_wallet_topup')
+                                    ? ('AntiProfiles ' . $plan['name'])
+                                    : ('AntiProfiles ' . $plan['name'] . ' (' . ucfirst($billingCycleResolved) . ' Subscription)'),
+                                'description' => ($planId === 'wallet_deposit')
+                                    ? 'Instant USD wallet deposit for plans & add-ons'
+                                    : 'Anti-detect browser profiles & fingerprints quota',
                             ],
                             'unit_amount' => $amountCents,
                         ],
@@ -1469,6 +1574,9 @@ switch ($action) {
 
                 $payAddress = $hdAlloc['depositAddress'];
                 $inhouseMeta = [
+                    'billing_cycle' => $billingCycleResolved,
+                    'duration_days' => $durationDays,
+                    'plan_name' => $plan['name'] ?? $planId,
                     'inhouse_crypto' => [
                         'mode' => 'hd_sweep',
                         'provider' => 'inhouse_hd_sweep',
@@ -1520,6 +1628,9 @@ switch ($action) {
             $expectedCryptoAmount = InHouseCryptoGateway::computeUniqueCryptoAmount($amount, $rateUsd, (int)$net['decimals'], $invNumber);
 
             $inhouseMeta = [
+                'billing_cycle' => $billingCycleResolved,
+                'duration_days' => $durationDays,
+                'plan_name' => $plan['name'] ?? $planId,
                 'inhouse_crypto' => [
                     'mode' => 'direct',
                     'provider' => 'inhouse_trustwallet',
@@ -2013,9 +2124,11 @@ switch ($action) {
     case 'crypto/networks':
     case 'crypto-networks':
         $gw = getPaymentGatewayConfig($db, 'crypto');
-        $networks = InHouseCryptoGateway::getNetworks($gw['config'] ?? []);
+        $gwCfg = is_array($gw['config'] ?? null) ? $gw['config'] : [];
+        $networks = InHouseCryptoGateway::getNetworks($gwCfg);
         $list = [];
         foreach ($networks as $id => $net) {
+            $hdEnabled = HdWalletSweepService::isHdModeEnabled($gwCfg, $net);
             $list[] = [
                 'id' => $net['id'],
                 'symbol' => $net['symbol'],
@@ -2023,10 +2136,308 @@ switch ($action) {
                 'label' => $net['label'],
                 'standard' => $net['standard'],
                 'confirmations' => (int)$net['confirmations'],
-                'configured' => trim((string)$net['wallet']) !== ''
+                'hdMode' => $hdEnabled,
+                'configured' => (trim((string)$net['wallet']) !== '' || $hdEnabled)
             ];
         }
         respondJson(['success' => true, 'provider' => 'inhouse_trustwallet', 'networks' => $list]);
+        break;
+
+    // ── 6B. Live Crypto USD Exchange Rate ──
+    case 'crypto/rate':
+    case 'crypto-rate':
+        $sym = strtoupper(trim((string)($_GET['symbol'] ?? $_POST['symbol'] ?? 'USDT')));
+        $rateUsd = InHouseCryptoGateway::getUsdPrice($sym);
+        respondJson([
+            'success' => true,
+            'symbol' => $sym,
+            'rateUsd' => $rateUsd,
+            'source' => ($sym === 'USDT' || $sym === 'USDC') ? 'peg-1.0' : 'binance-live'
+        ]);
+        break;
+
+    // ── 6C. Complete Desktop/Web Billing Summary (Wallet + Current Plan + Plans + Gateways + Crypto Networks + Invoices) ──
+    case 'billing-summary':
+        $user = getAuthenticatedUser();
+        if (!$user) {
+            respondJson(['success' => false, 'error' => 'Authentication required.'], 401);
+        }
+        ensureUserWalletSchema($db);
+
+        // 1. User USD Wallet Balance
+        $wStmt = $db->prepare("SELECT balance_usd FROM user_wallets WHERE user_id = ?");
+        $wStmt->execute([$user['id']]);
+        $walletBalanceUsd = round((float)($wStmt->fetchColumn() ?: 0), 2);
+
+        $proxyWalletBalanceUsd = 0.0;
+        try {
+            $pwStmt = $db->prepare("SELECT balance_usd FROM proxy_store_wallets WHERE user_id = ?");
+            $pwStmt->execute([$user['id']]);
+            $proxyWalletBalanceUsd = round((float)($pwStmt->fetchColumn() ?: 0), 2);
+        } catch (Throwable $e) {}
+
+        // 2. Current Subscription
+        $subStmt = $db->prepare("
+            SELECT s.*, pl.name AS plan_name, pl.description AS plan_description,
+                   pl.monthly_price, pl.yearly_price, pl.profile_limit, pl.team_limit, pl.api_limit
+            FROM subscriptions s
+            LEFT JOIN pricing_plans pl ON pl.id = s.plan_id
+            WHERE s.user_id = ?
+            LIMIT 1
+        ");
+        $subStmt->execute([$user['id']]);
+        $subRow = $subStmt->fetch(PDO::FETCH_ASSOC) ?: null;
+        $subscriptionOut = null;
+        if ($subRow) {
+            $expTs = !empty($subRow['expires_at']) ? strtotime($subRow['expires_at']) : 0;
+            $daysRem = $expTs > 0 ? (int)ceil(($expTs - time()) / 86400) : 0;
+            $isExpired = ($expTs > 0 && $expTs < time()) || strtolower((string)$subRow['status']) === 'expired';
+            $subscriptionOut = [
+                'id' => $subRow['id'],
+                'plan_id' => $subRow['plan_id'],
+                'plan_name' => $subRow['plan_name'] ?: ucfirst(str_replace('plan_', '', (string)$subRow['plan_id'])),
+                'plan_description' => $subRow['plan_description'] ?? '',
+                'status' => $isExpired ? 'expired' : ($subRow['status'] ?: 'active'),
+                'starts_at' => $subRow['starts_at'] ?? null,
+                'expires_at' => $subRow['expires_at'] ?? null,
+                'days_remaining' => max(0, $daysRem),
+                'is_expired' => $isExpired,
+                'profile_limit' => (int)($subRow['profile_limit'] ?? 3),
+                'team_limit' => (int)($subRow['team_limit'] ?? 1),
+                'device_limit' => (int)($subRow['device_limit'] ?? ($subRow['team_limit'] ?? 1)),
+                'api_limit' => (string)($subRow['api_limit'] ?? 'Basic'),
+                'monthly_price' => (float)($subRow['monthly_price'] ?? 0),
+                'yearly_price' => (float)($subRow['yearly_price'] ?? 0)
+            ];
+        }
+
+        // 3. All Active Pricing Plans
+        $plansRows = $db->query("SELECT * FROM pricing_plans WHERE is_active = 1 OR is_active IS NULL ORDER BY sort_order ASC, monthly_price ASC")->fetchAll(PDO::FETCH_ASSOC);
+        $plansOut = [];
+        foreach ($plansRows as $pl) {
+            $calcY = computePlanBillingAmount($pl, 'yearly');
+            $plansOut[] = [
+                'id' => $pl['id'],
+                'name' => $pl['name'],
+                'slug' => $pl['slug'] ?? $pl['id'],
+                'description' => $pl['description'] ?? '',
+                'monthly_price' => (float)$pl['monthly_price'],
+                'yearly_monthly_equivalent' => (float)$pl['yearly_price'],
+                'yearly_total_price' => (float)$calcY['amount'],
+                'profile_limit' => (int)$pl['profile_limit'],
+                'team_limit' => (int)$pl['team_limit'],
+                'api_limit' => (string)($pl['api_limit'] ?? 'Basic'),
+                'badge' => (string)($pl['badge'] ?? ''),
+                'is_popular' => !empty($pl['is_popular'])
+            ];
+        }
+
+        // 4. Enabled Gateways
+        $gwRows = $db->query("SELECT gateway_key, name, is_enabled, is_test_mode, currency, config_json FROM payment_gateways ORDER BY id ASC")->fetchAll(PDO::FETCH_ASSOC);
+        $gatewaysOut = [];
+        $cryptoCfg = [];
+        foreach ($gwRows as $g) {
+            $gConf = json_decode($g['config_json'] ?? '{}', true) ?: [];
+            if ($g['gateway_key'] === 'crypto') $cryptoCfg = $gConf;
+            $gatewaysOut[] = [
+                'gateway_key' => $g['gateway_key'],
+                'name' => $g['name'] ?: ucfirst($g['gateway_key']),
+                'is_enabled' => (bool)$g['is_enabled'],
+                'is_test_mode' => (bool)$g['is_test_mode'],
+                'currency' => strtoupper($g['currency'] ?: 'USD')
+            ];
+        }
+
+        // 5. Crypto Networks (including HD Sweep Mode status)
+        $rawNets = InHouseCryptoGateway::getNetworks($cryptoCfg);
+        $cryptoNetworksOut = [];
+        foreach ($rawNets as $net) {
+            $hdEnabled = HdWalletSweepService::isHdModeEnabled($cryptoCfg, $net);
+            $cryptoNetworksOut[] = [
+                'id' => $net['id'],
+                'symbol' => $net['symbol'],
+                'network' => $net['network'],
+                'label' => $net['label'],
+                'standard' => $net['standard'],
+                'confirmations' => (int)$net['confirmations'],
+                'hdMode' => $hdEnabled,
+                'configured' => (trim((string)$net['wallet']) !== '' || $hdEnabled)
+            ];
+        }
+
+        // 6. Recent User Invoices (including crypto metadata for pending deposit resume)
+        $invStmt = $db->prepare("
+            SELECT i.*, pl.name AS plan_name
+            FROM invoices i
+            LEFT JOIN pricing_plans pl ON pl.id = i.plan_id
+            WHERE i.user_id = ?
+            ORDER BY i.created_at DESC
+            LIMIT 30
+        ");
+        $invStmt->execute([$user['id']]);
+        $invRows = $invStmt->fetchAll(PDO::FETCH_ASSOC);
+        $invoicesOut = [];
+        foreach ($invRows as $ir) {
+            $m = json_decode((string)($ir['metadata'] ?? ''), true);
+            if (!is_array($m)) $m = [];
+            $cm = is_array($m['inhouse_crypto'] ?? null) ? $m['inhouse_crypto'] : null;
+            $invoicesOut[] = [
+                'id' => $ir['id'],
+                'invoiceNumber' => $ir['invoice_number'],
+                'planId' => $ir['plan_id'],
+                'planName' => $ir['plan_name'] ?: ($m['plan_name'] ?? ($ir['plan_id'] === 'wallet_deposit' ? 'Wallet Deposit' : ucfirst(str_replace('plan_', '', (string)$ir['plan_id'])))),
+                'amountUsd' => (float)$ir['amount'],
+                'currency' => strtoupper($ir['currency'] ?: 'USD'),
+                'gateway' => strtolower($ir['gateway'] ?: 'crypto'),
+                'status' => strtolower($ir['status'] ?: 'pending'),
+                'transactionId' => $ir['transaction_id'] ?? null,
+                'createdAt' => $ir['created_at'],
+                'paidAt' => $ir['paid_at'] ?? null,
+                'expiresAt' => $ir['expires_at'] ?? ($cm['expiresAt'] ?? null),
+                'crypto' => $cm ? [
+                    'mode' => $cm['mode'] ?? 'direct',
+                    'networkId' => $cm['networkId'] ?? '',
+                    'network' => $cm['network'] ?? '',
+                    'networkLabel' => $cm['label'] ?? '',
+                    'symbol' => $cm['symbol'] ?? '',
+                    'standard' => $cm['standard'] ?? '',
+                    'payAddress' => $cm['depositAddress'] ?? ($cm['wallet'] ?? ''),
+                    'payAmount' => $cm['expectedCryptoAmount'] ?? '',
+                    'rateUsd' => (float)($cm['rateUsd'] ?? 1),
+                    'requiredConfirmations' => (int)($cm['confirmationsRequired'] ?? 12),
+                    'derivationPath' => $cm['derivationPath'] ?? null,
+                    'txHash' => $cm['txHash'] ?? null,
+                    'sweepStatus' => $cm['sweepStatus'] ?? null
+                ] : null
+            ];
+        }
+
+        // 7. Recent Wallet Ledger
+        $ledgerRows = [];
+        try {
+            $lStmt = $db->prepare("SELECT * FROM user_wallet_ledger WHERE user_id = ? ORDER BY created_at DESC LIMIT 20");
+            $lStmt->execute([$user['id']]);
+            $ledgerRows = $lStmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (Throwable $e) {}
+
+        respondJson([
+            'success' => true,
+            'walletBalanceUsd' => $walletBalanceUsd,
+            'proxyWalletBalanceUsd' => $proxyWalletBalanceUsd,
+            'subscription' => $subscriptionOut,
+            'plans' => $plansOut,
+            'gateways' => $gatewaysOut,
+            'cryptoNetworks' => $cryptoNetworksOut,
+            'invoices' => $invoicesOut,
+            'walletLedger' => $ledgerRows
+        ]);
+        break;
+
+    // ── 6D. Instant Subscription Upgrade / Renew Using Account USD Wallet Balance ──
+    case 'pay-with-wallet':
+        $user = getAuthenticatedUser();
+        if (!$user) {
+            respondJson(['success' => false, 'error' => 'Authentication required.'], 401);
+        }
+        ensureUserWalletSchema($db);
+
+        $input = json_decode(file_get_contents('php://input'), true) ?: $_POST;
+        $planId = trim((string)($input['plan_id'] ?? $input['planId'] ?? ''));
+        $billingCycle = strtolower(trim((string)($input['billing_cycle'] ?? $input['billingCycle'] ?? 'monthly')));
+        if ($planId === '') {
+            respondJson(['success' => false, 'error' => 'Plan ID is required.'], 400);
+        }
+
+        $planStmt = $db->prepare("SELECT * FROM pricing_plans WHERE id = ?");
+        $planStmt->execute([$planId]);
+        $plan = $planStmt->fetch(PDO::FETCH_ASSOC);
+        if (!$plan) {
+            respondJson(['success' => false, 'error' => 'Selected pricing plan not found.'], 404);
+        }
+
+        $calc = computePlanBillingAmount($plan, $billingCycle);
+        $chargeUsd = round((float)$calc['amount'], 2);
+        $durationDays = (int)$calc['duration_days'];
+        if ($chargeUsd <= 0) {
+            respondJson(['success' => false, 'error' => 'Free plan does not require wallet payment.'], 400);
+        }
+
+        $invId = 'inv_' . bin2hex(random_bytes(8));
+        $invNumber = 'INV-WAL-' . date('Y') . '-' . strtoupper(bin2hex(random_bytes(3)));
+        $newBalanceUsd = 0.0;
+
+        try {
+            $db->beginTransaction();
+
+            $db->prepare("INSERT IGNORE INTO `user_wallets` (`user_id`, `balance_usd`) VALUES (?, 0.00)")->execute([$user['id']]);
+            $balStmt = $db->prepare("SELECT balance_usd FROM user_wallets WHERE user_id = ? FOR UPDATE");
+            $balStmt->execute([$user['id']]);
+            $currentBal = round((float)($balStmt->fetchColumn() ?: 0), 2);
+
+            if ($currentBal < $chargeUsd) {
+                $db->rollBack();
+                respondJson([
+                    'success' => false,
+                    'error' => 'Insufficient wallet balance. Plan requires $' . number_format($chargeUsd, 2) . ' USD, your balance is $' . number_format($currentBal, 2) . ' USD. Please deposit funds first.'
+                ], 400);
+            }
+
+            $newBalanceUsd = round($currentBal - $chargeUsd, 2);
+            $db->prepare("UPDATE user_wallets SET balance_usd = ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ?")->execute([$newBalanceUsd, $user['id']]);
+
+            $db->prepare("
+                INSERT INTO user_wallet_ledger (id, user_id, type, amount_usd, description, reference_id, created_at)
+                VALUES (?, ?, 'subscription_payment', ?, ?, ?, CURRENT_TIMESTAMP)
+            ")->execute([
+                'uwl_' . bin2hex(random_bytes(8)),
+                $user['id'],
+                -$chargeUsd,
+                'Subscription: ' . $plan['name'] . ' (' . ucfirst($calc['cycle']) . ')',
+                $invNumber
+            ]);
+
+            $invMeta = [
+                'billing_cycle' => $calc['cycle'],
+                'duration_days' => $durationDays,
+                'plan_name' => $plan['name'],
+                'payment_method' => 'usd_wallet'
+            ];
+            $db->prepare("
+                INSERT INTO invoices (id, invoice_number, user_id, plan_id, amount, amount_cents, currency, status, gateway, metadata, created_at, expires_at)
+                VALUES (?, ?, ?, ?, ?, ?, 'USD', 'pending', 'wallet', ?, CURRENT_TIMESTAMP, DATE_ADD(CURRENT_TIMESTAMP, INTERVAL 1 HOUR))
+            ")->execute([$invId, $invNumber, $user['id'], $planId, $chargeUsd, (int)round($chargeUsd * 100), json_encode($invMeta)]);
+
+            $db->commit();
+        } catch (Throwable $txErr) {
+            if ($db->inTransaction()) $db->rollBack();
+            respondJson(['success' => false, 'error' => 'Wallet deduction failed: ' . $txErr->getMessage()], 500);
+        }
+
+        // Activate / Renew Subscription atomically via canonical payment processor
+        $actRes = processSuccessfulPayment(
+            $db,
+            'wallet',
+            'wal_evt_' . $invId,
+            'wallet.subscription.paid',
+            $invNumber,
+            $invId,
+            $invNumber,
+            $chargeUsd,
+            'USD',
+            ['payment_method' => 'usd_wallet', 'billing_cycle' => $calc['cycle'], 'duration_days' => $durationDays]
+        );
+
+        respondJson([
+            'success' => true,
+            'invoiceNumber' => $invNumber,
+            'planId' => $planId,
+            'planName' => $plan['name'],
+            'billingCycle' => $calc['cycle'],
+            'amountCharged' => $chargeUsd,
+            'newBalanceUsd' => $newBalanceUsd,
+            'expiresAt' => $actRes['expiresAt'] ?? ($actRes['expires_at'] ?? null),
+            'message' => "Successfully activated {$plan['name']} ({$calc['cycle']}) using your USD Wallet!"
+        ]);
         break;
 
     // ── 7. Verify & Auto-Confirm In-House Crypto Payment (Activates Package Immediately) ──

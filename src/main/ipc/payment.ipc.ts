@@ -5,6 +5,7 @@
 import { ipcMain } from 'electron'
 import { paymentService } from '../services/payment.service'
 import { authorizeUser } from '../security/session'
+import { centralApi } from '../services/api-client.service'
 
 export function registerPaymentIpcHandlers(): void {
   // 1. Admin: Get Overview (All user purchases, transactions, metrics, gateways)
@@ -132,9 +133,32 @@ export function registerPaymentIpcHandlers(): void {
     }
   })
 
-  // 10. Client: Create Stripe Checkout Session (Subscription or Wallet USD Deposit)
+  // 10. Client: Create Stripe Checkout Session (Routes to Central Cloud Server first when signed in)
   ipcMain.handle('payment:create-stripe-checkout', async (_event, input: any) => {
     try {
+      const token = input?.sessionToken || centralApi.getSessionToken()
+      if (token && !String(token).startsWith('mock-')) {
+        centralApi.setSessionToken(token)
+        const planId = input?.purpose === 'subscription' ? (input?.planId || 'plan_pro') : 'wallet_deposit'
+        const cloudRes = await centralApi.createCloudCheckout({
+          plan_id: planId,
+          gateway: input?.gateway === 'bachs' ? 'bachs' : 'stripe',
+          amount: Number(input?.amountUsd || 0) || undefined,
+          billing_cycle: input?.billingCycle === 'yearly' ? 'yearly' : 'monthly'
+        })
+        if (cloudRes?.success) {
+          return {
+            success: true,
+            data: {
+              ...cloudRes,
+              amountUsd: Number(cloudRes.amount ?? input?.amountUsd ?? 0),
+              checkoutUrl: cloudRes.checkoutUrl || cloudRes.checkout_url || '',
+              isTestSimulation: Boolean(cloudRes.sandbox)
+            }
+          }
+        }
+        return { success: false, error: cloudRes?.error || 'Failed to create card checkout session on server.' }
+      }
       const res = await paymentService.createStripeCheckoutSession(input || {})
       return { success: true, data: res }
     } catch (err: any) {
@@ -145,6 +169,16 @@ export function registerPaymentIpcHandlers(): void {
   // 11. Client: Auto-Verify Stripe Session / Invoice Status
   ipcMain.handle('payment:verify-stripe-session', async (_event, invoiceOrSessionId: string, options?: any) => {
     try {
+      const token = options?.sessionToken || centralApi.getSessionToken()
+      if (token && !String(token).startsWith('mock-')) {
+        centralApi.setSessionToken(token)
+        const gw: 'stripe' | 'bachs' = options?.gateway === 'bachs' ? 'bachs' : 'stripe'
+        const cloudRes = await centralApi.verifyCloudCardSession(gw, invoiceOrSessionId, options?.sessionId)
+        if (cloudRes?.paid) {
+          try { await centralApi.validateLicense() } catch {}
+        }
+        return { success: Boolean(cloudRes?.success), data: cloudRes, error: cloudRes?.success ? undefined : (cloudRes?.error || cloudRes?.message) }
+      }
       const res = await paymentService.verifyStripeInvoiceOrSession(invoiceOrSessionId, options)
       return { success: res.success, data: res, error: res.success ? undefined : res.message }
     } catch (err: any) {
@@ -215,6 +249,86 @@ export function registerPaymentIpcHandlers(): void {
       return { success: true, data }
     } catch (err: any) {
       return { success: false, error: err.message }
+    }
+  })
+
+  // ── 16–21. Live Cloud Billing, Crypto Deposit, Stripe/Bachs Checkout & Subscription Upgrade/Renew ──
+  ipcMain.handle('billing:get-summary', async (_event, sessionToken?: string) => {
+    try {
+      if (sessionToken && !String(sessionToken).startsWith('mock-')) {
+        centralApi.setSessionToken(sessionToken)
+      }
+      return await centralApi.getCloudBillingSummary()
+    } catch (err: any) {
+      return { success: false, error: err.message || 'Failed to load billing summary.' }
+    }
+  })
+
+  ipcMain.handle('billing:crypto-rate', async (_event, symbol: string) => {
+    try {
+      return await centralApi.getCloudCryptoRate(symbol || 'USDT')
+    } catch (err: any) {
+      return { success: false, error: err.message || 'Failed to load crypto exchange rate.' }
+    }
+  })
+
+  ipcMain.handle('billing:create-checkout', async (_event, sessionToken: string | undefined, payload: any) => {
+    try {
+      if (sessionToken && !String(sessionToken).startsWith('mock-')) {
+        centralApi.setSessionToken(sessionToken)
+      }
+      const res = await centralApi.createCloudCheckout(payload || {})
+      if (res?.success && res?.sandbox) {
+        try { await centralApi.validateLicense() } catch {}
+      }
+      return res
+    } catch (err: any) {
+      return { success: false, error: err.message || 'Failed to create checkout session.' }
+    }
+  })
+
+  ipcMain.handle('billing:verify-crypto', async (_event, sessionToken: string | undefined, invoiceNumber: string, txHash?: string) => {
+    try {
+      if (sessionToken && !String(sessionToken).startsWith('mock-')) {
+        centralApi.setSessionToken(sessionToken)
+      }
+      const res = await centralApi.verifyCloudCryptoInvoice(invoiceNumber, txHash)
+      if (res?.confirmed || res?.packageActivated || res?.status === 'paid') {
+        try { await centralApi.validateLicense() } catch {}
+      }
+      return res
+    } catch (err: any) {
+      return { success: false, error: err.message || 'Failed to verify crypto invoice.' }
+    }
+  })
+
+  ipcMain.handle('billing:verify-card', async (_event, sessionToken: string | undefined, gateway: 'stripe' | 'bachs', invoiceNumber: string, sessionId?: string) => {
+    try {
+      if (sessionToken && !String(sessionToken).startsWith('mock-')) {
+        centralApi.setSessionToken(sessionToken)
+      }
+      const res = await centralApi.verifyCloudCardSession(gateway || 'stripe', invoiceNumber, sessionId)
+      if (res?.paid || res?.status === 'paid') {
+        try { await centralApi.validateLicense() } catch {}
+      }
+      return res
+    } catch (err: any) {
+      return { success: false, error: err.message || 'Failed to verify card payment.' }
+    }
+  })
+
+  ipcMain.handle('billing:pay-with-wallet', async (_event, sessionToken: string | undefined, planId: string, billingCycle?: 'monthly' | 'yearly') => {
+    try {
+      if (sessionToken && !String(sessionToken).startsWith('mock-')) {
+        centralApi.setSessionToken(sessionToken)
+      }
+      const res = await centralApi.paySubscriptionWithWallet(planId, billingCycle || 'monthly')
+      if (res?.success) {
+        try { await centralApi.validateLicense() } catch {}
+      }
+      return res
+    } catch (err: any) {
+      return { success: false, error: err.message || 'Failed to activate subscription from wallet.' }
     }
   })
 }

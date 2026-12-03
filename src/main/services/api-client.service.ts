@@ -809,6 +809,63 @@ export class CentralApiClient {
       body: JSON.stringify({ package_id: packageId, country, protocol })
     })
   }
+
+  // ── Cloud Billing, Wallet Deposit, Stripe/Bachs/Crypto Checkout & Plan Upgrade/Renew ──
+  public async getCloudBillingSummary(): Promise<any> {
+    if (!this.token) return { success: false, error: 'Please sign in to access cloud billing & deposits.' }
+    return await this.request('/api/payments/billing-summary', { method: 'GET' })
+  }
+
+  public async getCloudCryptoRate(symbol: string): Promise<{
+    success: boolean
+    symbol?: string
+    rateUsd?: number
+    source?: string
+    error?: string
+  }> {
+    return await this.request(`/api/payments/crypto/rate?symbol=${encodeURIComponent(symbol)}`, { method: 'GET' })
+  }
+
+  public async createCloudCheckout(payload: {
+    plan_id: string
+    gateway: 'crypto' | 'stripe' | 'bachs'
+    amount?: number
+    network?: string
+    billing_cycle?: 'monthly' | 'yearly'
+  }): Promise<any> {
+    if (!this.token) return { success: false, error: 'Please sign in to create a deposit or checkout.' }
+    return await this.request('/api/payments/create-checkout', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    })
+  }
+
+  public async verifyCloudCryptoInvoice(invoiceNumber: string, txHash?: string): Promise<any> {
+    return await this.request('/api/payments/crypto/verify', {
+      method: 'POST',
+      body: JSON.stringify({ invoice: invoiceNumber, tx_hash: txHash || '' })
+    })
+  }
+
+  public async verifyCloudCardSession(
+    gateway: 'stripe' | 'bachs',
+    invoiceNumber: string,
+    sessionId?: string
+  ): Promise<any> {
+    const endpoint = gateway === 'bachs' ? '/api/payments/bachs/verify' : '/api/payments/stripe/verify'
+    return await this.request(endpoint, {
+      method: 'POST',
+      body: JSON.stringify({ invoice: invoiceNumber, session_id: sessionId || '' })
+    })
+  }
+
+  public async paySubscriptionWithWallet(planId: string, billingCycle: 'monthly' | 'yearly' = 'monthly'): Promise<any> {
+    if (!this.token) return { success: false, error: 'Please sign in to upgrade or renew your package.' }
+    return await this.request('/api/payments/pay-with-wallet', {
+      method: 'POST',
+      body: JSON.stringify({ plan_id: planId, billing_cycle: billingCycle })
+    })
+  }
 }
 
 export const centralApi = new CentralApiClient()

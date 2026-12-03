@@ -96,6 +96,25 @@ const api = {
   adminListStripeWebhookEvents: (token: string, limit?: number) =>
     ipcRenderer.invoke('admin:list-stripe-webhook-events', token, limit),
 
+  // ── Live Cloud Billing, Deposit, Stripe/Bachs/Crypto & Subscription Upgrade/Renew ──
+  billing: {
+    getSummary: (token?: string) => ipcRenderer.invoke('billing:get-summary', token || getSavedToken()),
+    getCryptoRate: (symbol: string) => ipcRenderer.invoke('billing:crypto-rate', symbol),
+    createCheckout: (payload: {
+      plan_id: string
+      gateway: 'crypto' | 'stripe' | 'bachs'
+      amount?: number
+      network?: string
+      billing_cycle?: 'monthly' | 'yearly'
+    }, token?: string) => ipcRenderer.invoke('billing:create-checkout', token || getSavedToken(), payload),
+    verifyCrypto: (invoiceNumber: string, txHash?: string, token?: string) =>
+      ipcRenderer.invoke('billing:verify-crypto', token || getSavedToken(), invoiceNumber, txHash),
+    verifyCard: (gateway: 'stripe' | 'bachs', invoiceNumber: string, sessionId?: string, token?: string) =>
+      ipcRenderer.invoke('billing:verify-card', token || getSavedToken(), gateway, invoiceNumber, sessionId),
+    payWithWallet: (planId: string, billingCycle?: 'monthly' | 'yearly', token?: string) =>
+      ipcRenderer.invoke('billing:pay-with-wallet', token || getSavedToken(), planId, billingCycle || 'monthly')
+  },
+
   // ── Profiles ──
   getProfiles: (sessionTokenOrSearch?: string, maybeSearch?: string, groupId?: string, status?: string) => {
     let token = getSavedToken()
