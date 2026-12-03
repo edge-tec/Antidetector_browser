@@ -1,5 +1,177 @@
 import React, { useState, useEffect } from 'react'
 
+const UpdIcon = ({
+  d,
+  size = 16,
+  color = 'currentColor'
+}: {
+  d: string | React.ReactNode
+  size?: number
+  color?: string
+}) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    style={{ flexShrink: 0, display: 'inline-block' }}
+  >
+    {typeof d === 'string' ? <path d={d} /> : d}
+  </svg>
+)
+
+const UIcons = {
+  rocket: (
+    <UpdIcon
+      size={20}
+      d={
+        <>
+          <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+          <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+        </>
+      }
+    />
+  ),
+  shieldAlert: (
+    <UpdIcon
+      size={20}
+      d={
+        <>
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </>
+      }
+    />
+  ),
+  shieldCheck: (
+    <UpdIcon
+      size={15}
+      color="#2DD4BF"
+      d={
+        <>
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="m9 12 2 2 4-4" />
+        </>
+      }
+    />
+  ),
+  lock: (
+    <UpdIcon
+      size={15}
+      color="#FCA5A5"
+      d={
+        <>
+          <rect x="3" y="11" width="18" height="11" rx="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </>
+      }
+    />
+  ),
+  download: (
+    <UpdIcon
+      size={15}
+      d={
+        <>
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </>
+      }
+    />
+  ),
+  checkCircle: (
+    <UpdIcon
+      size={15}
+      color="#22C55E"
+      d={
+        <>
+          <circle cx="12" cy="12" r="10" />
+          <path d="m9 12 2 2 4-4" />
+        </>
+      }
+    />
+  ),
+  refresh: (
+    <UpdIcon
+      size={15}
+      d={
+        <>
+          <polyline points="23 4 23 10 17 10" />
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+        </>
+      }
+    />
+  ),
+  pause: (
+    <UpdIcon
+      size={14}
+      d={
+        <>
+          <rect x="6" y="4" width="4" height="16" />
+          <rect x="14" y="4" width="4" height="16" />
+        </>
+      }
+    />
+  ),
+  play: <UpdIcon size={14} d={<polygon points="6 4 20 12 6 20 6 4" />} />,
+  globe: (
+    <UpdIcon
+      size={14}
+      d={
+        <>
+          <circle cx="12" cy="12" r="10" />
+          <line x1="2" y1="12" x2="22" y2="12" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </>
+      }
+    />
+  ),
+  history: (
+    <UpdIcon
+      size={14}
+      d={
+        <>
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path d="M3 3v5h5" />
+          <path d="M12 7v5l4 2" />
+        </>
+      }
+    />
+  ),
+  bolt: <UpdIcon size={13} color="#2DD4BF" d={<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />} />,
+  clock: (
+    <UpdIcon
+      size={13}
+      color="#94A3B8"
+      d={
+        <>
+          <circle cx="12" cy="12" r="9" />
+          <polyline points="12 7 12 12 15 15" />
+        </>
+      }
+    />
+  ),
+  alert: (
+    <UpdIcon
+      size={15}
+      color="#F87171"
+      d={
+        <>
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </>
+      }
+    />
+  )
+}
+
 export interface UpdatePackageInfo {
   platformKey: string
   platformLabel: string
@@ -247,14 +419,17 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={isMandatory ? 'Mandatory Update Required' : 'New Version Available'}
       style={{
         position: 'fixed',
         top: 0,
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundColor: 'rgba(10, 10, 18, 0.85)',
-        backdropFilter: 'blur(10px)',
+        backgroundColor: 'rgba(4, 6, 12, 0.86)',
+        backdropFilter: 'blur(14px)',
         zIndex: 99999,
         display: 'flex',
         alignItems: 'center',
@@ -266,46 +441,48 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
         style={{
           width: '100%',
           maxWidth: '580px',
-          backgroundColor: '#161622',
-          border: isMandatory ? '2px solid #EF4444' : '1px solid rgba(45, 212, 191, 0.4)',
-          borderRadius: '16px',
+          backgroundColor: '#0C101B',
+          border: isMandatory ? '1.5px solid rgba(239, 68, 68, 0.65)' : '1px solid rgba(45, 212, 191, 0.35)',
+          borderRadius: '18px',
           boxShadow: isMandatory
-            ? '0 20px 50px rgba(239, 68, 68, 0.3)'
-            : '0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(45, 212, 191, 0.15)',
+            ? '0 28px 70px rgba(0, 0, 0, 0.78), 0 0 40px rgba(239, 68, 68, 0.22)'
+            : '0 28px 70px rgba(0, 0, 0, 0.75), 0 0 40px rgba(45, 212, 191, 0.16)',
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
-          animation: 'fadeIn 0.25s ease-out'
+          animation: 'fadeIn 0.22s ease-out'
         }}
       >
         {/* Header Banner */}
         <div
           style={{
-            padding: '20px 24px',
+            padding: '22px 24px',
             background: isMandatory
-              ? 'linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(185, 28, 28, 0.1) 100%)'
-              : 'linear-gradient(135deg, rgba(45, 212, 191, 0.15) 0%, rgba(99, 102, 241, 0.1) 100%)',
-            borderBottom: '1px solid #28283C',
+              ? 'linear-gradient(135deg, rgba(239, 68, 68, 0.18) 0%, rgba(12, 16, 27, 0.95) 100%)'
+              : 'linear-gradient(135deg, rgba(45, 212, 191, 0.14) 0%, rgba(99, 102, 241, 0.12) 100%)',
+            borderBottom: '1px solid rgba(148, 163, 184, 0.14)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between'
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
             <div
               style={{
-                width: '42px',
-                height: '42px',
-                borderRadius: '10px',
-                backgroundColor: isMandatory ? '#EF444420' : '#2DD4BF20',
-                border: `1px solid ${isMandatory ? '#EF444460' : '#2DD4BF60'}`,
+                width: '44px',
+                height: '44px',
+                borderRadius: '12px',
+                background: isMandatory
+                  ? 'linear-gradient(135deg, rgba(239, 68, 68, 0.24), rgba(185, 28, 28, 0.14))'
+                  : 'linear-gradient(135deg, rgba(45, 212, 191, 0.22), rgba(99, 102, 241, 0.22))',
+                border: `1px solid ${isMandatory ? 'rgba(239, 68, 68, 0.45)' : 'rgba(45, 212, 191, 0.45)'}`,
+                color: isMandatory ? '#FCA5A5' : '#2DD4BF',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '22px'
+                justifyContent: 'center'
               }}
             >
-              {isMandatory ? '🚨' : '🚀'}
+              {isMandatory ? UIcons.shieldAlert : UIcons.rocket}
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -420,15 +597,15 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px' }}>
-                <span style={{ fontWeight: 600, color: '#FFF' }}>
-                  {downloadState === 'downloading' && '📥 Downloading Update Package...'}
-                  {downloadState === 'paused' && '⏸️ Download Paused'}
-                  {downloadState === 'verifying' && '🔍 Verifying SHA-256 Checksum...'}
-                  {downloadState === 'ready_to_install' && '✓ Download & Checksum Verified! Ready to Install.'}
-                  {downloadState === 'installing' && '⚙️ Installing & Relaunching...'}
-                  {downloadState === 'error' && '❌ Download Failed'}
+                <span style={{ fontWeight: 600, color: '#F8FAFC', display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
+                  {downloadState === 'downloading' && <>{UIcons.download} Downloading Update Package...</>}
+                  {downloadState === 'paused' && <>{UIcons.pause} Download Paused</>}
+                  {downloadState === 'verifying' && <>{UIcons.shieldCheck} Verifying SHA-256 Checksum...</>}
+                  {downloadState === 'ready_to_install' && <>{UIcons.checkCircle} Download &amp; Checksum Verified! Ready to Install.</>}
+                  {downloadState === 'installing' && <>{UIcons.refresh} Installing &amp; Relaunching AntiProfiles...</>}
+                  {downloadState === 'error' && <>{UIcons.alert} Update Failed</>}
                 </span>
-                <span style={{ color: '#2DD4BF', fontWeight: 700 }}>{progress.percent}%</span>
+                <span style={{ color: '#2DD4BF', fontWeight: 800 }}>{progress.percent}%</span>
               </div>
 
               {/* Progress Bar */}
@@ -436,8 +613,8 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
                 style={{
                   width: '100%',
                   height: '8px',
-                  backgroundColor: '#232336',
-                  borderRadius: '4px',
+                  backgroundColor: '#1E293B',
+                  borderRadius: '999px',
                   overflow: 'hidden'
                 }}
               >
@@ -445,8 +622,10 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
                   style={{
                     width: `${progress.percent}%`,
                     height: '100%',
-                    backgroundColor: downloadState === 'error' ? '#EF4444' : '#2DD4BF',
-                    borderRadius: '4px',
+                    background: downloadState === 'error'
+                      ? '#EF4444'
+                      : 'linear-gradient(90deg, #2DD4BF 0%, #06B6D4 55%, #6366F1 100%)',
+                    borderRadius: '999px',
                     transition: 'width 0.2s ease-out'
                   }}
                 />
@@ -454,10 +633,10 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
 
               {/* Download Stats */}
               {downloadState === 'downloading' && (
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#94A3B8' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11.5px', color: '#94A3B8' }}>
                   <span>{formatSize(progress.transferred)} / {formatSize(progress.total)}</span>
-                  <span>⚡ {formatSpeed(progress.speed)}</span>
-                  <span>⏱️ {formatTime(progress.remainingSeconds)}</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>{UIcons.bolt} {formatSpeed(progress.speed)}</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>{UIcons.clock} {formatTime(progress.remainingSeconds)}</span>
                 </div>
               )}
 
@@ -495,22 +674,22 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
           {isMandatory && (
             <div style={{
               padding: '10px 14px',
-              borderRadius: '8px',
-              backgroundColor: 'rgba(239, 68, 68, 0.12)',
-              border: '1px solid rgba(239, 68, 68, 0.35)',
+              borderRadius: '10px',
+              backgroundColor: 'rgba(239, 68, 68, 0.1)',
+              border: '1px solid rgba(239, 68, 68, 0.32)',
               color: '#FCA5A5',
               fontSize: '12px',
               fontWeight: 600,
               display: 'flex',
               alignItems: 'center',
-              gap: '8px'
+              gap: '9px'
             }}>
-              <span>🔒</span>
+              {UIcons.lock}
               <span>This update is mandatory. Older application versions are locked until the update is installed.</span>
             </div>
           )}
-          <div style={{ fontSize: '11px', color: '#64748B', display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <span>🛡️</span>
+          <div style={{ fontSize: '11.5px', color: '#94A3B8', display: 'flex', alignItems: 'center', gap: '7px' }}>
+            {UIcons.shieldCheck}
             <span>Your profiles, cookies, proxies, and database remain 100% safe and intact.</span>
           </div>
         </div>
@@ -519,8 +698,8 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
         <div
           style={{
             padding: '16px 24px',
-            backgroundColor: '#101018',
-            borderTop: '1px solid #232336',
+            backgroundColor: '#090D16',
+            borderTop: '1px solid rgba(148, 163, 184, 0.12)',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -539,10 +718,13 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
                 fontSize: '12px',
                 fontWeight: 600,
                 cursor: 'pointer',
-                textDecoration: 'underline'
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px'
               }}
             >
-              📜 View Full Changelog
+              {UIcons.history}
+              <span>View Full Changelog</span>
             </button>
           )}
 
@@ -608,17 +790,21 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
                 type="button"
                 onClick={handleResume}
                 style={{
-                  padding: '8px 16px',
-                  borderRadius: '8px',
+                  padding: '9px 18px',
+                  borderRadius: '9px',
                   border: 'none',
-                  backgroundColor: '#2DD4BF',
-                  color: '#0F172A',
-                  fontWeight: 700,
+                  background: 'linear-gradient(135deg, #2DD4BF, #06B6D4)',
+                  color: '#04131A',
+                  fontWeight: 800,
                   fontSize: '13px',
-                  cursor: 'pointer'
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '7px'
                 }}
               >
-                ▶️ Resume Download
+                {UIcons.play}
+                <span>Resume Download</span>
               </button>
             )}
 
@@ -630,33 +816,41 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
                     onClick={() => (window as any).api?.openExternal?.(updateInfo.packageInfo?.downloadUrl)}
                     style={{
                       padding: '8px 14px',
-                      borderRadius: '8px',
-                      border: '1px solid #334155',
-                      backgroundColor: 'transparent',
+                      borderRadius: '9px',
+                      border: '1px solid rgba(148, 163, 184, 0.25)',
+                      backgroundColor: 'rgba(15, 23, 42, 0.65)',
                       color: '#CBD5E1',
                       fontWeight: 600,
                       fontSize: '12px',
-                      cursor: 'pointer'
+                      cursor: 'pointer',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px'
                     }}
                   >
-                    🌐 Download in Browser
+                    {UIcons.globe}
+                    <span>Download in Browser</span>
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={handleStartDownload}
                   style={{
-                    padding: '8px 16px',
-                    borderRadius: '8px',
+                    padding: '9px 16px',
+                    borderRadius: '9px',
                     border: 'none',
-                    backgroundColor: '#2DD4BF',
-                    color: '#0F172A',
-                    fontWeight: 700,
+                    background: 'linear-gradient(135deg, #2DD4BF, #06B6D4)',
+                    color: '#04131A',
+                    fontWeight: 800,
                     fontSize: '13px',
-                    cursor: 'pointer'
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px'
                   }}
                 >
-                  🔄 Retry Download
+                  {UIcons.refresh}
+                  <span>Retry Download</span>
                 </button>
               </div>
             )}
@@ -666,21 +860,21 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
                 type="button"
                 onClick={handleStartDownload}
                 style={{
-                  display: 'flex',
+                  display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '6px',
+                  gap: '7px',
                   padding: '9px 20px',
-                  borderRadius: '8px',
+                  borderRadius: '9px',
                   border: 'none',
-                  backgroundColor: isMandatory ? '#EF4444' : '#2DD4BF',
-                  color: isMandatory ? '#FFF' : '#0F172A',
-                  fontWeight: 700,
+                  background: isMandatory ? 'linear-gradient(135deg, #EF4444, #DC2626)' : 'linear-gradient(135deg, #2DD4BF, #06B6D4)',
+                  color: isMandatory ? '#FFF' : '#04131A',
+                  fontWeight: 800,
                   fontSize: '13px',
                   cursor: 'pointer',
-                  boxShadow: isMandatory ? '0 4px 14px rgba(239,68,68,0.4)' : '0 4px 14px rgba(45,212,191,0.3)'
+                  boxShadow: isMandatory ? '0 4px 16px rgba(239,68,68,0.38)' : '0 4px 16px rgba(45,212,191,0.32)'
                 }}
               >
-                <span>📥</span>
+                {UIcons.download}
                 <span>Update Now</span>
               </button>
             )}
@@ -690,21 +884,21 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
                 type="button"
                 onClick={handleInstall}
                 style={{
-                  display: 'flex',
+                  display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '6px',
-                  padding: '9px 22px',
-                  borderRadius: '8px',
+                  gap: '7px',
+                  padding: '10px 22px',
+                  borderRadius: '9px',
                   border: 'none',
-                  backgroundColor: '#10B981',
+                  background: 'linear-gradient(135deg, #10B981, #059669)',
                   color: '#FFF',
-                  fontWeight: 700,
+                  fontWeight: 800,
                   fontSize: '13px',
                   cursor: 'pointer',
-                  boxShadow: '0 4px 14px rgba(16,185,129,0.4)'
+                  boxShadow: '0 6px 20px rgba(16,185,129,0.42)'
                 }}
               >
-                <span>🚀</span>
+                {UIcons.rocket}
                 <span>
                   {runningProfilesCount > 0
                     ? `Save ${runningProfilesCount} Profile(s), Install & Restart`

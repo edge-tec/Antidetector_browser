@@ -314,7 +314,7 @@ export const LandingPage: React.FC<LandingProps> = ({ onNavigateLogin, onNavigat
   const cockpitProfiles = [
     {
       name: 'US E-Commerce Store #01',
-      meta: 'macOS Sequoia • US New York • Chromium 136',
+      meta: 'macOS Sequoia • US New York • Chromium 137',
       status: 'Running',
       canvas: '0x9A4F...E21B (Noise +0.4%)',
       gpu: 'Apple M4 Metal GPU',
@@ -495,7 +495,7 @@ export const LandingPage: React.FC<LandingProps> = ({ onNavigateLogin, onNavigat
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent'
                 }}>
-                  v2.0 Dual-Kernel
+                  v2.2 Ultra-Pro
                 </span>
                 <span aria-hidden="true" style={{ color: '#475569', fontWeight: 400 }}>/</span>
                 <span>Chromium + Camoufox Fingerprint Isolation</span>
@@ -581,7 +581,7 @@ export const LandingPage: React.FC<LandingProps> = ({ onNavigateLogin, onNavigat
                   <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#F59E0B' }} />
                   <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#10B981' }} />
                 </div>
-                <span style={{ fontSize: '11.5px', color: '#94A3B8', fontFamily: 'monospace' }}>AntiProfiles Engine v2.0</span>
+                <span style={{ fontSize: '11.5px', color: '#94A3B8', fontFamily: 'monospace' }}>AntiProfiles Engine v2.2</span>
               </div>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '4px 10px', borderRadius: '999px', backgroundColor: 'rgba(16, 185, 129, 0.14)', border: '1px solid rgba(16, 185, 129, 0.35)', color: '#34D399', fontSize: '11px', fontWeight: 800 }}>
                 <LandingIcon name="shield-check" size={12} color="#34D399" /> 99.8% Undetectable

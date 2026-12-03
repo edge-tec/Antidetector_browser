@@ -73,6 +73,20 @@ const Icons = {
   chat: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" /></svg>,
   grid: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /></svg>,
   list: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" /><line x1="8" y1="18" x2="21" y2="18" /><line x1="3" y1="6" x2="3.01" y2="6" /><line x1="3" y1="12" x2="3.01" y2="12" /><line x1="3" y1="18" x2="3.01" y2="18" /></svg>,
+  syncWindows: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="3" width="9" height="9" rx="2" /><rect x="13" y="12" width="9" height="9" rx="2" /><path d="M14 5h4a2 2 0 0 1 2 2v2" /><path d="M10 19H6a2 2 0 0 1-2-2v-2" /></svg>,
+  bolt: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>,
+  puzzle: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 2c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z" /></svg>,
+  bot: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="8" width="18" height="12" rx="3" /><path d="M12 8V4" /><circle cx="12" cy="3" r="1" /><circle cx="9" cy="14" r="1.2" /><circle cx="15" cy="14" r="1.2" /></svg>,
+  cookie: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5" /><circle cx="8.5" cy="8.5" r="1" fill="currentColor" /><circle cx="16" cy="15.5" r="1" fill="currentColor" /><circle cx="12" cy="12" r="1" fill="currentColor" /><circle cx="11" cy="17" r="1" fill="currentColor" /></svg>,
+  cloud: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></svg>,
+  users: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>,
+  creditCard: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="5" width="20" height="14" rx="2" /><line x1="2" y1="10" x2="22" y2="10" /></svg>,
+  vault: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="12" cy="12" r="4" /><path d="M12 8v1M12 15v1M8 12h1M15 12h1" /></svg>,
+  globeLink: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>,
+  crown: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14" /></svg>,
+  rocket: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" /><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" /><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /></svg>,
+  history: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l4 2" /></svg>,
+  shieldCheck: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>,
 }
 
 // ═══════════════════════════════════════════
@@ -2735,21 +2749,71 @@ function SettingsPage({ theme, setTheme, showToast, licenseInfo, onUpgrade, onNa
 
       {/* ── Enterprise Software Updates & Channel Settings ── */}
       <div className="section">
-        <h3 className="section-title">Software Updates & Release Channel</h3>
-        <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <strong style={{ fontSize: 15, color: '#FFF' }}>AntiProfiles Desktop</strong>
-                <span className="badge" style={{ backgroundColor: '#2DD4BF25', color: '#2DD4BF', border: '1px solid #2DD4BF50' }}>
-                  v{version || '1.0.0'}
-                </span>
-                {updatePlatform && (
-                  <span style={{ fontSize: 11, color: '#94A3B8' }}>• {updatePlatform.label}</span>
-                )}
+        <h3 className="section-title">Software Updates &amp; Release Channel</h3>
+        <div
+          className="card"
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 18,
+            background: 'linear-gradient(145deg, rgba(12, 16, 27, 0.96), rgba(18, 24, 39, 0.88))',
+            border: '1px solid rgba(45, 212, 191, 0.22)',
+            boxShadow: '0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04)'
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+              <div
+                style={{
+                  width: 44,
+                  height: 44,
+                  borderRadius: 12,
+                  background: 'linear-gradient(135deg, rgba(45, 212, 191, 0.2), rgba(99, 102, 241, 0.22))',
+                  border: '1px solid rgba(45, 212, 191, 0.4)',
+                  color: '#2DD4BF',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0
+                }}
+              >
+                <span style={{ width: 22, height: 22, display: 'inline-flex' }}>{Icons.rocket}</span>
               </div>
-              <div className="text-sm text-secondary" style={{ marginTop: 4 }}>
-                Last checked: {updateSettings?.last_checked_at ? updateSettings.last_checked_at.replace('T', ' ') : 'Just now'}
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                  <strong style={{ fontSize: 15.5, color: '#F8FAFC', letterSpacing: '-0.01em' }}>AntiProfiles Desktop</strong>
+                  <span
+                    className="badge"
+                    style={{
+                      background: 'rgba(45, 212, 191, 0.14)',
+                      color: '#2DD4BF',
+                      border: '1px solid rgba(45, 212, 191, 0.35)',
+                      fontWeight: 700,
+                      padding: '2px 9px',
+                      borderRadius: 999
+                    }}
+                  >
+                    v{(version || '1.0.0').replace(/^v+/i, '')}
+                  </span>
+                  {updatePlatform && (
+                    <span
+                      style={{
+                        fontSize: 11,
+                        color: '#94A3B8',
+                        background: 'rgba(148, 163, 184, 0.1)',
+                        border: '1px solid rgba(148, 163, 184, 0.16)',
+                        padding: '2px 8px',
+                        borderRadius: 6
+                      }}
+                    >
+                      {updatePlatform.label}
+                    </span>
+                  )}
+                </div>
+                <div className="text-sm text-secondary" style={{ marginTop: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <span style={{ width: 7, height: 7, borderRadius: '50%', backgroundColor: '#22C55E', display: 'inline-block' }} />
+                  <span>Last checked: {updateSettings?.last_checked_at ? updateSettings.last_checked_at.replace('T', ' ') : 'Just now'}</span>
+                </div>
               </div>
             </div>
 
@@ -2757,42 +2821,68 @@ function SettingsPage({ theme, setTheme, showToast, licenseInfo, onUpgrade, onNa
               <button
                 type="button"
                 className="btn btn-secondary"
-                style={{ fontSize: 12, display: 'flex', alignItems: 'center', gap: 6 }}
+                style={{ fontSize: 12.5, display: 'inline-flex', alignItems: 'center', gap: 7 }}
                 onClick={() => onOpenChangelog && onOpenChangelog()}
               >
-                📜 Version History
+                <span style={{ width: 15, height: 15, display: 'inline-flex' }}>{Icons.history}</span>
+                <span>Version History</span>
               </button>
 
               <button
                 type="button"
                 className="btn btn-primary"
                 disabled={checkingUpdate}
-                style={{ fontSize: 12, display: 'flex', alignItems: 'center', gap: 6, backgroundColor: '#2DD4BF', color: '#0F172A', fontWeight: 700 }}
+                style={{
+                  fontSize: 12.5,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 7,
+                  background: 'linear-gradient(135deg, #2DD4BF, #06B6D4)',
+                  color: '#04131A',
+                  fontWeight: 800,
+                  border: 'none',
+                  boxShadow: '0 4px 16px rgba(45, 212, 191, 0.28)'
+                }}
                 onClick={handleManualCheck}
               >
-                <span>{checkingUpdate ? '🔄' : '🔍'}</span>
-                <span>{checkingUpdate ? 'Checking...' : 'Check for Updates'}</span>
+                <span style={{ width: 15, height: 15, display: 'inline-flex', animation: checkingUpdate ? 'spin 1s linear infinite' : undefined }}>
+                  {Icons.refresh}
+                </span>
+                <span>{checkingUpdate ? 'Checking for Updates...' : 'Check for Updates'}</span>
               </button>
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14, paddingTop: 14, borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16, paddingTop: 16, borderTop: '1px solid rgba(148, 163, 184, 0.12)' }}>
             <div>
-              <label style={{ display: 'block', fontSize: 12, color: '#94A3B8', marginBottom: 6 }}>Update Release Channel</label>
+              <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#94A3B8', marginBottom: 6 }}>
+                Update Release Channel
+              </label>
               <select
                 className="form-select"
                 value={updateSettings?.channel || 'stable'}
                 onChange={(e) => handleChannelChange(e.target.value)}
                 style={{ width: '100%', fontSize: 13, backgroundColor: 'var(--color-bg-primary)' }}
               >
-                <option value="stable">Stable (Production - Recommended)</option>
-                <option value="beta">Beta (Preview Features & Fixes)</option>
+                <option value="stable">Stable (Production — Recommended)</option>
+                <option value="beta">Beta (Preview Features &amp; Fixes)</option>
                 <option value="alpha">Alpha (Experimental Testing)</option>
                 <option value="internal">Internal Development</option>
               </select>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 22 }}>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
+                padding: '10px 14px',
+                borderRadius: 10,
+                background: 'rgba(15, 23, 42, 0.55)',
+                border: '1px solid rgba(148, 163, 184, 0.12)',
+                alignSelf: 'end'
+              }}
+            >
               <input
                 type="checkbox"
                 id="autoDownloadSetting"
@@ -2800,10 +2890,15 @@ function SettingsPage({ theme, setTheme, showToast, licenseInfo, onUpgrade, onNa
                 onChange={(e) => handleAutoDownloadToggle(e.target.checked)}
                 style={{ width: 16, height: 16, accentColor: '#2DD4BF', cursor: 'pointer' }}
               />
-              <label htmlFor="autoDownloadSetting" style={{ fontSize: 12, color: '#E2E8F0', cursor: 'pointer' }}>
-                Automatically download updates in the background
+              <label htmlFor="autoDownloadSetting" style={{ fontSize: 12.5, color: '#E2E8F0', cursor: 'pointer', fontWeight: 500 }}>
+                Automatically download verified updates in background
               </label>
             </div>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 11.5, color: '#64748B' }}>
+            <span style={{ width: 14, height: 14, display: 'inline-flex', color: '#2DD4BF' }}>{Icons.shieldCheck}</span>
+            <span>SHA-256 verified packages • Automatic pre-update SQLite backup • All profiles, cookies &amp; proxies stay 100% intact.</span>
           </div>
         </div>
       </div>
@@ -3497,21 +3592,21 @@ function AppContent() {
     { page: 'groups', icon: Icons.groups, label: 'Groups' },
     { page: 'proxies', icon: Icons.proxies, label: 'Proxies' },
     { page: 'automation', icon: Icons.automation, label: 'API & Automation', section: 'TOOLS' },
-    { page: 'synchronizer', icon: <span style={{ fontSize: 15 }}>🪟</span>, label: 'Synchronizer', section: 'ENTERPRISE' },
-    { page: 'ultra-pro', icon: <span style={{ fontSize: 15 }}>⚡</span>, label: 'Ultra-Pro Suite' },
-    { page: 'extensions', icon: <span style={{ fontSize: 15 }}>🧩</span>, label: 'Extension Center' },
-    { page: 'rpa', icon: <span style={{ fontSize: 15 }}>🤖</span>, label: 'RPA Builder' },
-    { page: 'cookies', icon: <span style={{ fontSize: 15 }}>🍪</span>, label: 'Cookie Manager' },
-    { page: 'cloud-sync', icon: <span style={{ fontSize: 15 }}>☁️</span>, label: 'Cloud Sync' },
-    { page: 'team', icon: <span style={{ fontSize: 15 }}>👥</span>, label: 'Team Workspace' },
-    { page: 'crypto-deposit', icon: <span style={{ fontSize: 15 }}>💳</span>, label: 'Billing & Deposit' },
-    ...(isAdmin ? [{ page: 'crypto-admin' as Page, icon: <span style={{ fontSize: 15 }}>🏦</span>, label: 'Crypto Gateway Admin' }] : []),
+    { page: 'synchronizer', icon: Icons.syncWindows, label: 'Synchronizer', section: 'ENTERPRISE' },
+    { page: 'ultra-pro', icon: Icons.bolt, label: 'Ultra-Pro Suite' },
+    { page: 'extensions', icon: Icons.puzzle, label: 'Extension Center' },
+    { page: 'rpa', icon: Icons.bot, label: 'RPA Builder' },
+    { page: 'cookies', icon: Icons.cookie, label: 'Cookie Manager' },
+    { page: 'cloud-sync', icon: Icons.cloud, label: 'Cloud Sync' },
+    { page: 'team', icon: Icons.users, label: 'Team Workspace' },
+    { page: 'crypto-deposit', icon: Icons.creditCard, label: 'Billing & Deposit' },
+    ...(isAdmin ? [{ page: 'crypto-admin' as Page, icon: Icons.vault, label: 'Crypto Gateway Admin' }] : []),
     { page: 'trash', icon: Icons.trash, label: 'Trash' },
     { page: 'settings', icon: Icons.settings, label: 'Settings', section: 'SYSTEM' },
     { page: 'logs', icon: Icons.logs, label: 'Logs' },
     ...(isAdmin ? [
-      { page: 'launch_url' as any, icon: <span style={{ fontSize: 16 }}>🌐</span>, label: 'Global Launch URL', section: 'ADMIN' },
-      { page: 'admin' as any, icon: <span style={{ fontSize: 16 }}>👑</span>, label: 'Admin Dashboard' }
+      { page: 'launch_url' as any, icon: Icons.globeLink, label: 'Global Launch URL', section: 'ADMIN' },
+      { page: 'admin' as any, icon: Icons.crown, label: 'Admin Dashboard' }
     ] : []),
     { page: 'referral', icon: Icons.gift, label: 'Refer a Friend', section: 'EARN' },
     { page: 'support', icon: Icons.chat, label: 'Live Support', section: 'HELP & SUPPORT' },
@@ -3637,24 +3732,24 @@ function AppContent() {
                   type="button"
                   onClick={() => setShowUpdateModal(true)}
                   style={{
-                    padding: '5px 12px',
-                    borderRadius: '6px',
-                    border: '1px solid #2DD4BF80',
-                    background: 'linear-gradient(135deg, rgba(45, 212, 191, 0.2), rgba(59, 130, 246, 0.2))',
+                    padding: '6px 13px',
+                    borderRadius: '999px',
+                    border: '1px solid rgba(45, 212, 191, 0.55)',
+                    background: 'linear-gradient(135deg, rgba(45, 212, 191, 0.22), rgba(99, 102, 241, 0.22))',
                     color: '#2DD4BF',
                     fontWeight: 700,
-                    fontSize: '11px',
+                    fontSize: '11.5px',
                     cursor: 'pointer',
-                    display: 'flex',
+                    display: 'inline-flex',
                     alignItems: 'center',
                     gap: '6px',
-                    boxShadow: '0 0 12px rgba(45, 212, 191, 0.25)',
+                    boxShadow: '0 0 16px rgba(45, 212, 191, 0.24)',
                     whiteSpace: 'nowrap'
                   }}
                   title="New Software Update Available"
                 >
-                  <span>🚀</span>
-                  <span>Update to v{availableUpdate.version}</span>
+                  <span style={{ width: 14, height: 14, display: 'inline-flex' }}>{Icons.rocket}</span>
+                  <span>Update to v{(availableUpdate.version || '').replace(/^.*?v+/i, '')}</span>
                 </button>
               )}
 
@@ -3662,19 +3757,23 @@ function AppContent() {
                 type="button"
                 onClick={() => setViewingPublicLanding(true)}
                 style={{
-                  padding: '5px 10px',
-                  borderRadius: '6px',
-                  border: '1px solid #3B82F650',
-                  backgroundColor: '#3B82F615',
-                  color: '#60A5FA',
+                  padding: '6px 11px',
+                  borderRadius: '8px',
+                  border: '1px solid rgba(148, 163, 184, 0.22)',
+                  backgroundColor: 'rgba(15, 23, 42, 0.65)',
+                  color: '#CBD5E1',
                   fontWeight: 600,
-                  fontSize: '11px',
+                  fontSize: '11.5px',
                   cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
                   whiteSpace: 'nowrap'
                 }}
                 title="Public Landing Page"
               >
-                🌐 Landing
+                <span style={{ width: 13, height: 13, display: 'inline-flex', color: '#2DD4BF' }}>{Icons.globeLink}</span>
+                <span>Website</span>
               </button>
 
               {isAdmin && (

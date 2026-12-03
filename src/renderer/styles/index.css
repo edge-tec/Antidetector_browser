@@ -4,39 +4,43 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
-/* ── CSS Custom Properties (Dark Theme — Default) ── */
+/* ── CSS Custom Properties (Ultra-Pro Dark Theme — Default) ── */
 :root {
-  /* Base Colors */
-  --color-bg-primary: #0B0B10;
-  --color-bg-secondary: #12121A;
-  --color-bg-tertiary: #1A1A26;
-  --color-bg-elevated: #1E1E2E;
-  --color-bg-hover: #252538;
-  --color-bg-active: #2A2A42;
+  color-scheme: dark;
+  /* Base Colors — Deep Obsidian Slate matching antiprofiles.com */
+  --color-bg-primary: #070A12;
+  --color-bg-secondary: #0C101B;
+  --color-bg-tertiary: #121827;
+  --color-bg-elevated: #171F33;
+  --color-bg-hover: #1E2840;
+  --color-bg-active: #24304C;
 
   /* Surface Colors */
-  --color-surface: rgba(255, 255, 255, 0.03);
-  --color-surface-hover: rgba(255, 255, 255, 0.06);
-  --color-surface-active: rgba(255, 255, 255, 0.09);
-  --color-surface-glass: rgba(18, 18, 26, 0.85);
+  --color-surface: rgba(255, 255, 255, 0.035);
+  --color-surface-hover: rgba(255, 255, 255, 0.065);
+  --color-surface-active: rgba(45, 212, 191, 0.10);
+  --color-surface-glass: rgba(12, 16, 27, 0.86);
 
   /* Border Colors */
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-hover: rgba(255, 255, 255, 0.14);
-  --color-border-focus: rgba(99, 102, 241, 0.5);
+  --color-border: rgba(148, 163, 184, 0.12);
+  --color-border-hover: rgba(45, 212, 191, 0.34);
+  --color-border-focus: rgba(45, 212, 191, 0.55);
 
   /* Text Colors */
-  --color-text-primary: #F0F0F5;
-  --color-text-secondary: #9090A8;
-  --color-text-tertiary: #5C5C78;
-  --color-text-inverse: #0B0B10;
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #94A3B8;
+  --color-text-tertiary: #64748B;
+  --color-text-inverse: #04131A;
 
-  /* Accent Colors */
+  /* Brand & Accent Colors */
   --color-accent: #6366F1;
   --color-accent-hover: #7577F5;
-  --color-accent-active: #5558E8;
-  --color-accent-subtle: rgba(99, 102, 241, 0.12);
-  --color-accent-glow: rgba(99, 102, 241, 0.25);
+  --color-accent-active: #4F46E5;
+  --color-accent-subtle: rgba(99, 102, 241, 0.14);
+  --color-accent-glow: rgba(99, 102, 241, 0.28);
+  --color-teal: #2DD4BF;
+  --color-teal-subtle: rgba(45, 212, 191, 0.14);
+  --color-teal-glow: rgba(45, 212, 191, 0.28);
 
   /* Status Colors */
   --color-success: #22C55E;
@@ -309,7 +313,23 @@ input, textarea, select, button, label, .modal, .modal-backdrop, [role="dialog"]
   display: flex;
   width: 100%;
   height: 100%;
+  background:
+    radial-gradient(900px 420px at 85% -10%, rgba(45, 212, 191, 0.06), transparent 60%),
+    radial-gradient(700px 420px at 15% 110%, rgba(99, 102, 241, 0.07), transparent 60%),
+    var(--color-bg-primary);
+}
+
+[data-theme="light"] .app-layout {
   background: var(--color-bg-primary);
+}
+
+/* Respect OS reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .app-main {

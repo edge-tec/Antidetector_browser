@@ -448,10 +448,10 @@ header('Content-Type: text/html; charset=utf-8');
 
 // Server-Side Active Platform Releases for Instant Landing Page Display
 $activeLandingReleases = [
-    'windows-x64' => ['version' => '2.0.0', 'url' => '/api/releases?download=1&platform=windows-x64', 'name' => 'Windows Client'],
-    'macos-arm64' => ['version' => '2.0.0', 'url' => '/api/releases?download=1&platform=macos-arm64', 'name' => 'macOS Apple Silicon'],
-    'macos-x64' => ['version' => '2.0.0', 'url' => '/api/releases?download=1&platform=macos-x64', 'name' => 'macOS Intel'],
-    'linux-x64' => ['version' => '2.0.0', 'url' => '/api/releases?download=1&platform=linux-x64', 'name' => 'Linux Client']
+    'windows-x64' => ['version' => '2.2.0', 'url' => '/api/releases?download=1&platform=windows-x64', 'name' => 'Windows Client'],
+    'macos-arm64' => ['version' => '2.2.0', 'url' => '/api/releases?download=1&platform=macos-arm64', 'name' => 'macOS Apple Silicon'],
+    'macos-x64' => ['version' => '2.2.0', 'url' => '/api/releases?download=1&platform=macos-x64', 'name' => 'macOS Intel'],
+    'linux-x64' => ['version' => '2.2.0', 'url' => '/api/releases?download=1&platform=linux-x64', 'name' => 'Linux Client']
 ];
 try {
     if ($pdo) {
@@ -1501,7 +1501,7 @@ if (!headers_sent()) {
         /* Features Bento Grid */
         .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; width: 100%; }
         .feature-card {
-            background: linear-gradient(180deg, rgba(16, 21, 36, 0.92), rgba(11, 14, 24, 0.96));
+            background: linear-gradient(165deg, rgba(18, 24, 42, 0.94), rgba(9, 12, 22, 0.98));
             border: 1px solid rgba(148, 163, 184, 0.14);
             border-radius: 20px;
             padding: 28px;
@@ -1509,6 +1509,7 @@ if (!headers_sent()) {
             box-sizing: border-box;
             position: relative;
             overflow: hidden;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 28px rgba(0, 0, 0, 0.28);
         }
         .feature-card::before {
             content: '';
@@ -2997,8 +2998,8 @@ if (!headers_sent()) {
             <div>
                 <div class="hero-kicker">
                     <span class="hero-kicker-line" aria-hidden="true"></span>
-                    <span class="hero-kicker-ver">v2.0 DUAL-KERNEL</span>
-                    <span>• Chromium + Camoufox Fingerprint Isolation</span>
+                    <span class="hero-kicker-ver">v2.2 ULTRA-PRO</span>
+                    <span>• Chromium 137 + Camoufox • Zero-CDP Stealth</span>
                 </div>
                 <h1>
                     Browse Invisibly.<br>
@@ -3029,7 +3030,7 @@ if (!headers_sent()) {
                             <span style="background: #F59E0B;"></span>
                             <span style="background: #10B981;"></span>
                         </div>
-                        <span class="cockpit-title">AntiProfiles Engine v2.0</span>
+                        <span class="cockpit-title">AntiProfiles Engine v2.2</span>
                     </div>
                     <span class="cockpit-score-pill" style="display:inline-flex; align-items:center; gap:5px;"><svg class="lp-ico" width="13" height="13" aria-hidden="true"><use href="#lp-ico-shield"></use></svg> 99.8% Undetectable</span>
                 </div>
@@ -3038,7 +3039,7 @@ if (!headers_sent()) {
                     <button type="button" class="cockpit-profile-row is-selected" data-canvas="0x9A4F...E21B (Noise +0.4%)" data-gpu="Apple M4 Metal GPU" data-proxy="US Residential • 18ms" data-webrtc="Kill-Switch Active">
                         <div>
                             <h4>US E-Commerce Store #01</h4>
-                            <p>macOS Sequoia • US New York • Chromium 136</p>
+                            <p>macOS Sequoia • US New York • Chromium 137</p>
                         </div>
                         <span class="cockpit-status-chip cockpit-status-running" style="display:inline-flex; align-items:center; gap:4px;"><svg class="lp-ico" width="11" height="11" aria-hidden="true"><use href="#lp-ico-activity"></use></svg> Running</span>
                     </button>
