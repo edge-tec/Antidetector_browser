@@ -5,9 +5,31 @@ interface Props {
 }
 
 export const UltraProSuitePage: React.FC<Props> = ({ showToast }) => {
-  const [activeTab, setActiveTab] = useState<'cookie-robot' | 'vault' | 'stealth' | 'bulk-proxy'>('cookie-robot')
+  const [activeTab, setActiveTab] = useState<'cookie-robot' | 'vault' | 'stealth' | 'bulk-proxy' | 'power-tools'>('cookie-robot')
   const [profiles, setProfiles] = useState<any[]>([])
   const [selectedProfileId, setSelectedProfileId] = useState<string>('')
+
+  // Power Tools State (Humanized Smart Paste, Encrypted Profile Transfer, Mobile Proxy Rotate, Dev SDK)
+  const [humanText, setHumanText] = useState<string>('')
+  const [humanSpeed, setHumanSpeed] = useState<'natural' | 'fast' | 'careful'>('natural')
+  const [humanTypos, setHumanTypos] = useState<boolean>(true)
+  const [humanEnter, setHumanEnter] = useState<boolean>(false)
+  const [typingNow, setTypingNow] = useState<boolean>(false)
+
+  const [transferPassphrase, setTransferPassphrase] = useState<string>('')
+  const [transferIncludeProxy, setTransferIncludeProxy] = useState<boolean>(true)
+  const [transferIncludeVault, setTransferIncludeVault] = useState<boolean>(true)
+  const [importNewName, setImportNewName] = useState<string>('')
+  const [transferBusy, setTransferBusy] = useState<boolean>(false)
+
+  const [proxiesList, setProxiesList] = useState<any[]>([])
+  const [selectedProxyId, setSelectedProxyId] = useState<string>('')
+  const [mobileRotationUrl, setMobileRotationUrl] = useState<string>('')
+  const [autoRotateOnLaunch, setAutoRotateOnLaunch] = useState<boolean>(false)
+  const [rotatingProxy, setRotatingProxy] = useState<boolean>(false)
+
+  const [sdkLang, setSdkLang] = useState<'playwright' | 'puppeteer' | 'selenium'>('playwright')
+  const [sdkSnippets, setSdkSnippets] = useState<Record<string, string>>({})
 
   // Bulk Proxy & Fraud Score State
   const [bulkProxyText, setBulkProxyText] = useState<string>('')
@@ -50,6 +72,17 @@ export const UltraProSuitePage: React.FC<Props> = ({ showToast }) => {
         const pr = await api?.ultraPro?.getCookieRobotPresets?.()
         if (pr?.presets) setPresets(pr.presets)
       } catch {}
+
+      try {
+        const px = await api?.getProxies?.()
+        const pxList = Array.isArray(px) ? px : px?.proxies || []
+        setProxiesList(pxList)
+        if (pxList.length > 0) {
+          setSelectedProxyId(pxList[0].id)
+          setMobileRotationUrl(pxList[0].rotationUrl || pxList[0].rotation_url || '')
+          setAutoRotateOnLaunch(Boolean(pxList[0].autoRotateOnLaunch || pxList[0].auto_rotate_on_launch))
+        }
+      } catch {}
     })()
   }, [])
 
@@ -66,6 +99,12 @@ export const UltraProSuitePage: React.FC<Props> = ({ showToast }) => {
   useEffect(() => {
     refreshRuns(selectedProfileId)
     refreshVault(selectedProfileId)
+    ;(async () => {
+      try {
+        const res = await api?.ultraPro?.getSdkSnippets?.(selectedProfileId)
+        if (res?.snippets) setSdkSnippets(res.snippets)
+      } catch {}
+    })()
   }, [selectedProfileId])
 
   // Auto-refresh live 6-digit TOTP codes every 5 seconds while on Vault tab
@@ -232,6 +271,106 @@ export const UltraProSuitePage: React.FC<Props> = ({ showToast }) => {
     }
   }
 
+  const handleHumanType = async () => {
+    if (!selectedProfileId) return showToast('Select a running profile first', 'error')
+    if (!humanText.trim()) return showToast('Enter or paste text to type like a human', 'error')
+    const speedMap = {
+      fast: { minDelayMs: 28, maxDelayMs: 75 },
+      natural: { minDelayMs: 48, maxDelayMs: 135 },
+      careful: { minDelayMs: 85, maxDelayMs: 210 }
+    }[humanSpeed]
+    setTypingNow(true)
+    try {
+      const res = await api.ultraPro.humanTypeIntoProfile({
+        profileId: selectedProfileId,
+        text: humanText,
+        ...speedMap,
+        typoRate: humanTypos ? 0.025 : 0,
+        pressEnter: humanEnter
+      })
+      if (res?.success) {
+        showToast(`Typed ${res.result.typedChars} chars like human (${res.result.typosSimulated} natural self-corrections)`, 'success')
+      } else {
+        showToast(res?.error || 'Humanized typing failed', 'error')
+      }
+    } finally {
+      setTypingNow(false)
+    }
+  }
+
+  const handleExportBundle = async () => {
+    if (!selectedProfileId) return showToast('Select a profile to export', 'error')
+    if (transferPassphrase.length < 6) return showToast('Enter an encryption passphrase (min 6 chars)', 'error')
+    setTransferBusy(true)
+    try {
+      const res = await api.ultraPro.exportProfileBundle({
+        profileId: selectedProfileId,
+        passphrase: transferPassphrase,
+        includeProxy: transferIncludeProxy,
+        includeVault: transferIncludeVault
+      })
+      if (res?.canceled) return
+      if (res?.success) {
+        showToast(`Exported "${res.profileName}" (${res.filesIncluded} session files, ${res.vaultAccountsIncluded} 2FA accounts)`, 'success')
+      } else {
+        showToast(res?.error || 'Export failed', 'error')
+      }
+    } finally {
+      setTransferBusy(false)
+    }
+  }
+
+  const handleImportBundle = async () => {
+    if (transferPassphrase.length < 6) return showToast('Enter the bundle passphrase (min 6 chars)', 'error')
+    setTransferBusy(true)
+    try {
+      const res = await api.ultraPro.importProfileBundle({
+        passphrase: transferPassphrase,
+        newName: importNewName.trim() || undefined
+      })
+      if (res?.canceled) return
+      if (res?.success) {
+        showToast(`Imported "${res.profileName}" (${res.filesRestored} files, ${res.vaultAccountsRestored} 2FA accounts)!`, 'success')
+        const profs = await api?.getProfiles?.()
+        const list = Array.isArray(profs) ? profs : profs?.profiles || []
+        setProfiles(list)
+        if (res.profileId) setSelectedProfileId(res.profileId)
+      } else {
+        showToast(res?.error || 'Import failed', 'error')
+      }
+    } finally {
+      setTransferBusy(false)
+    }
+  }
+
+  const handleSaveMobileRotation = async () => {
+    if (!selectedProxyId) return showToast('Select a proxy first', 'error')
+    const res = await api.ultraPro.configureProxyRotation(selectedProxyId, {
+      rotationUrl: mobileRotationUrl.trim(),
+      autoRotateOnLaunch
+    })
+    if (res?.success) {
+      showToast('Mobile proxy rotation settings saved!', 'success')
+    } else {
+      showToast(res?.error || 'Failed to save rotation settings', 'error')
+    }
+  }
+
+  const handleRotateMobileProxyNow = async () => {
+    if (!selectedProxyId) return showToast('Select a proxy first', 'error')
+    setRotatingProxy(true)
+    try {
+      const res = await api.ultraPro.rotateProxyIp(selectedProxyId)
+      if (res?.success) {
+        showToast(res.result?.message || 'Mobile proxy IP rotated!', 'success')
+      } else {
+        showToast(res?.error || 'IP rotation failed', 'error')
+      }
+    } finally {
+      setRotatingProxy(false)
+    }
+  }
+
   return (
     <div style={{ padding: 24, maxWidth: 1120, margin: '0 auto' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, flexWrap: 'wrap', gap: 12 }}>
@@ -280,7 +419,13 @@ export const UltraProSuitePage: React.FC<Props> = ({ showToast }) => {
           className={`btn ${activeTab === 'bulk-proxy' ? 'btn-primary' : 'btn-secondary'}`}
           onClick={() => setActiveTab('bulk-proxy')}
         >
-          🌐 Bulk Proxy & Fraud Score
+          🌐 Bulk Proxy & Mobile Rotate
+        </button>
+        <button
+          className={`btn ${activeTab === 'power-tools' ? 'btn-primary' : 'btn-secondary'}`}
+          onClick={() => setActiveTab('power-tools')}
+        >
+          ⚡ Smart Paste • Transfer • SDK
         </button>
       </div>
 
@@ -522,6 +667,169 @@ export const UltraProSuitePage: React.FC<Props> = ({ showToast }) => {
                 </div>
               </div>
             )}
+          </div>
+
+          <div className="card" style={{ padding: 20 }}>
+            <h3 style={{ marginTop: 0 }}>📱 Mobile / 4G Proxy 1-Click IP Rotation & Pre-Launch Auto-Rotate</h3>
+            <p style={{ fontSize: 13, opacity: 0.75 }}>
+              Bind your mobile proxy provider&apos;s IP-change URL to rotate IP in 1 click or automatically before launching any profile using this proxy.
+            </p>
+            <div style={{ display: 'grid', gap: 10 }}>
+              <select
+                value={selectedProxyId}
+                onChange={(e) => {
+                  const id = e.target.value
+                  setSelectedProxyId(id)
+                  const found = proxiesList.find((p) => p.id === id)
+                  setMobileRotationUrl(found?.rotationUrl || found?.rotation_url || '')
+                  setAutoRotateOnLaunch(Boolean(found?.autoRotateOnLaunch || found?.auto_rotate_on_launch))
+                }}
+                style={{ padding: 10, borderRadius: 8 }}
+              >
+                <option value="">-- Select Proxy --</option>
+                {proxiesList.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name || p.host} ({p.type}://{p.host}:{p.port})
+                  </option>
+                ))}
+              </select>
+              <input
+                value={mobileRotationUrl}
+                onChange={(e) => setMobileRotationUrl(e.target.value)}
+                placeholder="https://provider.com/api/rotate?token=..."
+                style={{ padding: 10, borderRadius: 8, fontFamily: 'monospace', fontSize: 12 }}
+              />
+              <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13 }}>
+                <input
+                  type="checkbox"
+                  checked={autoRotateOnLaunch}
+                  onChange={(e) => setAutoRotateOnLaunch(e.target.checked)}
+                />
+                Auto-rotate IP right before launching browser profile
+              </label>
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                <button className="btn btn-secondary" onClick={handleSaveMobileRotation}>
+                  💾 Save Rotation Config
+                </button>
+                <button className="btn btn-primary" disabled={rotatingProxy} onClick={handleRotateMobileProxyNow}>
+                  {rotatingProxy ? '⏳ Rotating IP...' : '🔄 Rotate IP Now'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 5: POWER TOOLS (HUMANIZED SMART PASTE, PROFILE TRANSFER BUNDLE, AUTOMATION SDK) */}
+      {activeTab === 'power-tools' && (
+        <div style={{ display: 'grid', gap: 18 }}>
+          {/* 1. Humanized Smart Paste */}
+          <div className="card" style={{ padding: 20 }}>
+            <h3 style={{ marginTop: 0 }}>⌨️ Humanized Smart Paste (&ldquo;Paste as Human Typing&rdquo;)</h3>
+            <p style={{ fontSize: 13, opacity: 0.75 }}>
+              Types text into the selected running profile&apos;s focused field with realistic human WPM cadence &amp; optional natural typo self-correction — defeating Ctrl+V paste-event bot detection on Meta, Google, TikTok &amp; LinkedIn.
+            </p>
+            <textarea
+              rows={4}
+              value={humanText}
+              onChange={(e) => setHumanText(e.target.value)}
+              placeholder="Paste password, ad copy, bio, or email here — click inside the browser input field, then click Type Like Human..."
+              style={{ width: '100%', padding: 10, borderRadius: 8, fontSize: 13, marginBottom: 10 }}
+            />
+            <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center', marginBottom: 12, fontSize: 13 }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                Speed:
+                <select value={humanSpeed} onChange={(e) => setHumanSpeed(e.target.value as any)} style={{ padding: '5px 10px', borderRadius: 6 }}>
+                  <option value="fast">Fast (~95 WPM)</option>
+                  <option value="natural">Natural (~60 WPM)</option>
+                  <option value="careful">Careful (~38 WPM)</option>
+                </select>
+              </label>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <input type="checkbox" checked={humanTypos} onChange={(e) => setHumanTypos(e.target.checked)} />
+                Simulate realistic typos + Backspace
+              </label>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <input type="checkbox" checked={humanEnter} onChange={(e) => setHumanEnter(e.target.checked)} />
+                Press Enter after typing
+              </label>
+            </div>
+            <button className="btn btn-primary" disabled={typingNow} onClick={handleHumanType}>
+              {typingNow ? '⏳ Typing like a human...' : '⌨️ Type Into Running Profile'}
+            </button>
+          </div>
+
+          {/* 2. 1-Click Encrypted Profile Transfer Bundle */}
+          <div className="card" style={{ padding: 20 }}>
+            <h3 style={{ marginTop: 0 }}>📦 1-Click Encrypted Profile Transfer (.apbundle)</h3>
+            <p style={{ fontSize: 13, opacity: 0.75 }}>
+              Export or import a full warmed-up profile (Fingerprint + Cookies + LocalStorage + IndexedDB + SessionStorage + Optional Proxy &amp; 2FA Vault) encrypted with AES-256-GCM + SHA-256 verification for safe team/client handover.
+            </p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10, marginBottom: 12 }}>
+              <input
+                type="password"
+                value={transferPassphrase}
+                onChange={(e) => setTransferPassphrase(e.target.value)}
+                placeholder="Bundle encryption passphrase (min 6 chars)"
+                style={{ padding: 10, borderRadius: 8 }}
+              />
+              <input
+                value={importNewName}
+                onChange={(e) => setImportNewName(e.target.value)}
+                placeholder="Optional: New name when importing"
+                style={{ padding: 10, borderRadius: 8 }}
+              />
+            </div>
+            <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 14, fontSize: 13 }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <input type="checkbox" checked={transferIncludeProxy} onChange={(e) => setTransferIncludeProxy(e.target.checked)} />
+                Include Proxy credentials in bundle
+              </label>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <input type="checkbox" checked={transferIncludeVault} onChange={(e) => setTransferIncludeVault(e.target.checked)} />
+                Include 2FA (TOTP) Vault accounts
+              </label>
+            </div>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              <button className="btn btn-primary" disabled={transferBusy} onClick={handleExportBundle}>
+                {transferBusy ? '⏳ Processing...' : '📤 Export Selected Profile (.apbundle)'}
+              </button>
+              <button className="btn btn-secondary" disabled={transferBusy} onClick={handleImportBundle}>
+                📥 Import Profile Bundle (.apbundle)
+              </button>
+            </div>
+          </div>
+
+          {/* 3. 1-Click Automation SDK Code Generator */}
+          <div className="card" style={{ padding: 20 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 10 }}>
+              <h3 style={{ margin: 0 }}>💻 1-Click Automation SDK Code Generator</h3>
+              <div style={{ display: 'flex', gap: 6 }}>
+                {(['playwright', 'puppeteer', 'selenium'] as const).map((lang) => (
+                  <button
+                    key={lang}
+                    className={`btn ${sdkLang === lang ? 'btn-primary' : 'btn-secondary'}`}
+                    style={{ padding: '5px 12px', fontSize: 12 }}
+                    onClick={() => setSdkLang(lang)}
+                  >
+                    {lang === 'playwright' ? 'Playwright (Node)' : lang === 'puppeteer' ? 'Puppeteer (Node)' : 'Selenium (Python)'}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <pre style={{ padding: 14, borderRadius: 8, background: 'rgba(0,0,0,0.45)', border: '1px solid rgba(255,255,255,0.1)', overflowX: 'auto', fontSize: 12, lineHeight: 1.5, margin: '0 0 10px' }}>
+              {sdkSnippets[sdkLang] || 'Select a profile above to generate your ready-to-run automation code.'}
+            </pre>
+            <button
+              className="btn btn-secondary"
+              onClick={() => {
+                const code = sdkSnippets[sdkLang] || ''
+                if (!code) return
+                navigator.clipboard.writeText(code).then(() => showToast(`Copied ${sdkLang} snippet!`, 'success'))
+              }}
+            >
+              📋 Copy {sdkLang.toUpperCase()} Code
+            </button>
           </div>
         </div>
       )}

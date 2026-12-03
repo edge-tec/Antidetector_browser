@@ -15,6 +15,7 @@ import { RuntimeDiagnosticsService } from '../browser/runtime-diagnostics'
 import { TrashManager } from '../browser/trash-manager'
 import { CookieManager } from '../browser/cookie-manager'
 import { ProxyRotationManager } from '../network/proxy-rotation'
+import { humanTypeIntoProfile } from '../browser/human-typing.service'
 import { rpaEngine } from './rpa-engine'
 import { paymentService } from '../services/payment.service'
 import { logger } from '../logging/logger'
@@ -270,6 +271,24 @@ export function startApiServer(port: number = 37100): void {
       res.json({ success: true })
     } catch (err: any) {
       res.status(400).json({ error: err.message })
+    }
+  })
+
+  // ── Humanized Smart Paste ("Paste as Human Typing") ──
+  app.post('/api/v1/profiles/:id/human-type', async (req, res) => {
+    try {
+      const { text, minDelayMs, maxDelayMs, typoRate, pressEnter } = req.body || {}
+      const result = await humanTypeIntoProfile({
+        profileId: req.params.id,
+        text: String(text || ''),
+        minDelayMs,
+        maxDelayMs,
+        typoRate,
+        pressEnter: Boolean(pressEnter)
+      })
+      res.json({ success: true, ...result })
+    } catch (err: any) {
+      res.status(400).json({ success: false, error: err.message })
     }
   })
 

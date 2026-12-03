@@ -51,17 +51,29 @@ export function assertSafeRotationUrl(rawUrl: string): URL {
 }
 
 export class ProxyRotationManager {
+  static ensureAutoRotateColumn(): void {
+    try {
+      const db = getDatabase()
+      db.exec('ALTER TABLE proxies ADD COLUMN auto_rotate_on_launch INTEGER DEFAULT 0')
+    } catch {
+      // Column already exists
+    }
+  }
+
   static configureProxyEnterprise(
     proxyId: string,
-    config: { rotationUrl?: string; failoverProxyId?: string | null; proxyGroup?: string }
+    config: { rotationUrl?: string; failoverProxyId?: string | null; proxyGroup?: string; autoRotateOnLaunch?: boolean }
   ): boolean {
+    this.ensureAutoRotateColumn()
     const db = getDatabase()
     const sets: string[] = []
     const params: any[] = []
 
     if (config.rotationUrl !== undefined) {
+      const trimmed = config.rotationUrl.trim()
+      if (trimmed) assertSafeRotationUrl(trimmed)
       sets.push('rotation_url = ?')
-      params.push(config.rotationUrl.trim())
+      params.push(trimmed)
     }
     if (config.failoverProxyId !== undefined) {
       sets.push('failover_proxy_id = ?')
@@ -71,11 +83,35 @@ export class ProxyRotationManager {
       sets.push('proxy_group = ?')
       params.push(config.proxyGroup.trim())
     }
+    if (config.autoRotateOnLaunch !== undefined) {
+      sets.push('auto_rotate_on_launch = ?')
+      params.push(config.autoRotateOnLaunch ? 1 : 0)
+    }
     if (sets.length === 0) return false
 
     params.push(proxyId)
     const res = db.prepare(`UPDATE proxies SET ${sets.join(', ')} WHERE id = ?`).run(...params)
     return res.changes > 0
+  }
+
+  /**
+   * Automatically rotate mobile proxy IP prior to browser launch if enabled on this proxy.
+   */
+  static async rotateIfAutoEnabled(proxyId: string): Promise<ProxyRotationResult | null> {
+    this.ensureAutoRotateColumn()
+    const db = getDatabase()
+    const row = db
+      .prepare('SELECT id, rotation_url, auto_rotate_on_launch FROM proxies WHERE id = ?')
+      .get(proxyId) as any
+    if (!row || !row.rotation_url || !row.auto_rotate_on_launch) {
+      return null
+    }
+    const result = await this.rotateProxy(proxyId)
+    if (result.success) {
+      // Brief pause so cellular/4G modem finishes IP handoff before Chromium connects
+      await new Promise((r) => setTimeout(r, 2000))
+    }
+    return result
   }
 
   /**

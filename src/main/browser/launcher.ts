@@ -17,6 +17,7 @@ import { decryptPassword } from '../security/encryption'
 import { ensureProfileDataDir, ensureFirefoxProfileDataDir, repairGlobalFirefoxProfilesIni, getFirefoxBinaryVersion } from './chromium-resolver'
 import { setupBrowserInjection } from './injection/injector'
 import { startProxyBridge } from '../network/proxy-bridge'
+import { ProxyRotationManager } from '../network/proxy-rotation'
 import { lookupGeoIP } from '../network/geo-lookup'
 import { proxySyncService } from '../services/proxy-sync.service'
 import { killProcessTree } from './process-tracker'
@@ -1020,6 +1021,14 @@ export async function launchBrowser(
 
   // Real-time synchronization of proxy configuration & location data before launch
   if (profile.proxyId) {
+    try {
+      const rotRes = await ProxyRotationManager.rotateIfAutoEnabled(profile.proxyId)
+      if (rotRes) {
+        logger.info('proxy', `[PreLaunchAutoRotate] Mobile proxy ${profile.proxyId}: ${rotRes.message}`)
+      }
+    } catch (rotErr: any) {
+      logger.warn('proxy', `[PreLaunchAutoRotate] Skipped rotation: ${rotErr.message}`)
+    }
     try {
       await proxySyncService.syncProfileProxy(profile.id)
     } catch (err: any) {

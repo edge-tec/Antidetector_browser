@@ -669,6 +669,12 @@ const api = {
     parseBulkProxies: (rawText: string, defaultType?: string) => ipcRenderer.invoke('ultrapro:proxy:parse-bulk', rawText, defaultType),
     importBulkProxies: (rawText: string, defaultType?: string) => ipcRenderer.invoke('ultrapro:proxy:import-bulk', rawText, defaultType),
     checkIpFraudScore: (ipOrHost: string) => ipcRenderer.invoke('ultrapro:proxy:fraud-score', ipOrHost),
+    humanTypeIntoProfile: (options: any) => ipcRenderer.invoke('ultrapro:human-type', options),
+    exportProfileBundle: (opts: any) => ipcRenderer.invoke('ultrapro:transfer:export', opts),
+    importProfileBundle: (opts: any) => ipcRenderer.invoke('ultrapro:transfer:import', opts),
+    configureProxyRotation: (proxyId: string, config: any) => ipcRenderer.invoke('ultrapro:proxy:configure-rotation', proxyId, config),
+    rotateProxyIp: (proxyId: string) => ipcRenderer.invoke('ultrapro:proxy:rotate', proxyId),
+    getSdkSnippets: (profileId: string) => ipcRenderer.invoke('ultrapro:sdk:snippets', profileId),
     getCamoufoxConfig: (profileId: string) => ipcRenderer.invoke('ultrapro:camoufox:config', profileId)
   }
 }
