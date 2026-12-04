@@ -1,6 +1,6 @@
 {
   "name": "antiprofiles",
-  "version": "2.2.5",
+  "version": "2.2.6",
   "description": "AntiProfiles — Professional Anti-Detect Browser Profile & Privacy Management Application",
   "main": "./out/main/index.js",
   "homepage": "https://antiprofiles.com",

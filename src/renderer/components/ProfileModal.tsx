@@ -1160,8 +1160,8 @@ export const ProfileModal: React.FC<Props> = ({
   const [androidBrand, setAndroidBrand] = useState('Samsung')
   const [androidModelId, setAndroidModelId] = useState('samsung-s25-ultra')
   const [iosModelId, setIosModelId] = useState('iphone-17-pro-max')
-  const [customAndroidVersion, setCustomAndroidVersion] = useState<string>('16')
-  const [customIosVersion, setCustomIosVersion] = useState<string>('26.2')
+  const [customAndroidVersion, setCustomAndroidVersion] = useState<string>('15')
+  const [customIosVersion, setCustomIosVersion] = useState<string>('26.1')
   const [groupId, setGroupId] = useState('')
   const [notes, setNotes] = useState('')
   const [startUrl, setStartUrl] = useState('')
@@ -1451,6 +1451,22 @@ export const ProfileModal: React.FC<Props> = ({
     // Clear manual processorGen override so the exact device template CPU/RAM/GPU stays intact
     setProcessorGen('')
 
+    // Sync mobile model dropdowns when a mobile template is picked
+    if (osType === 'ios') {
+      const iosDev = getIosDeviceById(templateId)
+      if (iosDev) {
+        setIosModelId(iosDev.id)
+        setCustomIosVersion(iosDev.iosVersion || '26.1')
+      }
+    } else if (osType === 'android') {
+      const andDev = getDeviceById(templateId)
+      if (andDev) {
+        setAndroidBrand(andDev.brand)
+        setAndroidModelId(andDev.id)
+        setCustomAndroidVersion(andDev.androidVersion || '15')
+      }
+    }
+
     setTemplateLoading(true)
     try {
       if ((window as any).api?.generateFromTemplate) {
@@ -1465,6 +1481,41 @@ export const ProfileModal: React.FC<Props> = ({
           setFp(ensureFpStructure(res.data.fingerprint, osType, browserType, browserVersion))
           setFpToast(true)
           setTimeout(() => setFpToast(false), 2200)
+          return
+        }
+      }
+      // Resilient local fallback if IPC fails or returns empty
+      if (osType === 'ios') {
+        const iosDev = getIosDeviceById(templateId) || IOS_DEVICES[0]
+        if (iosDev) applyIosDeviceToFp(iosDev, browserType, browserVersion, osType, iosDev.iosVersion)
+      } else if (osType === 'android') {
+        const andDev = getDeviceById(templateId) || ANDROID_DEVICES[0]
+        if (andDev) applyAndroidDeviceToFp(andDev, browserType, browserVersion, osType, andDev.androidVersion)
+      } else {
+        const allTemplates = Object.values(deviceTemplatesGrouped).flat() as any[]
+        const tpl = allTemplates.find((t: any) => (t.deviceId || t.id) === templateId)
+        if (tpl) {
+          handleFpChange(prev => ({
+            ...prev,
+            navigator: {
+              ...prev.navigator,
+              hardwareConcurrency: tpl.cpuThreads || prev.navigator?.hardwareConcurrency || 8,
+              deviceMemory: tpl.memoryGB || prev.navigator?.deviceMemory || 16
+            },
+            screen: {
+              ...prev.screen,
+              width: tpl.screenWidth || prev.screen?.width || 1920,
+              height: tpl.screenHeight || prev.screen?.height || 1080,
+              devicePixelRatio: tpl.devicePixelRatio || prev.screen?.devicePixelRatio || 1
+            },
+            webgl: {
+              ...prev.webgl,
+              gpuVendor: tpl.gpuVendor || prev.webgl?.gpuVendor,
+              gpuRenderer: tpl.gpuModel || prev.webgl?.gpuRenderer,
+              unmaskedVendor: tpl.webglProfile?.unmaskedVendor || prev.webgl?.unmaskedVendor,
+              unmaskedRenderer: tpl.webglProfile?.unmaskedRenderer || prev.webgl?.unmaskedRenderer
+            }
+          }), osType)
         }
       }
     } catch (err) {
@@ -1475,7 +1526,7 @@ export const ProfileModal: React.FC<Props> = ({
   }
 
   const applyAndroidDeviceToFp = (dev: AndroidDeviceSpec, bType: 'chrome' | 'firefox' = browserType, bVer: string = browserVersion, targetOs = 'android', osVerOverride?: string) => {
-    const osVer = osVerOverride || customAndroidVersion || dev.androidVersion || '16'
+    const osVer = osVerOverride || dev.androidVersion || customAndroidVersion || '15'
     const ffVer = bVer.includes('.') ? bVer : `${bVer}.0`
     const newUa = bType === 'firefox'
       ? `Mozilla/5.0 (Android ${osVer}; Mobile; rv:${ffVer}) Gecko/${ffVer} Firefox/${ffVer}`
@@ -1483,6 +1534,7 @@ export const ProfileModal: React.FC<Props> = ({
 
     handleFpChange(prev => ({
       ...prev,
+      osType: targetOs,
       browser: {
         name: bType === 'firefox' ? 'Firefox' : 'Chrome',
         type: bType,
@@ -1493,11 +1545,13 @@ export const ProfileModal: React.FC<Props> = ({
         userAgent: newUa,
         appVersion: bType === 'firefox'
           ? `5.0 (Android ${osVer})`
-          : `5.0 (Linux; Android ${osVer}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${bVer} Mobile Safari/537.36`,
+          : newUa.replace(/^Mozilla\//, ''),
         platform: 'Linux armv8l',
         deviceBrand: dev.brand,
         deviceModel: dev.modelName,
         deviceModelCode: dev.modelCode,
+        androidVersion: osVer,
+        osVersion: osVer,
         hardwareConcurrency: dev.cores,
         deviceMemory: dev.memory,
         maxTouchPoints: 5,
@@ -1533,7 +1587,9 @@ export const ProfileModal: React.FC<Props> = ({
     if (brandDevices.length > 0) {
       const firstDev = brandDevices[0]
       setAndroidModelId(firstDev.id)
-      applyAndroidDeviceToFp(firstDev, browserType, browserVersion, osType, customAndroidVersion)
+      const nextVer = firstDev.androidVersion || '15'
+      setCustomAndroidVersion(nextVer)
+      applyAndroidDeviceToFp(firstDev, browserType, browserVersion, osType, nextVer)
     }
   }
 
@@ -1541,7 +1597,9 @@ export const ProfileModal: React.FC<Props> = ({
     setAndroidModelId(newModelId)
     const dev = getDeviceById(newModelId)
     if (dev) {
-      applyAndroidDeviceToFp(dev, browserType, browserVersion, osType, customAndroidVersion)
+      const nextVer = dev.androidVersion || customAndroidVersion || '15'
+      setCustomAndroidVersion(nextVer)
+      applyAndroidDeviceToFp(dev, browserType, browserVersion, osType, nextVer)
     }
   }
 
@@ -1592,7 +1650,7 @@ export const ProfileModal: React.FC<Props> = ({
   }
 
   const applyIosDeviceToFp = (dev: IosDeviceSpec, bType: 'chrome' | 'firefox' = browserType, bVer: string = browserVersion, targetOs = 'ios', osVerOverride?: string) => {
-    const osVer = osVerOverride || customIosVersion || dev.iosVersion || '26.0'
+    const osVer = osVerOverride || dev.iosVersion || customIosVersion || '26.1'
     const osVerUnder = osVer.replace(/\./g, '_')
     const ffVer = bVer.includes('.') ? bVer : `${bVer}.0`
     const newUa = bType === 'firefox'
@@ -1601,6 +1659,7 @@ export const ProfileModal: React.FC<Props> = ({
 
     handleFpChange(prev => ({
       ...prev,
+      osType: targetOs,
       browser: {
         name: bType === 'firefox' ? 'Firefox' : 'Chrome',
         type: bType,
@@ -1610,10 +1669,12 @@ export const ProfileModal: React.FC<Props> = ({
         ...prev.navigator,
         platform: 'iPhone',
         userAgent: newUa,
-        appVersion: `5.0 (iPhone; CPU iPhone OS ${osVerUnder} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/${osVer} Mobile/15E148 Safari/604.1`,
+        appVersion: newUa.replace(/^Mozilla\//, ''),
         deviceModel: dev.modelName,
-        deviceModelCode: dev.id,
+        deviceModelCode: dev.modelCode || dev.id,
         deviceBrand: 'Apple',
+        iosVersion: osVer,
+        osVersion: osVer,
         hardwareConcurrency: dev.cores || (dev as any).cpuCores || 6,
         deviceMemory: dev.memory || (dev as any).ramGb || 8,
         maxTouchPoints: 5,
@@ -1635,6 +1696,8 @@ export const ProfileModal: React.FC<Props> = ({
       },
       webgl: {
         ...prev.webgl,
+        gpuVendor: 'Apple Inc.',
+        gpuRenderer: dev.gpuRenderer || 'Apple A19 Pro GPU',
         unmaskedVendor: 'Apple Inc.',
         unmaskedRenderer: dev.gpuRenderer || 'Apple A19 Pro GPU',
         vendor: 'Apple Inc.',
@@ -1651,7 +1714,9 @@ export const ProfileModal: React.FC<Props> = ({
     setIosModelId(newModelId)
     const dev = getIosDeviceById(newModelId)
     if (dev) {
-      applyIosDeviceToFp(dev, browserType, browserVersion, osType, customIosVersion)
+      const nextVer = dev.iosVersion || customIosVersion || '26.1'
+      setCustomIosVersion(nextVer)
+      applyIosDeviceToFp(dev, browserType, browserVersion, osType, nextVer)
     }
   }
 
@@ -2015,13 +2080,17 @@ export const ProfileModal: React.FC<Props> = ({
       const dev = getDeviceById(androidModelId) || ANDROID_DEVICES[0]
       setAndroidBrand(dev.brand)
       setAndroidModelId(dev.id)
-      applyAndroidDeviceToFp(dev, browserType, browserVersion, newOs)
+      const nextVer = dev.androidVersion || '15'
+      setCustomAndroidVersion(nextVer)
+      applyAndroidDeviceToFp(dev, browserType, browserVersion, newOs, nextVer)
       setFpToast(true)
       setTimeout(() => setFpToast(false), 2200)
     } else if (newOs === 'ios') {
       const dev = getIosDeviceById(iosModelId) || IOS_DEVICES[0]
       setIosModelId(dev.id)
-      applyIosDeviceToFp(dev, browserType, browserVersion, newOs)
+      const nextVer = dev.iosVersion || '26.1'
+      setCustomIosVersion(nextVer)
+      applyIosDeviceToFp(dev, browserType, browserVersion, newOs, nextVer)
       setFpToast(true)
       setTimeout(() => setFpToast(false), 2200)
     } else {
@@ -2162,6 +2231,7 @@ export const ProfileModal: React.FC<Props> = ({
         browserType,
         browserVersion,
         deviceTemplateId: deviceTemplateId || null,
+        deviceModelId: osType === 'ios' ? iosModelId : osType === 'android' ? androidModelId : undefined,
         groupId: groupId || null,
         proxyId: finalProxyId,
         timezone: effectiveTz,
@@ -2169,7 +2239,7 @@ export const ProfileModal: React.FC<Props> = ({
         notes,
         startUrl: finalStartUrl,
         tags,
-        fingerprint: { ...finalFp, deviceTemplateId: deviceTemplateId || undefined },
+        fingerprint: { ...finalFp, osType, deviceTemplateId: deviceTemplateId || undefined },
         extensions,
         bookmarks,
         cookies
@@ -2597,7 +2667,7 @@ export const ProfileModal: React.FC<Props> = ({
                       {/* Template specs badge */}
                       {deviceTemplateId && (() => {
                         const allTemplates = Object.values(deviceTemplatesGrouped).flat() as any[]
-                        const tpl = allTemplates.find((t: any) => t.id === deviceTemplateId)
+                        const tpl = allTemplates.find((t: any) => (t.deviceId || t.id) === deviceTemplateId)
                         if (!tpl) return null
                         return (
                           <div style={{
@@ -2615,7 +2685,7 @@ export const ProfileModal: React.FC<Props> = ({
                             <span style={{ background: 'rgba(45,212,191,0.15)', color: '#2DD4BF', padding: '3px 10px', borderRadius: '4px', fontWeight: 600, fontSize: '12px' }}>
                               🔒 Template Locked
                             </span>
-                            <span>⚡ <strong>CPU:</strong> {tpl.cpuModel} ({tpl.cpuThreads} threads)</span>
+                            <span>⚡ <strong>CPU:</strong> {tpl.cpuModel || tpl.cpuClass} ({tpl.cpuThreads} threads)</span>
                             <span>🎮 <strong>GPU:</strong> {tpl.gpuModel}</span>
                             <span>📐 <strong>Screen:</strong> {tpl.screenWidth}×{tpl.screenHeight} @{tpl.devicePixelRatio}x</span>
                             <span>🧠 <strong>RAM:</strong> {tpl.memoryGB} GB</span>

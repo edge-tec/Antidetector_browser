@@ -61,8 +61,7 @@ export function buildInjectionScript(fingerprint: Fingerprint, browserType?: 'ch
     buildNetworkInfoScript(fingerprint.networkInfo),
     buildPermissionsScript(fingerprint.permissions),
     buildClientRectsScript(fingerprint.clientRects),
-    buildGoogleRedirectBypassScript(),
-    buildGoogleAuthNoticeScript()
+    buildGoogleRedirectBypassScript()
   ]
 
   // 2. Peripheral/noise scripts — safely executed
@@ -240,8 +239,12 @@ import { DeviceConsistencyValidator } from '../device/device-consistency'
  */
 export function buildUserAgentMetadata(fingerprint: Fingerprint): any {
   const nav = fingerprint.navigator || ({} as any)
-  const fullVersion = nav.browserVersion || '131.0.0.0'
-  const brandVersion = fullVersion.split('.')[0] || '131'
+  const uaChromeVer = (nav.userAgent || '').match(/(?:Chrome|CriOS)\/(\d+(?:\.\d+)*)/i)?.[1]
+  const rawVer = uaChromeVer || nav.browserVersion || '136.0.0.0'
+  const brandVersion = rawVer.split('.')[0] || '136'
+  const fullVersion = (nav.browserVersion && nav.browserVersion.startsWith(`${brandVersion}.`) && !nav.browserVersion.endsWith('.0.0.0'))
+    ? nav.browserVersion
+    : rawVer
   const osType = (fingerprint as any).osType || ''
 
   const resolved = DeviceConsistencyValidator.resolvePlatformProfile({
@@ -316,25 +319,8 @@ async function applyPageEmulation(page: Page, fingerprint: Fingerprint): Promise
     logger.warn('browser', `Could not setup Google redirect interceptor: ${err.message}`)
   }
 
-  // ── iOS Google Auth Interception (Zero Embedded Login in Chromium) ──
-  if (isIOS) {
-    const profileId = (fingerprint as any).profileId || (fingerprint as any).id || 'ios-profile'
-    setupIosGoogleAuthInterception(page, profileId)
-
-    try {
-      page.on('framenavigated', async (frame) => {
-        try {
-          if (frame === page.mainFrame()) {
-            const navUrl = frame.url()
-            if (IosAuthRuntimeEngine.shouldInterceptForSecureAuth(navUrl)) {
-              logger.info('browser', `[IosAuthRuntime] Intercepted embedded Google auth attempt on iOS profile: ${navUrl.slice(0, 80)}... Launching supported system browser...`)
-              await shell.openExternal(navUrl)
-            }
-          }
-        } catch {}
-      })
-    } catch {}
-  }
+  // Note: iOS profiles browse all sites (including Google/YouTube/Auth) directly inside the isolated
+  // antidetect browser without aborting requests or kicking users out to the host system browser.
 
   try {
     const client = await page.target().createCDPSession()
