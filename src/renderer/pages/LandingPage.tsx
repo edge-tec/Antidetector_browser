@@ -247,13 +247,13 @@ export const LandingPage: React.FC<LandingProps> = ({ onNavigateLogin, onNavigat
           if (isMounted && json?.success && json?.data?.platforms) {
             const plats = json.data.platforms
             setAppReleases({
-              win_app_version: plats['windows-x64']?.version || '2.0.0',
+              win_app_version: plats['windows-x64']?.version || '2.2.6',
               win_download_url: plats['windows-x64']?.download_url || '/api/releases?download=1&platform=windows-x64',
-              mac_arm_app_version: plats['macos-arm64']?.version || '2.0.0',
+              mac_arm_app_version: plats['macos-arm64']?.version || '2.2.6',
               mac_arm_download_url: plats['macos-arm64']?.download_url || '/api/releases?download=1&platform=macos-arm64',
-              mac_intel_app_version: plats['macos-x64']?.version || '2.0.0',
+              mac_intel_app_version: plats['macos-x64']?.version || '2.2.6',
               mac_intel_download_url: plats['macos-x64']?.download_url || '/api/releases?download=1&platform=macos-x64',
-              linux_app_version: plats['linux-x64']?.version || '2.0.0',
+              linux_app_version: plats['linux-x64']?.version || '2.2.6',
               linux_download_url: plats['linux-x64']?.download_url || '/api/releases?download=1&platform=linux-x64'
             })
           }
@@ -343,7 +343,28 @@ export const LandingPage: React.FC<LandingProps> = ({ onNavigateLogin, onNavigat
   const activeCockpit = cockpitProfiles[selectedCockpitIdx] || cockpitProfiles[0]
 
   return (
-    <div style={{ backgroundColor: '#06080F', color: '#CBD5E1', fontFamily: '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', width: '100%', height: '100vh', overflowY: 'auto', overflowX: 'hidden', scrollPaddingTop: '84px' }}>
+    <div className="ap-landing-root" style={{ backgroundColor: '#06080F', color: '#CBD5E1', fontFamily: '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', width: '100%', height: '100vh', overflowY: 'auto', overflowX: 'hidden', scrollPaddingTop: '84px' }}>
+      <style>{`
+        .ap-landing-root * { box-sizing: border-box; }
+        .ap-landing-root section { max-width: 100%; overflow-x: clip; }
+        .ap-landing-root img, .ap-landing-root svg, .ap-landing-root canvas { max-width: 100%; }
+        .ap-landing-root .desktop-nav a { transition: color 0.18s ease, background-color 0.18s ease; }
+        .ap-landing-root .desktop-nav a:hover { color: #FFF !important; background-color: rgba(45, 212, 191, 0.14); }
+        @media (max-width: 1040px) {
+          .ap-landing-root header { padding: 12px 18px !important; }
+          .ap-landing-root .desktop-nav { display: none !important; }
+          .ap-landing-root .mobile-toggle { display: inline-flex !important; }
+        }
+        @media (max-width: 768px) {
+          .ap-landing-root section > div { padding-left: 16px !important; padding-right: 16px !important; }
+          .ap-landing-root h1 { font-size: clamp(26px, 7vw, 38px) !important; line-height: 1.15 !important; }
+          .ap-landing-root h2 { font-size: clamp(22px, 5.5vw, 30px) !important; }
+        }
+        @media (max-width: 520px) {
+          .ap-landing-root header img { height: 32px !important; }
+          .ap-landing-root header button { padding: 7px 11px !important; font-size: 12px !important; }
+        }
+      `}</style>
       
       {/* ── 1. Sticky Glass Navigation Bar ── */}
       <header className="window-drag-area" style={{

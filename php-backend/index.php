@@ -448,10 +448,10 @@ header('Content-Type: text/html; charset=utf-8');
 
 // Server-Side Active Platform Releases for Instant Landing Page Display
 $activeLandingReleases = [
-    'windows-x64' => ['version' => '2.2.0', 'url' => '/api/releases?download=1&platform=windows-x64', 'name' => 'Windows Client'],
-    'macos-arm64' => ['version' => '2.2.0', 'url' => '/api/releases?download=1&platform=macos-arm64', 'name' => 'macOS Apple Silicon'],
-    'macos-x64' => ['version' => '2.2.0', 'url' => '/api/releases?download=1&platform=macos-x64', 'name' => 'macOS Intel'],
-    'linux-x64' => ['version' => '2.2.0', 'url' => '/api/releases?download=1&platform=linux-x64', 'name' => 'Linux Client']
+    'windows-x64' => ['version' => '2.2.6', 'url' => '/api/releases?download=1&platform=windows-x64', 'name' => 'Windows Client'],
+    'macos-arm64' => ['version' => '2.2.6', 'url' => '/api/releases?download=1&platform=macos-arm64', 'name' => 'macOS Apple Silicon'],
+    'macos-x64' => ['version' => '2.2.6', 'url' => '/api/releases?download=1&platform=macos-x64', 'name' => 'macOS Intel'],
+    'linux-x64' => ['version' => '2.2.6', 'url' => '/api/releases?download=1&platform=linux-x64', 'name' => 'Linux Client']
 ];
 try {
     if ($pdo) {
@@ -2304,6 +2304,138 @@ if (!headers_sent()) {
             }
         }
 
+        /* Ultra-Pro Scroll Progress Indicator & Cyber-Grid Backdrop */
+        @keyframes lpScrollProgress {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+        }
+        .lp-scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2.5px;
+            z-index: 1200;
+            background: linear-gradient(90deg, #2DD4BF 0%, #06B6D4 50%, #6366F1 100%);
+            transform-origin: 0% 50%;
+            transform: scaleX(0);
+            pointer-events: none;
+            box-shadow: 0 0 12px rgba(45, 212, 191, 0.65);
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            @supports (animation-timeline: scroll()) {
+                .lp-scroll-progress {
+                    animation: lpScrollProgress auto linear both;
+                    animation-timeline: scroll(block root);
+                }
+            }
+        }
+        section {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+        img, svg, canvas, video {
+            max-width: 100%;
+        }
+
+        /* Ultra-Pro Stealth Benchmark Trust Strip */
+        .lp-benchmark-strip {
+            position: relative;
+            z-index: 4;
+            background: linear-gradient(180deg, rgba(10, 14, 24, 0.96) 0%, rgba(6, 8, 15, 0.98) 100%);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.11);
+            padding: 18px 0;
+        }
+        .lp-benchmark-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px 20px;
+        }
+        .lp-benchmark-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #64748B;
+            white-space: nowrap;
+        }
+        .lp-benchmark-pills {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            flex: 1;
+            justify-content: flex-end;
+        }
+        .lp-bench-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 13px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            color: #E2E8F0;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .lp-bench-pill:hover {
+            border-color: rgba(45, 212, 191, 0.42);
+            transform: translateY(-1px);
+        }
+        .lp-bench-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #2DD4BF;
+            box-shadow: 0 0 8px rgba(45, 212, 191, 0.75);
+            flex-shrink: 0;
+        }
+
+        /* Ultra-Pro Hero Cockpit Polish & Overflow Guard */
+        .hero-cockpit {
+            position: relative;
+            min-width: 0;
+            width: 100%;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(45, 212, 191, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+        .cockpit-profile-row {
+            min-width: 0;
+            width: 100%;
+            text-align: left;
+        }
+        .cockpit-profile-row h4,
+        .cockpit-profile-row p,
+        .cockpit-metric-val {
+            overflow-wrap: anywhere;
+        }
+        .hero-stage::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+            background-size: 56px 56px;
+            mask-image: radial-gradient(ellipse 75% 75% at 50% 45%, #000 30%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 45%, #000 30%, transparent 100%);
+        }
+
+        /* Switch crowded desktop navbar to mobile drawer cleanly at <=1080px */
+        @media(max-width: 1080px) {
+            .navbar { padding: 12px 20px; }
+            .nav-links { display: none; }
+            .mobile-nav-toggle { display: inline-flex !important; }
+            .lp-benchmark-inner { justify-content: center; text-align: center; }
+            .lp-benchmark-pills { justify-content: center; }
+        }
+
         /* ── Tablet & Small Laptop (≤900px) ── */
         @media(max-width: 900px) {
             .navbar { padding: 12px 16px; }
@@ -2760,11 +2892,14 @@ if (!headers_sent()) {
 
         /* ── Smallest Phone (≤480px / 360px / 320px) ── */
         @media(max-width: 480px) {
-            .hero h1 { font-size: 23px !important; }
+            .hero h1 { font-size: 24px !important; }
             .hero p { font-size: 13px !important; }
             .badge { font-size: 11px !important; padding: 4px 10px !important; }
             .section-title h2 { font-size: 21px !important; }
+            .cockpit-topbar { flex-wrap: wrap !important; gap: 8px !important; }
+            .cockpit-profile-row { flex-direction: column !important; align-items: flex-start !important; gap: 8px !important; }
             .cockpit-telemetry { grid-template-columns: 1fr !important; }
+            .lp-bench-pill { font-size: 11px !important; padding: 6px 10px !important; }
             .checkout-summary-box {
                 flex-direction: column !important;
                 align-items: flex-start !important;
@@ -2950,6 +3085,9 @@ if (!headers_sent()) {
         </defs>
     </svg>
 
+    <!-- Ultra-Pro Scroll Progress Bar -->
+    <div class="lp-scroll-progress" aria-hidden="true"></div>
+
     <!-- Navbar -->
     <nav class="navbar">
         <a href="/" class="logo" style="display: flex; align-items: center;">
@@ -2998,8 +3136,8 @@ if (!headers_sent()) {
             <div>
                 <div class="hero-kicker">
                     <span class="hero-kicker-line" aria-hidden="true"></span>
-                    <span class="hero-kicker-ver">v2.2 ULTRA-PRO</span>
-                    <span>• Chromium 137 + Camoufox • Zero-CDP Stealth</span>
+                    <span class="hero-kicker-ver">v2.2.6 ULTRA-PRO</span>
+                    <span>• Chromium 137 + Camoufox • Real Hardware Fingerprints</span>
                 </div>
                 <h1>
                     Browse Invisibly.<br>
@@ -3030,13 +3168,13 @@ if (!headers_sent()) {
                             <span style="background: #F59E0B;"></span>
                             <span style="background: #10B981;"></span>
                         </div>
-                        <span class="cockpit-title">AntiProfiles Engine v2.2</span>
+                        <span class="cockpit-title">AntiProfiles Engine v2.2.6</span>
                     </div>
                     <span class="cockpit-score-pill" style="display:inline-flex; align-items:center; gap:5px;"><svg class="lp-ico" width="13" height="13" aria-hidden="true"><use href="#lp-ico-shield"></use></svg> 99.8% Undetectable</span>
                 </div>
 
                 <div class="cockpit-profiles" id="heroCockpitProfiles">
-                    <button type="button" class="cockpit-profile-row is-selected" data-canvas="0x9A4F...E21B (Noise +0.4%)" data-gpu="Apple M4 Metal GPU" data-proxy="US Residential • 18ms" data-webrtc="Kill-Switch Active">
+                    <button type="button" class="cockpit-profile-row is-selected" data-canvas="0x9A4F...E21B (Noise +0.4%)" data-gpu="Apple M4 Max Metal GPU" data-proxy="US Residential • 18ms" data-webrtc="Kill-Switch Active">
                         <div>
                             <h4>US E-Commerce Store #01</h4>
                             <p>macOS Sequoia • US New York • Chromium 137</p>
@@ -3044,7 +3182,7 @@ if (!headers_sent()) {
                         <span class="cockpit-status-chip cockpit-status-running" style="display:inline-flex; align-items:center; gap:4px;"><svg class="lp-ico" width="11" height="11" aria-hidden="true"><use href="#lp-ico-activity"></use></svg> Running</span>
                     </button>
 
-                    <button type="button" class="cockpit-profile-row" data-canvas="0x4C81...7D90 (Noise +0.7%)" data-gpu="NVIDIA RTX 4070 Direct3D" data-proxy="UK Mobile SOCKS5 • 24ms" data-webrtc="Proxy Tunnel Locked">
+                    <button type="button" class="cockpit-profile-row" data-canvas="0x4C81...7D90 (Noise +0.7%)" data-gpu="NVIDIA RTX 4090 Direct3D11" data-proxy="UK Mobile SOCKS5 • 24ms" data-webrtc="Proxy Tunnel Locked">
                         <div>
                             <h4>UK Meta Ads Workspace</h4>
                             <p>Windows 11 • UK London • Dual-Kernel</p>
@@ -3052,7 +3190,15 @@ if (!headers_sent()) {
                         <span class="cockpit-status-chip cockpit-status-running" style="display:inline-flex; align-items:center; gap:4px;"><svg class="lp-ico" width="11" height="11" aria-hidden="true"><use href="#lp-ico-activity"></use></svg> Running</span>
                     </button>
 
-                    <button type="button" class="cockpit-profile-row" data-canvas="0x7E12...B04C (C++ Native)" data-gpu="Mesa Intel Iris Xe" data-proxy="DE Residential • 14ms" data-webrtc="Zero DNS / UDP Leak">
+                    <button type="button" class="cockpit-profile-row" data-canvas="0x3F6A...19D2 (iOS WebKit)" data-gpu="Apple A19 Pro GPU (6 Cores)" data-proxy="US 5G Mobile • 21ms" data-webrtc="Zero WebRTC / DNS Leak">
+                        <div>
+                            <h4>iPhone 17 Pro Max Social</h4>
+                            <p>iOS 26.1 • Apple A19 Pro • Touch Emulation</p>
+                        </div>
+                        <span class="cockpit-status-chip cockpit-status-running" style="display:inline-flex; align-items:center; gap:4px;"><svg class="lp-ico" width="11" height="11" aria-hidden="true"><use href="#lp-ico-activity"></use></svg> Running</span>
+                    </button>
+
+                    <button type="button" class="cockpit-profile-row" data-canvas="0x7E12...B04C (C++ Native)" data-gpu="Mesa Intel Iris Xe (RPL-P)" data-proxy="DE Residential • 14ms" data-webrtc="Zero DNS / UDP Leak">
                         <div>
                             <h4>EU Automation &amp; Affiliate Hub</h4>
                             <p>Linux x64 • DE Frankfurt • Camoufox C++</p>
@@ -3084,6 +3230,20 @@ if (!headers_sent()) {
 
         <!-- Accessible Pause/Play Control for 3D Background Motion (WCAG 2.2.2) -->
         <button type="button" id="hero3dToggleBtn" class="hero-3d-toggle" style="display:inline-flex;align-items:center;gap:6px;"><svg class="lp-ico" width="13" height="13" aria-hidden="true"><use href="#lp-ico-pause"></use></svg><span>Pause 3D</span></button>
+    </section>
+
+    <!-- Ultra-Pro Live Stealth Verification & Hardware Benchmark Strip -->
+    <section class="lp-benchmark-strip" aria-label="Verified Anti-Detect Stealth Benchmarks">
+        <div class="container lp-benchmark-inner">
+            <span class="lp-benchmark-label">Verified Against Leading Detectors</span>
+            <div class="lp-benchmark-pills">
+                <span class="lp-bench-pill"><span class="lp-bench-dot" aria-hidden="true"></span>PixelScan 100% Pass</span>
+                <span class="lp-bench-pill"><span class="lp-bench-dot" aria-hidden="true"></span>CreepJS Human Trust</span>
+                <span class="lp-bench-pill"><span class="lp-bench-dot" aria-hidden="true"></span>BrowserLeaks Zero-Leak</span>
+                <span class="lp-bench-pill"><span class="lp-bench-dot" aria-hidden="true"></span>Whoer 100% Anonymity</span>
+                <span class="lp-bench-pill"><span class="lp-bench-dot" aria-hidden="true"></span>Real Factory CPU/GPU/RAM</span>
+            </div>
+        </div>
     </section>
 
     <!-- 3D Anti-Detect Shield & Biometric Fingerprint Engine + Cockpit + Navbar Scroll Fallback -->
