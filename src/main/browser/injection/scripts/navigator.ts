@@ -16,7 +16,17 @@ export function buildNavigatorScript(
   const isMac = !isWin && (nav.platform.includes('Mac') || (nav.userAgent && nav.userAgent.includes('Macintosh')))
   const isLinux = !isWin && !isMac && !isMobile && (nav.platform.includes('Linux') || (nav.userAgent && nav.userAgent.includes('Linux')))
 
-  const brandVersion = nav.browserVersion ? nav.browserVersion.split('.')[0] : '136'
+  const uaChromeVerMatch = (nav.userAgent || '').match(/(?:Chrome|CriOS)\/(\d+(?:\.\d+)*)/i)
+  const resolvedBrowserVer = (uaChromeVerMatch && uaChromeVerMatch[1]) || nav.browserVersion || '136.0.7103.92'
+  const brandVersion = resolvedBrowserVer.split('.')[0] || '136'
+  const fullChVersion = resolvedBrowserVer.split('.').length >= 4 && !resolvedBrowserVer.endsWith('.0.0.0')
+    ? resolvedBrowserVer
+    : (nav.browserVersion && nav.browserVersion.startsWith(`${brandVersion}.`) && !nav.browserVersion.endsWith('.0.0.0')
+        ? nav.browserVersion
+        : `${brandVersion}.0.0.0`)
+  const rawDeviceMem = Number(nav.deviceMemory || 8)
+  // Real Chromium strictly quantizes navigator.deviceMemory to [0.25, 0.5, 1, 2, 4, 8] (never > 8)
+  const specDeviceMemory = rawDeviceMem >= 8 ? 8 : rawDeviceMem >= 4 ? 4 : rawDeviceMem >= 2 ? 2 : rawDeviceMem >= 1 ? 1 : 0.5
   const clientPlatform = isMobile
     ? (isIos ? 'iOS' : 'Android')
     : (isWin ? 'Windows' : isMac ? 'macOS' : 'Linux')
@@ -38,7 +48,7 @@ export function buildNavigatorScript(
         const parts = String(rawAndroidVer).split('.')
         return `${parts[0]}.${parts[1] || '0'}.${parts[2] || '0'}`
       }
-      return '16.0.0'
+      return '15.0.0'
     }
     if (clientPlatform === 'Windows') {
       return (nav as any).osType === 'windows-10' ? '10.0.0' : '15.0.0'
@@ -86,7 +96,7 @@ export function buildNavigatorScript(
     appVersion: ${JSON.stringify(nav.appVersion || (isFirefox ? '5.0 (Windows)' : '5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'))},
     userAgent: ${JSON.stringify(nav.userAgent || '')},
     hardwareConcurrency: ${nav.hardwareConcurrency || 8},
-    ${!isIos ? `deviceMemory: ${nav.deviceMemory || 8},` : ''}
+    ${!isIos ? `deviceMemory: ${specDeviceMemory},` : ''}
     ${isFirefox ? `oscpu: ${JSON.stringify(resolvedOscpu)},` : ''}
     maxTouchPoints: ${nav.maxTouchPoints ?? (isMobile ? 5 : 0)},
     doNotTrack: ${JSON.stringify(nav.doNotTrack || null)},
@@ -216,8 +226,8 @@ export function buildNavigatorScript(
       { brand: 'Not_A Brand', version: '24' }
     ];
     const fullVersionList = [
-      { brand: 'Chromium', version: ${JSON.stringify(nav.browserVersion || '136.0.7103.92')} },
-      { brand: 'Google Chrome', version: ${JSON.stringify(nav.browserVersion || '136.0.7103.92')} },
+      { brand: 'Chromium', version: ${JSON.stringify(fullChVersion)} },
+      { brand: 'Google Chrome', version: ${JSON.stringify(fullChVersion)} },
       { brand: 'Not_A Brand', version: '24.0.0.0' }
     ];
 
@@ -235,7 +245,8 @@ export function buildNavigatorScript(
           model: ${JSON.stringify(resolvedModel)},
           platformVersion: ${JSON.stringify(resolvedPlatformVersion)},
           fullVersionList: fullVersionList,
-          uaFullVersion: ${JSON.stringify(nav.browserVersion || '136.0.7103.92')}
+          uaFullVersion: ${JSON.stringify(fullChVersion)},
+          wow64: false
         });
       }, 'getHighEntropyValues'),
       toJSON: cloak(function() {

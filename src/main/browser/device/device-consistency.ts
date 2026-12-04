@@ -115,9 +115,11 @@ export class DeviceConsistencyValidator {
     deviceModel?: string
   }): PlatformProfile {
     const canonicalOS = this.getCanonicalOS(params.osType, params.userAgent, params.platform)
-    const browserVer = params.browserVersion || '131.0.0.0'
-    const brandVersion = browserVer.split('.')[0] || '131'
     const isFirefox = params.browserType === 'firefox' || (params.userAgent && params.userAgent.includes('Firefox'))
+    const uaChromeVer = (params.userAgent || '').match(/(?:Chrome|CriOS)\/(\d+(?:\.\d+)*)/i)?.[1]
+    const uaFirefoxVer = (params.userAgent || '').match(/(?:Firefox|FxiOS)\/(\d+(?:\.\d+)*)/i)?.[1]
+    const browserVer = (isFirefox ? uaFirefoxVer : uaChromeVer) || params.browserVersion || (isFirefox ? '135.0' : '136.0.0.0')
+    const brandVersion = browserVer.split('.')[0] || (isFirefox ? '135' : '136')
 
     let architecture: 'x64' | 'arm64' = 'x64'
     let mobile = false
@@ -154,7 +156,7 @@ export class DeviceConsistencyValidator {
         touch = false
         platformString = 'MacIntel'
         clientHintsPlatform = 'macOS'
-        clientHintsPlatformVersion = '14.5.0'
+        clientHintsPlatformVersion = '15.2.0'
         maxTouchPoints = 0
         model = ''
         bitness = '64'
@@ -170,7 +172,7 @@ export class DeviceConsistencyValidator {
         touch = params.touchSupport ?? false
         platformString = 'Linux x86_64'
         clientHintsPlatform = 'Linux'
-        clientHintsPlatformVersion = '6.5.0'
+        clientHintsPlatformVersion = '6.8.0'
         maxTouchPoints = touch ? (params.maxTouchPoints || 5) : 0
         model = ''
         bitness = '64'
@@ -187,7 +189,7 @@ export class DeviceConsistencyValidator {
         platformString = 'Linux armv8l'
         clientHintsPlatform = 'Android'
         const uaAndroidMatch = (params.userAgent || '').match(/Android\s+(\d+(?:\.\d+)?)/i)
-        const androidMajor = uaAndroidMatch ? uaAndroidMatch[1] : '14'
+        const androidMajor = uaAndroidMatch ? uaAndroidMatch[1] : '15'
         const verParts = androidMajor.split('.')
         clientHintsPlatformVersion = `${verParts[0]}.${verParts[1] || '0'}.${verParts[2] || '0'}`
         maxTouchPoints = 5
@@ -221,8 +223,13 @@ export class DeviceConsistencyValidator {
     }
 
     const finalUA = params.userAgent || defaultUA
+    const finalAppVersion = isFirefox
+      ? defaultAppVersion
+      : (finalUA.startsWith('Mozilla/') ? finalUA.replace('Mozilla/', '') : defaultAppVersion)
     const hwConcurrency = Math.min(params.hardwareConcurrency || (canonicalOS === 'ios' ? 6 : canonicalOS === 'android' ? 8 : 8), canonicalOS === 'ios' ? 6 : 32)
-    const deviceMem = Math.min(params.deviceMemory || 8, canonicalOS === 'ios' ? 8 : 32)
+    // W3C Device Memory spec strictly quantizes navigator.deviceMemory to [0.25, 0.5, 1, 2, 4, 8]
+    const rawMem = params.deviceMemory || 8
+    const deviceMem = rawMem >= 8 ? 8 : rawMem >= 4 ? 4 : rawMem >= 2 ? 2 : rawMem >= 1 ? 1 : 0.5
 
     const brands = [
       { brand: 'Chromium', version: brandVersion },
@@ -252,7 +259,7 @@ export class DeviceConsistencyValidator {
       maxTouchPoints: params.maxTouchPoints !== undefined ? params.maxTouchPoints : maxTouchPoints,
       model,
       bitness,
-      appVersion: defaultAppVersion
+      appVersion: finalAppVersion
     }
   }
 

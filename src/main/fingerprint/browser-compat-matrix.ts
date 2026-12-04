@@ -208,12 +208,13 @@ export function validateBrowserCompat(
  */
 export function buildConsistentUA(options: UABuildOptions): string {
   const { osType, browserType, browserVersion, deviceModel, osVersion } = options
-  const engine = getEngineForBrowser(osType, browserType)
-  const majorVer = browserVersion.split('.')[0] || '131'
+  const majorVer = browserVersion.split('.')[0] || '136'
+  // Real Chrome 110+ uses reduced UA version (major.0.0.0) on Desktop
+  const reducedChromeVer = `${majorVer}.0.0.0`
 
   // iOS — all browsers use WebKit
   if (osType === 'ios') {
-    const iosVer = (osVersion || '18.0').replace(/\./g, '_')
+    const iosVer = (osVersion || '26.1').replace(/\./g, '_')
     if (browserType === 'firefox') {
       const ffVer = browserVersion.includes('.') ? browserVersion : `${browserVersion}.0`
       return `Mozilla/5.0 (iPhone; CPU iPhone OS ${iosVer} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) FxiOS/${ffVer} Mobile/15E148 Safari/605.1.15`
@@ -223,8 +224,8 @@ export function buildConsistentUA(options: UABuildOptions): string {
 
   // Android
   if (osType === 'android') {
-    const androidVer = osVersion || '14'
-    const model = deviceModel || 'SM-S928B'
+    const androidVer = osVersion || '15'
+    const model = deviceModel || 'SM-S938B'
     if (browserType === 'firefox') {
       const ffVer = browserVersion.includes('.') ? browserVersion : `${browserVersion}.0`
       return `Mozilla/5.0 (Android ${androidVer}; Mobile; rv:${ffVer}) Gecko/${ffVer} Firefox/${ffVer}`
@@ -234,22 +235,20 @@ export function buildConsistentUA(options: UABuildOptions): string {
 
   // Windows
   if (osType === 'windows-11' || osType === 'windows-10') {
-    const ntVer = osType === 'windows-11' ? '10.0' : '10.0'
     if (browserType === 'firefox') {
       const ffVer = browserVersion.includes('.') ? browserVersion : `${browserVersion}.0`
-      return `Mozilla/5.0 (Windows NT ${ntVer}; Win64; x64; rv:${ffVer}) Gecko/20100101 Firefox/${ffVer}`
+      return `Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:${ffVer}) Gecko/20100101 Firefox/${ffVer}`
     }
-    return `Mozilla/5.0 (Windows NT ${ntVer}; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${browserVersion} Safari/537.36`
+    return `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${reducedChromeVer} Safari/537.36`
   }
 
-  // macOS
+  // macOS — real Chrome freezes macOS UA token at Intel Mac OS X 10_15_7 on all macOS versions
   if (osType === 'macos-arm' || osType === 'macos-intel') {
-    const macVer = (osVersion || (osType === 'macos-arm' ? '14_5' : '10_15_7')).replace(/\./g, '_')
     if (browserType === 'firefox') {
       const ffVer = browserVersion.includes('.') ? browserVersion : `${browserVersion}.0`
       return `Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:${ffVer}) Gecko/20100101 Firefox/${ffVer}`
     }
-    return `Mozilla/5.0 (Macintosh; Intel Mac OS X ${macVer}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${browserVersion} Safari/537.36`
+    return `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${reducedChromeVer} Safari/537.36`
   }
 
   // Linux
@@ -258,11 +257,11 @@ export function buildConsistentUA(options: UABuildOptions): string {
       const ffVer = browserVersion.includes('.') ? browserVersion : `${browserVersion}.0`
       return `Mozilla/5.0 (X11; Linux x86_64; rv:${ffVer}) Gecko/20100101 Firefox/${ffVer}`
     }
-    return `Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${browserVersion} Safari/537.36`
+    return `Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${reducedChromeVer} Safari/537.36`
   }
 
   // Fallback
-  return `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${browserVersion} Safari/537.36`
+  return `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${reducedChromeVer} Safari/537.36`
 }
 
 /**
