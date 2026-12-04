@@ -130,7 +130,7 @@ const WINDOWS_TEMPLATES: DeviceTemplate[] = [
     supportedBrowsers: [{ browser: 'chrome', engine: 'blink' }, { browser: 'firefox', engine: 'gecko' }],
     screenWidth: 2560, screenHeight: 1440, devicePixelRatio: 1, viewportWidth: 2560, viewportHeight: 1369,
     orientation: 'landscape-primary', colorDepth: 24, pixelDepth: 24,
-    cpuClass: 'Intel Core i9-13900K', cpuThreads: 24, memoryGB: 64,
+    cpuClass: 'Intel Core i9-13900K', cpuThreads: 32, memoryGB: 64,
     gpuVendor: 'NVIDIA', gpuModel: 'GeForce RTX 4090',
     webglProfile: {
       version: 'WebGL 2.0', vendor: 'WebKit', renderer: 'WebKit WebGL',
@@ -159,7 +159,7 @@ const WINDOWS_TEMPLATES: DeviceTemplate[] = [
     supportedBrowsers: [{ browser: 'chrome', engine: 'blink' }, { browser: 'firefox', engine: 'gecko' }],
     screenWidth: 1920, screenHeight: 1080, devicePixelRatio: 1, viewportWidth: 1920, viewportHeight: 969,
     orientation: 'landscape-primary', colorDepth: 24, pixelDepth: 24,
-    cpuClass: 'Intel Core i7-13700K', cpuThreads: 16, memoryGB: 32,
+    cpuClass: 'Intel Core i7-13700K', cpuThreads: 24, memoryGB: 32,
     gpuVendor: 'NVIDIA', gpuModel: 'GeForce RTX 4070',
     webglProfile: {
       version: 'WebGL 2.0', vendor: 'WebKit', renderer: 'WebKit WebGL',
@@ -188,7 +188,7 @@ const WINDOWS_TEMPLATES: DeviceTemplate[] = [
     supportedBrowsers: [{ browser: 'chrome', engine: 'blink' }, { browser: 'firefox', engine: 'gecko' }],
     screenWidth: 1920, screenHeight: 1080, devicePixelRatio: 1, viewportWidth: 1920, viewportHeight: 969,
     orientation: 'landscape-primary', colorDepth: 24, pixelDepth: 24,
-    cpuClass: 'Intel Core i5-13600K', cpuThreads: 12, memoryGB: 16,
+    cpuClass: 'Intel Core i5-13600K', cpuThreads: 20, memoryGB: 16,
     gpuVendor: 'AMD', gpuModel: 'Radeon RX 6700 XT',
     webglProfile: {
       version: 'WebGL 2.0', vendor: 'WebKit', renderer: 'WebKit WebGL',
@@ -217,7 +217,7 @@ const WINDOWS_TEMPLATES: DeviceTemplate[] = [
     supportedBrowsers: [{ browser: 'chrome', engine: 'blink' }, { browser: 'firefox', engine: 'gecko' }],
     screenWidth: 1920, screenHeight: 1080, devicePixelRatio: 1, viewportWidth: 1920, viewportHeight: 969,
     orientation: 'landscape-primary', colorDepth: 24, pixelDepth: 24,
-    cpuClass: 'Intel Core i5-10400', cpuThreads: 6, memoryGB: 16,
+    cpuClass: 'Intel Core i5-10400', cpuThreads: 12, memoryGB: 16,
     gpuVendor: 'Intel', gpuModel: 'UHD Graphics 630',
     webglProfile: {
       version: 'WebGL 2.0', vendor: 'WebKit', renderer: 'WebKit WebGL',
@@ -275,7 +275,7 @@ const WINDOWS_TEMPLATES: DeviceTemplate[] = [
     supportedBrowsers: [{ browser: 'chrome', engine: 'blink' }, { browser: 'firefox', engine: 'gecko' }],
     screenWidth: 1920, screenHeight: 1080, devicePixelRatio: 1, viewportWidth: 1920, viewportHeight: 969,
     orientation: 'landscape-primary', colorDepth: 24, pixelDepth: 24,
-    cpuClass: 'Intel Core i7-13700H', cpuThreads: 16, memoryGB: 16,
+    cpuClass: 'Intel Core i7-13700H', cpuThreads: 20, memoryGB: 16,
     gpuVendor: 'NVIDIA', gpuModel: 'GeForce RTX 3060 Laptop',
     webglProfile: {
       version: 'WebGL 2.0', vendor: 'WebKit', renderer: 'WebKit WebGL',
@@ -333,7 +333,7 @@ const WINDOWS_TEMPLATES: DeviceTemplate[] = [
     supportedBrowsers: [{ browser: 'chrome', engine: 'blink' }, { browser: 'firefox', engine: 'gecko' }],
     screenWidth: 1366, screenHeight: 768, devicePixelRatio: 1, viewportWidth: 1366, viewportHeight: 697,
     orientation: 'landscape-primary', colorDepth: 24, pixelDepth: 24,
-    cpuClass: 'Intel Core i3-10100', cpuThreads: 4, memoryGB: 8,
+    cpuClass: 'Intel Core i3-10100', cpuThreads: 8, memoryGB: 8,
     gpuVendor: 'Intel', gpuModel: 'UHD Graphics 630',
     webglProfile: {
       version: 'WebGL 2.0', vendor: 'WebKit', renderer: 'WebKit WebGL',
@@ -425,7 +425,7 @@ const MACOS_TEMPLATES: DeviceTemplate[] = [
     supportedBrowsers: [{ browser: 'chrome', engine: 'blink' }, { browser: 'firefox', engine: 'gecko' }],
     screenWidth: 3456, screenHeight: 2234, devicePixelRatio: 2, viewportWidth: 1728, viewportHeight: 1046,
     orientation: 'landscape-primary', colorDepth: 30, pixelDepth: 30,
-    cpuClass: 'Apple M3 Max (16 Cores)', cpuThreads: 16, memoryGB: 36,
+    cpuClass: 'Apple M3 Max (16 Cores)', cpuThreads: 16, memoryGB: 48,
     gpuVendor: 'Apple', gpuModel: 'Apple M3 Max GPU',
     webglProfile: {
       version: 'WebGL 2.0', vendor: 'WebKit', renderer: 'WebKit WebGL',
@@ -657,10 +657,10 @@ const MACOS_TEMPLATES: DeviceTemplate[] = [
     screenWidth: 2880, screenHeight: 1800, devicePixelRatio: 2, viewportWidth: 1440, viewportHeight: 829,
     orientation: 'landscape-primary', colorDepth: 24, pixelDepth: 24,
     cpuClass: 'Intel Core i7-8750H', cpuThreads: 12, memoryGB: 16,
-    gpuVendor: 'Intel', gpuModel: 'Intel Iris Plus Graphics 655',
+    gpuVendor: 'AMD', gpuModel: 'AMD Radeon Pro 560X',
     webglProfile: {
       version: 'WebGL 2.0', vendor: 'WebKit', renderer: 'WebKit WebGL',
-      unmaskedVendor: 'Google Inc. (Intel)', unmaskedRenderer: 'ANGLE (Intel Inc., Intel(R) Iris(TM) Plus Graphics 655, OpenGL 4.1)',
+      unmaskedVendor: 'Google Inc. (ATI Technologies Inc.)', unmaskedRenderer: 'ANGLE (ATI Technologies Inc., AMD Radeon Pro 560X OpenGL Engine, OpenGL 4.1)',
       maxTextureSize: 16384, maxViewportDims: [16384, 16384], maxRenderbufferSize: 16384,
       shadingLanguageVersion: 'WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)', antialiasing: true
     },
@@ -875,11 +875,11 @@ const LINUX_TEMPLATES: DeviceTemplate[] = [
     screenWidth: 1920, screenHeight: 1200, devicePixelRatio: 1, viewportWidth: 1920, viewportHeight: 1173,
     orientation: 'landscape-primary', colorDepth: 24, pixelDepth: 24,
     cpuClass: 'Intel Core i7-1365U', cpuThreads: 12, memoryGB: 16,
-    gpuVendor: 'Intel', gpuModel: 'Mesa Intel UHD Graphics 630',
+    gpuVendor: 'Intel', gpuModel: 'Mesa Intel Iris Xe Graphics',
     webglProfile: {
       version: 'WebGL 2.0', vendor: 'WebKit', renderer: 'WebKit WebGL',
       unmaskedVendor: 'Google Inc. (Intel)',
-      unmaskedRenderer: 'ANGLE (Intel, Mesa Intel(R) UHD Graphics 630 (CFL GT2), OpenGL 4.6)',
+      unmaskedRenderer: 'ANGLE (Intel, Mesa Intel(R) Iris(R) Xe Graphics (RPL-P), OpenGL 4.6)',
       maxTextureSize: 16384, maxViewportDims: [16384, 16384], maxRenderbufferSize: 16384,
       shadingLanguageVersion: 'WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)', antialiasing: true
     },
@@ -896,7 +896,7 @@ const LINUX_TEMPLATES: DeviceTemplate[] = [
     supportedBrowsers: [{ browser: 'chrome', engine: 'blink' }, { browser: 'firefox', engine: 'gecko' }],
     screenWidth: 1920, screenHeight: 1080, devicePixelRatio: 1, viewportWidth: 1920, viewportHeight: 1053,
     orientation: 'landscape-primary', colorDepth: 24, pixelDepth: 24,
-    cpuClass: 'Intel Core i5-10400', cpuThreads: 6, memoryGB: 8,
+    cpuClass: 'Intel Core i5-10400', cpuThreads: 12, memoryGB: 8,
     gpuVendor: 'AMD', gpuModel: 'Radeon RX 580',
     webglProfile: {
       version: 'WebGL 2.0', vendor: 'WebKit', renderer: 'WebKit WebGL',
@@ -945,12 +945,10 @@ function buildIosTemplate(
 }
 
 const IOS_TEMPLATES: DeviceTemplate[] = [
-  buildIosTemplate('iphone-17-ultra', 'iPhone 17 Ultra', '26.2', 'Apple A19 Pro (6 Cores)', 'Apple A19 Pro GPU', 440, 956, 3.0, 6, 12),
   buildIosTemplate('iphone-17-pro-max', 'iPhone 17 Pro Max', '26.1', 'Apple A19 Pro (6 Cores)', 'Apple A19 Pro GPU', 440, 956, 3.0, 6, 12),
   buildIosTemplate('iphone-17-pro', 'iPhone 17 Pro', '26.1', 'Apple A19 Pro (6 Cores)', 'Apple A19 Pro GPU', 402, 874, 3.0, 6, 12),
-  buildIosTemplate('iphone-17-air', 'iPhone 17 Air (Slim)', '26.0', 'Apple A19 (6 Cores)', 'Apple A19 GPU', 420, 912, 3.0, 6, 8),
-  buildIosTemplate('iphone-17-plus', 'iPhone 17 Plus', '26.0', 'Apple A19 (6 Cores)', 'Apple A19 GPU', 430, 932, 3.0, 6, 8),
-  buildIosTemplate('iphone-17', 'iPhone 17', '26.0', 'Apple A19 (6 Cores)', 'Apple A19 GPU', 393, 852, 3.0, 6, 8),
+  buildIosTemplate('iphone-17-air', 'iPhone 17 Air', '26.0', 'Apple A19 (6 Cores)', 'Apple A19 GPU', 420, 912, 3.0, 6, 8),
+  buildIosTemplate('iphone-17', 'iPhone 17', '26.0', 'Apple A19 (6 Cores)', 'Apple A19 GPU', 402, 874, 3.0, 6, 8),
   buildIosTemplate('iphone-16-pro-max', 'iPhone 16 Pro Max', '18.4', 'Apple A18 Pro (6 Cores)', 'Apple A18 Pro GPU', 440, 956, 3.0, 6, 8),
   buildIosTemplate('iphone-16-pro', 'iPhone 16 Pro', '18.4', 'Apple A18 Pro (6 Cores)', 'Apple A18 Pro GPU', 402, 874, 3.0, 6, 8),
   buildIosTemplate('iphone-16-plus', 'iPhone 16 Plus', '18.3.1', 'Apple A18 (6 Cores)', 'Apple A18 GPU', 430, 932, 3.0, 6, 8),
@@ -1000,10 +998,7 @@ function buildAndroidTemplate(
 }
 
 const ANDROID_TEMPLATES: DeviceTemplate[] = [
-  buildAndroidTemplate('samsung-s26-ultra', 'Samsung', 'Galaxy S26 Ultra', 'SM-S948B', '16', 'Snapdragon 8 Elite Gen 2', 'Qualcomm', 'Adreno (TM) 840', 412, 919, 3.5, 8, 16),
-  buildAndroidTemplate('samsung-s26-plus', 'Samsung', 'Galaxy S26+', 'SM-S946B', '16', 'Snapdragon 8 Elite Gen 2', 'Qualcomm', 'Adreno (TM) 840', 384, 832, 3.0, 8, 12),
-  buildAndroidTemplate('samsung-s26', 'Samsung', 'Galaxy S26', 'SM-S941B', '16', 'Snapdragon 8 Elite Gen 2', 'Qualcomm', 'Adreno (TM) 840', 360, 780, 3.0, 8, 12),
-  buildAndroidTemplate('samsung-s25-ultra', 'Samsung', 'Galaxy S25 Ultra', 'SM-S938B', '16', 'Snapdragon 8 Elite', 'Qualcomm', 'Adreno (TM) 830', 412, 919, 3.5, 8, 16),
+  buildAndroidTemplate('samsung-s25-ultra', 'Samsung', 'Galaxy S25 Ultra', 'SM-S938B', '15', 'Snapdragon 8 Elite', 'Qualcomm', 'Adreno (TM) 830', 412, 919, 3.5, 8, 12),
   buildAndroidTemplate('samsung-s25-edge', 'Samsung', 'Galaxy S25 Edge', 'SM-S937B', '15', 'Snapdragon 8 Elite', 'Qualcomm', 'Adreno (TM) 830', 412, 919, 3.5, 8, 12),
   buildAndroidTemplate('samsung-s25-plus', 'Samsung', 'Galaxy S25+', 'SM-S936B', '15', 'Snapdragon 8 Elite', 'Qualcomm', 'Adreno (TM) 830', 384, 832, 3.0, 8, 12),
   buildAndroidTemplate('samsung-s25', 'Samsung', 'Galaxy S25', 'SM-S931B', '15', 'Snapdragon 8 Elite', 'Qualcomm', 'Adreno (TM) 830', 360, 780, 3.0, 8, 12),
@@ -1019,9 +1014,6 @@ const ANDROID_TEMPLATES: DeviceTemplate[] = [
   buildAndroidTemplate('samsung-a54', 'Samsung', 'Galaxy A54', 'SM-A546B', '14', 'Exynos 1380', 'ARM', 'Mali-G68 MC4', 360, 780, 2.625, 8, 6, 'Mid-Range Phone'),
   buildAndroidTemplate('samsung-a16', 'Samsung', 'Galaxy A16', 'SM-A165F', '15', 'Exynos 1330', 'ARM', 'Mali-G68 MP2', 412, 892, 2.625, 8, 6, 'Mid-Range Phone'),
   buildAndroidTemplate('samsung-a33-5g', 'Samsung', 'Galaxy A33 5G', 'SM-A336E', '15', 'Exynos 1280', 'ARM', 'Mali-G68', 412, 915, 2.625, 8, 8, '5G Mid-Range Phone'),
-  buildAndroidTemplate('pixel-10-pro-xl', 'Google', 'Pixel 10 Pro XL', 'Pixel 10 Pro XL', '16', 'Google Tensor G5', 'Imagination Technologies', 'PowerVR DXT-48-1536', 412, 924, 3.0, 8, 16),
-  buildAndroidTemplate('pixel-10-pro', 'Google', 'Pixel 10 Pro', 'Pixel 10 Pro', '16', 'Google Tensor G5', 'Imagination Technologies', 'PowerVR DXT-48-1536', 412, 915, 3.0, 8, 16),
-  buildAndroidTemplate('pixel-10', 'Google', 'Pixel 10', 'Pixel 10', '16', 'Google Tensor G5', 'Imagination Technologies', 'PowerVR DXT-48-1536', 412, 915, 2.625, 8, 12),
   buildAndroidTemplate('pixel-9a', 'Google', 'Pixel 9a', 'Pixel 9a', '15', 'Google Tensor G4', 'ARM', 'Mali-G715 Immortalis MC12', 412, 915, 2.625, 8, 8, 'Mid-Range Phone'),
   buildAndroidTemplate('pixel-9-pro-xl', 'Google', 'Pixel 9 Pro XL', 'Pixel 9 Pro XL', '16', 'Google Tensor G4', 'ARM', 'Mali-G715 Immortalis MC12', 412, 924, 3.0, 8, 16),
   buildAndroidTemplate('pixel-9-pro', 'Google', 'Pixel 9 Pro', 'Pixel 9 Pro', '15', 'Google Tensor G4', 'ARM', 'Mali-G715 Immortalis MC12', 412, 915, 3.0, 8, 16),

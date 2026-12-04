@@ -20,58 +20,13 @@ export interface AndroidDeviceSpec {
 }
 
 export const ANDROID_DEVICES: AndroidDeviceSpec[] = [
-  // ── 1. Samsung Next-Gen & Flagships ──
-  {
-    id: 'samsung-s26-ultra',
-    brand: 'Samsung',
-    modelName: 'Galaxy S26 Ultra (SM-S948B)',
-    modelCode: 'SM-S948B',
-    androidVersion: '16',
-    cpu: 'Snapdragon 8 Elite Gen 2 (Adreno 840)',
-    gpuVendor: 'Qualcomm',
-    gpuRenderer: 'Adreno (TM) 840',
-    screenWidth: 412,
-    screenHeight: 919,
-    dpr: 3.5,
-    cores: 8,
-    memory: 16
-  },
-  {
-    id: 'samsung-s26-plus',
-    brand: 'Samsung',
-    modelName: 'Galaxy S26+ (SM-S946B)',
-    modelCode: 'SM-S946B',
-    androidVersion: '16',
-    cpu: 'Snapdragon 8 Elite Gen 2 (Adreno 840)',
-    gpuVendor: 'Qualcomm',
-    gpuRenderer: 'Adreno (TM) 840',
-    screenWidth: 384,
-    screenHeight: 832,
-    dpr: 3.0,
-    cores: 8,
-    memory: 12
-  },
-  {
-    id: 'samsung-s26',
-    brand: 'Samsung',
-    modelName: 'Galaxy S26 (SM-S941B)',
-    modelCode: 'SM-S941B',
-    androidVersion: '16',
-    cpu: 'Snapdragon 8 Elite Gen 2 (Adreno 840)',
-    gpuVendor: 'Qualcomm',
-    gpuRenderer: 'Adreno (TM) 840',
-    screenWidth: 360,
-    screenHeight: 780,
-    dpr: 3.0,
-    cores: 8,
-    memory: 12
-  },
+  // ── 1. Samsung Flagships ──
   {
     id: 'samsung-s25-ultra',
     brand: 'Samsung',
     modelName: 'Galaxy S25 Ultra (SM-S938B)',
     modelCode: 'SM-S938B',
-    androidVersion: '16',
+    androidVersion: '15',
     cpu: 'Snapdragon 8 Elite (Adreno 830)',
     gpuVendor: 'Qualcomm',
     gpuRenderer: 'Adreno (TM) 830',
@@ -79,7 +34,7 @@ export const ANDROID_DEVICES: AndroidDeviceSpec[] = [
     screenHeight: 919,
     dpr: 3.5,
     cores: 8,
-    memory: 16
+    memory: 12
   },
   {
     id: 'samsung-s25-edge',
@@ -382,52 +337,7 @@ export const ANDROID_DEVICES: AndroidDeviceSpec[] = [
     memory: 12
   },
 
-  // ── 2. Google Pixel (Next-Gen & Modern) ──
-  {
-    id: 'pixel-10-pro-xl',
-    brand: 'Google Pixel',
-    modelName: 'Pixel 10 Pro XL',
-    modelCode: 'Pixel 10 Pro XL',
-    androidVersion: '16',
-    cpu: 'Google Tensor G5 (PowerVR DXT-48-1536)',
-    gpuVendor: 'Imagination Technologies',
-    gpuRenderer: 'PowerVR DXT-48-1536',
-    screenWidth: 412,
-    screenHeight: 924,
-    dpr: 3.0,
-    cores: 8,
-    memory: 16
-  },
-  {
-    id: 'pixel-10-pro',
-    brand: 'Google Pixel',
-    modelName: 'Pixel 10 Pro',
-    modelCode: 'Pixel 10 Pro',
-    androidVersion: '16',
-    cpu: 'Google Tensor G5 (PowerVR DXT-48-1536)',
-    gpuVendor: 'Imagination Technologies',
-    gpuRenderer: 'PowerVR DXT-48-1536',
-    screenWidth: 412,
-    screenHeight: 915,
-    dpr: 3.0,
-    cores: 8,
-    memory: 16
-  },
-  {
-    id: 'pixel-10',
-    brand: 'Google Pixel',
-    modelName: 'Pixel 10',
-    modelCode: 'Pixel 10',
-    androidVersion: '16',
-    cpu: 'Google Tensor G5 (PowerVR DXT-48-1536)',
-    gpuVendor: 'Imagination Technologies',
-    gpuRenderer: 'PowerVR DXT-48-1536',
-    screenWidth: 412,
-    screenHeight: 915,
-    dpr: 2.625,
-    cores: 8,
-    memory: 12
-  },
+  // ── 2. Google Pixel ──
   {
     id: 'pixel-9a',
     brand: 'Google Pixel',

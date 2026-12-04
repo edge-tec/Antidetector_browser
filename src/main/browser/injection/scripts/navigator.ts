@@ -24,7 +24,7 @@ export function buildNavigatorScript(
   // Extract accurate device model for mobile Client Hints
   const uaModelMatch = (nav.userAgent || '').match(/Android\s+[\d.]+;\s*([^;)]+?)(?:\s+Build\/[^;)]*)?\)/i)
   const resolvedModel = isMobile
-    ? ((nav as any).deviceModelCode || (nav as any).deviceModel || (uaModelMatch && uaModelMatch[1] && uaModelMatch[1] !== 'K' ? uaModelMatch[1].trim() : '') || (isIos ? 'iPhone' : 'SM-S948B'))
+    ? ((nav as any).deviceModelCode || (nav as any).deviceModel || (uaModelMatch && uaModelMatch[1] && uaModelMatch[1] !== 'K' ? uaModelMatch[1].trim() : '') || (isIos ? 'iPhone' : 'SM-S938B'))
     : ''
 
   // Extract accurate OS platformVersion for Client Hints

@@ -196,45 +196,53 @@ export function resolveMasterProfile(input: MasterProfileInput): MasterResolvedP
     : 'Linux armv8l'
 
   // 3. Resolve User-Agent Strictly Without Contradicting Tokens
-  const resolvedOsVersion = input.osVersion || input.customOverrides?.osVersion || (isIos ? (iosDev?.iosVersion || '26.0') : isAndroid ? (androidDev?.androidVersion || '16') : undefined)
+  const resolvedOsVersion = input.osVersion || input.customOverrides?.osVersion || (isIos ? (iosDev?.iosVersion || '26.1') : isAndroid ? (androidDev?.androidVersion || '15') : undefined)
 
   const userAgent = buildConsistentUA({
     osType,
     browserType,
     browserVersion,
-    deviceModel: isIos ? (iosDev?.id || 'iphone-17-pro-max') : isAndroid ? (androidDev?.modelCode || 'SM-S948B') : undefined,
+    deviceModel: isIos ? (iosDev?.id || 'iphone-17-pro-max') : isAndroid ? (androidDev?.modelCode || 'SM-S938B') : undefined,
     osVersion: resolvedOsVersion
   })
 
   const appVersion = buildAppVersion(userAgent)
   const vendor = isIos ? 'Apple Computer, Inc.' : browserType === 'firefox' ? '' : 'Google Inc.'
 
-  // 4. Resolve Hardware (CPU / RAM)
+  // 4. Resolve Hardware (CPU / RAM) — Always prioritize explicit device model/template specs
   const proc = input.processorGen || input.customOverrides?.processorGen || ''
-  let hardwareConcurrency = input.existingFingerprint?.navigator?.hardwareConcurrency || (isIos
-    ? (iosDev?.cores || 6)
-    : isAndroid
-    ? (androidDev?.cores || 8)
-    : template?.cpuThreads || (isMac ? 10 : 8))
+  let hardwareConcurrency = isIos && iosDev
+    ? iosDev.cores
+    : isAndroid && androidDev
+    ? androidDev.cores
+    : template
+    ? template.cpuThreads
+    : (input.existingFingerprint?.navigator?.hardwareConcurrency || (isIos ? 6 : isAndroid ? 8 : isMac ? 10 : 8))
 
-  let deviceMemory = input.existingFingerprint?.navigator?.deviceMemory || (isIos
-    ? (iosDev?.memory || 8)
-    : isAndroid
-    ? (androidDev?.memory || 12)
-    : template?.memoryGB || (isMac ? 16 : 16))
+  let deviceMemory = isIos && iosDev
+    ? iosDev.memory
+    : isAndroid && androidDev
+    ? androidDev.memory
+    : template
+    ? template.memoryGB
+    : (input.existingFingerprint?.navigator?.deviceMemory || (isIos ? 8 : isAndroid ? 12 : 16))
 
-  // 5. Resolve Display & Screen Metrics
-  const screenWidth = input.existingFingerprint?.screen?.width || (isIos
-    ? (iosDev?.screenWidth || 393)
-    : isAndroid
-    ? (androidDev?.screenWidth || 412)
-    : template?.screenWidth || (isMac ? 1512 : 1920))
+  // 5. Resolve Display & Screen Metrics — Prioritize selected device/template over stale dimensions
+  const screenWidth = isIos && iosDev
+    ? iosDev.screenWidth
+    : isAndroid && androidDev
+    ? androidDev.screenWidth
+    : template
+    ? template.screenWidth
+    : (input.existingFingerprint?.screen?.width || (isIos ? 440 : isAndroid ? 412 : isMac ? 1512 : 1920))
 
-  const screenHeight = input.existingFingerprint?.screen?.height || (isIos
-    ? (iosDev?.screenHeight || 852)
-    : isAndroid
-    ? (androidDev?.screenHeight || 915)
-    : template?.screenHeight || (isMac ? 982 : 1080))
+  const screenHeight = isIos && iosDev
+    ? iosDev.screenHeight
+    : isAndroid && androidDev
+    ? androidDev.screenHeight
+    : template
+    ? template.screenHeight
+    : (input.existingFingerprint?.screen?.height || (isIos ? 956 : isAndroid ? 919 : isMac ? 982 : 1080))
 
   const taskbarHeight = isMobile ? 0 : (isMac ? 25 : isLinux ? 27 : 40)
   const availScreenWidth = screenWidth
@@ -257,46 +265,6 @@ export function resolveMasterProfile(input: MasterProfileInput): MasterResolvedP
     ? (androidDev?.gpuRenderer || 'Mali-G720 Immortalis')
     : 'ANGLE (Intel, Mesa Intel(R) UHD Graphics 630 (CFL GT2), OpenGL 4.6)'
 
-  if (osType === 'macos-arm') {
-    if (proc.includes('M4 Pro')) {
-      gpuRenderer = 'ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)'
-      hardwareConcurrency = 14
-      deviceMemory = 24
-    } else if (proc.includes('M4') || !proc) {
-      gpuRenderer = 'ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)'
-      hardwareConcurrency = 10
-      deviceMemory = 16
-    } else if (proc.includes('M3 Max')) {
-      gpuRenderer = 'ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)'
-      hardwareConcurrency = 16
-      deviceMemory = 36
-    } else if (proc.includes('M3 Pro')) {
-      gpuRenderer = 'ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)'
-      hardwareConcurrency = 12
-      deviceMemory = 18
-    } else if (proc.includes('M3')) {
-      gpuRenderer = 'ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)'
-      hardwareConcurrency = 8
-      deviceMemory = 16
-    } else if (proc.includes('M2 Max')) {
-      gpuRenderer = 'ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Max, Unspecified Version)'
-      hardwareConcurrency = 12
-      deviceMemory = 32
-    } else if (proc.includes('M2')) {
-      gpuRenderer = 'ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)'
-      hardwareConcurrency = 8
-      deviceMemory = 16
-    } else if (proc.includes('M1 Pro')) {
-      gpuRenderer = 'ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)'
-      hardwareConcurrency = 10
-      deviceMemory = 16
-    } else if (proc.includes('M1')) {
-      gpuRenderer = 'ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)'
-      hardwareConcurrency = 8
-      deviceMemory = 16
-    }
-  }
-
   let unmaskedVendor = isWindows
     ? 'Google Inc. (NVIDIA)'
     : isMac
@@ -306,6 +274,56 @@ export function resolveMasterProfile(input: MasterProfileInput): MasterResolvedP
     : isAndroid
     ? (androidDev?.gpuVendor || 'ARM')
     : 'Google Inc. (Intel)'
+
+  if (proc) {
+    const PROC_HARDWARE_MAP: Record<string, { cores: number; mem: number; gpuVendor: string; unmaskedVendor: string; gpuRenderer: string }> = {
+      // Apple Silicon
+      'M4 Max':   { cores: 16, mem: 48, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)' },
+      'M4 Pro':   { cores: 14, mem: 24, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)' },
+      'M4':       { cores: 10, mem: 16, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)' },
+      'M3 Max':   { cores: 16, mem: 48, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)' },
+      'M3 Pro':   { cores: 12, mem: 18, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)' },
+      'M3':       { cores: 8,  mem: 16, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)' },
+      'M2 Ultra': { cores: 24, mem: 64, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Ultra, Unspecified Version)' },
+      'M2 Max':   { cores: 12, mem: 32, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Max, Unspecified Version)' },
+      'M2 Pro':   { cores: 12, mem: 16, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)' },
+      'M2':       { cores: 8,  mem: 8,  gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)' },
+      'M1 Max':   { cores: 10, mem: 32, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)' },
+      'M1 Pro':   { cores: 10, mem: 16, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)' },
+      'M1':       { cores: 8,  mem: 8,  gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)' },
+      // macOS Intel
+      'Intel Core i9-9980HK':  { cores: 16, mem: 32, gpuVendor: 'AMD',   unmaskedVendor: 'Google Inc. (ATI Technologies Inc.)', gpuRenderer: 'ANGLE (ATI Technologies Inc., AMD Radeon Pro 5500M OpenGL Engine, OpenGL 4.1)' },
+      'Intel Core i9-9880H':   { cores: 16, mem: 16, gpuVendor: 'AMD',   unmaskedVendor: 'Google Inc. (ATI Technologies Inc.)', gpuRenderer: 'ANGLE (ATI Technologies Inc., AMD Radeon Pro 560X OpenGL Engine, OpenGL 4.1)' },
+      'Intel Core i7-10700K':  { cores: 16, mem: 32, gpuVendor: 'AMD',   unmaskedVendor: 'Google Inc. (ATI Technologies Inc.)', gpuRenderer: 'ANGLE (ATI Technologies Inc., AMD Radeon Pro 5500 XT OpenGL Engine, OpenGL 4.1)' },
+      'Intel Core i7-8750H':   { cores: 12, mem: 16, gpuVendor: 'AMD',   unmaskedVendor: 'Google Inc. (ATI Technologies Inc.)', gpuRenderer: 'ANGLE (ATI Technologies Inc., AMD Radeon Pro 560X OpenGL Engine, OpenGL 4.1)' },
+      'Intel Core i5-1038NG7': { cores: 8,  mem: 16, gpuVendor: 'Intel', unmaskedVendor: 'Google Inc. (Intel)',                 gpuRenderer: 'ANGLE (Intel Inc., Intel(R) Iris(TM) Plus Graphics OpenGL Engine, OpenGL 4.1)' },
+      'Intel Xeon W-3275M':    { cores: 56, mem: 96, gpuVendor: 'AMD',   unmaskedVendor: 'Google Inc. (ATI Technologies Inc.)', gpuRenderer: 'ANGLE (ATI Technologies Inc., AMD Radeon Pro Vega II Duo OpenGL Engine, OpenGL 4.1)' },
+      // Windows x64
+      'Intel Core i9-14900K':  { cores: 32, mem: 64, gpuVendor: 'NVIDIA', unmaskedVendor: 'Google Inc. (NVIDIA)', gpuRenderer: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 Direct3D11 vs_5_0 ps_5_0, D3D11)' },
+      'Intel Core i9-13900K':  { cores: 32, mem: 64, gpuVendor: 'NVIDIA', unmaskedVendor: 'Google Inc. (NVIDIA)', gpuRenderer: isLinux ? 'ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4080/PCIe/SSE2, OpenGL 4.6)' : 'ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 Direct3D11 vs_5_0 ps_5_0, D3D11)' },
+      'Intel Core i7-13700K':  { cores: 24, mem: 32, gpuVendor: 'NVIDIA', unmaskedVendor: 'Google Inc. (NVIDIA)', gpuRenderer: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Direct3D11 vs_5_0 ps_5_0, D3D11)' },
+      'Intel Core i7-12700K':  { cores: 20, mem: 32, gpuVendor: 'NVIDIA', unmaskedVendor: 'Google Inc. (NVIDIA)', gpuRenderer: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Direct3D11 vs_5_0 ps_5_0, D3D11)' },
+      'Intel Core i5-13400':   { cores: 16, mem: 16, gpuVendor: 'NVIDIA', unmaskedVendor: 'Google Inc. (NVIDIA)', gpuRenderer: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Direct3D11 vs_5_0 ps_5_0, D3D11)' },
+      'Intel Core i5-11400':   { cores: 12, mem: 16, gpuVendor: 'Intel',  unmaskedVendor: 'Google Inc. (Intel)',  gpuRenderer: 'ANGLE (Intel, Intel(R) UHD Graphics 730 Direct3D11 vs_5_0 ps_5_0, D3D11)' },
+      'AMD Ryzen 9 7950X':     { cores: 32, mem: 64, gpuVendor: 'NVIDIA', unmaskedVendor: 'Google Inc. (NVIDIA)', gpuRenderer: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 Direct3D11 vs_5_0 ps_5_0, D3D11)' },
+      'AMD Ryzen 7 7800X3D':   { cores: 16, mem: 32, gpuVendor: 'NVIDIA', unmaskedVendor: 'Google Inc. (NVIDIA)', gpuRenderer: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti Direct3D11 vs_5_0 ps_5_0, D3D11)' },
+      'AMD Ryzen 7 5800X':     { cores: 16, mem: 32, gpuVendor: 'NVIDIA', unmaskedVendor: 'Google Inc. (NVIDIA)', gpuRenderer: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Direct3D11 vs_5_0 ps_5_0, D3D11)' },
+      'AMD Ryzen 5 7600X':     { cores: 12, mem: 16, gpuVendor: 'AMD',    unmaskedVendor: 'Google Inc. (AMD)',    gpuRenderer: 'ANGLE (AMD, AMD Radeon RX 6700 XT Direct3D11 vs_5_0 ps_5_0, D3D11)' },
+      // Linux x86_64
+      'Intel Core i7-1365U':   { cores: 12, mem: 16, gpuVendor: 'Intel',  unmaskedVendor: 'Google Inc. (Intel)',              gpuRenderer: 'ANGLE (Intel, Mesa Intel(R) Iris(R) Xe Graphics (RPL-P), OpenGL 4.6)' },
+      'Intel Core i5-10400':   { cores: 12, mem: 16, gpuVendor: 'Intel',  unmaskedVendor: 'Google Inc. (Intel)',              gpuRenderer: 'ANGLE (Intel, Mesa Intel(R) UHD Graphics 630 (CFL GT2), OpenGL 4.6)' },
+      'AMD Ryzen 9 5950X':     { cores: 32, mem: 64, gpuVendor: 'NVIDIA', unmaskedVendor: 'Google Inc. (NVIDIA Corporation)', gpuRenderer: 'ANGLE (NVIDIA Corporation, NVIDIA GeForce GTX 1080/PCIe/SSE2, OpenGL 4.6)' },
+      'AMD Ryzen 9 7900X':     { cores: 24, mem: 32, gpuVendor: 'AMD',    unmaskedVendor: 'Google Inc. (AMD)',                gpuRenderer: 'ANGLE (AMD, AMD Radeon RX 6800 XT (radeonsi, navi21, LLVM 15.0.7), OpenGL 4.6)' }
+    }
+    const exactMatch = PROC_HARDWARE_MAP[proc]
+    if (exactMatch) {
+      hardwareConcurrency = exactMatch.cores
+      deviceMemory = exactMatch.mem
+      gpuVendor = exactMatch.gpuVendor
+      unmaskedVendor = exactMatch.unmaskedVendor
+      gpuRenderer = exactMatch.gpuRenderer
+    }
+  }
 
   let unmaskedRenderer = gpuRenderer
 

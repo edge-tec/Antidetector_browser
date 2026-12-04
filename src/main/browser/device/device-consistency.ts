@@ -193,7 +193,7 @@ export class DeviceConsistencyValidator {
         maxTouchPoints = 5
         const uaModelMatch = (params.userAgent || '').match(/Android\s+[\d.]+;\s*([^;)]+?)(?:\s+Build\/[^;)]*)?\)/i)
         const extractedModel = uaModelMatch && uaModelMatch[1] && uaModelMatch[1].trim() !== 'K' ? uaModelMatch[1].trim() : ''
-        model = params.deviceModel || extractedModel || 'SM-S948B'
+        model = params.deviceModel || extractedModel || 'SM-S938B'
         bitness = '64'
         defaultUA = `Mozilla/5.0 (Linux; Android ${verParts[0]}; ${model}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${browserVer} Mobile Safari/537.36`
         defaultAppVersion = `5.0 (Linux; Android ${verParts[0]}; ${model}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${browserVer} Mobile Safari/537.36`

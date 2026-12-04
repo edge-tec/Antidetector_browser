@@ -392,7 +392,7 @@ export const POPULAR_UA_PRESETS = [
   { label: '🍏 macOS Sonoma — Chrome 136 (Intel)', ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', os: 'macos-intel', platform: 'MacIntel', browser: 'chrome' },
   { label: '🐧 Linux Ubuntu — Chrome 136 (x86_64)', ua: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', os: 'linux', platform: 'Linux x86_64', browser: 'chrome' },
   { label: '🦊 Linux Ubuntu — Firefox 135', ua: 'Mozilla/5.0 (X11; Linux x86_64; rv:135.0) Gecko/20100101 Firefox/135.0', os: 'linux', platform: 'Linux x86_64', browser: 'firefox' },
-  { label: '📱 iOS 26.2 — iPhone 17 Ultra (Chrome 136)', ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/136.0.7103.92 Mobile/15E148 Safari/604.1', os: 'ios', platform: 'iPhone', browser: 'chrome' },
+  { label: '📱 iOS 26.1 — iPhone 17 Pro Max (Chrome 136)', ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/136.0.7103.92 Mobile/15E148 Safari/604.1', os: 'ios', platform: 'iPhone', browser: 'chrome' },
   { label: '📱 iOS 26.1 — iPhone 17 Pro Max (Safari)', ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1', os: 'ios', platform: 'iPhone', browser: 'chrome' },
   { label: '📱 iOS 26.1 — iPhone 17 Pro (Chrome 136)', ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/136.0.7103.92 Mobile/15E148 Safari/604.1', os: 'ios', platform: 'iPhone', browser: 'chrome' },
   { label: '📱 iOS 26.0 — iPhone 17 Air (Safari)', ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1', os: 'ios', platform: 'iPhone', browser: 'chrome' },
@@ -400,10 +400,8 @@ export const POPULAR_UA_PRESETS = [
   { label: '📱 iOS 18.4 — iPhone 16 Pro (Firefox 135)', ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) FxiOS/135.0 Mobile/15E148 Safari/605.1.15', os: 'ios', platform: 'iPhone', browser: 'firefox' },
   { label: '📱 iOS 18.4 — iPhone 16e (Chrome 136)', ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/136.0.7103.92 Mobile/15E148 Safari/604.1', os: 'ios', platform: 'iPhone', browser: 'chrome' },
   { label: '📱 iOS 17.7 — iPhone 15 Pro Max (Safari)', ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.7 Mobile/15E148 Safari/604.1', os: 'ios', platform: 'iPhone', browser: 'chrome' },
-  { label: '📱 Android 16 — Samsung Galaxy S26 Ultra (Chrome 136)', ua: 'Mozilla/5.0 (Linux; Android 16; SM-S948B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.7103.92 Mobile Safari/537.36', os: 'android', platform: 'Linux armv8l', browser: 'chrome' },
-  { label: '📱 Android 16 — Google Pixel 10 Pro XL (Chrome 136)', ua: 'Mozilla/5.0 (Linux; Android 16; Pixel 10 Pro XL) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.7103.92 Mobile Safari/537.36', os: 'android', platform: 'Linux armv8l', browser: 'chrome' },
-  { label: '📱 Android 16 — Samsung Galaxy S25 Ultra (Chrome 136)', ua: 'Mozilla/5.0 (Linux; Android 16; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.7103.92 Mobile Safari/537.36', os: 'android', platform: 'Linux armv8l', browser: 'chrome' },
-  { label: '📱 Android 16 — Google Pixel 9 Pro XL (Chrome 136)', ua: 'Mozilla/5.0 (Linux; Android 16; Pixel 9 Pro XL) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.7103.92 Mobile Safari/537.36', os: 'android', platform: 'Linux armv8l', browser: 'chrome' },
+  { label: '📱 Android 15 — Samsung Galaxy S25 Ultra (Chrome 136)', ua: 'Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.7103.92 Mobile Safari/537.36', os: 'android', platform: 'Linux armv8l', browser: 'chrome' },
+  { label: '📱 Android 15 — Google Pixel 9 Pro XL (Chrome 136)', ua: 'Mozilla/5.0 (Linux; Android 15; Pixel 9 Pro XL) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.7103.92 Mobile Safari/537.36', os: 'android', platform: 'Linux armv8l', browser: 'chrome' },
   { label: '📱 Android 15 — OnePlus 13 (Chrome 136)', ua: 'Mozilla/5.0 (Linux; Android 15; CPH2653) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.7103.92 Mobile Safari/537.36', os: 'android', platform: 'Linux armv8l', browser: 'chrome' },
   { label: '📱 Android 15 — Xiaomi 15 Ultra (Chrome 136)', ua: 'Mozilla/5.0 (Linux; Android 15; 25010PN30G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.7103.92 Mobile Safari/537.36', os: 'android', platform: 'Linux armv8l', browser: 'chrome' },
   { label: '📱 Android 15 — Samsung Galaxy Z Fold 7', ua: 'Mozilla/5.0 (Linux; Android 15; SM-F966B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.7103.92 Mobile Safari/537.36', os: 'android', platform: 'Linux armv8l', browser: 'chrome' },
@@ -470,7 +468,7 @@ function generateUAForOS(osType: string, version = '136.0.7103.92', browserType:
     return `Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/${version} Mobile/15E148 Safari/604.1`
   }
   if (osType === 'android') {
-    return `Mozilla/5.0 (Linux; Android 16; SM-S948B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${version} Mobile Safari/537.36`
+    return `Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${version} Mobile Safari/537.36`
   }
   return `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${version} Safari/537.36`
 }
@@ -961,13 +959,53 @@ function parseChromeExtensionInput(input: string): { id: string; name: string } 
 }
 
 const PROCESSOR_OPTIONS: Record<string, string[]> = {
-  'macos-arm': ['M4 Pro', 'M4', 'M3 Max', 'M3 Pro', 'M3', 'M2 Max', 'M2 Pro', 'M2', 'M1 Max', 'M1 Pro', 'M1'],
+  'macos-arm': ['M4 Max', 'M4 Pro', 'M4', 'M3 Max', 'M3 Pro', 'M3', 'M2 Ultra', 'M2 Max', 'M2 Pro', 'M2', 'M1 Max', 'M1 Pro', 'M1'],
   'macos-intel': ['Intel Core i9-9980HK', 'Intel Core i9-9880H', 'Intel Core i7-10700K', 'Intel Core i7-8750H', 'Intel Core i5-1038NG7', 'Intel Xeon W-3275M'],
   'windows-10': ['Intel Core i9-13900K', 'Intel Core i7-12700K', 'Intel Core i5-11400', 'AMD Ryzen 9 7950X', 'AMD Ryzen 7 5800X'],
   'windows-11': ['Intel Core i9-14900K', 'Intel Core i7-13700K', 'Intel Core i5-13400', 'AMD Ryzen 7 7800X3D', 'AMD Ryzen 5 7600X'],
-  'linux': ['Intel Core i9-13900K', 'Intel Core i7-12700K', 'AMD Ryzen 9 7900X', 'Mesa Intel UHD Graphics'],
+  'linux': ['Intel Core i9-13900K', 'Intel Core i7-1365U', 'Intel Core i5-10400', 'AMD Ryzen 9 5950X', 'AMD Ryzen 9 7900X'],
   'android': ['Snapdragon 8 Elite (Adreno 830)', 'Snapdragon 8 Gen 3 (Adreno 750)', 'Snapdragon 8 Gen 2 (Adreno 740)', 'Google Tensor G4 (Immortalis-G715)', 'Exynos 2400 (Xclipse 940)'],
   'ios': ['Apple A19 Pro (6 Cores)', 'Apple A19 (6 Cores)', 'Apple A18 Pro (6 Cores)', 'Apple A18 (6 Cores)', 'Apple A17 Pro (6 Cores)', 'Apple A16 Bionic (6 Cores)', 'Apple A15 Bionic (6 Cores)']
+}
+
+const PROCESSOR_REAL_SPECS: Record<string, { cores: number; mem: number; gpuVendor: string; unmaskedVendor: string; gpuRenderer: string }> = {
+  // Apple Silicon
+  'M4 Max':   { cores: 16, mem: 48, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)' },
+  'M4 Pro':   { cores: 14, mem: 24, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)' },
+  'M4':       { cores: 10, mem: 16, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)' },
+  'M3 Max':   { cores: 16, mem: 48, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)' },
+  'M3 Pro':   { cores: 12, mem: 18, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)' },
+  'M3':       { cores: 8,  mem: 16, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)' },
+  'M2 Ultra': { cores: 24, mem: 64, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Ultra, Unspecified Version)' },
+  'M2 Max':   { cores: 12, mem: 32, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Max, Unspecified Version)' },
+  'M2 Pro':   { cores: 12, mem: 16, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)' },
+  'M2':       { cores: 8,  mem: 8,  gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)' },
+  'M1 Max':   { cores: 10, mem: 32, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)' },
+  'M1 Pro':   { cores: 10, mem: 16, gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)' },
+  'M1':       { cores: 8,  mem: 8,  gpuVendor: 'Apple', unmaskedVendor: 'Google Inc. (Apple)', gpuRenderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)' },
+  // macOS Intel
+  'Intel Core i9-9980HK':  { cores: 16, mem: 32, gpuVendor: 'AMD',   unmaskedVendor: 'Google Inc. (ATI Technologies Inc.)', gpuRenderer: 'ANGLE (ATI Technologies Inc., AMD Radeon Pro 5500M OpenGL Engine, OpenGL 4.1)' },
+  'Intel Core i9-9880H':   { cores: 16, mem: 16, gpuVendor: 'AMD',   unmaskedVendor: 'Google Inc. (ATI Technologies Inc.)', gpuRenderer: 'ANGLE (ATI Technologies Inc., AMD Radeon Pro 560X OpenGL Engine, OpenGL 4.1)' },
+  'Intel Core i7-10700K':  { cores: 16, mem: 32, gpuVendor: 'AMD',   unmaskedVendor: 'Google Inc. (ATI Technologies Inc.)', gpuRenderer: 'ANGLE (ATI Technologies Inc., AMD Radeon Pro 5500 XT OpenGL Engine, OpenGL 4.1)' },
+  'Intel Core i7-8750H':   { cores: 12, mem: 16, gpuVendor: 'AMD',   unmaskedVendor: 'Google Inc. (ATI Technologies Inc.)', gpuRenderer: 'ANGLE (ATI Technologies Inc., AMD Radeon Pro 560X OpenGL Engine, OpenGL 4.1)' },
+  'Intel Core i5-1038NG7': { cores: 8,  mem: 16, gpuVendor: 'Intel', unmaskedVendor: 'Google Inc. (Intel)',                 gpuRenderer: 'ANGLE (Intel Inc., Intel(R) Iris(TM) Plus Graphics OpenGL Engine, OpenGL 4.1)' },
+  'Intel Xeon W-3275M':    { cores: 56, mem: 96, gpuVendor: 'AMD',   unmaskedVendor: 'Google Inc. (ATI Technologies Inc.)', gpuRenderer: 'ANGLE (ATI Technologies Inc., AMD Radeon Pro Vega II Duo OpenGL Engine, OpenGL 4.1)' },
+  // Windows x64
+  'Intel Core i9-14900K':  { cores: 32, mem: 64, gpuVendor: 'NVIDIA', unmaskedVendor: 'Google Inc. (NVIDIA)', gpuRenderer: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 Direct3D11 vs_5_0 ps_5_0, D3D11)' },
+  'Intel Core i9-13900K':  { cores: 32, mem: 64, gpuVendor: 'NVIDIA', unmaskedVendor: 'Google Inc. (NVIDIA)', gpuRenderer: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 Direct3D11 vs_5_0 ps_5_0, D3D11)' },
+  'Intel Core i7-13700K':  { cores: 24, mem: 32, gpuVendor: 'NVIDIA', unmaskedVendor: 'Google Inc. (NVIDIA)', gpuRenderer: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Direct3D11 vs_5_0 ps_5_0, D3D11)' },
+  'Intel Core i7-12700K':  { cores: 20, mem: 32, gpuVendor: 'NVIDIA', unmaskedVendor: 'Google Inc. (NVIDIA)', gpuRenderer: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Direct3D11 vs_5_0 ps_5_0, D3D11)' },
+  'Intel Core i5-13400':   { cores: 16, mem: 16, gpuVendor: 'NVIDIA', unmaskedVendor: 'Google Inc. (NVIDIA)', gpuRenderer: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Direct3D11 vs_5_0 ps_5_0, D3D11)' },
+  'Intel Core i5-11400':   { cores: 12, mem: 16, gpuVendor: 'Intel',  unmaskedVendor: 'Google Inc. (Intel)',  gpuRenderer: 'ANGLE (Intel, Intel(R) UHD Graphics 730 Direct3D11 vs_5_0 ps_5_0, D3D11)' },
+  'AMD Ryzen 9 7950X':     { cores: 32, mem: 64, gpuVendor: 'NVIDIA', unmaskedVendor: 'Google Inc. (NVIDIA)', gpuRenderer: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 Direct3D11 vs_5_0 ps_5_0, D3D11)' },
+  'AMD Ryzen 7 7800X3D':   { cores: 16, mem: 32, gpuVendor: 'NVIDIA', unmaskedVendor: 'Google Inc. (NVIDIA)', gpuRenderer: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti Direct3D11 vs_5_0 ps_5_0, D3D11)' },
+  'AMD Ryzen 7 5800X':     { cores: 16, mem: 32, gpuVendor: 'NVIDIA', unmaskedVendor: 'Google Inc. (NVIDIA)', gpuRenderer: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Direct3D11 vs_5_0 ps_5_0, D3D11)' },
+  'AMD Ryzen 5 7600X':     { cores: 12, mem: 16, gpuVendor: 'AMD',    unmaskedVendor: 'Google Inc. (AMD)',    gpuRenderer: 'ANGLE (AMD, AMD Radeon RX 6700 XT Direct3D11 vs_5_0 ps_5_0, D3D11)' },
+  // Linux x86_64
+  'Intel Core i7-1365U':   { cores: 12, mem: 16, gpuVendor: 'Intel',  unmaskedVendor: 'Google Inc. (Intel)',              gpuRenderer: 'ANGLE (Intel, Mesa Intel(R) Iris(R) Xe Graphics (RPL-P), OpenGL 4.6)' },
+  'Intel Core i5-10400':   { cores: 12, mem: 16, gpuVendor: 'Intel',  unmaskedVendor: 'Google Inc. (Intel)',              gpuRenderer: 'ANGLE (Intel, Mesa Intel(R) UHD Graphics 630 (CFL GT2), OpenGL 4.6)' },
+  'AMD Ryzen 9 5950X':     { cores: 32, mem: 64, gpuVendor: 'NVIDIA', unmaskedVendor: 'Google Inc. (NVIDIA Corporation)', gpuRenderer: 'ANGLE (NVIDIA Corporation, NVIDIA GeForce GTX 1080/PCIe/SSE2, OpenGL 4.6)' },
+  'AMD Ryzen 9 7900X':     { cores: 24, mem: 32, gpuVendor: 'AMD',    unmaskedVendor: 'Google Inc. (AMD)',                gpuRenderer: 'ANGLE (AMD, AMD Radeon RX 6800 XT (radeonsi, navi21, LLVM 15.0.7), OpenGL 4.6)' }
 }
 
 const POPULAR_BOOKMARKS = [
@@ -1120,8 +1158,8 @@ export const ProfileModal: React.FC<Props> = ({
 
   const [processorGen, setProcessorGen] = useState('M4')
   const [androidBrand, setAndroidBrand] = useState('Samsung')
-  const [androidModelId, setAndroidModelId] = useState('samsung-s26-ultra')
-  const [iosModelId, setIosModelId] = useState('iphone-17-ultra')
+  const [androidModelId, setAndroidModelId] = useState('samsung-s25-ultra')
+  const [iosModelId, setIosModelId] = useState('iphone-17-pro-max')
   const [customAndroidVersion, setCustomAndroidVersion] = useState<string>('16')
   const [customIosVersion, setCustomIosVersion] = useState<string>('26.2')
   const [groupId, setGroupId] = useState('')
@@ -1410,6 +1448,8 @@ export const ProfileModal: React.FC<Props> = ({
   const handleDeviceTemplateChange = async (templateId: string) => {
     setDeviceTemplateId(templateId)
     if (!templateId) return
+    // Clear manual processorGen override so the exact device template CPU/RAM/GPU stays intact
+    setProcessorGen('')
 
     setTemplateLoading(true)
     try {
@@ -2634,9 +2674,8 @@ export const ProfileModal: React.FC<Props> = ({
                               outline: 'none'
                             }}
                           >
-                            <option value="26.2">iOS 26.2 (Latest Next-Gen Ultra 2026)</option>
-                            <option value="26.1">iOS 26.1 (iPhone 17 Pro Flagship)</option>
-                            <option value="26.0">iOS 26.0 (Apple OS 2026 Stable)</option>
+                            <option value="26.1">iOS 26.1 (iPhone 17 Pro / Pro Max)</option>
+                            <option value="26.0">iOS 26.0 (iPhone 17 / Air Stable)</option>
                             <option value="18.4">iOS 18.4 (Apple Intelligence Pro)</option>
                             <option value="18.3.1">iOS 18.3.1 (Security Stable)</option>
                             <option value="18.2">iOS 18.2 (Apple Intelligence)</option>
@@ -2746,7 +2785,7 @@ export const ProfileModal: React.FC<Props> = ({
                               outline: 'none'
                             }}
                           >
-                            <option value="16">Android 16 (Baklava / One UI 8 / Pixel 10)</option>
+                            <option value="16">Android 16 (Baklava / One UI 8)</option>
                             <option value="15">Android 15 (One UI 7 / HyperOS 2 / Vanilla)</option>
                             <option value="14">Android 14 (Upside Down Cake Stable)</option>
                             <option value="13">Android 13 (Tiramisu Legacy)</option>
@@ -2789,48 +2828,19 @@ export const ProfileModal: React.FC<Props> = ({
                         onChange={e => {
                           const newProc = e.target.value
                           setProcessorGen(newProc)
-                          let newGpuRenderer = newProc
-                          let cores = 8
-                          let mem = 16
-                          if (osType === 'macos-arm') {
-                            if (newProc.includes('M4 Pro')) {
-                              newGpuRenderer = 'ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)'
-                              cores = 14
-                              mem = 24
-                            } else if (newProc.includes('M4')) {
-                              newGpuRenderer = 'ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)'
-                              cores = 10
-                              mem = 16
-                            } else if (newProc.includes('M3 Max')) {
-                              newGpuRenderer = 'ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)'
-                              cores = 16
-                              mem = 36
-                            } else if (newProc.includes('M3 Pro')) {
-                              newGpuRenderer = 'ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)'
-                              cores = 12
-                              mem = 18
-                            } else if (newProc.includes('M3')) {
-                              newGpuRenderer = 'ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)'
-                              cores = 8
-                              mem = 16
-                            } else if (newProc.includes('M2 Max')) {
-                              newGpuRenderer = 'ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Max, Unspecified Version)'
-                              cores = 12
-                              mem = 32
-                            } else if (newProc.includes('M2')) {
-                              newGpuRenderer = 'ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)'
-                              cores = 8
-                              mem = 16
-                            } else if (newProc.includes('M1 Pro')) {
-                              newGpuRenderer = 'ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)'
-                              cores = 10
-                              mem = 16
-                            } else if (newProc.includes('M1')) {
-                              newGpuRenderer = 'ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)'
-                              cores = 8
-                              mem = 16
-                            }
-                          }
+                          const spec = PROCESSOR_REAL_SPECS[newProc]
+                          const isLinuxCpu = osType === 'linux' && newProc === 'Intel Core i9-13900K'
+                          const cores = spec?.cores ?? 8
+                          const mem = spec?.mem ?? 16
+                          const gpuVendor = spec?.gpuVendor ?? (osType === 'macos-arm' ? 'Apple' : 'NVIDIA')
+                          const unmaskedVendor = isLinuxCpu
+                            ? 'Google Inc. (NVIDIA Corporation)'
+                            : (spec?.unmaskedVendor ?? (osType === 'macos-arm' ? 'Google Inc. (Apple)' : 'Google Inc. (NVIDIA)'))
+                          const newGpuRenderer = isLinuxCpu
+                            ? 'ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4080/PCIe/SSE2, OpenGL 4.6)'
+                            : (spec?.gpuRenderer ?? (osType === 'macos-arm'
+                                ? 'ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)'
+                                : 'ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Direct3D11 vs_5_0 ps_5_0, D3D11)'))
                           handleFpChange(prev => ({
                             ...prev,
                             navigator: {
@@ -2840,9 +2850,9 @@ export const ProfileModal: React.FC<Props> = ({
                             },
                             webgl: {
                               ...prev?.webgl,
-                              gpuVendor: osType === 'macos-arm' ? 'Apple' : prev?.webgl?.gpuVendor,
+                              gpuVendor,
                               gpuRenderer: newGpuRenderer,
-                              unmaskedVendor: osType === 'macos-arm' ? 'Google Inc. (Apple)' : prev?.webgl?.unmaskedVendor,
+                              unmaskedVendor,
                               unmaskedRenderer: newGpuRenderer
                             }
                           }))

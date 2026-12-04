@@ -21,21 +21,6 @@ export interface IosDeviceSpec {
 
 export const IOS_DEVICES: IosDeviceSpec[] = [
   {
-    id: 'iphone-17-ultra',
-    brand: 'Apple',
-    modelName: 'iPhone 17 Ultra',
-    modelCode: 'iPhone18,5',
-    iosVersion: '26.2',
-    cpu: 'Apple A19 Pro (6 Cores)',
-    gpuVendor: 'Apple Inc.',
-    gpuRenderer: 'Apple A19 Pro GPU',
-    screenWidth: 440,
-    screenHeight: 956,
-    dpr: 3.0,
-    cores: 6,
-    memory: 12
-  },
-  {
     id: 'iphone-17-pro-max',
     brand: 'Apple',
     modelName: 'iPhone 17 Pro Max',
@@ -68,7 +53,7 @@ export const IOS_DEVICES: IosDeviceSpec[] = [
   {
     id: 'iphone-17-air',
     brand: 'Apple',
-    modelName: 'iPhone 17 Air (Slim)',
+    modelName: 'iPhone 17 Air',
     modelCode: 'iPhone18,4',
     iosVersion: '26.0',
     cpu: 'Apple A19 (6 Cores)',
@@ -76,21 +61,6 @@ export const IOS_DEVICES: IosDeviceSpec[] = [
     gpuRenderer: 'Apple A19 GPU',
     screenWidth: 420,
     screenHeight: 912,
-    dpr: 3.0,
-    cores: 6,
-    memory: 8
-  },
-  {
-    id: 'iphone-17-plus',
-    brand: 'Apple',
-    modelName: 'iPhone 17 Plus',
-    modelCode: 'iPhone18,6',
-    iosVersion: '26.0',
-    cpu: 'Apple A19 (6 Cores)',
-    gpuVendor: 'Apple Inc.',
-    gpuRenderer: 'Apple A19 GPU',
-    screenWidth: 430,
-    screenHeight: 932,
     dpr: 3.0,
     cores: 6,
     memory: 8
@@ -104,8 +74,8 @@ export const IOS_DEVICES: IosDeviceSpec[] = [
     cpu: 'Apple A19 (6 Cores)',
     gpuVendor: 'Apple Inc.',
     gpuRenderer: 'Apple A19 GPU',
-    screenWidth: 393,
-    screenHeight: 852,
+    screenWidth: 402,
+    screenHeight: 874,
     dpr: 3.0,
     cores: 6,
     memory: 8

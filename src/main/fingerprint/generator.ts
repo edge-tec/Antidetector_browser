@@ -164,7 +164,7 @@ export function formatUserAgent(
   if (family === 'android') {
     const dev = (deviceModelId ? getAndroidDeviceById(deviceModelId) : null) || ANDROID_DEVICES[0]
     const osVer = dev.androidVersion || '16'
-    const modelCode = dev.modelCode || 'SM-S948B'
+    const modelCode = dev.modelCode || 'SM-S938B'
     if (browserType === 'firefox') {
       const ffVer = browserVersion.includes('.') ? browserVersion : `${browserVersion}.0`
       return `Mozilla/5.0 (Android ${osVer}; Mobile; rv:${ffVer}) Gecko/${ffVer} Firefox/${ffVer}`
@@ -796,18 +796,8 @@ export function getBuiltinTemplates(): ProfileTemplate[] {
       browserType: 'chrome',
       browserVersion: '131.0.6778.86',
       deviceClass: 'mobile',
-      description: 'Apple iPhone 17 Air (Slim) with Apple A19 GPU, 414x896 @ 3x DPR screen, 8GB RAM, 6 Cores, Touch support.',
+      description: 'Apple iPhone 17 Air with Apple A19 GPU, 420x912 @ 3x DPR screen, 8GB RAM, 6 Cores, Touch support.',
       deviceModelId: 'iphone-17-air'
-    },
-    {
-      id: 'samsung-s26-ultra-android',
-      name: 'Samsung Galaxy S26 Ultra (Android 16 Chrome)',
-      osType: 'android',
-      browserType: 'chrome',
-      browserVersion: '131.0.6778.86',
-      deviceClass: 'mobile',
-      description: 'Samsung Galaxy S26 Ultra (SM-S948B), Snapdragon 8 Elite Gen 2 (Adreno 840), 412x919 @ 3.5x DPR, 16GB RAM, Touch support.',
-      deviceModelId: 'samsung-s26-ultra'
     },
     {
       id: 'samsung-s25-ultra-android',
@@ -816,7 +806,7 @@ export function getBuiltinTemplates(): ProfileTemplate[] {
       browserType: 'chrome',
       browserVersion: '131.0.6778.86',
       deviceClass: 'mobile',
-      description: 'Samsung Galaxy S25 Ultra (SM-S938B), Snapdragon 8 Elite (Adreno 830), 412x919 @ 3.5x DPR, 16GB RAM, Touch support.',
+      description: 'Samsung Galaxy S25 Ultra (SM-S938B), Snapdragon 8 Elite (Adreno 830), 412x919 @ 3.5x DPR, 12GB RAM, Touch support.',
       deviceModelId: 'samsung-s25-ultra'
     },
     {
