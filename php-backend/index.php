@@ -2028,22 +2028,24 @@ if (!headers_sent()) {
             background: rgba(30, 34, 48, 0.95) !important;
         }
 
-        /* Desktop App Downloads Section Styles */
+        /* Desktop App Downloads Section Styles — Symmetrical 3x2 Desktop, 2x3 Tablet, 1-Col Mobile */
         .download-cards-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
             margin-bottom: 24px;
             width: 100%;
         }
-        @media(max-width: 1100px) {
+        @media(max-width: 1024px) {
             .download-cards-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
             }
         }
         @media(max-width: 640px) {
             .download-cards-grid {
                 grid-template-columns: 1fr;
+                gap: 14px;
             }
         }
 
@@ -2051,7 +2053,7 @@ if (!headers_sent()) {
             background: linear-gradient(180deg, rgba(21, 23, 32, 0.95), rgba(15, 17, 24, 0.98));
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 18px;
-            padding: 22px 18px;
+            padding: 22px 20px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -2059,6 +2061,19 @@ if (!headers_sent()) {
             transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
             box-sizing: border-box;
             width: 100%;
+            min-width: 0;
+        }
+        .platform-download-card .btn {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            white-space: normal;
+            text-align: center;
+            line-height: 1.3;
+            padding: 11px 14px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-sizing: border-box;
         }
         .platform-download-card:hover {
             transform: translateY(-4px);
@@ -4001,7 +4016,7 @@ if (!headers_sent()) {
                     <h3 id="featuredDeviceTitle" style="font-size: 22px; font-weight: 800; color: #FFF; margin: 0 0 4px 0;"><?= htmlspecialchars($detectedTitle) ?></h3>
                     <p id="featuredDeviceSub" style="font-size: 13.5px; color: var(--text-muted); margin: 0 0 10px 0;"><?= htmlspecialchars($detectedSub) ?></p>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                        <span style="font-size: 10.5px; background: rgba(255,255,255,0.06); color: #E2E8F0; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1);"><svg class="lp-ico" width="12" height="12" style="margin-right:3px;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg>v2.0.0 Stable</span>
+                        <span id="featuredVersionBadge" style="font-size: 10.5px; background: rgba(255,255,255,0.06); color: #E2E8F0; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1);"><svg class="lp-ico" width="12" height="12" style="margin-right:3px;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg>v2.2.6 Stable</span>
                         <span style="font-size: 10.5px; background: rgba(45,212,191,0.1); color: #2DD4BF; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(45,212,191,0.25);">Isolated Fingerprint Sandbox</span>
                         <span style="font-size: 10.5px; background: rgba(59,130,246,0.1); color: #60A5FA; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(59,130,246,0.25);"><svg class="lp-ico" width="12" height="12" style="margin-right:3px;" aria-hidden="true"><use href="#lp-ico-rocket"></use></svg>HW Accelerated</span>
                     </div>
@@ -4017,12 +4032,12 @@ if (!headers_sent()) {
             </div>
         </div>
 
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
             <h3 style="font-size: 16px; color: #FFF; font-weight: 700;">All Supported Platform Builds</h3>
             <span style="font-size: 12px; color: var(--text-muted);">Select any card below to switch download</span>
         </div>
 
-        <div class="download-cards-grid" id="allPlatformBuildsGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
+        <div class="download-cards-grid" id="allPlatformBuildsGrid">
             <!-- 1. Windows x64 Card -->
             <div class="platform-download-card <?= ($detectedPlatform === 'windows-x64') ? 'card-recommended' : '' ?>" id="landingCardWinX64" onclick="selectPlatformManual('windows-x64')" style="cursor: pointer;">
                 <?php if ($detectedPlatform === 'windows-x64'): ?>
@@ -4036,7 +4051,7 @@ if (!headers_sent()) {
                         <span style="font-size: 10px; background: rgba(59,130,246,0.15); color: #60A5FA; border: 1px solid rgba(59,130,246,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">WINDOWS x64</span>
                     </div>
                     <h4 style="font-size: 17px; color: #FFF; margin-bottom: 4px; font-weight: 700;">Windows Client (x64)</h4>
-                    <div style="font-size: 12px; color: #2DD4BF; font-weight: 600; margin-bottom: 8px;" id="landingWinX64VerText">v2.0.0 (Intel & AMD 64-Bit)</div>
+                    <div style="font-size: 12px; color: #2DD4BF; font-weight: 600; margin-bottom: 8px;" id="landingWinX64VerText">v2.2.6 (Intel &amp; AMD 64-Bit)</div>
                     <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 18px; line-height: 1.5;">Installer for Windows 10 & 11 on Intel/AMD CPUs with HW acceleration.</p>
                 </div>
                 <a href="/api/releases?download=1&platform=windows-x64" download class="btn <?= ($detectedPlatform === 'windows-x64') ? 'btn-primary' : 'btn-outline' ?>" style="width: 100%; justify-content: center; <?= ($detectedPlatform === 'windows-x64') ? 'background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-weight: 800; font-size: 13px;' : 'font-size: 12.5px;' ?>" id="landingBtnWinX64Dl">Download Windows x64 .exe</a>
@@ -4052,7 +4067,7 @@ if (!headers_sent()) {
                         <span style="font-size: 10px; background: rgba(14,165,233,0.15); color: #38BDF8; border: 1px solid rgba(14,165,233,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">WINDOWS ARM64</span>
                     </div>
                     <h4 style="font-size: 17px; color: #FFF; margin-bottom: 4px; font-weight: 700;">Windows Client (ARM64)</h4>
-                    <div style="font-size: 12px; color: #2DD4BF; font-weight: 600; margin-bottom: 8px;" id="landingWinArm64VerText">v2.0.0 (Snapdragon / Surface)</div>
+                    <div style="font-size: 12px; color: #2DD4BF; font-weight: 600; margin-bottom: 8px;" id="landingWinArm64VerText">v2.2.6 (Snapdragon / Surface)</div>
                     <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 18px; line-height: 1.5;">Native ARM64 build for Snapdragon X Elite, Surface Pro & ARM PCs.</p>
                 </div>
                 <a href="/api/releases?download=1&platform=windows-arm64" download class="btn btn-outline" style="width: 100%; justify-content: center; font-size: 12.5px;" id="landingBtnWinArm64Dl">Download Windows ARM64 .exe</a>
@@ -4073,7 +4088,7 @@ if (!headers_sent()) {
                         <span style="font-size: 10px; background: rgba(45, 212, 191, 0.15); color: #2DD4BF; border: 1px solid rgba(45,212,191,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">APPLE SILICON (M1-M4)</span>
                     </div>
                     <h4 style="font-size: 17px; color: #FFF; margin-bottom: 4px; font-weight: 700;">macOS Apple Silicon</h4>
-                    <div style="font-size: 12px; color: #2DD4BF; font-weight: 600; margin-bottom: 8px;" id="landingMacArmVerText">v2.0.0 (M1 / M2 / M3 / M4)</div>
+                    <div style="font-size: 12px; color: #2DD4BF; font-weight: 600; margin-bottom: 8px;" id="landingMacArmVerText">v2.2.6 (M1 / M2 / M3 / M4)</div>
                     <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 18px; line-height: 1.5;">Native ARM64 build engineered for Apple M-series chips.</p>
                 </div>
                 <a href="/api/releases?download=1&platform=macos-arm64" download class="btn <?= ($detectedPlatform === 'macos-arm64') ? 'btn-primary' : 'btn-outline' ?>" style="width: 100%; justify-content: center; <?= ($detectedPlatform === 'macos-arm64') ? 'background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-weight: 800; font-size: 13px;' : 'font-size: 12.5px;' ?>" id="landingBtnMacArmDl">Download Apple Silicon .dmg</a>
@@ -4094,7 +4109,7 @@ if (!headers_sent()) {
                         <span style="font-size: 10px; background: rgba(148,163,184,0.15); color: #94A3B8; border: 1px solid rgba(148,163,184,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">MACOS INTEL</span>
                     </div>
                     <h4 style="font-size: 17px; color: #FFF; margin-bottom: 4px; font-weight: 700;">macOS Intel (x64)</h4>
-                    <div style="font-size: 12px; color: #2DD4BF; font-weight: 600; margin-bottom: 8px;" id="landingMacIntelVerText">v2.0.0 (Intel Processors)</div>
+                    <div style="font-size: 12px; color: #2DD4BF; font-weight: 600; margin-bottom: 8px;" id="landingMacIntelVerText">v2.2.6 (Intel Processors)</div>
                     <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 18px; line-height: 1.5;">Disk image for Intel-based Mac computers.</p>
                 </div>
                 <a href="/api/releases?download=1&platform=macos-x64" download class="btn <?= ($detectedPlatform === 'macos-x64') ? 'btn-primary' : 'btn-outline' ?>" style="width: 100%; justify-content: center; <?= ($detectedPlatform === 'macos-x64') ? 'background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-weight: 800; font-size: 13px;' : 'font-size: 12.5px;' ?>" id="landingBtnMacIntelDl">Download macOS Intel .dmg</a>
@@ -4115,7 +4130,7 @@ if (!headers_sent()) {
                         <span style="font-size: 10px; background: rgba(234,179,8,0.15); color: #FACC15; border: 1px solid rgba(234,179,8,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">LINUX x64</span>
                     </div>
                     <h4 style="font-size: 17px; color: #FFF; margin-bottom: 4px; font-weight: 700;">Linux Client (x86_64)</h4>
-                    <div style="font-size: 12px; color: #2DD4BF; font-weight: 600; margin-bottom: 8px;" id="landingLinuxX64VerText">v2.0.0 (Ubuntu / Debian / Fedora)</div>
+                    <div style="font-size: 12px; color: #2DD4BF; font-weight: 600; margin-bottom: 8px;" id="landingLinuxX64VerText">v2.2.6 (Ubuntu / Debian / Fedora)</div>
                     <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 18px; line-height: 1.5;">Universal .AppImage & .deb for 64-Bit Linux distributions.</p>
                 </div>
                 <a href="/api/releases?download=1&platform=linux-x64" download class="btn <?= ($detectedPlatform === 'linux-x64') ? 'btn-primary' : 'btn-outline' ?>" style="width: 100%; justify-content: center; <?= ($detectedPlatform === 'linux-x64') ? 'background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-weight: 800; font-size: 13px;' : 'border-color: rgba(250,204,21,0.4); font-size: 12.5px;' ?>" id="landingBtnLinuxX64Dl">Download Linux x64 .AppImage</a>
@@ -4133,7 +4148,7 @@ if (!headers_sent()) {
                         <span style="font-size: 10px; background: rgba(234,179,8,0.15); color: #FACC15; border: 1px solid rgba(234,179,8,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">LINUX ARM64</span>
                     </div>
                     <h4 style="font-size: 17px; color: #FFF; margin-bottom: 4px; font-weight: 700;">Linux Client (ARM64)</h4>
-                    <div style="font-size: 12px; color: #2DD4BF; font-weight: 600; margin-bottom: 8px;" id="landingLinuxArm64VerText">v2.0.0 (aarch64 / Pi 5)</div>
+                    <div style="font-size: 12px; color: #2DD4BF; font-weight: 600; margin-bottom: 8px;" id="landingLinuxArm64VerText">v2.2.6 (aarch64 / Pi 5)</div>
                     <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 18px; line-height: 1.5;">ARM64 / aarch64 binary for Raspberry Pi 5 & ARM Linux.</p>
                 </div>
                 <a href="/api/releases?download=1&platform=linux-arm64" download class="btn btn-outline" style="width: 100%; justify-content: center; border-color: rgba(250,204,21,0.4); font-size: 12.5px;" id="landingBtnLinuxArm64Dl">Download Linux ARM64 .AppImage</a>
@@ -9344,37 +9359,59 @@ if (!headers_sent()) {
                 if (relData.success && relData.data && relData.data.platforms) {
                     const plats = relData.data.platforms;
                     window.activeReleasesCache = plats;
-                    
+                    const cleanSemver = (raw) => {
+                        const m = String(raw || '').match(/(\d+\.\d+\.\d+)/);
+                        return m ? m[1] : String(raw || '2.2.6').replace(/^v+/i, '').trim();
+                    };
+                    const latestLiveVer = cleanSemver(
+                        (plats['macos-x64'] && plats['macos-x64'].version) ||
+                        (plats['macos-arm64'] && plats['macos-arm64'].version) ||
+                        (plats['windows-x64'] && plats['windows-x64'].version) ||
+                        (plats['linux-x64'] && plats['linux-x64'].version) ||
+                        '2.2.6'
+                    );
+                    if (document.getElementById('featuredVersionBadge')) {
+                        document.getElementById('featuredVersionBadge').innerHTML = '<svg class="lp-ico" width="12" height="12" style="margin-right:3px;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg>v' + latestLiveVer + ' Stable';
+                    }
+
                     // 1. Windows Client
                     if (plats['windows-x64']) {
                         const win = plats['windows-x64'];
+                        const v = cleanSemver(win.version);
                         const dlUrl = win.download_url || '/api/releases?download=1&platform=windows-x64';
                         if (document.getElementById('userWinVerText')) {
-                            document.getElementById('userWinVerText').innerText = 'v' + win.version + ' (x64 Architecture)';
+                            document.getElementById('userWinVerText').innerText = 'v' + v + ' (x64 Architecture)';
                         }
                         if (document.getElementById('userBtnWinDl')) {
-                            document.getElementById('userBtnWinDl').innerText = '⬇️ Download .exe (v' + win.version + ')';
+                            document.getElementById('userBtnWinDl').innerText = 'Download .exe (v' + v + ')';
                             document.getElementById('userBtnWinDl').href = dlUrl;
                         }
-                        if (document.getElementById('landingBtnWinDl')) {
-                            document.getElementById('landingBtnWinDl').innerText = 'Download Windows .exe (v' + win.version + ')';
-                            document.getElementById('landingBtnWinDl').href = dlUrl;
+                        if (document.getElementById('landingWinX64VerText')) {
+                            document.getElementById('landingWinX64VerText').innerText = 'v' + v + ' (Intel & AMD 64-Bit)';
+                        }
+                        if (document.getElementById('landingBtnWinX64Dl')) {
+                            document.getElementById('landingBtnWinX64Dl').innerText = 'Download Windows x64 .exe';
+                            document.getElementById('landingBtnWinX64Dl').href = dlUrl;
                         }
                     }
 
                     // 2. macOS Apple Silicon
                     if (plats['macos-arm64']) {
                         const macArm = plats['macos-arm64'];
+                        const v = cleanSemver(macArm.version);
                         const dlUrl = macArm.download_url || '/api/releases?download=1&platform=macos-arm64';
                         if (document.getElementById('userMacArmVerText')) {
-                            document.getElementById('userMacArmVerText').innerText = 'v' + macArm.version + ' (M1 / M2 / M3 / M4)';
+                            document.getElementById('userMacArmVerText').innerText = 'v' + v + ' (M1 / M2 / M3 / M4)';
                         }
                         if (document.getElementById('userBtnMacArmDl')) {
-                            document.getElementById('userBtnMacArmDl').innerText = '⬇️ Download .dmg (v' + macArm.version + ')';
+                            document.getElementById('userBtnMacArmDl').innerText = 'Download .dmg (v' + v + ')';
                             document.getElementById('userBtnMacArmDl').href = dlUrl;
                         }
+                        if (document.getElementById('landingMacArmVerText')) {
+                            document.getElementById('landingMacArmVerText').innerText = 'v' + v + ' (M1 / M2 / M3 / M4)';
+                        }
                         if (document.getElementById('landingBtnMacArmDl')) {
-                            document.getElementById('landingBtnMacArmDl').innerText = 'Download Apple Silicon .dmg (v' + macArm.version + ')';
+                            document.getElementById('landingBtnMacArmDl').innerText = 'Download Apple Silicon .dmg';
                             document.getElementById('landingBtnMacArmDl').href = dlUrl;
                         }
                     }
@@ -9382,16 +9419,20 @@ if (!headers_sent()) {
                     // 3. macOS Intel
                     if (plats['macos-x64']) {
                         const macIntel = plats['macos-x64'];
+                        const v = cleanSemver(macIntel.version);
                         const dlUrl = macIntel.download_url || '/api/releases?download=1&platform=macos-x64';
                         if (document.getElementById('userMacIntelVerText')) {
-                            document.getElementById('userMacIntelVerText').innerText = 'v' + macIntel.version + ' (Intel Processors)';
+                            document.getElementById('userMacIntelVerText').innerText = 'v' + v + ' (Intel Processors)';
                         }
                         if (document.getElementById('userBtnMacIntelDl')) {
-                            document.getElementById('userBtnMacIntelDl').innerText = '⬇️ Download .dmg (v' + macIntel.version + ')';
+                            document.getElementById('userBtnMacIntelDl').innerText = 'Download .dmg (v' + v + ')';
                             document.getElementById('userBtnMacIntelDl').href = dlUrl;
                         }
+                        if (document.getElementById('landingMacIntelVerText')) {
+                            document.getElementById('landingMacIntelVerText').innerText = 'v' + v + ' (Intel Processors)';
+                        }
                         if (document.getElementById('landingBtnMacIntelDl')) {
-                            document.getElementById('landingBtnMacIntelDl').innerText = 'Download macOS Intel .dmg (v' + macIntel.version + ')';
+                            document.getElementById('landingBtnMacIntelDl').innerText = 'Download macOS Intel .dmg';
                             document.getElementById('landingBtnMacIntelDl').href = dlUrl;
                         }
                     }
@@ -9399,17 +9440,21 @@ if (!headers_sent()) {
                     // 4. Linux Client
                     if (plats['linux-x64']) {
                         const linux = plats['linux-x64'];
+                        const v = cleanSemver(linux.version);
                         const dlUrl = linux.download_url || '/api/releases?download=1&platform=linux-x64';
                         if (document.getElementById('userLinuxVerText')) {
-                            document.getElementById('userLinuxVerText').innerText = 'v' + linux.version + ' (AppImage & .deb)';
+                            document.getElementById('userLinuxVerText').innerText = 'v' + v + ' (AppImage & .deb)';
                         }
                         if (document.getElementById('userBtnLinuxDl')) {
-                            document.getElementById('userBtnLinuxDl').innerText = '⬇️ Download .AppImage (v' + linux.version + ')';
+                            document.getElementById('userBtnLinuxDl').innerText = 'Download .AppImage (v' + v + ')';
                             document.getElementById('userBtnLinuxDl').href = dlUrl;
                         }
-                        if (document.getElementById('landingBtnLinuxDl')) {
-                            document.getElementById('landingBtnLinuxDl').innerText = 'Download Linux .AppImage (v' + linux.version + ')';
-                            document.getElementById('landingBtnLinuxDl').href = dlUrl;
+                        if (document.getElementById('landingLinuxX64VerText')) {
+                            document.getElementById('landingLinuxX64VerText').innerText = 'v' + v + ' (Ubuntu / Debian / Fedora)';
+                        }
+                        if (document.getElementById('landingBtnLinuxX64Dl')) {
+                            document.getElementById('landingBtnLinuxX64Dl').innerText = 'Download Linux x64 .AppImage';
+                            document.getElementById('landingBtnLinuxX64Dl').href = dlUrl;
                         }
                     }
 
