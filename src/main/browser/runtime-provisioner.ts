@@ -634,6 +634,13 @@ async function extractPackage(archivePath: string, targetDir: string, isFirefoxD
         }
       }
       return
+    } else if (process.platform === 'darwin') {
+      try {
+        execSync(`ditto -x -k "${archivePath}" "${targetDir}"`, { timeout: 180000 })
+      } catch {
+        execSync(`unzip -q -o "${archivePath}" -d "${targetDir}"`, { timeout: 180000 })
+      }
+      return
     } else {
       execSync(`unzip -q -o "${archivePath}" -d "${targetDir}"`, { timeout: 180000 })
       return

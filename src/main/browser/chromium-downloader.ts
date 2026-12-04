@@ -201,6 +201,20 @@ async function extractZip(zipFilePath: string, destDir: string): Promise<void> {
         else reject(new Error(`PowerShell Expand-Archive failed with code ${code}`))
       })
       child.on('error', reject)
+    } else if (process.platform === 'darwin') {
+      const child = spawn('ditto', ['-x', '-k', zipFilePath, destDir], { stdio: 'ignore' })
+      child.on('close', (code) => {
+        if (code === 0) resolve()
+        else {
+          const fallback = spawn('unzip', ['-q', '-o', zipFilePath, '-d', destDir], { stdio: 'ignore' })
+          fallback.on('close', (fbCode) => {
+            if (fbCode === 0) resolve()
+            else reject(new Error(`ditto/unzip failed with code ${fbCode}`))
+          })
+          fallback.on('error', reject)
+        }
+      })
+      child.on('error', reject)
     } else {
       const child = spawn('unzip', ['-q', '-o', zipFilePath, '-d', destDir], { stdio: 'ignore' })
       child.on('close', (code) => {

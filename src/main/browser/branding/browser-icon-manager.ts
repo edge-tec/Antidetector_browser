@@ -7,7 +7,7 @@
 import fs from 'fs'
 import path from 'path'
 import { app } from 'electron'
-import { execSync } from 'child_process'
+import { execSync, execFileSync } from 'child_process'
 import { Profile } from '../../database/models'
 import { getDatabase } from '../../database/connection'
 import { logger } from '../../logging/logger'
@@ -281,6 +281,184 @@ export class BrowserIconManager {
   }
 
   /**
+   * Safely patch a macOS .app bundle icon and Info.plist without corrupting binary plists
+   * or breaking macOS code signatures (which causes the Dock prohibited "⊘" icon overlay).
+   * Also self-heals Info.plist if it was previously corrupted.
+   */
+  private static patchMacAppBundleSafe(
+    appBundle: string,
+    engine: 'chromium' | 'firefox',
+    displayName: string,
+    primaryIconName: string,
+    extraIconNames: string[],
+    icnsPath?: string
+  ): boolean {
+    if (!appBundle || !fs.existsSync(appBundle) || appBundle.startsWith('/Applications')) {
+      return false
+    }
+
+    const resDir = path.join(appBundle, 'Contents', 'Resources')
+    const infoPlist = path.join(appBundle, 'Contents', 'Info.plist')
+    let modified = false
+
+    // 1. Validate ICNS magic header ("icns") before copying
+    let validIcns = false
+    if (icnsPath && fs.existsSync(icnsPath)) {
+      try {
+        const fd = fs.openSync(icnsPath, 'r')
+        const hdr = Buffer.alloc(4)
+        fs.readSync(fd, hdr, 0, 4, 0)
+        fs.closeSync(fd)
+        validIcns = hdr.toString('ascii') === 'icns'
+      } catch {}
+    }
+
+    if (validIcns && icnsPath && fs.existsSync(resDir)) {
+      const copyIfDifferent = (dest: string) => {
+        try {
+          const srcStat = fs.statSync(icnsPath)
+          if (fs.existsSync(dest)) {
+            const dstStat = fs.statSync(dest)
+            if (dstStat.size === srcStat.size) return
+          }
+          fs.copyFileSync(icnsPath, dest)
+          modified = true
+        } catch {}
+      }
+
+      copyIfDifferent(path.join(resDir, primaryIconName))
+      for (const name of extraIconNames) {
+        const target = path.join(resDir, name)
+        if (name === 'document.icns' || fs.existsSync(target)) {
+          copyIfDifferent(target)
+        }
+      }
+    }
+
+    // 2. Verify Info.plist integrity with plutil — self-heal if corrupted by legacy UTF-8 writes
+    let plistValid = false
+    if (fs.existsSync(infoPlist)) {
+      try {
+        execFileSync('plutil', ['-lint', '-s', infoPlist], { timeout: 5000, stdio: 'ignore' })
+        plistValid = true
+      } catch {
+        plistValid = false
+      }
+    }
+
+    if (!plistValid) {
+      let execName = engine === 'firefox' ? 'firefox' : 'Chromium'
+      try {
+        const macOsDir = path.join(appBundle, 'Contents', 'MacOS')
+        if (fs.existsSync(macOsDir)) {
+          const bins = fs.readdirSync(macOsDir).filter(f => !f.startsWith('.'))
+          if (bins.length > 0) execName = bins[0]
+        }
+      } catch {}
+
+      const bundleId = engine === 'firefox' ? 'com.antiprofiles.firefox' : 'com.antiprofiles.chromium'
+      const repairedPlist = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+\t<key>CFBundleDevelopmentRegion</key>
+\t<string>en</string>
+\t<key>CFBundleDisplayName</key>
+\t<string>${displayName}</string>
+\t<key>CFBundleExecutable</key>
+\t<string>${execName}</string>
+\t<key>CFBundleIconFile</key>
+\t<string>${primaryIconName}</string>
+\t<key>CFBundleIdentifier</key>
+\t<string>${bundleId}</string>
+\t<key>CFBundleInfoDictionaryVersion</key>
+\t<string>6.0</string>
+\t<key>CFBundleName</key>
+\t<string>${displayName}</string>
+\t<key>CFBundlePackageType</key>
+\t<string>APPL</string>
+\t<key>CFBundleShortVersionString</key>
+\t<string>1.0</string>
+\t<key>CFBundleVersion</key>
+\t<string>1.0</string>
+\t<key>LSMinimumSystemVersion</key>
+\t<string>11.0</string>
+\t<key>NSHighResolutionCapable</key>
+\t<true/>
+</dict>
+</plist>
+`
+      try {
+        fs.writeFileSync(infoPlist, repairedPlist, 'utf8')
+        modified = true
+        logger.info('browser', `[Branding] Repaired corrupted macOS Info.plist at: ${infoPlist}`)
+      } catch {}
+    } else {
+      const setPlistKey = (key: string, value: string) => {
+        try {
+          const current = execFileSync('/usr/libexec/PlistBuddy', ['-c', `Print :${key}`, infoPlist], {
+            timeout: 5000,
+            encoding: 'utf8',
+            stdio: ['ignore', 'pipe', 'ignore']
+          }).trim()
+          if (current === value) return
+          execFileSync('/usr/libexec/PlistBuddy', ['-c', `Set :${key} "${value}"`, infoPlist], {
+            timeout: 5000,
+            stdio: 'ignore'
+          })
+          modified = true
+        } catch {
+          try {
+            execFileSync('/usr/libexec/PlistBuddy', ['-c', `Add :${key} string "${value}"`, infoPlist], {
+              timeout: 5000,
+              stdio: 'ignore'
+            })
+            modified = true
+          } catch {}
+        }
+      }
+
+      setPlistKey('CFBundleDisplayName', displayName)
+      setPlistKey('CFBundleName', displayName)
+      if (validIcns) {
+        setPlistKey('CFBundleIconFile', primaryIconName)
+      }
+    }
+
+    // 3. Re-sign ad-hoc & refresh LaunchServices so macOS Dock shows clean icon (no "⊘" badge)
+    let sigValid = false
+    if (!modified) {
+      try {
+        execFileSync('codesign', ['--verify', '--no-strict', appBundle], { timeout: 8000, stdio: 'ignore' })
+        sigValid = true
+      } catch {
+        sigValid = false
+      }
+    }
+
+    if (modified || !sigValid) {
+      try {
+        execFileSync('xattr', ['-cr', appBundle], { timeout: 10000, stdio: 'ignore' })
+      } catch {}
+      try {
+        execFileSync('codesign', ['--force', '--deep', '--sign', '-', appBundle], { timeout: 30000, stdio: 'ignore' })
+      } catch {}
+      try {
+        execFileSync('touch', [appBundle], { timeout: 5000, stdio: 'ignore' })
+      } catch {}
+      try {
+        execFileSync(
+          '/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister',
+          ['-f', appBundle],
+          { timeout: 10000, stdio: 'ignore' }
+        )
+      } catch {}
+    }
+
+    return true
+  }
+
+  /**
    * Patch standalone or system Firefox runtime package / bundle to use custom branding.
    */
   public static patchFirefoxRuntimeBranding(executablePath?: string | null): boolean {
@@ -308,28 +486,14 @@ export class BrowserIconManager {
 
         if (process.platform === 'darwin') {
           const appBundle = targetExec.includes('.app') ? targetExec.split('.app')[0] + '.app' : (targetExec.endsWith('.app') ? targetExec : null)
-          if (appBundle && fs.existsSync(appBundle)) {
-            const resDir = path.join(appBundle, 'Contents', 'Resources')
-            if (fs.existsSync(resDir)) {
-              if (resolvedIcon.icnsPath && fs.existsSync(resolvedIcon.icnsPath)) {
-                fs.copyFileSync(resolvedIcon.icnsPath, path.join(resDir, 'firefox.icns'))
-                fs.copyFileSync(resolvedIcon.icnsPath, path.join(resDir, 'document.icns'))
-                const ffBinIcns = path.join(resDir, 'firefox-bin.icns')
-                if (fs.existsSync(ffBinIcns)) fs.copyFileSync(resolvedIcon.icnsPath, ffBinIcns)
-              }
-            }
-            const infoPlist = path.join(appBundle, 'Contents', 'Info.plist')
-            if (fs.existsSync(infoPlist)) {
-              try {
-                let plistContent = fs.readFileSync(infoPlist, 'utf8')
-                plistContent = plistContent.replace(/<key>CFBundleDisplayName<\/key>\s*<string>[^<]*<\/string>/, '<key>CFBundleDisplayName</key>\n\t<string>AntiProfiles Firefox</string>')
-                plistContent = plistContent.replace(/<key>CFBundleName<\/key>\s*<string>[^<]*<\/string>/, '<key>CFBundleName</key>\n\t<string>AntiProfiles Firefox</string>')
-                fs.writeFileSync(infoPlist, plistContent, 'utf8')
-              } catch {}
-            }
-            try {
-              execSync(`touch "${appBundle}"`, { stdio: 'ignore' })
-            } catch {}
+          if (appBundle && this.patchMacAppBundleSafe(
+            appBundle,
+            'firefox',
+            'AntiProfiles Firefox',
+            'firefox.icns',
+            ['document.icns', 'firefox-bin.icns'],
+            resolvedIcon.icnsPath
+          )) {
             logger.info('browser', `[Branding] Patched macOS Firefox.app bundle at: ${appBundle}`)
             anyPatched = true
           }
@@ -398,40 +562,14 @@ export class BrowserIconManager {
 
         if (process.platform === 'darwin') {
           const appBundle = targetExec.includes('.app') ? targetExec.split('.app')[0] + '.app' : (targetExec.endsWith('.app') ? targetExec : null)
-          if (appBundle && fs.existsSync(appBundle) && !appBundle.startsWith('/Applications')) {
-            const resDir = path.join(appBundle, 'Contents', 'Resources')
-            if (fs.existsSync(resDir)) {
-              if (resolvedIcon.icnsPath && fs.existsSync(resolvedIcon.icnsPath)) {
-                try {
-                  fs.copyFileSync(resolvedIcon.icnsPath, path.join(resDir, 'app.icns'))
-                  fs.copyFileSync(resolvedIcon.icnsPath, path.join(resDir, 'document.icns'))
-                  const appProfileIcns = path.join(resDir, 'app_profile.icns')
-                  if (fs.existsSync(appProfileIcns)) {
-                    fs.copyFileSync(resolvedIcon.icnsPath, appProfileIcns)
-                  }
-                  const chromeIcns = path.join(resDir, 'chrome.icns')
-                  if (fs.existsSync(chromeIcns)) {
-                    fs.copyFileSync(resolvedIcon.icnsPath, chromeIcns)
-                  }
-                  const chromiumIcns = path.join(resDir, 'chromium.icns')
-                  if (fs.existsSync(chromiumIcns)) {
-                    fs.copyFileSync(resolvedIcon.icnsPath, chromiumIcns)
-                  }
-                } catch {}
-              }
-            }
-            const infoPlist = path.join(appBundle, 'Contents', 'Info.plist')
-            if (fs.existsSync(infoPlist)) {
-              try {
-                let plistContent = fs.readFileSync(infoPlist, 'utf8')
-                plistContent = plistContent.replace(/<key>CFBundleDisplayName<\/key>\s*<string>[^<]*<\/string>/, '<key>CFBundleDisplayName</key>\n\t<string>AntiProfiles Chromium</string>')
-                plistContent = plistContent.replace(/<key>CFBundleName<\/key>\s*<string>[^<]*<\/string>/, '<key>CFBundleName</key>\n\t<string>AntiProfiles Chromium</string>')
-                fs.writeFileSync(infoPlist, plistContent, 'utf8')
-              } catch {}
-            }
-            try {
-              execSync(`touch "${appBundle}"`, { stdio: 'ignore' })
-            } catch {}
+          if (appBundle && this.patchMacAppBundleSafe(
+            appBundle,
+            'chromium',
+            'AntiProfiles Chromium',
+            'app.icns',
+            ['document.icns', 'app_profile.icns', 'chrome.icns', 'chromium.icns'],
+            resolvedIcon.icnsPath
+          )) {
             logger.info('browser', `[Branding] Patched macOS Chromium .app bundle at: ${appBundle}`)
             anyPatched = true
           }
