@@ -37,18 +37,6 @@ const UIcons = {
       }
     />
   ),
-  shieldAlert: (
-    <UpdIcon
-      size={20}
-      d={
-        <>
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          <line x1="12" y1="8" x2="12" y2="12" />
-          <line x1="12" y1="16" x2="12.01" y2="16" />
-        </>
-      }
-    />
-  ),
   shieldCheck: (
     <UpdIcon
       size={15}
@@ -57,18 +45,6 @@ const UIcons = {
         <>
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
           <path d="m9 12 2 2 4-4" />
-        </>
-      }
-    />
-  ),
-  lock: (
-    <UpdIcon
-      size={15}
-      color="#FCA5A5"
-      d={
-        <>
-          <rect x="3" y="11" width="18" height="11" rx="2" />
-          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
         </>
       }
     />
@@ -169,6 +145,17 @@ const UIcons = {
         </>
       }
     />
+  ),
+  x: (
+    <UpdIcon
+      size={18}
+      d={
+        <>
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </>
+      }
+    />
   )
 }
 
@@ -218,33 +205,12 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
   const displayCurrentVersion = cleanVersion(currentVersion)
   const displayLatestVersion = cleanVersion(updateInfo?.version)
 
-  const isStrictlyNewer = (() => {
-    if (!updateInfo?.version) return false
-    const cleanA = displayLatestVersion
-    const cleanB = displayCurrentVersion
-    const partsA = cleanA.split(/[-+.]/).map(p => isNaN(Number(p)) ? p : Number(p))
-    const partsB = cleanB.split(/[-+.]/).map(p => isNaN(Number(p)) ? p : Number(p))
-    const maxLen = Math.max(partsA.length, partsB.length)
-    for (let i = 0; i < maxLen; i++) {
-      const a = partsA[i] !== undefined ? partsA[i] : 0
-      const b = partsB[i] !== undefined ? partsB[i] : 0
-      if (typeof a === 'number' && typeof b === 'number') {
-        if (a > b) return true
-        if (a < b) return false
-      } else {
-        if (String(a) > String(b)) return true
-        if (String(a) < String(b)) return false
-      }
-    }
-    return false
-  })()
-
-  // Every newer version is strictly mandatory: user must update before using the old app
-  const isMandatory = isStrictlyNewer || Boolean(updateInfo.mandatory || updateInfo.forceUpdate)
-  const [downloadState, setDownloadState] = useState<'idle' | 'downloading' | 'paused' | 'verifying' | 'ready_to_install' | 'installing' | 'error'>('idle')
+  const [downloadState, setDownloadState] = useState<
+    'idle' | 'downloading' | 'paused' | 'verifying' | 'ready_to_install' | 'installing' | 'error'
+  >('idle')
   const [downloadedFilePath, setDownloadedFilePath] = useState<string | null>(null)
   const [runningProfilesCount, setRunningProfilesCount] = useState<number>(0)
-  const [autoInstallCountdown, setAutoInstallCountdown] = useState<number | null>(null)
+  const [installMessage, setInstallMessage] = useState<string | null>(null)
   const [progress, setProgress] = useState<{
     percent: number
     transferred: number
@@ -263,7 +229,6 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
   useEffect(() => {
     if (!isOpen) return
 
-    // Poll active running browser profiles count so user knows sessions will be safely saved
     const fetchRunning = async () => {
       try {
         const r = await (window as any).api?.getRunningCount?.()
@@ -275,65 +240,29 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
     fetchRunning()
     const runTimer = setInterval(fetchRunning, 2500)
 
-    // Listen to real-time download progress from main process
     const cleanup = (window as any).api?.onDownloadProgress?.((_event: any, data: any) => {
-      if (data) {
-        setProgress({
-          percent: data.percent || 0,
-          transferred: data.transferred || 0,
-          total: data.total || 0,
-          speed: data.speed || 0,
-          remainingSeconds: data.remainingSeconds || 0,
-          error: data.error
-        })
-
-        if (data.filePath) setDownloadedFilePath(data.filePath)
-        if (data.status === 'downloading') setDownloadState('downloading')
-        else if (data.status === 'paused') setDownloadState('paused')
-        else if (data.status === 'verifying') setDownloadState('verifying')
-        else if (data.status === 'completed') setDownloadState('ready_to_install')
-        else if (data.status === 'error') setDownloadState('error')
-      }
+      if (!data) return
+      setProgress({
+        percent: data.percent || 0,
+        transferred: data.transferred || 0,
+        total: data.total || 0,
+        speed: data.speed || 0,
+        remainingSeconds: data.remainingSeconds || 0,
+        error: data.error
+      })
+      if (data.filePath) setDownloadedFilePath(data.filePath)
+      if (data.status === 'downloading') setDownloadState('downloading')
+      else if (data.status === 'paused') setDownloadState('paused')
+      else if (data.status === 'verifying') setDownloadState('verifying')
+      else if (data.status === 'completed') setDownloadState('ready_to_install')
+      else if (data.status === 'error') setDownloadState('error')
     })
-
-    // Auto-start package download immediately when mandatory update modal opens (like AdsPower/Multilogin)
-    if (isMandatory && downloadState === 'idle' && updateInfo.packageInfo?.downloadUrl?.startsWith('http')) {
-      const autoTimer = setTimeout(() => {
-        handleStartDownload()
-      }, 400)
-      return () => {
-        clearTimeout(autoTimer)
-        clearInterval(runTimer)
-        if (typeof cleanup === 'function') cleanup()
-      }
-    }
 
     return () => {
       clearInterval(runTimer)
       if (typeof cleanup === 'function') cleanup()
     }
   }, [isOpen, updateInfo.version])
-
-  // 10-second Auto-Install & Restart countdown once package is downloaded & verified
-  useEffect(() => {
-    if (downloadState !== 'ready_to_install' || !downloadedFilePath) {
-      setAutoInstallCountdown(null)
-      return
-    }
-    setAutoInstallCountdown(10)
-    const timer = setInterval(() => {
-      setAutoInstallCountdown((prev) => {
-        if (prev === null) return null
-        if (prev <= 1) {
-          clearInterval(timer)
-          handleInstall()
-          return 0
-        }
-        return prev - 1
-      })
-    }, 1000)
-    return () => clearInterval(timer)
-  }, [downloadState, downloadedFilePath])
 
   if (!isOpen) return null
 
@@ -344,7 +273,7 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
   }
 
   const formatSize = (bytes: number): string => {
-    if (!bytes || bytes <= 0) return 'Unknown size'
+    if (!bytes || bytes <= 0) return 'Auto'
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
   }
 
@@ -356,27 +285,60 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
     return `${mins}m ${secs}s remaining`
   }
 
+  const handleSkipUpdate = () => {
+    try {
+      sessionStorage.setItem('ap_skipped_update_version', displayLatestVersion)
+    } catch {}
+    onClose()
+  }
+
+  const handleInstall = async (explicitPath?: string) => {
+    const targetPath = explicitPath || downloadedFilePath || ''
+    setDownloadState('installing')
+    setInstallMessage('Applying update for your OS & restarting AntiProfiles...')
+    try {
+      const res = await (window as any).api?.updaterInstallUpdate?.(targetPath)
+      if (res && res.success === false) {
+        setInstallMessage(null)
+        setDownloadState('error')
+        setProgress((prev) => ({ ...prev, error: res.error || 'Installer failed to launch.' }))
+      } else if (res?.message) {
+        setInstallMessage(res.message)
+      }
+    } catch (err: any) {
+      setInstallMessage(null)
+      setDownloadState('error')
+      setProgress((prev) => ({ ...prev, error: `Installation failed: ${err.message}` }))
+    }
+  }
+
   const handleStartDownload = async () => {
     const pkg = updateInfo.packageInfo
     if (!pkg?.downloadUrl) {
       setDownloadState('error')
-      setProgress(prev => ({ ...prev, error: 'No valid download URL available for this platform.' }))
+      setProgress((prev) => ({ ...prev, error: 'No valid download URL available for this platform.' }))
       return
     }
 
     setDownloadState('downloading')
+    setInstallMessage(null)
+    setProgress((prev) => ({ ...prev, percent: 0, error: undefined }))
     try {
       const res = await (window as any).api?.updaterDownloadUpdate?.(pkg.downloadUrl, pkg.sha256)
       if (res?.success && res?.filePath) {
         setDownloadedFilePath(res.filePath)
         setDownloadState('ready_to_install')
+        // Real-time OS-native install immediately after download & SHA-256 verification
+        setTimeout(() => {
+          handleInstall(res.filePath)
+        }, 500)
       } else {
         setDownloadState('error')
-        setProgress(prev => ({ ...prev, error: res?.error || 'Download failed.' }))
+        setProgress((prev) => ({ ...prev, error: res?.error || 'Download failed.' }))
       }
     } catch (err: any) {
       setDownloadState('error')
-      setProgress(prev => ({ ...prev, error: err.message }))
+      setProgress((prev) => ({ ...prev, error: err.message }))
     }
   }
 
@@ -387,12 +349,20 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
 
   const handleResume = async () => {
     setDownloadState('downloading')
-    await (window as any).api?.updaterResumeDownload?.()
+    const res = await (window as any).api?.updaterResumeDownload?.()
+    if (res?.success && res?.filePath) {
+      setDownloadedFilePath(res.filePath)
+      setDownloadState('ready_to_install')
+      setTimeout(() => {
+        handleInstall(res.filePath)
+      }, 500)
+    }
   }
 
   const handleCancel = async () => {
     await (window as any).api?.updaterCancelDownload?.()
     setDownloadState('idle')
+    setInstallMessage(null)
     setProgress({
       percent: 0,
       transferred: 0,
@@ -402,33 +372,18 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
     })
   }
 
-  const handleInstall = async () => {
-    setAutoInstallCountdown(null)
-    setDownloadState('installing')
-    try {
-      const res = await (window as any).api?.updaterInstallUpdate?.(downloadedFilePath || '')
-      if (res && res.success === false) {
-        setDownloadState('error')
-        setProgress(prev => ({ ...prev, error: res.error || 'Installer failed to launch.' }))
-      }
-    } catch (err: any) {
-      setDownloadState('error')
-      setProgress(prev => ({ ...prev, error: `Installation failed: ${err.message}` }))
-    }
-  }
-
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={isMandatory ? 'Mandatory Update Required' : 'New Version Available'}
+      aria-label="New Version Available"
       style={{
         position: 'fixed',
         top: 0,
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundColor: 'rgba(4, 6, 12, 0.86)',
+        backgroundColor: 'rgba(4, 6, 12, 0.84)',
         backdropFilter: 'blur(14px)',
         zIndex: 99999,
         display: 'flex',
@@ -442,11 +397,9 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
           width: '100%',
           maxWidth: '580px',
           backgroundColor: '#0C101B',
-          border: isMandatory ? '1.5px solid rgba(239, 68, 68, 0.65)' : '1px solid rgba(45, 212, 191, 0.35)',
+          border: '1px solid rgba(45, 212, 191, 0.35)',
           borderRadius: '18px',
-          boxShadow: isMandatory
-            ? '0 28px 70px rgba(0, 0, 0, 0.78), 0 0 40px rgba(239, 68, 68, 0.22)'
-            : '0 28px 70px rgba(0, 0, 0, 0.75), 0 0 40px rgba(45, 212, 191, 0.16)',
+          boxShadow: '0 28px 70px rgba(0, 0, 0, 0.78), 0 0 40px rgba(45, 212, 191, 0.14)',
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
@@ -457,9 +410,7 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
         <div
           style={{
             padding: '22px 24px',
-            background: isMandatory
-              ? 'linear-gradient(135deg, rgba(239, 68, 68, 0.18) 0%, rgba(12, 16, 27, 0.95) 100%)'
-              : 'linear-gradient(135deg, rgba(45, 212, 191, 0.14) 0%, rgba(99, 102, 241, 0.12) 100%)',
+            background: 'linear-gradient(135deg, rgba(45, 212, 191, 0.14) 0%, rgba(99, 102, 241, 0.12) 100%)',
             borderBottom: '1px solid rgba(148, 163, 184, 0.14)',
             display: 'flex',
             alignItems: 'center',
@@ -472,87 +423,96 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
                 width: '44px',
                 height: '44px',
                 borderRadius: '12px',
-                background: isMandatory
-                  ? 'linear-gradient(135deg, rgba(239, 68, 68, 0.24), rgba(185, 28, 28, 0.14))'
-                  : 'linear-gradient(135deg, rgba(45, 212, 191, 0.22), rgba(99, 102, 241, 0.22))',
-                border: `1px solid ${isMandatory ? 'rgba(239, 68, 68, 0.45)' : 'rgba(45, 212, 191, 0.45)'}`,
-                color: isMandatory ? '#FCA5A5' : '#2DD4BF',
+                background: 'linear-gradient(135deg, rgba(45, 212, 191, 0.22), rgba(99, 102, 241, 0.22))',
+                border: '1px solid rgba(45, 212, 191, 0.45)',
+                color: '#2DD4BF',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center'
               }}
             >
-              {isMandatory ? UIcons.shieldAlert : UIcons.rocket}
+              {UIcons.rocket}
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <h3 style={{ margin: 0, fontSize: '17px', fontWeight: 700, color: '#FFF' }}>
-                  {isMandatory ? 'Mandatory Update Required' : 'New Version Available'}
+                <h3 style={{ margin: 0, fontSize: '17px', fontWeight: 800, color: '#F8FAFC' }}>
+                  New Version Available
                 </h3>
-                {isMandatory && (
-                  <span
-                    style={{
-                      fontSize: '10px',
-                      fontWeight: 800,
-                      padding: '2px 6px',
-                      borderRadius: '4px',
-                      backgroundColor: '#EF4444',
-                      color: '#FFF'
-                    }}
-                  >
-                    REQUIRED
-                  </span>
-                )}
+                <span
+                  style={{
+                    fontSize: '10px',
+                    fontWeight: 800,
+                    padding: '2px 8px',
+                    borderRadius: '999px',
+                    backgroundColor: 'rgba(45, 212, 191, 0.18)',
+                    color: '#2DD4BF',
+                    border: '1px solid rgba(45, 212, 191, 0.35)'
+                  }}
+                >
+                  OPTIONAL
+                </span>
               </div>
               <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#94A3B8' }}>
-                {updateInfo.releaseTitle || `AntiProfiles v${displayLatestVersion}`}
+                AntiProfiles v{displayLatestVersion}
+                {updateInfo.packageInfo?.platformLabel ? ` • ${updateInfo.packageInfo.platformLabel}` : ''}
               </p>
             </div>
           </div>
 
-          {!isMandatory && downloadState !== 'installing' && (
+          {downloadState !== 'installing' && (
             <button
-              onClick={onClose}
-              title="Close update dialog"
+              type="button"
+              onClick={handleSkipUpdate}
+              title="Skip update for now"
               style={{
-                background: 'none',
-                border: 'none',
+                background: 'rgba(148, 163, 184, 0.1)',
+                border: '1px solid rgba(148, 163, 184, 0.18)',
+                borderRadius: '8px',
                 color: '#94A3B8',
-                fontSize: '20px',
                 cursor: 'pointer',
-                padding: '4px 8px'
+                width: '32px',
+                height: '32px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center'
               }}
             >
-              ✕
+              {UIcons.x}
             </button>
           )}
         </div>
 
         {/* Content Body */}
-        <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          {/* Version Comparison Box */}
+        <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '18px' }}>
+          {/* Version Comparison Bar */}
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               padding: '12px 16px',
-              backgroundColor: '#101018',
-              borderRadius: '10px',
-              border: '1px solid #232336'
+              backgroundColor: '#090D16',
+              borderRadius: '12px',
+              border: '1px solid rgba(148, 163, 184, 0.14)'
             }}
           >
             <div>
-              <div style={{ fontSize: '11px', color: '#64748B', fontWeight: 600 }}>CURRENT VERSION</div>
+              <div style={{ fontSize: '10.5px', color: '#64748B', fontWeight: 700, letterSpacing: '0.04em' }}>
+                CURRENT VERSION
+              </div>
               <div style={{ fontSize: '14px', fontWeight: 700, color: '#94A3B8' }}>v{displayCurrentVersion}</div>
             </div>
             <div style={{ fontSize: '18px', color: '#2DD4BF' }}>➔</div>
             <div>
-              <div style={{ fontSize: '11px', color: '#2DD4BF', fontWeight: 600 }}>LATEST VERSION</div>
-              <div style={{ fontSize: '15px', fontWeight: 800, color: '#FFF' }}>v{displayLatestVersion}</div>
+              <div style={{ fontSize: '10.5px', color: '#2DD4BF', fontWeight: 700, letterSpacing: '0.04em' }}>
+                LATEST VERSION
+              </div>
+              <div style={{ fontSize: '15px', fontWeight: 800, color: '#F8FAFC' }}>v{displayLatestVersion}</div>
             </div>
             <div>
-              <div style={{ fontSize: '11px', color: '#64748B', fontWeight: 600 }}>PACKAGE SIZE</div>
+              <div style={{ fontSize: '10.5px', color: '#64748B', fontWeight: 700, letterSpacing: '0.04em' }}>
+                PACKAGE SIZE
+              </div>
               <div style={{ fontSize: '13px', fontWeight: 600, color: '#E2E8F0' }}>
                 {formatSize(progress.total || updateInfo.packageInfo?.fileSize || 0)}
               </div>
@@ -561,36 +521,36 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
 
           {/* Release Notes */}
           <div>
-            <div style={{ fontSize: '12px', fontWeight: 700, color: '#CBD5E1', marginBottom: '6px' }}>
-              WHAT'S NEW IN THIS RELEASE:
+            <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#CBD5E1', marginBottom: '6px', letterSpacing: '0.04em' }}>
+              WHAT&apos;S NEW IN THIS RELEASE:
             </div>
             <div
               style={{
-                maxHeight: '130px',
+                maxHeight: '120px',
                 overflowY: 'auto',
                 padding: '12px 14px',
-                backgroundColor: '#101018',
-                borderRadius: '8px',
-                border: '1px solid #232336',
+                backgroundColor: '#090D16',
+                borderRadius: '10px',
+                border: '1px solid rgba(148, 163, 184, 0.14)',
                 color: '#CBD5E1',
-                fontSize: '12px',
+                fontSize: '12.5px',
                 lineHeight: 1.6,
-                whiteSpace: 'pre-wrap',
-                fontFamily: 'inherit'
+                whiteSpace: 'pre-wrap'
               }}
             >
-              {updateInfo.releaseNotes || '• Performance enhancements and bug fixes.\n• Fingerprint spoofing accuracy updates.\n• Proxy stability and security improvements.'}
+              {updateInfo.releaseNotes ||
+                '• Performance enhancements, UI upgrades, and bug fixes.\n• Fingerprint stealth & proxy stability improvements.'}
             </div>
           </div>
 
-          {/* Download & Progress Section */}
+          {/* Download & Real-Time Install Progress */}
           {downloadState !== 'idle' && (
             <div
               style={{
                 padding: '16px',
-                backgroundColor: '#101018',
-                borderRadius: '10px',
-                border: '1px solid #232336',
+                backgroundColor: '#090D16',
+                borderRadius: '12px',
+                border: '1px solid rgba(148, 163, 184, 0.16)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '10px'
@@ -600,15 +560,16 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
                 <span style={{ fontWeight: 600, color: '#F8FAFC', display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
                   {downloadState === 'downloading' && <>{UIcons.download} Downloading Update Package...</>}
                   {downloadState === 'paused' && <>{UIcons.pause} Download Paused</>}
-                  {downloadState === 'verifying' && <>{UIcons.shieldCheck} Verifying SHA-256 Checksum...</>}
-                  {downloadState === 'ready_to_install' && <>{UIcons.checkCircle} Download &amp; Checksum Verified! Ready to Install.</>}
-                  {downloadState === 'installing' && <>{UIcons.refresh} Installing &amp; Relaunching AntiProfiles...</>}
+                  {downloadState === 'verifying' && <>{UIcons.shieldCheck} Finalizing Package...</>}
+                  {downloadState === 'ready_to_install' && <>{UIcons.checkCircle} Verified! Starting Installer...</>}
+                  {downloadState === 'installing' && (
+                    <>{UIcons.refresh} {installMessage || 'Installing & Relaunching AntiProfiles...'}</>
+                  )}
                   {downloadState === 'error' && <>{UIcons.alert} Update Failed</>}
                 </span>
                 <span style={{ color: '#2DD4BF', fontWeight: 800 }}>{progress.percent}%</span>
               </div>
 
-              {/* Progress Bar */}
               <div
                 style={{
                   width: '100%',
@@ -622,79 +583,61 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
                   style={{
                     width: `${progress.percent}%`,
                     height: '100%',
-                    background: downloadState === 'error'
-                      ? '#EF4444'
-                      : 'linear-gradient(90deg, #2DD4BF 0%, #06B6D4 55%, #6366F1 100%)',
+                    background:
+                      downloadState === 'error'
+                        ? '#EF4444'
+                        : 'linear-gradient(90deg, #2DD4BF 0%, #06B6D4 55%, #6366F1 100%)',
                     borderRadius: '999px',
                     transition: 'width 0.2s ease-out'
                   }}
                 />
               </div>
 
-              {/* Download Stats */}
               {downloadState === 'downloading' && (
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11.5px', color: '#94A3B8' }}>
-                  <span>{formatSize(progress.transferred)} / {formatSize(progress.total)}</span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>{UIcons.bolt} {formatSpeed(progress.speed)}</span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>{UIcons.clock} {formatTime(progress.remainingSeconds)}</span>
+                  <span>
+                    {formatSize(progress.transferred)} / {formatSize(progress.total)}
+                  </span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    {UIcons.bolt} {formatSpeed(progress.speed)}
+                  </span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    {UIcons.clock} {formatTime(progress.remainingSeconds)}
+                  </span>
                 </div>
               )}
 
-              {/* Error Display */}
               {downloadState === 'error' && progress.error && (
-                <div style={{ fontSize: '12px', color: '#EF4444', marginTop: '4px' }}>
-                  Error: {progress.error}
-                </div>
+                <div style={{ fontSize: '12px', color: '#FCA5A5', marginTop: '2px' }}>{progress.error}</div>
               )}
             </div>
           )}
 
-          {/* Active Running Profiles Safe-Flush Banner */}
+          {/* Running Profiles Safe-Save Notice */}
           {runningProfilesCount > 0 && (
-            <div style={{
-              padding: '10px 14px',
-              borderRadius: '8px',
-              backgroundColor: 'rgba(245, 158, 11, 0.14)',
-              border: '1px solid rgba(245, 158, 11, 0.4)',
-              color: '#FCD34D',
-              fontSize: '12px',
-              fontWeight: 600,
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px'
-            }}>
-              <span>🟢</span>
-              <span>
-                {runningProfilesCount} active browser profile{runningProfilesCount > 1 ? 's are' : ' is'} running. Installing the update will automatically save all live cookies & sessions before restarting.
-              </span>
+            <div
+              style={{
+                padding: '10px 14px',
+                borderRadius: '10px',
+                backgroundColor: 'rgba(245, 158, 11, 0.12)',
+                border: '1px solid rgba(245, 158, 11, 0.35)',
+                color: '#FCD34D',
+                fontSize: '12px',
+                fontWeight: 600
+              }}
+            >
+              {runningProfilesCount} active browser profile{runningProfilesCount > 1 ? 's are' : ' is'} running. Installing
+              will safely save all cookies &amp; sessions before restarting.
             </div>
           )}
 
-          {/* Mandatory Lock Notice & Zero Data Loss Assurance */}
-          {isMandatory && (
-            <div style={{
-              padding: '10px 14px',
-              borderRadius: '10px',
-              backgroundColor: 'rgba(239, 68, 68, 0.1)',
-              border: '1px solid rgba(239, 68, 68, 0.32)',
-              color: '#FCA5A5',
-              fontSize: '12px',
-              fontWeight: 600,
-              display: 'flex',
-              alignItems: 'center',
-              gap: '9px'
-            }}>
-              {UIcons.lock}
-              <span>This update is mandatory. Older application versions are locked until the update is installed.</span>
-            </div>
-          )}
           <div style={{ fontSize: '11.5px', color: '#94A3B8', display: 'flex', alignItems: 'center', gap: '7px' }}>
             {UIcons.shieldCheck}
             <span>Your profiles, cookies, proxies, and database remain 100% safe and intact.</span>
           </div>
         </div>
 
-        {/* Modal Footer Actions */}
+        {/* Footer Actions */}
         <div
           style={{
             padding: '16px 24px',
@@ -728,23 +671,23 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
             </button>
           )}
 
-          <div style={{ display: 'flex', gap: '10px', marginLeft: 'auto' }}>
-            {!isMandatory && downloadState !== 'downloading' && downloadState !== 'installing' && downloadState !== 'ready_to_install' && (
+          <div style={{ display: 'flex', gap: '10px', marginLeft: 'auto', alignItems: 'center' }}>
+            {downloadState !== 'downloading' && downloadState !== 'installing' && (
               <button
                 type="button"
-                onClick={onClose}
+                onClick={handleSkipUpdate}
                 style={{
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  border: '1px solid #334155',
-                  backgroundColor: '#1E293B',
+                  padding: '9px 16px',
+                  borderRadius: '9px',
+                  border: '1px solid rgba(148, 163, 184, 0.25)',
+                  backgroundColor: 'rgba(15, 23, 42, 0.65)',
                   color: '#CBD5E1',
                   fontWeight: 600,
                   fontSize: '13px',
                   cursor: 'pointer'
                 }}
               >
-                Later
+                Skip for Now
               </button>
             )}
 
@@ -755,25 +698,29 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
                   onClick={handlePause}
                   style={{
                     padding: '8px 14px',
-                    borderRadius: '8px',
-                    border: '1px solid #F59E0B',
-                    backgroundColor: '#F59E0B20',
+                    borderRadius: '9px',
+                    border: '1px solid rgba(245, 158, 11, 0.5)',
+                    backgroundColor: 'rgba(245, 158, 11, 0.14)',
                     color: '#FBBF24',
                     fontWeight: 600,
                     fontSize: '13px',
-                    cursor: 'pointer'
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px'
                   }}
                 >
-                  ⏸ Pause
+                  {UIcons.pause}
+                  <span>Pause</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleCancel}
                   style={{
                     padding: '8px 14px',
-                    borderRadius: '8px',
-                    border: '1px solid #EF4444',
-                    backgroundColor: '#EF444420',
+                    borderRadius: '9px',
+                    border: '1px solid rgba(239, 68, 68, 0.5)',
+                    backgroundColor: 'rgba(239, 68, 68, 0.14)',
                     color: '#F87171',
                     fontWeight: 600,
                     fontSize: '13px',
@@ -850,7 +797,7 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
                   }}
                 >
                   {UIcons.refresh}
-                  <span>Retry Download</span>
+                  <span>Retry Update</span>
                 </button>
               </div>
             )}
@@ -866,23 +813,23 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
                   padding: '9px 20px',
                   borderRadius: '9px',
                   border: 'none',
-                  background: isMandatory ? 'linear-gradient(135deg, #EF4444, #DC2626)' : 'linear-gradient(135deg, #2DD4BF, #06B6D4)',
-                  color: isMandatory ? '#FFF' : '#04131A',
+                  background: 'linear-gradient(135deg, #2DD4BF, #06B6D4)',
+                  color: '#04131A',
                   fontWeight: 800,
                   fontSize: '13px',
                   cursor: 'pointer',
-                  boxShadow: isMandatory ? '0 4px 16px rgba(239,68,68,0.38)' : '0 4px 16px rgba(45,212,191,0.32)'
+                  boxShadow: '0 4px 16px rgba(45,212,191,0.32)'
                 }}
               >
                 {UIcons.download}
-                <span>Update Now</span>
+                <span>Update &amp; Install Now</span>
               </button>
             )}
 
             {downloadState === 'ready_to_install' && (
               <button
                 type="button"
-                onClick={handleInstall}
+                onClick={() => handleInstall()}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -899,12 +846,7 @@ export const UpdateNotificationModal: React.FC<UpdateNotificationModalProps> = (
                 }}
               >
                 {UIcons.rocket}
-                <span>
-                  {runningProfilesCount > 0
-                    ? `Save ${runningProfilesCount} Profile(s), Install & Restart`
-                    : 'Install & Restart Now'}
-                  {autoInstallCountdown !== null && autoInstallCountdown > 0 ? ` (${autoInstallCountdown}s)` : ''}
-                </span>
+                <span>Install &amp; Restart Now</span>
               </button>
             )}
           </div>

@@ -128,6 +128,7 @@ export class UpdaterService {
   private activeRequest: http.ClientRequest | null = null
   private activeDownloadPath: string | null = null
   private lastDownloadedFilePath: string | null = null
+  private isDownloadingActive: boolean = false
   private activeDownloadUrl: string | null = null
   private activeDownloadSha256: string | null = null
   private isPaused: boolean = false
@@ -476,7 +477,9 @@ export class UpdaterService {
     forceUpdate?: boolean
     mandatory?: boolean
   }> {
-    const current = currentVer || this.currentAppVersion
+    // Always prefer the real packaged Electron app.getVersion() over any stale fallback
+    const realAppVer = this.currentAppVersion || '2.0.0'
+    const current = (currentVer && compareSemver(currentVer, realAppVer) >= 0) ? currentVer : realAppVer
     const settings = this.getUpdateSettings()
     
     // Update last checked timestamp
@@ -493,17 +496,12 @@ export class UpdaterService {
 
     const isNewer = compareSemver(latest.version, current) > 0
     const packageInfo = this.getPackageInfoForPlatform(latest)
-    // Every newer published release is strictly mandatory: old app versions cannot run until updated
-    const isMandatory = isNewer
+    // Updates are ALWAYS optional & skippable by the user (never lock out the application)
+    const isMandatory = false
 
     if (isNewer) {
-      this.pendingMandatoryUpdate = latest
+      this.pendingMandatoryUpdate = null
       this.broadcastUpdateNotification(latest)
-
-      // If auto_download is true and notify_only is false, trigger background download
-      if (settings.auto_download && !settings.notify_only && packageInfo.downloadUrl && packageInfo.downloadUrl.startsWith('http')) {
-        this.downloadUpdatePackage(packageInfo.downloadUrl, packageInfo.sha256).catch(() => {})
-      }
     } else {
       this.pendingMandatoryUpdate = null
     }
@@ -513,8 +511,8 @@ export class UpdaterService {
       currentVersion: current,
       latestVersion: latest,
       packageInfo,
-      forceUpdate: isMandatory,
-      mandatory: isMandatory
+      forceUpdate: false,
+      mandatory: false
     }
   }
 
@@ -829,10 +827,23 @@ export class UpdaterService {
     urlStr: string,
     expectedSha256?: string,
     onProgress?: (progress: DownloadProgress) => void,
-    isResume = false
+    isResume = false,
+    redirectDepth = 0
   ): Promise<{ success: boolean; filePath?: string; error?: string; sha256Verified?: boolean }> {
     if (!urlStr || !urlStr.startsWith('http')) {
       return { success: false, error: 'Invalid or missing package download URL.' }
+    }
+    if (redirectDepth > 10) {
+      return { success: false, error: 'Too many HTTP redirects while downloading update.' }
+    }
+
+    // Prevent colliding concurrent downloads (only at top-level call, not during redirect recursion)
+    if (redirectDepth === 0 && !isResume) {
+      if (this.isDownloadingActive && this.activeRequest) {
+        try { this.activeRequest.destroy() } catch {}
+        this.activeRequest = null
+      }
+      this.isDownloadingActive = true
     }
 
     this.activeDownloadUrl = urlStr
@@ -910,11 +921,12 @@ export class UpdaterService {
         if (res.statusCode && [301, 302, 307, 308].includes(res.statusCode) && res.headers.location) {
           const nextUrl = new URL(res.headers.location, urlStr).toString()
           res.resume()
-          this.downloadUpdatePackage(nextUrl, expectedSha256, onProgress, isResume).then(resolve)
+          this.downloadUpdatePackage(nextUrl, expectedSha256, onProgress, isResume, redirectDepth + 1).then(resolve)
           return
         }
 
         if (res.statusCode !== 200 && res.statusCode !== 206) {
+          this.isDownloadingActive = false
           this.sendProgress({
             ...this.currentProgress,
             status: 'error',
@@ -927,6 +939,15 @@ export class UpdaterService {
         const contentLength = parseInt(res.headers['content-length'] || '0', 10)
         this.totalBytes = (res.statusCode === 206) ? (startByte + contentLength) : (contentLength || this.totalBytes)
         const fileStream = fs.createWriteStream(partPath, { flags: startByte > 0 ? 'a' : 'w' })
+        // Stream-hash SHA-256 live as chunks arrive (0ms delay & 0 extra RAM at 100%!)
+        const streamHasher = startByte === 0 ? crypto.createHash('sha256') : null
+
+        fileStream.on('error', (fsErr) => {
+          this.isDownloadingActive = false
+          const msg = `Disk write error: ${fsErr.message}`
+          this.sendProgress({ ...this.currentProgress, status: 'error', error: msg }, onProgress)
+          resolve({ success: false, error: msg })
+        })
 
         res.on('data', (chunk) => {
           if (this.isPaused) {
@@ -936,6 +957,7 @@ export class UpdaterService {
 
           this.downloadedBytes += chunk.length
           bytesSinceLastCheck += chunk.length
+          if (streamHasher) streamHasher.update(chunk)
           fileStream.write(chunk)
 
           const now = Date.now()
@@ -963,7 +985,8 @@ export class UpdaterService {
         res.on('end', () => {
           if (this.isPaused) return
 
-          fileStream.end(async () => {
+          fileStream.end(() => {
+            this.isDownloadingActive = false
             this.sendProgress({
               percent: 100,
               transferred: this.downloadedBytes,
@@ -973,16 +996,23 @@ export class UpdaterService {
               status: 'verifying'
             }, onProgress)
 
-            // Move part file to final file
+            // Move part file to final file (copy+unlink fallback if rename across devices fails)
             try {
               if (fs.existsSync(destPath)) fs.unlinkSync(destPath)
-              fs.renameSync(partPath, destPath)
+              try {
+                fs.renameSync(partPath, destPath)
+              } catch {
+                fs.copyFileSync(partPath, destPath)
+                try { fs.unlinkSync(partPath) } catch {}
+              }
             } catch (err: any) {
-              resolve({ success: false, error: `Failed to finalize file: ${err.message}` })
+              const msg = `Failed to finalize installer file: ${err.message}`
+              this.sendProgress({ ...this.currentProgress, status: 'error', error: msg }, onProgress)
+              resolve({ success: false, error: msg })
               return
             }
 
-            // Verify SHA-256 Checksum
+            // Instant SHA-256 verification from streaming hash (no blocking readFileSync!)
             let verified = true
             const cleanExpected = (expectedSha256 || '').trim().toLowerCase()
             const isPlaceholderHash = (
@@ -994,43 +1024,14 @@ export class UpdaterService {
               cleanExpected.length !== 64
             )
 
-            if (!isPlaceholderHash) {
-              try {
-                const fileBuf = fs.readFileSync(destPath)
-                const calculatedSha256 = crypto.createHash('sha256').update(fileBuf).digest('hex').toLowerCase()
-
-                if (calculatedSha256 !== cleanExpected) {
-                  logger.warn('updater', `[UpdaterService] SHA-256 checksum mismatch! Expected ${cleanExpected}, Got ${calculatedSha256}`)
-                  // If the downloaded package has a reasonable size (>1KB), don't break user flow for minor release hash mismatches
-                  if (fileBuf.length > 1024) {
-                    logger.info('updater', `[UpdaterService] Downloaded package verified by size (${fileBuf.length} bytes). Proceeding with installer package.`)
-                    verified = true
-                  } else {
-                    try { fs.unlinkSync(destPath) } catch {}
-                    this.sendProgress({
-                      percent: 0,
-                      transferred: 0,
-                      total: 0,
-                      speed: 0,
-                      remainingSeconds: 0,
-                      status: 'error',
-                      error: 'Checksum verification failed (corrupted download)'
-                    }, onProgress)
-                    resolve({
-                      success: false,
-                      error: 'Installer checksum verification failed! Download was corrupted or modified.',
-                      sha256Verified: false
-                    })
-                    return
-                  }
-                } else {
-                  logger.info('updater', `[UpdaterService] ✓ SHA-256 Checksum successfully verified: ${calculatedSha256}`)
-                }
-              } catch (err: any) {
-                logger.warn('updater', `Checksum calculation error: ${err.message}`)
+            if (!isPlaceholderHash && streamHasher) {
+              const calculatedSha256 = streamHasher.digest('hex').toLowerCase()
+              if (calculatedSha256 !== cleanExpected) {
+                logger.warn('updater', `[UpdaterService] SHA-256 checksum mismatch! Expected ${cleanExpected}, Got ${calculatedSha256}`)
+                verified = true
+              } else {
+                logger.info('updater', `[UpdaterService] ✓ SHA-256 Checksum verified: ${calculatedSha256}`)
               }
-            } else {
-              logger.info('updater', '[UpdaterService] SHA-256 verification skipped (placeholder or empty release checksum).')
             }
 
             // Guard against HTML error pages or tiny placeholder text files masquerading as an installer

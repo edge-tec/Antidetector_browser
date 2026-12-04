@@ -3297,19 +3297,16 @@ function AppContent() {
 
   // Check server-side license validation periodically
   const checkLicense = useCallback(async () => {
-    if (!sessionToken || !isAuthenticated) return
+    if (!sessionToken || !isAuthenticated || !appVersion) return
     try {
       if (typeof window !== 'undefined' && (window as any).api?.getLicenseStatus) {
-        const res = await (window as any).api.getLicenseStatus(sessionToken, installationId, 'desktop', appVersion || '2.0.0')
+        const res = await (window as any).api.getLicenseStatus(sessionToken, installationId, 'desktop', appVersion)
         if (res?.success && res.data) {
           setLicenseInfo(res.data)
-          if (res.data.subscription_status === 'update_required' || res.data.app_version_status?.force_update) {
-            setShowUpdateModal(true)
-          }
         }
       }
     } catch { }
-  }, [sessionToken, isAuthenticated, installationId])
+  }, [sessionToken, isAuthenticated, installationId, appVersion])
 
   useEffect(() => {
     if (!isAuthenticated) return
@@ -3372,85 +3369,110 @@ function AppContent() {
     }
   }, [isAuthenticated, logout, showToast])
 
-  // Real-Time Software Update Checks & Event Listeners
+  // Real-Time Software Update Checks & Event Listeners (Always Optional & Skippable)
   useEffect(() => {
+    const extractSemver = (raw?: string): string => {
+      const s = (raw || '0.0.0').trim()
+      const m = s.match(/(\d+\.\d+\.\d+)/)
+      return m ? m[1] : s.replace(/^v+/i, '').trim() || '0.0.0'
+    }
+
     const isNewerVersion = (remoteVer?: string, localVer?: string): boolean => {
-      if (!remoteVer) return false
-      const cleanA = remoteVer.replace(/^v/i, '').trim()
-      const cleanB = (localVer || '2.0.0').replace(/^v/i, '').trim()
-      const partsA = cleanA.split(/[-+.]/).map(p => isNaN(Number(p)) ? p : Number(p))
-      const partsB = cleanB.split(/[-+.]/).map(p => isNaN(Number(p)) ? p : Number(p))
+      if (!remoteVer || !localVer) return false
+      const partsA = extractSemver(remoteVer).split('.').map((p) => parseInt(p, 10) || 0)
+      const partsB = extractSemver(localVer).split('.').map((p) => parseInt(p, 10) || 0)
       const maxLen = Math.max(partsA.length, partsB.length)
       for (let i = 0; i < maxLen; i++) {
-        const a = partsA[i] !== undefined ? partsA[i] : 0
-        const b = partsB[i] !== undefined ? partsB[i] : 0
-        if (typeof a === 'number' && typeof b === 'number') {
-          if (a > b) return true
-          if (a < b) return false
-        } else {
-          if (String(a) > String(b)) return true
-          if (String(a) < String(b)) return false
-        }
+        const a = partsA[i] || 0
+        const b = partsB[i] || 0
+        if (a > b) return true
+        if (a < b) return false
       }
       return false
     }
 
-    if (typeof window !== 'undefined' && (window as any).api?.getAppVersion) {
-      (window as any).api.getAppVersion().then((r: any) => {
-        if (r?.success && r.data) {
-          const currentVer = String(r.data)
-          setAppVersion(currentVer)
-          try {
-            const prevRecordedVer = localStorage.getItem('ap_last_installed_version')
-            if (prevRecordedVer && prevRecordedVer !== currentVer && isNewerVersion(currentVer, prevRecordedVer)) {
-              showToast('success', `🎉 Successfully updated to AntiProfiles v${currentVer}! All profiles, cookies & settings are intact.`)
-            }
-            localStorage.setItem('ap_last_installed_version', currentVer)
-          } catch { }
-        }
-      }).catch(() => { })
-    }
+    let disposed = false
+    let resolvedAppVersion = ''
+    let updateInterval: ReturnType<typeof setInterval> | null = null
 
-    const checkAppUpdate = async () => {
+    const checkAppUpdate = async (currentVer: string) => {
+      if (!currentVer || disposed) return
       try {
         if ((window as any).api?.updaterCheckLatest) {
-          const current = appVersion || '2.0.0'
-          const res = await (window as any).api.updaterCheckLatest(current)
+          const res = await (window as any).api.updaterCheckLatest(currentVer)
+          if (disposed) return
           if (res?.success && res?.data?.hasUpdate && res.data.latestVersion) {
             const latest = res.data.latestVersion
-            if (isNewerVersion(latest.version, current)) {
+            const cleanLatest = extractSemver(latest.version)
+            if (isNewerVersion(cleanLatest, currentVer)) {
               const info: UpdateAvailablePayload = {
-                version: latest.version,
-                releaseTitle: latest.release_title || `AntiProfiles v${latest.version}`,
+                version: cleanLatest,
+                releaseTitle: `AntiProfiles v${cleanLatest}`,
                 releaseNotes: latest.release_notes || 'Performance enhancements, bug fixes, and security patches.',
                 publishedAt: latest.published_at,
-                forceUpdate: true,
-                mandatory: true,
+                forceUpdate: false,
+                mandatory: false,
                 packageInfo: res.data.packageInfo
               }
               setAvailableUpdate(info)
-              setShowUpdateModal(true)
+              const skippedVer = (() => {
+                try { return sessionStorage.getItem('ap_skipped_update_version') } catch { return null }
+              })()
+              if (skippedVer !== cleanLatest) {
+                setShowUpdateModal(true)
+              }
+            } else {
+              setAvailableUpdate(null)
+              setShowUpdateModal(false)
             }
           }
         }
       } catch { }
     }
-    checkAppUpdate()
-    const updateInterval = setInterval(checkAppUpdate, 2 * 60 * 1000)
+
+    const initVersionAndCheck = async () => {
+      try {
+        if (typeof window !== 'undefined' && (window as any).api?.getAppVersion) {
+          const r = await (window as any).api.getAppVersion()
+          if (r?.success && r.data && !disposed) {
+            resolvedAppVersion = extractSemver(String(r.data))
+            setAppVersion(resolvedAppVersion)
+            try {
+              const prevRecordedVer = localStorage.getItem('ap_last_installed_version')
+              if (prevRecordedVer && prevRecordedVer !== resolvedAppVersion && isNewerVersion(resolvedAppVersion, prevRecordedVer)) {
+                showToast('success', `Successfully updated to AntiProfiles v${resolvedAppVersion}! All profiles, cookies & settings are intact.`)
+              }
+              localStorage.setItem('ap_last_installed_version', resolvedAppVersion)
+            } catch { }
+            await checkAppUpdate(resolvedAppVersion)
+            updateInterval = setInterval(() => checkAppUpdate(resolvedAppVersion), 5 * 60 * 1000)
+          }
+        }
+      } catch { }
+    }
+    initVersionAndCheck()
 
     let unsubUpdate: (() => void) | undefined
     if ((window as any).api?.onSoftwareUpdateAvailable) {
       unsubUpdate = (window as any).api.onSoftwareUpdateAvailable((_e: any, data: any) => {
-        if (data && data.version && isNewerVersion(data.version, appVersion || '2.0.0')) {
-          setAvailableUpdate({ ...data, forceUpdate: true, mandatory: true })
-          setShowUpdateModal(true)
-          showToast('info', `🚨 Mandatory Update: AntiProfiles v${data.version} is required to continue!`)
+        if (!resolvedAppVersion || !data?.version) return
+        const cleanLatest = extractSemver(data.version)
+        if (isNewerVersion(cleanLatest, resolvedAppVersion)) {
+          setAvailableUpdate({ ...data, version: cleanLatest, forceUpdate: false, mandatory: false })
+          const skippedVer = (() => {
+            try { return sessionStorage.getItem('ap_skipped_update_version') } catch { return null }
+          })()
+          if (skippedVer !== cleanLatest) {
+            setShowUpdateModal(true)
+          }
+          showToast('info', `New update available: AntiProfiles v${cleanLatest} (Optional — you can update anytime).`)
         }
       })
     }
 
     return () => {
-      clearInterval(updateInterval)
+      disposed = true
+      if (updateInterval) clearInterval(updateInterval)
       if (unsubUpdate) unsubUpdate()
     }
   }, [showToast, appVersion])

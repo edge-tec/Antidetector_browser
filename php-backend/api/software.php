@@ -74,11 +74,17 @@ try {
  * Compare two semver strings: returns 1 if vA > vB, -1 if vA < vB, 0 if equal
  */
 function compareSemverPhp(string $vA, string $vB): int {
-    $cleanA = trim(preg_replace('/^v/i', '', $vA) ?: '0.0.0');
-    $cleanB = trim(preg_replace('/^v/i', '', $vB) ?: '0.0.0');
+    $extract = function(string $raw): string {
+        if (preg_match('/(\d+\.\d+\.\d+)/', $raw, $m)) {
+            return $m[1];
+        }
+        return trim(preg_replace('/^v+/i', '', $raw) ?: '0.0.0');
+    };
+    $cleanA = $extract($vA);
+    $cleanB = $extract($vB);
 
-    $partsA = explode('.', explode('-', explode('+', $cleanA)[0])[0]);
-    $partsB = explode('.', explode('-', explode('+', $cleanB)[0])[0]);
+    $partsA = explode('.', $cleanA);
+    $partsB = explode('.', $cleanB);
 
     $maxLen = max(count($partsA), count($partsB));
     for ($i = 0; $i < $maxLen; $i++) {
@@ -178,9 +184,8 @@ if ($action === 'check-update') {
     }
 
     $isNewer = compareSemverPhp($latest['version'], $currentVersion) > 0;
-    $minSupported = $latest['min_supported_version'] ?: $latest['version'];
-    // Every newer published version is strictly mandatory so outdated app versions cannot run
-    $isMandatory = $isNewer || !empty($latest['mandatory']) || (compareSemverPhp($minSupported, $currentVersion) > 0);
+    // Updates are optional and skippable by users (never lock older app versions)
+    $isMandatory = false;
 
     if (!$isNewer) {
         respondJson([
