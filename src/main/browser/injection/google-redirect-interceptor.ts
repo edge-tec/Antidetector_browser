@@ -128,76 +128,10 @@ function extractDestinationUrl(redirectUrl: string): string | null {
 }
 
 /**
- * Setup CDP Fetch-based request interception to catch Google /sorry/ bot block pages
- * before they render. Never intercepts or disrupts accounts or sign-in flows.
+ * Auto-aborting `/sorry/` and calling `page.goto(?continue=...)` creates an infinite
+ * reload loop (`search -> /sorry/?continue=search -> search`). Keep as a safe no-op
+ * so navigation and challenge/verification pages complete without reloading forever.
  */
-export async function setupGoogleRedirectInterceptor(page: Page): Promise<void> {
-  try {
-    const client = await page.target().createCDPSession()
-
-    // Enable Fetch domain strictly for /sorry/ bot gate pages
-    await client.send('Fetch.enable', {
-      patterns: [
-        { urlPattern: '*://www.google.*/sorry/*', requestStage: 'Request' },
-        { urlPattern: '*://google.*/sorry/*', requestStage: 'Request' },
-        { urlPattern: '*://ipv4.google.*/sorry/*', requestStage: 'Request' },
-        { urlPattern: '*://www.google.*/sorry/*', requestStage: 'Response' },
-        { urlPattern: '*://google.*/sorry/*', requestStage: 'Response' }
-      ]
-    })
-
-    client.on('Fetch.requestPaused', async (event: any) => {
-      const { requestId, request, responseStatusCode, responseHeaders } = event
-      const url = request?.url || ''
-
-      try {
-        if (isAuthOrAccountUrl(url)) {
-          await client.send('Fetch.continueRequest', { requestId })
-          return
-        }
-
-        // Check if this is a server-side redirect (302/303) pointing to a Google interstitial
-        if (responseStatusCode && (responseStatusCode === 301 || responseStatusCode === 302 || responseStatusCode === 303 || responseStatusCode === 307)) {
-          const locationHeader = responseHeaders?.find(
-            (h: any) => h.name.toLowerCase() === 'location'
-          )
-          if (locationHeader && isGoogleRedirectUrl(locationHeader.value)) {
-            const destUrl = extractDestinationUrl(locationHeader.value)
-            if (destUrl) {
-              logger.info('browser', `[GoogleRedirectInterceptor] Intercepted 302 redirect to Google interstitial. Redirecting to: ${destUrl.slice(0, 120)}`)
-              await client.send('Fetch.failRequest', { requestId, errorReason: 'Aborted' })
-              try {
-                await page.goto(destUrl, { waitUntil: 'domcontentloaded' })
-              } catch { /* Page may have been navigated by user */ }
-              return
-            }
-          }
-        }
-
-        // Check if this request itself is a Google redirect URL
-        if (isGoogleRedirectUrl(url)) {
-          const destUrl = extractDestinationUrl(url)
-          if (destUrl) {
-            logger.info('browser', `[GoogleRedirectInterceptor] Intercepted Google redirect: ${url.slice(0, 80)} → ${destUrl.slice(0, 120)}`)
-            await client.send('Fetch.failRequest', { requestId, errorReason: 'Aborted' })
-            try {
-              await page.goto(destUrl, { waitUntil: 'domcontentloaded' })
-            } catch { /* Page may have been navigated by user */ }
-            return
-          }
-        }
-
-        // Not a blocked redirect — continue the request normally
-        await client.send('Fetch.continueRequest', { requestId })
-      } catch (err: any) {
-        try {
-          await client.send('Fetch.continueRequest', { requestId })
-        } catch { /* Already handled or page navigated */ }
-      }
-    })
-
-    logger.info('browser', '[GoogleRedirectInterceptor] CDP Fetch interception active (auth-safe)')
-  } catch (err: any) {
-    logger.warn('browser', `[GoogleRedirectInterceptor] Failed to setup: ${err.message}`)
-  }
+export async function setupGoogleRedirectInterceptor(_page: Page): Promise<void> {
+  logger.info('browser', '[GoogleRedirectInterceptor] Auto-redirect disabled to prevent infinite reload loops')
 }

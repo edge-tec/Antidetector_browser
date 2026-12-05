@@ -134,6 +134,20 @@ export function buildInjectionScript(fingerprint: Fingerprint, browserType?: 'ch
         var loc = (typeof window !== 'undefined' ? window.location : null) || {};
         var rawHost = (loc.hostname || loc.host || '').toLowerCase();
         var host = rawHost.split(':')[0];
+        var path = (loc.pathname || '').toLowerCase();
+        var href = (loc.href || '').toLowerCase();
+
+        // Always keep peripheral canvas/audio noise off bot/verification & challenge pages
+        // so Cloudflare Turnstile / hCaptcha / reCAPTCHA challenges do not reload in a loop.
+        if (
+          host === 'challenges.cloudflare.com' || host.endsWith('.cloudflare.com') ||
+          host === 'hcaptcha.com' || host.endsWith('.hcaptcha.com') ||
+          host === 'recaptcha.net' || host.endsWith('.recaptcha.net') ||
+          path.indexOf('/cdn-cgi/') !== -1
+        ) {
+          return true;
+        }
+
         var isTrustedAuthHost = (
           host === 'x.com' || host.endsWith('.x.com') ||
           host === 'twitter.com' || host.endsWith('.twitter.com') ||
@@ -148,9 +162,6 @@ export function buildInjectionScript(fingerprint: Fingerprint, browserType?: 'ch
         if (!isTrustedAuthHost) {
           return false;
         }
-
-        var path = (loc.pathname || '').toLowerCase();
-        var href = (loc.href || '').toLowerCase();
 
         return (
           host === 'accounts.google.com' ||
@@ -290,6 +301,11 @@ export async function injectFingerprint(page: Page, fingerprint: Fingerprint): P
 }
 
 async function applyPageEmulation(page: Page, fingerprint: Fingerprint): Promise<void> {
+  if (!page || (page as any).__apEmulationAttached) {
+    return
+  }
+  ;(page as any).__apEmulationAttached = true
+
   const isAndroid = fingerprint.navigator?.userAgent?.includes('Android') || fingerprint.navigator?.appVersion?.includes('Android')
   const isIOS = fingerprint.navigator?.userAgent?.includes('iPhone') || fingerprint.navigator?.userAgent?.includes('iPad') || fingerprint.navigator?.platform === 'iPhone'
   const isFirefox = fingerprint.browser?.type === 'firefox' || fingerprint.navigator?.userAgent?.includes('Firefox')

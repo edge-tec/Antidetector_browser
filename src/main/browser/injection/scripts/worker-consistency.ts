@@ -61,12 +61,14 @@ export function buildWorkerConsistencyScript(
 })();`
 
   return `
-// ═══ OffscreenCanvas & Worker WebGL Consistency ═══
+// ═══ OffscreenCanvas WebGL Consistency (Workers stay native & synchronized via CDP) ═══
 (function() {
   'use strict';
   const cloak = typeof __cloakFunction === 'function' ? __cloakFunction : function(f) { return f; };
 
-  // 1. Main-thread & Worker-thread OffscreenCanvas WebGL Vendor/Renderer override
+  // Main-thread OffscreenCanvas WebGL Vendor/Renderer override
+  // Note: Do NOT hijack window.Worker with blob: URLs because CSP (worker-src 'self'),
+  // Cloudflare challenge workers, and relative worker imports fail and trigger infinite page reloads.
   try {
     if (typeof OffscreenCanvas !== 'undefined' && OffscreenCanvas.prototype && OffscreenCanvas.prototype.getContext) {
       const origOffscreenGetContext = OffscreenCanvas.prototype.getContext;
@@ -82,33 +84,6 @@ export function buildWorkerConsistencyScript(
         }
         return ctx;
       }, 'getContext');
-    }
-  } catch (e) {}
-
-  // 2. Intercept classic Dedicated Worker & SharedWorker creation to prepend WorkerNavigator overrides
-  try {
-    const workerPreamble = ${JSON.stringify(workerBootstrapPayload)};
-    if (typeof window !== 'undefined' && typeof window.Worker === 'function') {
-      const OrigWorker = window.Worker;
-      const PatchedWorker = cloak(function Worker(scriptURL, options) {
-        if (!(this instanceof PatchedWorker)) {
-          return new PatchedWorker(scriptURL, options);
-        }
-        try {
-          const isModule = options && options.type === 'module';
-          const urlStr = String(scriptURL || '');
-          if (!isModule && (urlStr.startsWith('http://') || urlStr.startsWith('https://') || urlStr.startsWith('/'))) {
-            const absUrl = new URL(urlStr, window.location.href).href;
-            const wrappedBlob = new Blob([workerPreamble + '\\nimportScripts(' + JSON.stringify(absUrl) + ');'], { type: 'application/javascript' });
-            const blobUrl = URL.createObjectURL(wrappedBlob);
-            return new OrigWorker(blobUrl, options);
-          }
-        } catch (err) {}
-        return new OrigWorker(scriptURL, options);
-      }, 'Worker');
-      PatchedWorker.prototype = OrigWorker.prototype;
-      Object.setPrototypeOf(PatchedWorker, OrigWorker);
-      window.Worker = PatchedWorker;
     }
   } catch (e) {}
 })();`

@@ -60,36 +60,6 @@ export function installChromiumRuntimeExtension(
   try {
     ${rawInjectionPayload}
   } catch (err) {}
-
-  // Fallback injector for dynamic iframes or shadow trees
-  var code = ${JSON.stringify(rawInjectionPayload)};
-  function inject() {
-    try {
-      var target = document.documentElement || document.head || document.body;
-      if (target) {
-        var scriptEl = document.createElement('script');
-        scriptEl.textContent = code;
-        target.appendChild(scriptEl);
-        scriptEl.remove();
-        return true;
-      }
-    } catch (err) {}
-    return false;
-  }
-
-  if (document.readyState === 'loading') {
-    var observer = new MutationObserver(function(mutations, obs) {
-      if (document.documentElement || document.head || document.body) {
-        obs.disconnect();
-        inject();
-      }
-    });
-    try {
-      observer.observe(document, { childList: true, subtree: true });
-    } catch (e) {
-      document.addEventListener('DOMContentLoaded', inject, { once: true });
-    }
-  }
 })();
 `
 
