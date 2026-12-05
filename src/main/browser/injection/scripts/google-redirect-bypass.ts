@@ -10,5 +10,5 @@
  * Return a harmless no-op so search and verification pages settle cleanly.
  */
 export function buildGoogleRedirectBypassScript(): string {
-  return '// Google /sorry/ auto-redirect disabled to prevent infinite reload loops'
+  return ';(function(){ /* Google /sorry/ auto-redirect disabled to prevent infinite reload loops */ })();'
 }

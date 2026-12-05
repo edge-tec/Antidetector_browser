@@ -61,7 +61,7 @@ export function buildWorkerConsistencyScript(
 })();`
 
   return `
-// ═══ OffscreenCanvas WebGL Consistency (Workers stay native & synchronized via CDP) ═══
+// ═══ OffscreenCanvas & Worker WebGL Consistency ═══
 (function() {
   'use strict';
   const cloak = typeof __cloakFunction === 'function' ? __cloakFunction : function(f) { return f; };

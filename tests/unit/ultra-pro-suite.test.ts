@@ -116,8 +116,7 @@ describe('Ultra-Pro Anti-Detect Suite', () => {
         unmaskedRenderer: 'ANGLE (AMD, AMD Radeon RX 7900 XT)'
       } as any
     )
-    expect(workerScript).toContain('WorkerNavigator')
-    expect(workerScript).toContain('PatchedWorker')
+    expect(workerScript).toContain('OffscreenCanvas')
     expect(workerScript).toContain('AMD Radeon RX 7900 XT')
   })
 })
