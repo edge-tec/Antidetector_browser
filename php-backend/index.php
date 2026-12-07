@@ -6593,6 +6593,46 @@ if (!headers_sent()) {
                             </table>
                         </div>
 
+                        <!-- All Invoices (Including Pending & Expired) Sub-Panel -->
+                        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
+                                <div>
+                                    <h4 style="font-size: 15px; color: #FFF; margin-bottom: 2px;">All Invoices (Pending, Paid &amp; Expired)</h4>
+                                    <p style="font-size: 12px; color: var(--text-muted); margin: 0;">Search or permanently delete test, duplicate, or unpaid invoices.</p>
+                                </div>
+                                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                                    <input type="text" id="adminInvSearchInput" placeholder="Search invoice # or email..." style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; color: #FFF; font-size: 12px;" oninput="loadAdminInvoicesTable()">
+                                    <select id="adminInvStatusFilter" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; color: #FFF; font-size: 12px;" onchange="loadAdminInvoicesTable()">
+                                        <option value="">All Statuses</option>
+                                        <option value="pending">Pending</option>
+                                        <option value="paid">Paid</option>
+                                        <option value="expired">Expired</option>
+                                        <option value="refunded">Refunded</option>
+                                    </select>
+                                    <button class="btn btn-outline" style="padding: 6px 10px; font-size: 12px;" onclick="loadAdminInvoicesTable()">🔄 Refresh Invoices</button>
+                                </div>
+                            </div>
+                            <div style="overflow-x: auto;">
+                                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 13px;">
+                                    <thead>
+                                        <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted);">
+                                            <th style="padding: 8px 12px;">Invoice #</th>
+                                            <th style="padding: 8px 12px;">Customer</th>
+                                            <th style="padding: 8px 12px;">Plan</th>
+                                            <th style="padding: 8px 12px;">Gateway</th>
+                                            <th style="padding: 8px 12px;">Amount</th>
+                                            <th style="padding: 8px 12px;">Status</th>
+                                            <th style="padding: 8px 12px;">Created</th>
+                                            <th style="padding: 8px 12px;">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminInvoicesTableBody">
+                                        <tr><td colspan="8" style="padding: 14px; text-align: center; color: var(--text-muted);">Loading invoices...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
                         <!-- Webhook Event Audit Log Sub-Panel -->
                         <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 20px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
@@ -9855,7 +9895,7 @@ if (!headers_sent()) {
                 loadAdminPricingPlans();
             }
             if (tabName === 'gateways') loadPaymentGatewaysTable();
-            if (tabName === 'payments') loadPaymentsTable();
+            if (tabName === 'payments') { loadPaymentsTable(); loadAdminInvoicesTable(); }
             if (tabName === 'support') loadSupportConversations();
             if (tabName === 'user-support') loadUserPortalSupportThread();
             if (tabName === 'audit') loadAuditLogsTable();
@@ -13126,7 +13166,8 @@ if (!headers_sent()) {
                                 <td style="padding: 12px 16px; color:var(--text-muted); font-size:12px;">${p.paid_at || p.created_at || 'Recently'}</td>
                                 <td style="padding: 12px 16px; white-space:nowrap;">
                                     <button class="btn btn-outline" style="padding:4px 10px; font-size:11px; color:#2DD4BF; border-color:rgba(45,212,191,0.4); margin-right:6px;" onclick="openPaymentDetailsModal(${idx})">👁️ Details</button>
-                                    ${(isPaid && p.gateway === 'stripe') ? `<button class="btn btn-outline" style="padding:4px 8px; font-size:11px; color:#F87171;" onclick="refundPayment('${p.id}')">Refund</button>` : ''}
+                                    ${(isPaid && p.gateway === 'stripe') ? `<button class="btn btn-outline" style="padding:4px 8px; font-size:11px; color:#F87171; margin-right:6px;" onclick="refundPayment('${p.id}')">Refund</button>` : ''}
+                                    ${(p.invoice_id || p.invoice_number) ? `<button class="btn btn-outline" style="padding:4px 8px; font-size:11px; color:#F87171; border-color:rgba(248,113,113,0.4);" onclick="deleteInvoice('${esc(p.invoice_id || p.invoice_number)}', '${esc(p.invoice_number || ('INV-' + p.id))}')">🗑️ Delete</button>` : ''}
                                 </td>
                             </tr>
                         `;
@@ -13190,6 +13231,78 @@ if (!headers_sent()) {
                 }
             } catch(e) {
                 alert('Network error issuing refund.');
+            }
+        }
+
+        async function loadAdminInvoicesTable() {
+            const token = typeof getAdminSessionToken === 'function' ? getAdminSessionToken() : (localStorage.getItem('sessionToken') || '');
+            if (!token) return;
+            const tbody = document.getElementById('adminInvoicesTableBody');
+            if (!tbody) return;
+
+            const search = (document.getElementById('adminInvSearchInput')?.value || '').trim();
+            const status = (document.getElementById('adminInvStatusFilter')?.value || '').trim();
+            const qs = new URLSearchParams();
+            qs.set('token', token);
+            if (search) qs.set('search', search);
+            if (status) qs.set('status', status);
+
+            tbody.innerHTML = '<tr><td colspan="8" style="padding:14px; text-align:center; color:var(--text-muted);">Loading invoices...</td></tr>';
+            try {
+                const res = await fetch('/api/admin/get-invoices?' + qs.toString(), {
+                    headers: { 'Authorization': 'Bearer ' + token, 'X-Auth-Token': token }
+                });
+                const data = await res.json();
+                if (data.success && Array.isArray(data.data) && data.data.length > 0) {
+                    tbody.innerHTML = data.data.map(inv => {
+                        const st = (inv.status || 'pending').toLowerCase();
+                        const stColor = st === 'paid' ? '#10B981' : (st === 'pending' ? '#F59E0B' : '#F87171');
+                        const stBg = st === 'paid' ? 'rgba(16,185,129,0.15)' : (st === 'pending' ? 'rgba(245,158,11,0.15)' : 'rgba(248,113,113,0.15)');
+                        const invLabel = inv.invoice_number || inv.id;
+                        return `
+                            <tr style="border-bottom: 1px solid var(--border);">
+                                <td style="padding: 8px 12px; font-family: monospace; font-weight: 700; color: #818CF8;">${esc(invLabel)}</td>
+                                <td style="padding: 8px 12px; color: #FFF;">${esc(inv.user_name || 'User')}<br><span style="font-size:11px; color:var(--text-muted);">${esc(inv.user_email || inv.user_id || '')}</span></td>
+                                <td style="padding: 8px 12px; color: #2DD4BF; font-weight: 600;">${esc(inv.plan_name || inv.plan_id || '—')}</td>
+                                <td style="padding: 8px 12px; text-transform: uppercase; color: #E2E8F0;">${esc(inv.gateway || '—')}</td>
+                                <td style="padding: 8px 12px; font-weight: 700; color: #FFF;">$${parseFloat(inv.amount || 0).toFixed(2)}</td>
+                                <td style="padding: 8px 12px;"><span style="background:${stBg}; color:${stColor}; padding:2px 8px; border-radius:10px; font-size:10px; font-weight:800; text-transform:uppercase;">${esc(st)}</span></td>
+                                <td style="padding: 8px 12px; color: var(--text-muted); font-size: 11px;">${esc(inv.created_at || '')}</td>
+                                <td style="padding: 8px 12px; white-space: nowrap;">
+                                    <button class="btn btn-outline" style="padding: 4px 10px; font-size: 11px; color: #F87171; border-color: rgba(248,113,113,0.4);" onclick="deleteInvoice('${esc(inv.id)}', '${esc(invLabel)}')">🗑️ Delete</button>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="8" style="padding:14px; text-align:center; color:var(--text-muted);">No invoices found.</td></tr>';
+                }
+            } catch (e) {
+                tbody.innerHTML = '<tr><td colspan="8" style="padding:14px; text-align:center; color:#F87171;">Error loading invoices.</td></tr>';
+            }
+        }
+
+        async function deleteInvoice(identifier, label) {
+            if (!confirm('Are you sure you want to permanently delete invoice ' + (label || identifier) + '? This removes the invoice and any linked payment records.')) return;
+            const token = typeof getAdminSessionToken === 'function' ? getAdminSessionToken() : (localStorage.getItem('sessionToken') || '');
+            if (!token) { alert('Admin session expired. Please sign in again.'); return; }
+
+            try {
+                const res = await fetch('/api/admin/delete-invoice?token=' + encodeURIComponent(token), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token, 'X-Auth-Token': token },
+                    body: JSON.stringify({ invoice_id: identifier })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert('✓ ' + (data.message || 'Invoice deleted.'));
+                    loadPaymentsTable();
+                    loadAdminInvoicesTable();
+                } else {
+                    alert('Delete failed: ' + (data.error || 'Unknown error'));
+                }
+            } catch (e) {
+                alert('Network error deleting invoice.');
             }
         }
 

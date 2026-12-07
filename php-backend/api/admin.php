@@ -2527,6 +2527,82 @@ switch ($action) {
         respondJson(['success' => true, 'message' => "Payment #{$paymentId} marked as refunded."]);
         break;
 
+    case 'get-invoices':
+        try {
+            $search = trim($_GET['search'] ?? '');
+            $status = trim($_GET['status'] ?? '');
+
+            $sql = "
+                SELECT i.*,
+                       u.name AS user_name,
+                       u.email AS user_email,
+                       pl.name AS plan_name
+                FROM invoices i
+                LEFT JOIN users u ON i.user_id = u.id
+                LEFT JOIN pricing_plans pl ON pl.id = i.plan_id
+                WHERE 1=1
+            ";
+            $params = [];
+            if ($search !== '') {
+                $sql .= " AND (i.invoice_number LIKE ? OR i.id LIKE ? OR i.transaction_id LIKE ? OR u.email LIKE ? OR u.name LIKE ?)";
+                $like = "%$search%";
+                array_push($params, $like, $like, $like, $like, $like);
+            }
+            if ($status !== '') {
+                $sql .= " AND i.status = ?";
+                $params[] = $status;
+            }
+            $sql .= " ORDER BY i.created_at DESC LIMIT 100";
+            $stmt = $db->prepare($sql);
+            $stmt->execute($params);
+            respondJson(['success' => true, 'data' => $stmt->fetchAll(PDO::FETCH_ASSOC)]);
+        } catch (Throwable $e) {
+            respondJson(['success' => false, 'error' => $e->getMessage()], 500);
+        }
+        break;
+
+    case 'delete-invoice':
+        $input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
+        $identifier = trim((string)($input['invoice_id'] ?? $input['invoice_number'] ?? $input['id'] ?? $_GET['invoice_id'] ?? $_GET['invoice_number'] ?? $_GET['id'] ?? ''));
+        if ($identifier === '') {
+            respondJson(['success' => false, 'error' => 'Invoice ID or invoice number is required.'], 400);
+        }
+
+        $invStmt = $db->prepare("SELECT * FROM invoices WHERE id = ? OR invoice_number = ? LIMIT 1");
+        $invStmt->execute([$identifier, $identifier]);
+        $inv = $invStmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$inv) {
+            respondJson(['success' => false, 'error' => 'Invoice not found.'], 404);
+        }
+
+        try {
+            $db->beginTransaction();
+            $db->prepare("DELETE FROM payment_events WHERE invoice_id = ?")->execute([$inv['id']]);
+            $db->prepare("DELETE FROM payments WHERE invoice_id = ?")->execute([$inv['id']]);
+            try {
+                $db->prepare("DELETE FROM crypto_hd_deposits WHERE invoice_id = ? OR invoice_number = ?")->execute([$inv['id'], $inv['invoice_number']]);
+            } catch (Throwable $ignore) {}
+            $db->prepare("DELETE FROM invoices WHERE id = ?")->execute([$inv['id']]);
+            $db->commit();
+        } catch (Throwable $e) {
+            if ($db->inTransaction()) {
+                $db->rollBack();
+            }
+            respondJson(['success' => false, 'error' => 'Failed to delete invoice: ' . $e->getMessage()], 500);
+        }
+
+        logAdminAction(
+            $admin['id'],
+            $admin['email'],
+            'INVOICE_DELETED',
+            $inv['user_id'] ?? null,
+            "Deleted invoice {$inv['invoice_number']} (id: {$inv['id']}, status: {$inv['status']}, amount: {$inv['amount']})"
+        );
+
+        respondJson(['success' => true, 'message' => "Invoice {$inv['invoice_number']} deleted."]);
+        break;
+
     case 'login-as-user':
         $targetUserId = $_GET['id'] ?? null;
         if (!$targetUserId) {
