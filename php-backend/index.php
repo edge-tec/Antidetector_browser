@@ -3626,6 +3626,398 @@ if (!headers_sent()) {
             color: #111827 !important;
         }
 
+        /* ═══════════════════════════════════════════════
+           REFERENCE LANDING PAGE DESIGN COMPONENTS
+           ═══════════════════════════════════════════════ */
+        .ap-ref-hero-stage {
+            background:
+                radial-gradient(ellipse 68% 75% at 78% 38%, rgba(99, 102, 241, 0.13) 0%, rgba(59, 130, 246, 0.08) 42%, transparent 72%),
+                radial-gradient(ellipse 52% 60% at 12% 20%, rgba(14, 165, 233, 0.06) 0%, transparent 65%),
+                linear-gradient(135deg, #FFFFFF 0%, #F7F9FF 55%, #EEF2FF 100%) !important;
+            border-bottom: 1px solid #EEF2F7 !important;
+        }
+        .ap-ref-hero-grid {
+            padding: 112px 0 68px !important;
+            display: grid !important;
+            grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr) !important;
+            gap: 44px !important;
+            align-items: center !important;
+        }
+        .ap-kicker-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #64748B;
+            margin-bottom: 14px;
+            display: block;
+        }
+        .ap-hero-heading {
+            font-family: "Outfit", "Plus Jakarta Sans", sans-serif !important;
+            font-size: clamp(32px, 3.8vw, 48px) !important;
+            font-weight: 800 !important;
+            line-height: 1.12 !important;
+            letter-spacing: -0.03em !important;
+            color: #0F172A !important;
+            margin: 0 0 18px 0 !important;
+        }
+        .ap-hero-heading .ap-blue-line {
+            display: block;
+            color: #2563EB !important;
+            -webkit-text-fill-color: #2563EB !important;
+            background: none !important;
+        }
+        .ap-hero-sub {
+            color: #475569 !important;
+            font-size: 15.5px !important;
+            line-height: 1.65 !important;
+            max-width: 470px;
+            margin: 0 0 26px 0 !important;
+        }
+        .ap-hero-ctas {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        .ap-hero-trust-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px 24px;
+            align-items: center;
+        }
+        .ap-hero-trust-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+        }
+        .ap-hero-trust-ico {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #EFF6FF;
+            border: 1px solid #DBEAFE;
+            color: #2563EB;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .ap-hero-trust-item strong {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #0F172A;
+            line-height: 1.25;
+        }
+        .ap-hero-trust-item span {
+            display: block;
+            font-size: 11px;
+            color: #64748B;
+            line-height: 1.25;
+        }
+
+        /* Hero App Window Mockup */
+        .ap-app-window {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            box-shadow: 0 24px 64px rgba(37, 99, 235, 0.12), 0 4px 16px rgba(15, 23, 42, 0.05);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 146px minmax(0, 1fr);
+            min-height: 410px;
+            position: relative;
+            z-index: 3;
+        }
+        .ap-app-sidebar {
+            background: #F8FAFC;
+            border-right: 1px solid #EEF2F7;
+            padding: 14px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .ap-app-side-brand {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 2px 6px 14px 6px;
+            font-family: "Outfit", sans-serif;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #0F172A;
+            letter-spacing: 0.02em;
+        }
+        .ap-app-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 9px;
+            border-radius: 7px;
+            font-size: 11.5px;
+            font-weight: 500;
+            color: #64748B;
+            margin-bottom: 2px;
+        }
+        .ap-app-nav-item.active {
+            background: #EFF6FF;
+            color: #2563EB;
+            font-weight: 600;
+        }
+        .ap-app-upgrade-box {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 12px;
+        }
+        .ap-app-main {
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-width: 0;
+        }
+        .ap-app-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #F1F5F9;
+        }
+        .ap-app-search {
+            flex: 1;
+            max-width: 210px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 7px;
+            padding: 5px 10px;
+            font-size: 11px;
+            color: #94A3B8;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .ap-app-user {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .ap-app-avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #4F46E5;
+            color: #FFFFFF;
+            font-size: 10px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .ap-app-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .ap-app-profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 9px;
+        }
+        .ap-mini-profile-card {
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: left;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease;
+            cursor: pointer;
+        }
+        .ap-mini-profile-card:hover, .ap-mini-profile-card.is-selected {
+            border-color: #93C5FD;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+            background: #FAFCFF;
+        }
+        .ap-mini-kpi-row {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            padding-top: 4px;
+        }
+        .ap-mini-kpi {
+            background: #F8FAFC;
+            border: 1px solid #EEF2F7;
+            border-radius: 9px;
+            padding: 8px 10px;
+        }
+
+        /* Trust & Platforms Horizontal Bar */
+        .ap-platform-trust-bar {
+            background: #FFFFFF;
+            border-bottom: 1px solid #EEF2F7;
+            padding: 20px 0;
+        }
+        .ap-platform-trust-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .ap-pt-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .ap-pt-ico {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: #EFF6FF;
+            color: #2563EB;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* 6-Column Features Grid (Reference Design) */
+        .ap-features-6grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        .ap-feat-tile {
+            background: #FFFFFF;
+            border: 1px solid #EEF2F7;
+            border-radius: 14px;
+            padding: 20px 18px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .ap-feat-tile:hover {
+            transform: translateY(-3px);
+            border-color: #BFDBFE;
+            box-shadow: 0 12px 26px rgba(37, 99, 235, 0.08);
+        }
+        .ap-feat-tile-ico {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: #EEF2FF;
+            color: #4F46E5;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .ap-feat-tile h3 {
+            font-size: 14.5px !important;
+            font-weight: 700 !important;
+            color: #0F172A !important;
+            margin: 0 0 8px 0 !important;
+            line-height: 1.3 !important;
+        }
+        .ap-feat-tile p {
+            font-size: 12.5px !important;
+            color: #64748B !important;
+            line-height: 1.55 !important;
+            margin: 0 !important;
+        }
+
+        /* 4-Step Connected Horizontal Timeline (Reference Design) */
+        .ap-steps-timeline {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24px;
+            padding-top: 12px;
+        }
+        .ap-steps-timeline::before {
+            content: "";
+            position: absolute;
+            top: 38px;
+            left: 12%;
+            right: 12%;
+            height: 2px;
+            background: linear-gradient(90deg, #DBEAFE 0%, #93C5FD 50%, #DBEAFE 100%);
+            z-index: 0;
+        }
+        .ap-step-node {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 0 8px;
+        }
+        .ap-step-icon-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: #EFF6FF;
+            border: 1px solid #DBEAFE;
+            color: #2563EB;
+            margin-bottom: 16px;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.08);
+        }
+        .ap-step-num {
+            position: absolute;
+            top: -8px;
+            left: -10px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #2563EB;
+            color: #FFFFFF;
+            font-size: 11.5px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+        }
+        .ap-step-node h3 {
+            font-size: 15.5px !important;
+            font-weight: 700 !important;
+            color: #0F172A !important;
+            margin: 0 0 6px 0 !important;
+        }
+        .ap-step-node p {
+            font-size: 13px !important;
+            color: #64748B !important;
+            line-height: 1.55 !important;
+            margin: 0 auto !important;
+            max-width: 230px;
+        }
+
+        @media (max-width: 1180px) {
+            .ap-features-6grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 980px) {
+            .ap-ref-hero-grid { grid-template-columns: 1fr !important; padding: 96px 0 52px !important; }
+            .ap-app-window { grid-template-columns: 1fr; }
+            .ap-app-sidebar { display: none; }
+            .ap-app-profiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .ap-mini-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .ap-steps-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .ap-steps-timeline::before { display: none; }
+        }
+        @media (max-width: 640px) {
+            .ap-features-6grid { grid-template-columns: 1fr; }
+            .ap-steps-timeline { grid-template-columns: 1fr; }
+            .ap-app-profiles-grid { grid-template-columns: 1fr; }
+        }
+
         /* ── Print Styles ── */
         @media print {
             .admin-sidebar, .navbar, #liveChatWidgetTrigger, #liveChatWidgetWindow, .mobile-nav-toggle {
@@ -3718,21 +4110,19 @@ if (!headers_sent()) {
     <nav class="navbar">
         <a href="/" class="logo" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none;">
             <img src="/favicon.png" alt="AntiProfiles" style="height: 36px; width: 36px; object-fit: contain; flex-shrink: 0;" onerror="this.onerror=null; this.src='/logo.png';">
-            <span style="font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.03em; color: #111827; line-height: 1;">Anti<span style="color: #2563EB;">Profiles</span></span>
+            <span style="font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.02em; color: #0F172A; line-height: 1;">ANTI<span style="color: #2563EB;">PROFILES</span></span>
         </a>
         <ul class="nav-links">
-            <li><a href="/features">Features (52)</a></li>
-            <li><a href="#ecosystem">Ecosystem</a></li>
+            <li><a href="#">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
             <li><a href="#how-it-works">How It Works</a></li>
             <li><a href="#downloads">Downloads</a></li>
-            <li><a href="#pricing">Pricing</a></li>
-            <li><a href="#live-support-showcase">Support</a></li>
             <li><a href="#faq">FAQ</a></li>
-            <li><a href="#contact">Contact</a></li>
         </ul>
         <div class="nav-actions">
-            <a href="/login" class="btn btn-outline nav-btn-signin" style="padding: 7px 14px; font-size: 12.5px; text-decoration: none;" onclick="openModal('login'); return false;">Sign In</a>
-            <a href="/register" class="btn btn-primary nav-btn-getstarted" style="padding: 7px 16px; font-size: 12.5px; background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-weight: 800; text-decoration: none;" onclick="openModal('register'); return false;">Get Started</a>
+            <a href="/login" class="nav-btn-signin" style="padding: 8px 14px; font-size: 13.5px; font-weight: 600; color: #374151; text-decoration: none;" onclick="openModal('login'); return false;">Login</a>
+            <a href="/register" class="btn btn-primary nav-btn-getstarted" style="padding: 9px 18px; font-size: 13.5px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;" onclick="openModal('register'); return false;">Get Started Free &rarr;</a>
             <button class="mobile-nav-toggle" id="mobileNavToggle" onclick="toggleMobileNav()" aria-label="Toggle Navigation"><svg class="lp-ico" width="20" height="20" aria-hidden="true"><use href="#lp-ico-menu"></use></svg></button>
         </div>
     </nav>
@@ -3753,103 +4143,191 @@ if (!headers_sent()) {
         </div>
     </div>
 
-    <!-- 1. Hero Section — Full-Bleed 3D Animated Anti-Detect & Fingerprint Stage -->
-    <section class="hero-stage" id="heroStage">
+    <!-- 1. Hero Section — Clean Enterprise Antidetect Workspace Stage -->
+    <section class="hero-stage ap-ref-hero-stage" id="heroStage">
         <canvas id="hero3dCanvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
         <div class="hero-scrim" aria-hidden="true"></div>
 
-        <div class="hero container">
-            <!-- Left Column: Display Copy & Conversion Actions -->
+        <div class="hero container ap-ref-hero-grid">
+            <!-- Left Column: Crisp Copy & Conversion Actions -->
             <div>
-                <div class="hero-kicker">
-                    <span class="hero-kicker-line" aria-hidden="true"></span>
-                    <span class="hero-kicker-ver">v2.2.6 ULTRA-PRO</span>
-                    <span>• Chromium 137 + Camoufox • Real Hardware Fingerprints</span>
-                </div>
-                <h1>
-                    Browse Invisibly.<br>
-                    <span class="hero-gradient-text">Isolate Every Fingerprint.</span><br>
-                    Scale Without Limits.
+                <span class="ap-kicker-label">PROFESSIONAL ANTI-DETECT BROWSER</span>
+                <h1 class="ap-hero-heading">
+                    Your Digital Profiles.
+                    <span class="ap-blue-line">One Powerful Workspace.</span>
                 </h1>
-                <p class="hero-lead">
-                    Run hundreds of completely isolated browser profiles with hardware-grade Canvas, WebGL, Audio &amp; TLS fingerprint masking, residential proxy routing, and zero-leak WebRTC protection.
+                <p class="ap-hero-sub">
+                    Manage browser profiles, organize your digital workspace, and simplify your browsing operations with AntiProfiles.
                 </p>
-                <div class="hero-actions">
-                    <a href="/register" class="btn btn-primary" style="padding: 14px 30px; font-size: 15px; text-decoration: none; display:inline-flex; align-items:center; gap:8px;" onclick="openModal('register'); return false;"><span>Start Free Trial</span><svg class="lp-ico" width="16" height="16" aria-hidden="true"><use href="#lp-ico-arrow-right"></use></svg></a>
-                    <a href="<?= htmlspecialchars($activeLandingReleases[$detectedPlatform]['url'] ?? '#downloads') ?>" id="heroDynamicDownloadBtn" class="btn btn-outline" style="padding: 14px 24px; font-size: 14.5px; border-color: rgba(45,212,191,0.42); display:inline-flex; align-items:center; gap:8px;"><svg class="lp-ico" width="16" height="16" aria-hidden="true"><use href="#lp-ico-download"></use></svg><span>Download App</span></a>
-                    <a href="#pricing" class="btn btn-outline" style="padding: 14px 22px; font-size: 14.5px;">View Pricing</a>
+                <div class="ap-hero-ctas">
+                    <a href="/register" class="btn btn-primary" style="padding: 13px 24px; font-size: 14.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;" onclick="openModal('register'); return false;"><span>Get Started for Free</span><span>&rarr;</span></a>
+                    <a href="#features" class="btn btn-outline" style="padding: 13px 22px; font-size: 14.5px; text-decoration: none;">Explore Features</a>
                 </div>
-                <div class="hero-trust-pills">
-                    <span><svg class="lp-ico" width="13" height="13" style="color: #0D9488;margin-right:4px;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><strong>No credit card</strong> required</span>
-                    <span><svg class="lp-ico" width="13" height="13" style="color: #0D9488;margin-right:4px;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><strong>99.8%</strong> Stealth Score</span>
-                    <span><svg class="lp-ico" width="13" height="13" style="color: #0D9488;margin-right:4px;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><strong>Win / Mac / Linux</strong> Native</span>
+                <div class="ap-hero-trust-row">
+                    <div class="ap-hero-trust-item">
+                        <span class="ap-hero-trust-ico"><svg class="lp-ico" width="15" height="15" aria-hidden="true"><use href="#lp-ico-shield"></use></svg></span>
+                        <div><strong>Secure &amp; Private</strong><span>Built for your privacy</span></div>
+                    </div>
+                    <div class="ap-hero-trust-item">
+                        <span class="ap-hero-trust-ico"><svg class="lp-ico" width="15" height="15" aria-hidden="true"><use href="#lp-ico-layers"></use></svg></span>
+                        <div><strong>Flexible &amp; Powerful</strong><span>For any use case</span></div>
+                    </div>
+                    <div class="ap-hero-trust-item">
+                        <span class="ap-hero-trust-ico"><svg class="lp-ico" width="15" height="15" aria-hidden="true"><use href="#lp-ico-check"></use></svg></span>
+                        <div><strong>Trusted Platform</strong><span>Used by professionals</span></div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Right Column: Live Interactive Anti-Detect Stealth Cockpit -->
-            <div class="hero-cockpit" aria-label="Interactive AntiProfiles Stealth Cockpit Preview">
-                <div class="cockpit-topbar">
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                        <div class="cockpit-dots" aria-hidden="true">
-                            <span style="background: #EF4444;"></span>
-                            <span style="background: #F59E0B;"></span>
-                            <span style="background: #10B981;"></span>
+            <!-- Right Column: Clean Interactive AntiProfiles App Workspace Mockup -->
+            <div class="ap-app-window" aria-label="AntiProfiles Browser Workspace Preview">
+                <div class="ap-app-sidebar">
+                    <div>
+                        <div class="ap-app-side-brand">
+                            <img src="/favicon.png" alt="" style="width: 18px; height: 18px; object-fit: contain;">
+                            <span>ANTIPROFILES</span>
                         </div>
-                        <span class="cockpit-title">AntiProfiles Engine v2.2.6</span>
+                        <div class="ap-app-nav-item active"><svg class="lp-ico" width="13" height="13" aria-hidden="true"><use href="#lp-ico-layers"></use></svg> Dashboard</div>
+                        <div class="ap-app-nav-item"><svg class="lp-ico" width="13" height="13" aria-hidden="true"><use href="#lp-ico-globe"></use></svg> Profiles</div>
+                        <div class="ap-app-nav-item"><svg class="lp-ico" width="13" height="13" aria-hidden="true"><use href="#lp-ico-link"></use></svg> Proxies</div>
+                        <div class="ap-app-nav-item"><svg class="lp-ico" width="13" height="13" aria-hidden="true"><use href="#lp-ico-users"></use></svg> Team</div>
+                        <div class="ap-app-nav-item"><svg class="lp-ico" width="13" height="13" aria-hidden="true"><use href="#lp-ico-cpu"></use></svg> Automation</div>
+                        <div class="ap-app-nav-item"><svg class="lp-ico" width="13" height="13" aria-hidden="true"><use href="#lp-ico-code"></use></svg> API</div>
+                        <div class="ap-app-nav-item"><svg class="lp-ico" width="13" height="13" aria-hidden="true"><use href="#lp-ico-gear"></use></svg> Settings</div>
                     </div>
-                    <span class="cockpit-score-pill" style="display:inline-flex; align-items:center; gap:5px;"><svg class="lp-ico" width="13" height="13" aria-hidden="true"><use href="#lp-ico-shield"></use></svg> 99.8% Undetectable</span>
+                    <div class="ap-app-upgrade-box">
+                        <div style="font-size: 11px; font-weight: 700; color: #0F172A;">Upgrade Plan</div>
+                        <div style="font-size: 10px; color: #64748B; margin-top: 2px;">Unlock more profiles &rarr;</div>
+                    </div>
                 </div>
 
-                <div class="cockpit-profiles" id="heroCockpitProfiles">
-                    <button type="button" class="cockpit-profile-row is-selected" data-canvas="0x9A4F...E21B (Noise +0.4%)" data-gpu="Apple M4 Max Metal GPU" data-proxy="US Residential • 18ms" data-webrtc="Kill-Switch Active">
-                        <div>
-                            <h4>US E-Commerce Store #01</h4>
-                            <p>macOS Sequoia • US New York • Chromium 137</p>
+                <div class="ap-app-main">
+                    <div class="ap-app-topbar">
+                        <div class="ap-app-search">
+                            <svg class="lp-ico" width="12" height="12" aria-hidden="true"><use href="#lp-ico-search"></use></svg>
+                            <span>Search anything...</span>
                         </div>
-                        <span class="cockpit-status-chip cockpit-status-running" style="display:inline-flex; align-items:center; gap:4px;"><svg class="lp-ico" width="11" height="11" aria-hidden="true"><use href="#lp-ico-activity"></use></svg> Running</span>
-                    </button>
-
-                    <button type="button" class="cockpit-profile-row" data-canvas="0x4C81...7D90 (Noise +0.7%)" data-gpu="NVIDIA RTX 4090 Direct3D11" data-proxy="UK Mobile SOCKS5 • 24ms" data-webrtc="Proxy Tunnel Locked">
-                        <div>
-                            <h4>UK Meta Ads Workspace</h4>
-                            <p>Windows 11 • UK London • Dual-Kernel</p>
+                        <div class="ap-app-user">
+                            <svg class="lp-ico" width="14" height="14" style="color: #64748B;" aria-hidden="true"><use href="#lp-ico-bell"></use></svg>
+                            <span class="ap-app-avatar">JD</span>
+                            <div style="line-height: 1.2;">
+                                <div style="font-size: 11px; font-weight: 700; color: #0F172A;">John Doe</div>
+                                <div style="font-size: 9.5px; color: #64748B;">Team Owner</div>
+                            </div>
                         </div>
-                        <span class="cockpit-status-chip cockpit-status-running" style="display:inline-flex; align-items:center; gap:4px;"><svg class="lp-ico" width="11" height="11" aria-hidden="true"><use href="#lp-ico-activity"></use></svg> Running</span>
-                    </button>
-
-                    <button type="button" class="cockpit-profile-row" data-canvas="0x3F6A...19D2 (iOS WebKit)" data-gpu="Apple A19 Pro GPU (6 Cores)" data-proxy="US 5G Mobile • 21ms" data-webrtc="Zero WebRTC / DNS Leak">
-                        <div>
-                            <h4>iPhone 17 Pro Max Social</h4>
-                            <p>iOS 26.1 • Apple A19 Pro • Touch Emulation</p>
-                        </div>
-                        <span class="cockpit-status-chip cockpit-status-running" style="display:inline-flex; align-items:center; gap:4px;"><svg class="lp-ico" width="11" height="11" aria-hidden="true"><use href="#lp-ico-activity"></use></svg> Running</span>
-                    </button>
-
-                    <button type="button" class="cockpit-profile-row" data-canvas="0x7E12...B04C (C++ Native)" data-gpu="Mesa Intel Iris Xe (RPL-P)" data-proxy="DE Residential • 14ms" data-webrtc="Zero DNS / UDP Leak">
-                        <div>
-                            <h4>EU Automation &amp; Affiliate Hub</h4>
-                            <p>Linux x64 • DE Frankfurt • Camoufox C++</p>
-                        </div>
-                        <span class="cockpit-status-chip cockpit-status-ready" style="display:inline-flex; align-items:center; gap:4px;"><svg class="lp-ico" width="11" height="11" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Ready</span>
-                    </button>
-                </div>
-
-                <div class="cockpit-telemetry" aria-live="polite">
-                    <div class="cockpit-metric">
-                        <span class="cockpit-metric-label">Canvas Fingerprint</span>
-                        <span class="cockpit-metric-val" id="cockpitCanvasVal">0x9A4F...E21B (Noise +0.4%)</span>
                     </div>
-                    <div class="cockpit-metric">
-                        <span class="cockpit-metric-label">WebGL Hardware Mask</span>
-                        <span class="cockpit-metric-val" id="cockpitGpuVal">Apple M4 Metal GPU</span>
+
+                    <div class="ap-app-header-row">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 700; color: #0F172A;">Browser Profiles</div>
+                            <div style="font-size: 10.5px; color: #64748B;">Create and manage your isolated browser profiles</div>
+                        </div>
+                        <a href="/register" onclick="openModal('register'); return false;" class="btn btn-primary" style="padding: 5px 11px !important; font-size: 11px !important; border-radius: 6px !important; text-decoration: none;">+ Create Profile</a>
                     </div>
-                    <div class="cockpit-metric">
-                        <span class="cockpit-metric-label">Encrypted Proxy Route</span>
-                        <span class="cockpit-metric-val" id="cockpitProxyVal">US Residential • 18ms</span>
+
+                    <div class="ap-app-profiles-grid" id="heroCockpitProfiles">
+                        <div class="ap-mini-profile-card is-selected">
+                            <div style="display: flex; align-items: center; gap: 7px; margin-bottom: 6px;">
+                                <span style="width: 22px; height: 22px; border-radius: 50%; background: #1877F2; color: #FFF; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;">f</span>
+                                <div style="min-width: 0;">
+                                    <div style="font-size: 11.5px; font-weight: 700; color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Facebook Ads</div>
+                                    <div style="font-size: 9.5px; color: #059669; font-weight: 600;">● Ready</div>
+                                </div>
+                            </div>
+                            <div style="font-size: 9.5px; color: #64748B;">Windows 11 • Chrome 137</div>
+                            <div style="font-size: 9.5px; color: #94A3B8; margin-top: 2px;">Residential proxy</div>
+                        </div>
+
+                        <div class="ap-mini-profile-card">
+                            <div style="display: flex; align-items: center; gap: 7px; margin-bottom: 6px;">
+                                <span style="width: 22px; height: 22px; border-radius: 50%; background: #EA4335; color: #FFF; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;">G</span>
+                                <div style="min-width: 0;">
+                                    <div style="font-size: 11.5px; font-weight: 700; color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Google Workspace</div>
+                                    <div style="font-size: 9.5px; color: #2563EB; font-weight: 600;">● Running</div>
+                                </div>
+                            </div>
+                            <div style="font-size: 9.5px; color: #64748B;">macOS 15 • Chrome 137</div>
+                            <div style="font-size: 9.5px; color: #94A3B8; margin-top: 2px;">US • New York</div>
+                        </div>
+
+                        <div class="ap-mini-profile-card">
+                            <div style="display: flex; align-items: center; gap: 7px; margin-bottom: 6px;">
+                                <span style="width: 22px; height: 22px; border-radius: 50%; background: #111827; color: #FFF; font-size: 10px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;">TT</span>
+                                <div style="min-width: 0;">
+                                    <div style="font-size: 11.5px; font-weight: 700; color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">TikTok Marketing</div>
+                                    <div style="font-size: 9.5px; color: #059669; font-weight: 600;">● Running</div>
+                                </div>
+                            </div>
+                            <div style="font-size: 9.5px; color: #64748B;">iOS 18 • WebKit</div>
+                            <div style="font-size: 9.5px; color: #94A3B8; margin-top: 2px;">US • Los Angeles</div>
+                        </div>
+
+                        <div class="ap-mini-profile-card">
+                            <div style="display: flex; align-items: center; gap: 7px; margin-bottom: 6px;">
+                                <span style="width: 22px; height: 22px; border-radius: 50%; background: #F59E0B; color: #FFF; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;">a</span>
+                                <div style="min-width: 0;">
+                                    <div style="font-size: 11.5px; font-weight: 700; color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Amazon Seller</div>
+                                    <div style="font-size: 9.5px; color: #059669; font-weight: 600;">● Ready</div>
+                                </div>
+                            </div>
+                            <div style="font-size: 9.5px; color: #64748B;">Windows 11 • Chrome 137</div>
+                            <div style="font-size: 9.5px; color: #94A3B8; margin-top: 2px;">Residential proxy</div>
+                        </div>
+
+                        <div class="ap-mini-profile-card">
+                            <div style="display: flex; align-items: center; gap: 7px; margin-bottom: 6px;">
+                                <span style="width: 22px; height: 22px; border-radius: 50%; background: #D97706; color: #FFF; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;">₿</span>
+                                <div style="min-width: 0;">
+                                    <div style="font-size: 11.5px; font-weight: 700; color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Crypto Trading</div>
+                                    <div style="font-size: 9.5px; color: #059669; font-weight: 600;">● Ready</div>
+                                </div>
+                            </div>
+                            <div style="font-size: 9.5px; color: #64748B;">Linux • Camoufox C++</div>
+                            <div style="font-size: 9.5px; color: #94A3B8; margin-top: 2px;">DE • Frankfurt</div>
+                        </div>
+
+                        <div class="ap-mini-profile-card">
+                            <div style="display: flex; align-items: center; gap: 7px; margin-bottom: 6px;">
+                                <span style="width: 22px; height: 22px; border-radius: 50%; background: #0F172A; color: #FFF; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;">𝕏</span>
+                                <div style="min-width: 0;">
+                                    <div style="font-size: 11.5px; font-weight: 700; color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Twitter Management</div>
+                                    <div style="font-size: 9.5px; color: #059669; font-weight: 600;">● Ready</div>
+                                </div>
+                            </div>
+                            <div style="font-size: 9.5px; color: #64748B;">Windows 11 • Chrome 137</div>
+                            <div style="font-size: 9.5px; color: #94A3B8; margin-top: 2px;">US • Chicago</div>
+                        </div>
                     </div>
-                    <div class="cockpit-metric">
-                        <span class="cockpit-metric-label">WebRTC &amp; DNS Shield</span>
-                        <span class="cockpit-metric-val" id="cockpitWebrtcVal">Kill-Switch Active</span>
+
+                    <div class="ap-mini-kpi-row">
+                        <div class="ap-mini-kpi">
+                            <div style="font-size: 9.5px; color: #64748B;">Total Profiles</div>
+                            <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 3px;">
+                                <strong style="font-size: 16px; color: #0F172A;">24</strong>
+                                <span style="font-size: 9.5px; color: #059669; font-weight: 700;">+12%</span>
+                            </div>
+                        </div>
+                        <div class="ap-mini-kpi">
+                            <div style="font-size: 9.5px; color: #64748B;">Active Profiles</div>
+                            <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 3px;">
+                                <strong style="font-size: 16px; color: #0F172A;">18</strong>
+                                <span style="font-size: 9.5px; color: #059669; font-weight: 700;">+18%</span>
+                            </div>
+                        </div>
+                        <div class="ap-mini-kpi">
+                            <div style="font-size: 9.5px; color: #64748B;">Team Members</div>
+                            <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 3px;">
+                                <strong style="font-size: 16px; color: #0F172A;">6</strong>
+                                <span style="font-size: 9.5px; color: #4F46E5; font-weight: 700;">+4%</span>
+                            </div>
+                        </div>
+                        <div class="ap-mini-kpi">
+                            <div style="font-size: 9.5px; color: #64748B;">Proxy Usage</div>
+                            <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 3px;">
+                                <strong style="font-size: 16px; color: #0F172A;">72%</strong>
+                                <span style="font-size: 9.5px; color: #2563EB; font-weight: 700;">Healthy</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -3859,16 +4337,34 @@ if (!headers_sent()) {
         <button type="button" id="hero3dToggleBtn" class="hero-3d-toggle" style="display:inline-flex;align-items:center;gap:6px;"><svg class="lp-ico" width="13" height="13" aria-hidden="true"><use href="#lp-ico-pause"></use></svg><span>Pause 3D</span></button>
     </section>
 
-    <!-- Ultra-Pro Live Stealth Verification & Hardware Benchmark Strip -->
-    <section class="lp-benchmark-strip" aria-label="Verified Anti-Detect Stealth Benchmarks">
-        <div class="container lp-benchmark-inner">
-            <span class="lp-benchmark-label">Verified Against Leading Detectors</span>
-            <div class="lp-benchmark-pills">
-                <span class="lp-bench-pill"><span class="lp-bench-dot" aria-hidden="true"></span>PixelScan 100% Pass</span>
-                <span class="lp-bench-pill"><span class="lp-bench-dot" aria-hidden="true"></span>CreepJS Human Trust</span>
-                <span class="lp-bench-pill"><span class="lp-bench-dot" aria-hidden="true"></span>BrowserLeaks Zero-Leak</span>
-                <span class="lp-bench-pill"><span class="lp-bench-dot" aria-hidden="true"></span>Whoer 100% Anonymity</span>
-                <span class="lp-bench-pill"><span class="lp-bench-dot" aria-hidden="true"></span>Real Factory CPU/GPU/RAM</span>
+    <!-- Trust & Platforms Strip (Matches Reference Design) -->
+    <section class="ap-platform-trust-bar" aria-label="Supported Platforms and Core Guarantees">
+        <div class="container ap-platform-trust-inner">
+            <div>
+                <div style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #94A3B8; text-transform: uppercase; margin-bottom: 6px;">WORKS WITH ALL MAJOR PLATFORMS</div>
+                <div style="display: flex; align-items: center; gap: 18px; font-size: 13px; font-weight: 600; color: #334155;">
+                    <span style="display: inline-flex; align-items: center; gap: 6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="#0078D4" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg> Windows</span>
+                    <span style="display: inline-flex; align-items: center; gap: 6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="#111827" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.14 1.85-1 2.95 1.07.08 2.16-.52 2.82-1.33"/></svg> macOS</span>
+                    <span style="display: inline-flex; align-items: center; gap: 6px;"><svg class="lp-ico" width="14" height="14" style="color: #334155;" aria-hidden="true"><use href="#lp-ico-terminal"></use></svg> Linux</span>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 22px;">
+                <div class="ap-pt-item">
+                    <span class="ap-pt-ico"><svg class="lp-ico" width="15" height="15" aria-hidden="true"><use href="#lp-ico-shield"></use></svg></span>
+                    <div style="line-height: 1.25;"><strong style="font-size: 12.5px; color: #0F172A; display: block;">Secure</strong><span style="font-size: 11px; color: #64748B;">Your data stays private</span></div>
+                </div>
+                <div class="ap-pt-item">
+                    <span class="ap-pt-ico"><svg class="lp-ico" width="15" height="15" aria-hidden="true"><use href="#lp-ico-layers"></use></svg></span>
+                    <div style="line-height: 1.25;"><strong style="font-size: 12.5px; color: #0F172A; display: block;">Multiple Use Cases</strong><span style="font-size: 11px; color: #64748B;">Built for professionals</span></div>
+                </div>
+                <div class="ap-pt-item">
+                    <span class="ap-pt-ico"><svg class="lp-ico" width="15" height="15" aria-hidden="true"><use href="#lp-ico-refresh"></use></svg></span>
+                    <div style="line-height: 1.25;"><strong style="font-size: 12.5px; color: #0F172A; display: block;">Regular Updates</strong><span style="font-size: 11px; color: #64748B;">Always improving</span></div>
+                </div>
+                <div class="ap-pt-item">
+                    <span class="ap-pt-ico"><svg class="lp-ico" width="15" height="15" aria-hidden="true"><use href="#lp-ico-headset"></use></svg></span>
+                    <div style="line-height: 1.25;"><strong style="font-size: 12.5px; color: #0F172A; display: block;">Dedicated Support</strong><span style="font-size: 11px; color: #64748B;">Here when you need us</span></div>
+                </div>
             </div>
         </div>
     </section>
@@ -4426,177 +4922,93 @@ if (!headers_sent()) {
         </div>
     </section>
 
-    <!-- 3. Core Features Showcase Preview Section -->
+    <!-- 3. Core Features Showcase Preview Section (Matches Reference Design) -->
     <section id="features" class="section container lp-deferred-section">
-        <div class="section-title">
-            <div class="section-eyebrow">
-                <svg class="lp-ico" width="14" height="14" aria-hidden="true"><use href="#lp-ico-sparkles"></use></svg><span>Advanced Anti-Detect Platform Architecture</span>
-            </div>
-            <h2>Built for Ultimate Stealth &amp; Multi-Account Scale</h2>
-            <p>AntiProfiles combines kernel-grade hardware spoofing, dual-engine isolation, residential proxy orchestration, and developer automation in a unified interface.</p>
+        <div class="section-title" style="margin-bottom: 40px;">
+            <span class="ap-kicker-label" style="color: #2563EB; margin-bottom: 10px;">POWERFUL FEATURES</span>
+            <h2 style="font-size: clamp(26px, 3vw, 34px); margin-bottom: 10px;">Everything You Need to Manage Your Browser Profiles</h2>
+            <p>A complete set of tools to simplify your workflow and give you full control over your digital identities.</p>
         </div>
 
-        <!-- 6 Core Architectural Pillar Cards -->
-        <div class="features-grid" style="margin-bottom: 36px;">
-            
-            <!-- Pillar 1: Fingerprint Defense -->
-            <div class="feature-card" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.25s ease;">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
-                        <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(45, 212, 191, 0.1); border: 1px solid rgba(45, 212, 191, 0.25); display: flex; align-items: center; justify-content: center; font-size: 24px;"><svg class="lp-ico" width="24" height="24" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-shield"></use></svg></div>
-                        <span style="font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 6px; background: rgba(45, 212, 191, 0.15); color: #0D9488; border: 1px solid rgba(45, 212, 191, 0.3);">13 Protection Shields</span>
-                    </div>
-                    <h3 style="font-size: 18px; font-weight: 700; color: #0F172A; margin-bottom: 8px;">Fingerprint Protection</h3>
-                    <p style="color: var(--text-muted); font-size: 13.5px; line-height: 1.6; margin-bottom: 16px;">
-                        Canvas 2D noise injection, WebGL GPU masking, AudioContext waveform protection, ClientRects noise, and zero WebRTC IP leak shields.
-                    </p>
-                </div>
-                <a href="/features?category=fingerprint" style="color: #0D9488; font-weight: 700; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
-                    <span>View 13 Fingerprint Shields</span>
-                    <span>→</span>
-                </a>
+        <div class="ap-features-6grid">
+            <div class="ap-feat-tile">
+                <div class="ap-feat-tile-ico"><svg class="lp-ico" width="20" height="20" aria-hidden="true"><use href="#lp-ico-shield"></use></svg></div>
+                <h3>Isolated Browser Profiles</h3>
+                <p>Each profile runs in a separate, secure environment with unique fingerprint settings.</p>
             </div>
-
-            <!-- Pillar 2: Dual Browser Engines -->
-            <div class="feature-card" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.25s ease;">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
-                        <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(129, 140, 248, 0.1); border: 1px solid rgba(129, 140, 248, 0.25); display: flex; align-items: center; justify-content: center; font-size: 24px;"><svg class="lp-ico" width="24" height="24" style="color: #4F46E5;" aria-hidden="true"><use href="#lp-ico-wifi"></use></svg></div>
-                        <span style="font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 6px; background: rgba(129, 140, 248, 0.15); color: #4F46E5; border: 1px solid rgba(129, 140, 248, 0.3);">Chromium + Firefox</span>
-                    </div>
-                    <h3 style="font-size: 18px; font-weight: 700; color: #0F172A; margin-bottom: 8px;">Browser Profiles & Dual Engines</h3>
-                    <p style="color: var(--text-muted); font-size: 13.5px; line-height: 1.6; margin-bottom: 16px;">
-                        Execute isolated Chromium & Firefox browser profiles simultaneously with bulk generators, color tags, custom start pages, and trash recovery.
-                    </p>
-                </div>
-                <a href="/features?category=browser_profiles" style="color: #4F46E5; font-weight: 700; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
-                    <span>View Profile Features</span>
-                    <span>→</span>
-                </a>
+            <div class="ap-feat-tile">
+                <div class="ap-feat-tile-ico"><svg class="lp-ico" width="20" height="20" aria-hidden="true"><use href="#lp-ico-layers"></use></svg></div>
+                <h3>Advanced Profile Management</h3>
+                <p>Create, edit, clone and manage profiles with powerful configuration options.</p>
             </div>
-
-            <!-- Pillar 3: Proxy & Network -->
-            <div class="feature-card" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.25s ease;">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
-                        <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.25); display: flex; align-items: center; justify-content: center; font-size: 24px;"><svg class="lp-ico" width="24" height="24" style="color: #B45309;" aria-hidden="true"><use href="#lp-ico-link"></use></svg></div>
-                        <span style="font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 6px; background: rgba(250, 204, 21, 0.15); color: #B45309; border: 1px solid rgba(250, 204, 21, 0.3);">SOCKS5 / HTTP / SSH</span>
-                    </div>
-                    <h3 style="font-size: 18px; font-weight: 700; color: #0F172A; margin-bottom: 8px;">Proxy & Geo-IP Engine</h3>
-                    <p style="color: var(--text-muted); font-size: 13.5px; line-height: 1.6; margin-bottom: 16px;">
-                        Smart quick-fill proxy parser, real-time ping health checks, automatic timezone & locale alignment, and zero-leak remote DNS fallback.
-                    </p>
-                </div>
-                <a href="/features?category=proxy_network" style="color: #B45309; font-weight: 700; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
-                    <span>View Proxy Capabilities</span>
-                    <span>→</span>
-                </a>
+            <div class="ap-feat-tile">
+                <div class="ap-feat-tile-ico"><svg class="lp-ico" width="20" height="20" aria-hidden="true"><use href="#lp-ico-wifi"></use></svg></div>
+                <h3>Proxy Configuration</h3>
+                <p>Easily configure HTTP, HTTPS or SOCKS5 proxies for each profile with advanced options.</p>
             </div>
-
-            <!-- Pillar 4: Automation & API -->
-            <div class="feature-card" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.25s ease;">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
-                        <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.25); display: flex; align-items: center; justify-content: center; font-size: 24px;"><svg class="lp-ico" width="24" height="24" style="color:#3B82F6;" aria-hidden="true"><use href="#lp-ico-cpu"></use></svg></div>
-                        <span style="font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 6px; background: rgba(59, 130, 246, 0.15); color: #60A5FA; border: 1px solid rgba(59, 130, 246, 0.3);">Puppeteer & Playwright</span>
-                    </div>
-                    <h3 style="font-size: 18px; font-weight: 700; color: #0F172A; margin-bottom: 8px;">Automation & Developer API</h3>
-                    <p style="color: var(--text-muted); font-size: 13.5px; line-height: 1.6; margin-bottom: 16px;">
-                        Control profiles programmatically via dedicated CDP debug ports, Puppeteer, Playwright, Selenium WebDriver, and local REST API.
-                    </p>
-                </div>
-                <a href="/features?category=automation" style="color: #60A5FA; font-weight: 700; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
-                    <span>View Automation Tools</span>
-                    <span>→</span>
-                </a>
+            <div class="ap-feat-tile">
+                <div class="ap-feat-tile-ico"><svg class="lp-ico" width="20" height="20" aria-hidden="true"><use href="#lp-ico-users"></use></svg></div>
+                <h3>Team Collaboration</h3>
+                <p>Work with your team, assign permissions and keep everything organized.</p>
             </div>
-
-            <!-- Pillar 5: Team Collaboration & RBAC -->
-            <div class="feature-card" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.25s ease;">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
-                        <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.25); display: flex; align-items: center; justify-content: center; font-size: 24px;"><svg class="lp-ico" width="24" height="24" style="color:#A855F7;" aria-hidden="true"><use href="#lp-ico-users"></use></svg></div>
-                        <span style="font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 6px; background: rgba(168, 85, 247, 0.15); color: #C084FC; border: 1px solid rgba(168, 85, 247, 0.3);">Granular RBAC</span>
-                    </div>
-                    <h3 style="font-size: 18px; font-weight: 700; color: #0F172A; margin-bottom: 8px;">Team Workspaces & Roles</h3>
-                    <p style="color: var(--text-muted); font-size: 13.5px; line-height: 1.6; margin-bottom: 16px;">
-                        Share browser profiles with team members without sharing credentials. Real-time concurrency locks prevent profile collision.
-                    </p>
-                </div>
-                <a href="/features?category=team_collab" style="color: #C084FC; font-weight: 700; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
-                    <span>View Team Capabilities</span>
-                    <span>→</span>
-                </a>
+            <div class="ap-feat-tile">
+                <div class="ap-feat-tile-ico"><svg class="lp-ico" width="20" height="20" aria-hidden="true"><use href="#lp-ico-file-text"></use></svg></div>
+                <h3>Profile Organization</h3>
+                <p>Use tags, folders and status filters to keep your profiles structured and accessible.</p>
             </div>
-
-            <!-- Pillar 6: Cloud Sync & Cookies -->
-            <div class="feature-card" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.25s ease;">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
-                        <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(236, 72, 153, 0.1); border: 1px solid rgba(236, 72, 153, 0.25); display: flex; align-items: center; justify-content: center; font-size: 24px;"><svg class="lp-ico" width="24" height="24" style="color:#EC4899;" aria-hidden="true"><use href="#lp-ico-cloud"></use></svg></div>
-                        <span style="font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 6px; background: rgba(236, 72, 153, 0.15); color: #F472B6; border: 1px solid rgba(236, 72, 153, 0.3);">E2E Encrypted</span>
-                    </div>
-                    <h3 style="font-size: 18px; font-weight: 700; color: #0F172A; margin-bottom: 8px;">Cloud Sync & Cookie Robot</h3>
-                    <p style="color: var(--text-muted); font-size: 13.5px; line-height: 1.6; margin-bottom: 16px;">
-                        End-to-end encrypted profile synchronization across Windows, macOS, and Linux devices with automatic cookie warming bots.
-                    </p>
-                </div>
-                <a href="/features?category=sync_cloud" style="color: #F472B6; font-weight: 700; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
-                    <span>View Cloud & Cookie Tools</span>
-                    <span>→</span>
-                </a>
+            <div class="ap-feat-tile">
+                <div class="ap-feat-tile-ico"><svg class="lp-ico" width="20" height="20" aria-hidden="true"><use href="#lp-ico-code"></use></svg></div>
+                <h3>Developer API Integration</h3>
+                <p>Automate your workflow with our powerful and flexible Puppeteer, Playwright &amp; REST API.</p>
             </div>
-
         </div>
 
-        <!-- Prominent Banner linking to Dedicated All Features Page -->
-        <div style="background: linear-gradient(135deg, #FFFFFF, #F8FAFC); border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 20px; padding: 28px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; box-shadow: 0 12px 36px rgba(15, 23, 42, 0.04);">
-            <div style="max-width: 620px;">
-                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-                    <svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg>
-                    <strong style="color: #0F172A; font-size: 18px;">Looking for the Complete 52-Feature Catalog?</strong>
-                </div>
-                <p style="color: var(--text-muted); font-size: 13.5px; margin: 0;">
-                    Explore all 52 audited tools, shields, WebGL/Canvas spoofers, proxy protocols, automation drivers, and desktop shortcuts on our dedicated features page.
-                </p>
-            </div>
-            <a href="/features" class="btn btn-primary" style="padding: 14px 28px; font-size: 14.5px; font-weight: 800; text-decoration: none;">
-                <svg class="lp-ico" width="16" height="16" style="margin-right:6px;" aria-hidden="true"><use href="#lp-ico-sparkles"></use></svg>Explore All 52 Features & Capabilities <svg class="lp-ico" width="16" height="16" style="margin-left:6px;" aria-hidden="true"><use href="#lp-ico-arrow-right"></use></svg>
+        <div style="text-align: center;">
+            <a href="/features" class="btn btn-outline" style="padding: 11px 22px; font-size: 13.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+                <span>Explore All 52 Features &amp; Capabilities</span><span>&rarr;</span>
             </a>
         </div>
     </section>
 
-    <!-- 4. How It Works Section (4 Steps) -->
+    <!-- 4. How It Works Section (4-Step Connected Timeline — Matches Reference Design) -->
     <section id="how-it-works" class="section container lp-deferred-section">
-        <div class="section-title">
-            <div class="section-eyebrow"><svg class="lp-ico" width="14" height="14" aria-hidden="true"><use href="#lp-ico-gear"></use></svg> 4-Step Stealth Workflow</div>
-            <h2>How AntiProfiles Works</h2>
-            <p>Get started in four easy steps and launch your isolated browser profiles in seconds.</p>
+        <div class="section-title" style="margin-bottom: 44px;">
+            <span class="ap-kicker-label" style="color: #2563EB; margin-bottom: 10px;">HOW IT WORKS</span>
+            <h2 style="font-size: clamp(26px, 3vw, 34px); margin-bottom: 10px;">Get Started in 4 Simple Steps</h2>
+            <p>Choose the plan that fits your needs. All plans include core features and regular updates.</p>
         </div>
-        <div class="how-it-works-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px;">
-            <div class="lp-step-card">
-                <span class="lp-step-badge">STEP 01</span>
-                <div class="lp-step-icon"><svg class="lp-ico" width="22" height="22" aria-hidden="true"><use href="#lp-ico-layers"></use></svg></div>
-                <h3 style="font-size: 17px; color: #0F172A; margin-bottom: 8px;">Create Your Profile</h3>
-                <p style="color: var(--text-muted); font-size: 13.5px;">Choose a profile template or start from scratch to configure your isolated environment.</p>
+        <div class="ap-steps-timeline">
+            <div class="ap-step-node">
+                <div class="ap-step-icon-wrap">
+                    <span class="ap-step-num">1</span>
+                    <svg class="lp-ico" width="22" height="22" aria-hidden="true"><use href="#lp-ico-download"></use></svg>
+                </div>
+                <h3>Download &amp; Install</h3>
+                <p>Get AntiProfiles for your operating system and complete the installation.</p>
             </div>
-            <div class="lp-step-card">
-                <span class="lp-step-badge">STEP 02</span>
-                <div class="lp-step-icon"><svg class="lp-ico" width="22" height="22" aria-hidden="true"><use href="#lp-ico-gear"></use></svg></div>
-                <h3 style="font-size: 17px; color: #0F172A; margin-bottom: 8px;">Configure Environment</h3>
-                <p style="color: var(--text-muted); font-size: 13.5px;">Set custom User Agent, OS, timezone, language, WebGL fingerprint, and residential proxy.</p>
+            <div class="ap-step-node">
+                <div class="ap-step-icon-wrap">
+                    <span class="ap-step-num">2</span>
+                    <svg class="lp-ico" width="22" height="22" aria-hidden="true"><use href="#lp-ico-user"></use></svg>
+                </div>
+                <h3>Create Your Profile</h3>
+                <p>Set up a new browser profile with your preferred configuration.</p>
             </div>
-            <div class="lp-step-card">
-                <span class="lp-step-badge">STEP 03</span>
-                <div class="lp-step-icon"><svg class="lp-ico" width="18" height="18" aria-hidden="true"><use href="#lp-ico-rocket"></use></svg></div>
-                <h3 style="font-size: 17px; color: #0F172A; margin-bottom: 8px;">Launch Isolated Window</h3>
-                <p style="color: var(--text-muted); font-size: 13.5px;">Open an isolated browser window running with dedicated storage, cookies, and masked hardware.</p>
+            <div class="ap-step-node">
+                <div class="ap-step-icon-wrap">
+                    <span class="ap-step-num">3</span>
+                    <svg class="lp-ico" width="22" height="22" aria-hidden="true"><use href="#lp-ico-server"></use></svg>
+                </div>
+                <h3>Configure Proxy</h3>
+                <p>Add and configure your proxy settings for enhanced privacy.</p>
             </div>
-            <div class="lp-step-card">
-                <span class="lp-step-badge">STEP 04</span>
-                <div class="lp-step-icon"><svg class="lp-ico" width="22" height="22" aria-hidden="true"><use href="#lp-ico-activity"></use></svg></div>
-                <h3 style="font-size: 17px; color: #0F172A; margin-bottom: 8px;">Scale &amp; Manage</h3>
-                <p style="color: var(--text-muted); font-size: 13.5px;">Monitor stealth score, organize into folders, sync across devices, and collaborate with teams.</p>
+            <div class="ap-step-node">
+                <div class="ap-step-icon-wrap">
+                    <span class="ap-step-num">4</span>
+                    <svg class="lp-ico" width="22" height="22" aria-hidden="true"><use href="#lp-ico-rocket"></use></svg>
+                </div>
+                <h3>Start Browsing</h3>
+                <p>Launch your profile and start working in a secure environment.</p>
             </div>
         </div>
     </section>
