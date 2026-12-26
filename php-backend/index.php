@@ -3616,9 +3616,23 @@ if (!headers_sent()) {
             color: #111827 !important;
             box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04) !important;
         }
-        .download-card.recommended {
+        .download-card.recommended, .platform-download-card.card-recommended {
             border: 2px solid #2563EB !important;
-            box-shadow: 0 10px 26px rgba(37, 99, 235, 0.1) !important;
+            background: #FFFFFF !important;
+            box-shadow: 0 10px 28px rgba(37, 99, 235, 0.10) !important;
+        }
+        .platform-download-card {
+            background: #FFFFFF !important;
+            border: 1px solid #E5E7EB !important;
+            border-radius: 14px !important;
+            padding: 22px !important;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+        }
+        .platform-download-card:hover {
+            transform: translateY(-2px);
+            border-color: #93C5FD !important;
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.08) !important;
         }
         .mobile-nav-drawer, .mobile-nav-menu {
             background: #FFFFFF !important;
@@ -5139,86 +5153,82 @@ if (!headers_sent()) {
         </div>
     </section>
 
-    <!-- 5. Desktop Downloads Section -->
+    <!-- 5. Desktop Downloads Section (Clean Enterprise White UI) -->
     <section id="downloads" class="section container lp-deferred-section">
-        <div class="section-title">
-            <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(45, 212, 191, 0.15); color: #0D9488; border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 20px; padding: 4px 14px; font-size: 12px; font-weight: 700; margin-bottom: 12px;">
-                <svg class="lp-ico" width="14" height="14" aria-hidden="true"><use href="#lp-ico-laptop"></use></svg> Cross-Platform Desktop Client (v2.0.0)
-            </div>
-            <h2>Download Our Desktop Application</h2>
+        <div class="section-title" style="margin-bottom: 36px;">
+            <span class="ap-kicker-label" style="color: #2563EB; margin-bottom: 10px;">CROSS-PLATFORM DESKTOP CLIENT</span>
+            <h2 style="font-size: clamp(26px, 3vw, 36px); margin-bottom: 10px;">Download AntiProfiles for Your Desktop</h2>
             <p>Manage your isolated browser profiles directly from your computer with native Windows, macOS, and Linux performance.</p>
-            <div id="landingDetectedSystemPill" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 10px; padding: 8px 18px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #10B981; margin-top: 14px; font-weight: 700; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.15);">
-                <svg class="lp-ico" width="13" height="13" style="color: #0D9488;margin-right:4px;" aria-hidden="true"><use href="#lp-ico-check"></use></svg>Auto-Detected System: <strong id="landingDetectedSystemPillText"><?= htmlspecialchars($detectedPlatformLabel) ?></strong>
-            </div>
         </div>
 
         <!-- Featured Intelligent Recommendation Hero Card -->
-        <div id="featuredRecommendationHero" style="background: linear-gradient(135deg, #F8FAFC, #FFFFFF); border: 1px solid rgba(45, 212, 191, 0.45); border-radius: 20px; padding: 26px 30px; margin-bottom: 32px; box-shadow: 0 10px 40px rgba(15, 23, 42, 0.04), 0 0 30px rgba(45, 212, 191, 0.15); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; position: relative;">
-            <div style="display: flex; gap: 20px; align-items: center; max-width: 600px;">
-                <div id="featuredOsIconBox" style="width: 64px; height: 64px; border-radius: 16px; background: rgba(15, 23, 42, 0.04); border: 1px solid rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+        <div id="featuredRecommendationHero" style="background: #FFFFFF; border: 1.5px solid #BFDBFE; border-radius: 16px; padding: 24px 28px; margin-bottom: 28px; box-shadow: 0 10px 30px rgba(37, 99, 235, 0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; position: relative;">
+            <div style="display: flex; gap: 18px; align-items: center; max-width: 640px;">
+                <div id="featuredOsIconBox" style="width: 58px; height: 58px; border-radius: 14px; background: #EFF6FF; border: 1px solid #DBEAFE; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                     <?= $detectedIconSvg ?>
                 </div>
                 <div>
-                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-                        <svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg>
-                        <span style="font-size: 11px; font-weight: 900; letter-spacing: 0.5px; color: #0D9488; text-transform: uppercase;">RECOMMENDED FOR YOUR DEVICE</span>
+                    <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
+                        <h3 id="featuredDeviceTitle" style="font-size: 20px; font-weight: 800; color: #0F172A; margin: 0;"><?= htmlspecialchars($detectedTitle) ?></h3>
+                        <span id="landingDetectedSystemPill" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #059669; background: #ECFDF5; border: 1px solid #A7F3D0; padding: 2px 10px; border-radius: 999px;">
+                            <span>●</span><span>Recommended • <span id="landingDetectedSystemPillText"><?= htmlspecialchars($detectedPlatformLabel) ?></span></span>
+                        </span>
                     </div>
-                    <h3 id="featuredDeviceTitle" style="font-size: 22px; font-weight: 800; color: #0F172A; margin: 0 0 4px 0;"><?= htmlspecialchars($detectedTitle) ?></h3>
-                    <p id="featuredDeviceSub" style="font-size: 13.5px; color: var(--text-muted); margin: 0 0 10px 0;"><?= htmlspecialchars($detectedSub) ?></p>
+                    <p id="featuredDeviceSub" style="font-size: 13.5px; color: #475569; margin: 0 0 10px 0;"><?= htmlspecialchars($detectedSub) ?></p>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                        <span id="featuredVersionBadge" style="font-size: 10.5px; background: rgba(15, 23, 42, 0.04); color: #0F172A; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1);"><svg class="lp-ico" width="12" height="12" style="margin-right:3px;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg>v2.2.6 Stable</span>
-                        <span style="font-size: 10.5px; background: rgba(45,212,191,0.1); color: #0D9488; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(45,212,191,0.25);">Isolated Fingerprint Sandbox</span>
-                        <span style="font-size: 10.5px; background: rgba(59,130,246,0.1); color: #60A5FA; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(59,130,246,0.25);"><svg class="lp-ico" width="12" height="12" style="margin-right:3px;" aria-hidden="true"><use href="#lp-ico-rocket"></use></svg>HW Accelerated</span>
+                        <span id="featuredVersionBadge" style="font-size: 11px; font-weight: 600; background: #F1F5F9; color: #334155; padding: 3px 9px; border-radius: 6px; border: 1px solid #E2E8F0;">v2.2.7 Stable</span>
+                        <span style="font-size: 11px; font-weight: 600; background: #EFF6FF; color: #2563EB; padding: 3px 9px; border-radius: 6px; border: 1px solid #DBEAFE;">Isolated Fingerprint Sandbox</span>
+                        <span style="font-size: 11px; font-weight: 600; background: #F8FAFC; color: #475569; padding: 3px 9px; border-radius: 6px; border: 1px solid #E2E8F0;">Hardware Accelerated</span>
                     </div>
                 </div>
             </div>
-            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; min-width: 260px;">
-                <a id="featuredDeviceDlBtn" href="<?= htmlspecialchars($detectedDownloadUrl) ?>" download class="btn btn-primary" style="padding: 15px 32px; font-size: 15px; font-weight: 800; background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; box-shadow: 0 6px 20px rgba(45,212,191,0.35); text-decoration: none; border-radius: 12px; width: 100%; justify-content: center;">
+            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; min-width: 240px;">
+                <a id="featuredDeviceDlBtn" href="<?= htmlspecialchars($detectedDownloadUrl) ?>" download class="btn btn-primary" style="padding: 13px 26px; font-size: 14.5px; font-weight: 700; text-decoration: none; border-radius: 10px; width: 100%; justify-content: center;">
                     <?= htmlspecialchars($detectedBtnText) ?>
                 </a>
-                <a href="#allPlatformBuildsGrid" style="font-size: 12px; color: var(--text-muted); text-decoration: underline; transition: color 0.2s;" onmouseover="this.style.color = '#0D9488'" onmouseout="this.style.color='var(--text-muted)'">
-                    Looking for another platform or architecture? Select below ↓
+                <a href="#allPlatformBuildsGrid" style="font-size: 12px; color: #64748B; text-decoration: none;">
+                    Need another OS? Choose below &darr;
                 </a>
             </div>
         </div>
 
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
-            <h3 style="font-size: 16px; color: #0F172A; font-weight: 700;">All Supported Platform Builds</h3>
-            <span style="font-size: 12px; color: var(--text-muted);">Select any card below to switch download</span>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;">
+            <h3 style="font-size: 15px; color: #0F172A; font-weight: 700; margin: 0;">All Supported Platform Builds</h3>
+            <span style="font-size: 12px; color: #64748B;">Click any platform to select</span>
         </div>
 
         <div class="download-cards-grid" id="allPlatformBuildsGrid">
             <!-- 1. Windows x64 Card -->
             <div class="platform-download-card <?= ($detectedPlatform === 'windows-x64') ? 'card-recommended' : '' ?>" id="landingCardWinX64" onclick="selectPlatformManual('windows-x64')" style="cursor: pointer;">
                 <?php if ($detectedPlatform === 'windows-x64'): ?>
-                    <span class="card-rec-badge" style="position: absolute; top: -11px; right: 14px; background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-size: 9.5px; font-weight: 900; padding: 3px 10px; border-radius: 12px; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(45,212,191,0.4); z-index: 10;">RECOMMENDED FOR YOUR DEVICE</span>
+                    <span class="card-rec-badge" style="position: absolute; top: -10px; right: 14px; background: #2563EB; color: #FFFFFF; font-size: 10px; font-weight: 700; padding: 2px 10px; border-radius: 999px; letter-spacing: 0.03em; z-index: 10;">Recommended</span>
                 <?php endif; ?>
                 <div>
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
-                        <div style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(0, 120, 212, 0.1); border: 1px solid rgba(0, 120, 212, 0.25);">
-                            <svg width="24" height="24" viewBox="0 0 88 88" fill="none"><path d="M0 12.402L35.687 7.525V42.062H0V12.402ZM0 45.938H35.687V80.475L0 75.598V45.938ZM39.697 6.974L88 0V42.062H39.697V6.974ZM39.697 45.938H88V88L39.697 81.026V45.938Z" fill="#00A4EF"/></svg>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <div style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; background: #EFF6FF; border: 1px solid #DBEAFE;">
+                            <svg width="20" height="20" viewBox="0 0 88 88" fill="none"><path d="M0 12.402L35.687 7.525V42.062H0V12.402ZM0 45.938H35.687V80.475L0 75.598V45.938ZM39.697 6.974L88 0V42.062H39.697V6.974ZM39.697 45.938H88V88L39.697 81.026V45.938Z" fill="#0078D4"/></svg>
                         </div>
-                        <span style="font-size: 10px; background: rgba(59,130,246,0.15); color: #60A5FA; border: 1px solid rgba(59,130,246,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">WINDOWS x64</span>
+                        <span style="font-size: 10.5px; background: #EFF6FF; color: #2563EB; border: 1px solid #DBEAFE; padding: 2px 8px; border-radius: 6px; font-weight: 700;">x64</span>
                     </div>
-                    <h4 style="font-size: 17px; color: #0F172A; margin-bottom: 4px; font-weight: 700;">Windows Client (x64)</h4>
-                    <div style="font-size: 12px; color: #0D9488; font-weight: 600; margin-bottom: 8px;" id="landingWinX64VerText">v2.2.6 (Intel &amp; AMD 64-Bit)</div>
-                    <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 18px; line-height: 1.5;">Installer for Windows 10 & 11 on Intel/AMD CPUs with HW acceleration.</p>
+                    <h4 style="font-size: 16px; color: #0F172A; margin-bottom: 3px; font-weight: 700;">Windows Client (x64)</h4>
+                    <div style="font-size: 12px; color: #64748B; font-weight: 600; margin-bottom: 8px;" id="landingWinX64VerText">v2.2.7 (Intel &amp; AMD 64-Bit)</div>
+                    <p style="color: #64748B; font-size: 12.5px; margin-bottom: 16px; line-height: 1.5;">Installer for Windows 10 &amp; 11 on Intel/AMD CPUs.</p>
                 </div>
-                <a href="/api/releases?download=1&platform=windows-x64" download class="btn <?= ($detectedPlatform === 'windows-x64') ? 'btn-primary' : 'btn-outline' ?>" style="width: 100%; justify-content: center; <?= ($detectedPlatform === 'windows-x64') ? 'background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-weight: 800; font-size: 13px;' : 'font-size: 12.5px;' ?>" id="landingBtnWinX64Dl">Download Windows x64 .exe</a>
+                <a href="/api/releases?download=1&platform=windows-x64" download class="btn <?= ($detectedPlatform === 'windows-x64') ? 'btn-primary' : 'btn-outline' ?>" style="width: 100%; justify-content: center; font-size: 12.5px;" id="landingBtnWinX64Dl">Download Windows x64 .exe</a>
             </div>
 
             <!-- 2. Windows ARM64 Card -->
             <div class="platform-download-card" id="landingCardWinArm64" onclick="selectPlatformManual('windows-arm64')" style="cursor: pointer;">
                 <div>
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
-                        <div style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(0, 120, 212, 0.1); border: 1px solid rgba(0, 120, 212, 0.25);">
-                            <svg width="24" height="24" viewBox="0 0 88 88" fill="none"><path d="M0 12.402L35.687 7.525V42.062H0V12.402ZM0 45.938H35.687V80.475L0 75.598V45.938ZM39.697 6.974L88 0V42.062H39.697V6.974ZM39.697 45.938H88V88L39.697 81.026V45.938Z" fill="#00A4EF"/></svg>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <div style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; background: #EFF6FF; border: 1px solid #DBEAFE;">
+                            <svg width="20" height="20" viewBox="0 0 88 88" fill="none"><path d="M0 12.402L35.687 7.525V42.062H0V12.402ZM0 45.938H35.687V80.475L0 75.598V45.938ZM39.697 6.974L88 0V42.062H39.697V6.974ZM39.697 45.938H88V88L39.697 81.026V45.938Z" fill="#0078D4"/></svg>
                         </div>
-                        <span style="font-size: 10px; background: rgba(14,165,233,0.15); color: #0284C7; border: 1px solid rgba(14,165,233,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">WINDOWS ARM64</span>
+                        <span style="font-size: 10.5px; background: #EFF6FF; color: #2563EB; border: 1px solid #DBEAFE; padding: 2px 8px; border-radius: 6px; font-weight: 700;">ARM64</span>
                     </div>
-                    <h4 style="font-size: 17px; color: #0F172A; margin-bottom: 4px; font-weight: 700;">Windows Client (ARM64)</h4>
-                    <div style="font-size: 12px; color: #0D9488; font-weight: 600; margin-bottom: 8px;" id="landingWinArm64VerText">v2.2.6 (Snapdragon / Surface)</div>
-                    <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 18px; line-height: 1.5;">Native ARM64 build for Snapdragon X Elite, Surface Pro & ARM PCs.</p>
+                    <h4 style="font-size: 16px; color: #0F172A; margin-bottom: 3px; font-weight: 700;">Windows Client (ARM64)</h4>
+                    <div style="font-size: 12px; color: #64748B; font-weight: 600; margin-bottom: 8px;" id="landingWinArm64VerText">v2.2.6 (Snapdragon / Surface)</div>
+                    <p style="color: #64748B; font-size: 12.5px; margin-bottom: 16px; line-height: 1.5;">Native ARM64 build for Snapdragon X Elite &amp; Surface PCs.</p>
                 </div>
                 <a href="/api/releases?download=1&platform=windows-arm64" download class="btn btn-outline" style="width: 100%; justify-content: center; font-size: 12.5px;" id="landingBtnWinArm64Dl">Download Windows ARM64 .exe</a>
             </div>
@@ -5226,98 +5236,98 @@ if (!headers_sent()) {
             <!-- 3. macOS Apple Silicon Card -->
             <div class="platform-download-card <?= ($detectedPlatform === 'macos-arm64') ? 'card-recommended' : '' ?>" id="landingCardMacArm" onclick="selectPlatformManual('macos-arm64')" style="cursor: pointer;">
                 <?php if ($detectedPlatform === 'macos-arm64'): ?>
-                    <span class="card-rec-badge" style="position: absolute; top: -11px; right: 14px; background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-size: 9.5px; font-weight: 900; padding: 3px 10px; border-radius: 12px; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(45,212,191,0.4); z-index: 10;">RECOMMENDED FOR YOUR DEVICE</span>
+                    <span class="card-rec-badge" style="position: absolute; top: -10px; right: 14px; background: #2563EB; color: #FFFFFF; font-size: 10px; font-weight: 700; padding: 2px 10px; border-radius: 999px; letter-spacing: 0.03em; z-index: 10;">Recommended</span>
                 <?php endif; ?>
                 <div>
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
-                        <div style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(15, 23, 42, 0.04); border: 1px solid rgba(255, 255, 255, 0.2);">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color: #0F172A;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <div style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; background: #F1F5F9; border: 1px solid #E2E8F0;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="color: #0F172A;">
                                 <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.77 1.06-1.85.94-2.93-.93.04-2.03.62-2.69 1.39-.58.67-1.09 1.77-.95 2.82 1.03.08 2.07-.51 2.7-1.28z"/>
                             </svg>
                         </div>
-                        <span style="font-size: 10px; background: rgba(45, 212, 191, 0.15); color: #0D9488; border: 1px solid rgba(45,212,191,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">APPLE SILICON (M1-M4)</span>
+                        <span style="font-size: 10.5px; background: #EFF6FF; color: #2563EB; border: 1px solid #DBEAFE; padding: 2px 8px; border-radius: 6px; font-weight: 700;">Apple Silicon</span>
                     </div>
-                    <h4 style="font-size: 17px; color: #0F172A; margin-bottom: 4px; font-weight: 700;">macOS Apple Silicon</h4>
-                    <div style="font-size: 12px; color: #0D9488; font-weight: 600; margin-bottom: 8px;" id="landingMacArmVerText">v2.2.6 (M1 / M2 / M3 / M4)</div>
-                    <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 18px; line-height: 1.5;">Native ARM64 build engineered for Apple M-series chips.</p>
+                    <h4 style="font-size: 16px; color: #0F172A; margin-bottom: 3px; font-weight: 700;">macOS Apple Silicon</h4>
+                    <div style="font-size: 12px; color: #64748B; font-weight: 600; margin-bottom: 8px;" id="landingMacArmVerText">v2.2.7 (M1 / M2 / M3 / M4)</div>
+                    <p style="color: #64748B; font-size: 12.5px; margin-bottom: 16px; line-height: 1.5;">Native ARM64 build engineered for Apple M-series chips.</p>
                 </div>
-                <a href="/api/releases?download=1&platform=macos-arm64" download class="btn <?= ($detectedPlatform === 'macos-arm64') ? 'btn-primary' : 'btn-outline' ?>" style="width: 100%; justify-content: center; <?= ($detectedPlatform === 'macos-arm64') ? 'background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-weight: 800; font-size: 13px;' : 'font-size: 12.5px;' ?>" id="landingBtnMacArmDl">Download Apple Silicon .dmg</a>
+                <a href="/api/releases?download=1&platform=macos-arm64" download class="btn <?= ($detectedPlatform === 'macos-arm64') ? 'btn-primary' : 'btn-outline' ?>" style="width: 100%; justify-content: center; font-size: 12.5px;" id="landingBtnMacArmDl">Download Apple Silicon .dmg</a>
             </div>
 
             <!-- 4. macOS Intel Card -->
             <div class="platform-download-card <?= ($detectedPlatform === 'macos-x64') ? 'card-recommended' : '' ?>" id="landingCardMacIntel" onclick="selectPlatformManual('macos-x64')" style="cursor: pointer;">
                 <?php if ($detectedPlatform === 'macos-x64'): ?>
-                    <span class="card-rec-badge" style="position: absolute; top: -11px; right: 14px; background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-size: 9.5px; font-weight: 900; padding: 3px 10px; border-radius: 12px; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(45,212,191,0.4); z-index: 10;">RECOMMENDED FOR YOUR DEVICE</span>
+                    <span class="card-rec-badge" style="position: absolute; top: -10px; right: 14px; background: #2563EB; color: #FFFFFF; font-size: 10px; font-weight: 700; padding: 2px 10px; border-radius: 999px; letter-spacing: 0.03em; z-index: 10;">Recommended</span>
                 <?php endif; ?>
                 <div>
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
-                        <div style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(15, 23, 42, 0.04); border: 1px solid rgba(255, 255, 255, 0.2);">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color: #0F172A;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <div style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; background: #F1F5F9; border: 1px solid #E2E8F0;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="color: #0F172A;">
                                 <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.77 1.06-1.85.94-2.93-.93.04-2.03.62-2.69 1.39-.58.67-1.09 1.77-.95 2.82 1.03.08 2.07-.51 2.7-1.28z"/>
                             </svg>
                         </div>
-                        <span style="font-size: 10px; background: rgba(148,163,184,0.15); color: #475569; border: 1px solid rgba(148,163,184,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">MACOS INTEL</span>
+                        <span style="font-size: 10.5px; background: #F1F5F9; color: #475569; border: 1px solid #E2E8F0; padding: 2px 8px; border-radius: 6px; font-weight: 700;">Intel x64</span>
                     </div>
-                    <h4 style="font-size: 17px; color: #0F172A; margin-bottom: 4px; font-weight: 700;">macOS Intel (x64)</h4>
-                    <div style="font-size: 12px; color: #0D9488; font-weight: 600; margin-bottom: 8px;" id="landingMacIntelVerText">v2.2.6 (Intel Processors)</div>
-                    <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 18px; line-height: 1.5;">Disk image for Intel-based Mac computers.</p>
+                    <h4 style="font-size: 16px; color: #0F172A; margin-bottom: 3px; font-weight: 700;">macOS Intel (x64)</h4>
+                    <div style="font-size: 12px; color: #64748B; font-weight: 600; margin-bottom: 8px;" id="landingMacIntelVerText">v2.2.7 (Intel Processors)</div>
+                    <p style="color: #64748B; font-size: 12.5px; margin-bottom: 16px; line-height: 1.5;">Disk image for Intel-based Mac computers.</p>
                 </div>
-                <a href="/api/releases?download=1&platform=macos-x64" download class="btn <?= ($detectedPlatform === 'macos-x64') ? 'btn-primary' : 'btn-outline' ?>" style="width: 100%; justify-content: center; <?= ($detectedPlatform === 'macos-x64') ? 'background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-weight: 800; font-size: 13px;' : 'font-size: 12.5px;' ?>" id="landingBtnMacIntelDl">Download macOS Intel .dmg</a>
+                <a href="/api/releases?download=1&platform=macos-x64" download class="btn <?= ($detectedPlatform === 'macos-x64') ? 'btn-primary' : 'btn-outline' ?>" style="width: 100%; justify-content: center; font-size: 12.5px;" id="landingBtnMacIntelDl">Download macOS Intel .dmg</a>
             </div>
 
             <!-- 5. Linux x64 Card -->
             <div class="platform-download-card <?= ($detectedPlatform === 'linux-x64') ? 'card-recommended' : '' ?>" id="landingCardLinuxX64" onclick="selectPlatformManual('linux-x64')" style="cursor: pointer;">
                 <?php if ($detectedPlatform === 'linux-x64'): ?>
-                    <span class="card-rec-badge" style="position: absolute; top: -11px; right: 14px; background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-size: 9.5px; font-weight: 900; padding: 3px 10px; border-radius: 12px; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(45,212,191,0.4); z-index: 10;">RECOMMENDED FOR YOUR DEVICE</span>
+                    <span class="card-rec-badge" style="position: absolute; top: -10px; right: 14px; background: #2563EB; color: #FFFFFF; font-size: 10px; font-weight: 700; padding: 2px 10px; border-radius: 999px; letter-spacing: 0.03em; z-index: 10;">Recommended</span>
                 <?php endif; ?>
                 <div>
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
-                        <div style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.25);">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color: #B45309;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <div style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; background: #FEF3C7; border: 1px solid #FDE68A;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="color: #B45309;">
                                 <path d="M12 2C9.5 2 7.8 3.5 7.8 6.5c0 1.2.3 2.6.7 3.7C7 11.2 5.5 13.5 5.5 16.5c0 2.8 1.5 4.8 3.8 5.3-.2.4-.3.8-.3 1.2 0 .6.4 1 1 1h4c.6 0 1-.4 1-1 0-.4-.1-.8-.3-1.2 2.3-.5 3.8-2.5 3.8-5.3 0-3-1.5-5.3-3-6.3.4-1.1.7-2.5.7-3.7C16.2 3.5 14.5 2 12 2zm-1.8 4.5c.4 0 .8.4.8.8s-.4.8-.8.8-.8-.4-.8-.8.4-.8.8-.8zm3.6 0c.4 0 .8.4.8.8s-.4.8-.8.8-.8-.4-.8-.8.4-.8.8-.8zm-1.8 1.8c.8 0 1.5.4 1.5 1s-.7 1-1.5 1-1.5-.4-1.5-1 .7-1 1.5-1zm0 4.2c2.2 0 4 2.2 4 5s-1.8 5-4 5-4-2.2-4-5 1.8-5 4-5z"/>
                             </svg>
                         </div>
-                        <span style="font-size: 10px; background: rgba(234,179,8,0.15); color: #B45309; border: 1px solid rgba(234,179,8,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">LINUX x64</span>
+                        <span style="font-size: 10.5px; background: #F1F5F9; color: #475569; border: 1px solid #E2E8F0; padding: 2px 8px; border-radius: 6px; font-weight: 700;">x86_64</span>
                     </div>
-                    <h4 style="font-size: 17px; color: #0F172A; margin-bottom: 4px; font-weight: 700;">Linux Client (x86_64)</h4>
-                    <div style="font-size: 12px; color: #0D9488; font-weight: 600; margin-bottom: 8px;" id="landingLinuxX64VerText">v2.2.6 (Ubuntu / Debian / Fedora)</div>
-                    <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 18px; line-height: 1.5;">Universal .AppImage & .deb for 64-Bit Linux distributions.</p>
+                    <h4 style="font-size: 16px; color: #0F172A; margin-bottom: 3px; font-weight: 700;">Linux Client (x86_64)</h4>
+                    <div style="font-size: 12px; color: #64748B; font-weight: 600; margin-bottom: 8px;" id="landingLinuxX64VerText">v2.2.7 (Ubuntu / Debian / Fedora)</div>
+                    <p style="color: #64748B; font-size: 12.5px; margin-bottom: 16px; line-height: 1.5;">Universal .AppImage &amp; .deb for 64-Bit Linux.</p>
                 </div>
-                <a href="/api/releases?download=1&platform=linux-x64" download class="btn <?= ($detectedPlatform === 'linux-x64') ? 'btn-primary' : 'btn-outline' ?>" style="width: 100%; justify-content: center; <?= ($detectedPlatform === 'linux-x64') ? 'background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-weight: 800; font-size: 13px;' : 'border-color: rgba(250,204,21,0.4); font-size: 12.5px;' ?>" id="landingBtnLinuxX64Dl">Download Linux x64 .AppImage</a>
+                <a href="/api/releases?download=1&platform=linux-x64" download class="btn <?= ($detectedPlatform === 'linux-x64') ? 'btn-primary' : 'btn-outline' ?>" style="width: 100%; justify-content: center; font-size: 12.5px;" id="landingBtnLinuxX64Dl">Download Linux x64 .AppImage</a>
             </div>
 
             <!-- 6. Linux ARM64 Card -->
             <div class="platform-download-card" id="landingCardLinuxArm64" onclick="selectPlatformManual('linux-arm64')" style="cursor: pointer;">
                 <div>
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
-                        <div style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.25);">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color: #B45309;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <div style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; background: #FEF3C7; border: 1px solid #FDE68A;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="color: #B45309;">
                                 <path d="M12 2C9.5 2 7.8 3.5 7.8 6.5c0 1.2.3 2.6.7 3.7C7 11.2 5.5 13.5 5.5 16.5c0 2.8 1.5 4.8 3.8 5.3-.2.4-.3.8-.3 1.2 0 .6.4 1 1 1h4c.6 0 1-.4 1-1 0-.4-.1-.8-.3-1.2 2.3-.5 3.8-2.5 3.8-5.3 0-3-1.5-5.3-3-6.3.4-1.1.7-2.5.7-3.7C16.2 3.5 14.5 2 12 2zm-1.8 4.5c.4 0 .8.4.8.8s-.4.8-.8.8-.8-.4-.8-.8.4-.8.8-.8zm3.6 0c.4 0 .8.4.8.8s-.4.8-.8.8-.8-.4-.8-.8.4-.8.8-.8zm-1.8 1.8c.8 0 1.5.4 1.5 1s-.7 1-1.5 1-1.5-.4-1.5-1 .7-1 1.5-1zm0 4.2c2.2 0 4 2.2 4 5s-1.8 5-4 5-4-2.2-4-5 1.8-5 4-5z"/>
                             </svg>
                         </div>
-                        <span style="font-size: 10px; background: rgba(234,179,8,0.15); color: #B45309; border: 1px solid rgba(234,179,8,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">LINUX ARM64</span>
+                        <span style="font-size: 10.5px; background: #F1F5F9; color: #475569; border: 1px solid #E2E8F0; padding: 2px 8px; border-radius: 6px; font-weight: 700;">ARM64</span>
                     </div>
-                    <h4 style="font-size: 17px; color: #0F172A; margin-bottom: 4px; font-weight: 700;">Linux Client (ARM64)</h4>
-                    <div style="font-size: 12px; color: #0D9488; font-weight: 600; margin-bottom: 8px;" id="landingLinuxArm64VerText">v2.2.6 (aarch64 / Pi 5)</div>
-                    <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 18px; line-height: 1.5;">ARM64 / aarch64 binary for Raspberry Pi 5 & ARM Linux.</p>
+                    <h4 style="font-size: 16px; color: #0F172A; margin-bottom: 3px; font-weight: 700;">Linux Client (ARM64)</h4>
+                    <div style="font-size: 12px; color: #64748B; font-weight: 600; margin-bottom: 8px;" id="landingLinuxArm64VerText">v2.2.6 (aarch64 / Pi 5)</div>
+                    <p style="color: #64748B; font-size: 12.5px; margin-bottom: 16px; line-height: 1.5;">ARM64 / aarch64 binary for Raspberry Pi 5 &amp; ARM Linux.</p>
                 </div>
-                <a href="/api/releases?download=1&platform=linux-arm64" download class="btn btn-outline" style="width: 100%; justify-content: center; border-color: rgba(250,204,21,0.4); font-size: 12.5px;" id="landingBtnLinuxArm64Dl">Download Linux ARM64 .AppImage</a>
+                <a href="/api/releases?download=1&platform=linux-arm64" download class="btn btn-outline" style="width: 100%; justify-content: center; font-size: 12.5px;" id="landingBtnLinuxArm64Dl">Download Linux ARM64 .AppImage</a>
             </div>
         </div>
 
-        <!-- macOS Gatekeeper First-Launch Guide (Landing Page) -->
-        <div style="margin-top: 22px; padding: 18px 20px; background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.28); border-radius: 14px; font-size: 13px; color: #334155; line-height: 1.6;">
+        <!-- macOS Gatekeeper First-Launch Guide (Clean White Card) -->
+        <div style="margin-top: 20px; padding: 18px 22px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 14px; font-size: 13px; color: #475569; line-height: 1.6; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);">
             <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
                 <div style="display: flex; align-items: center; gap: 8px;">
-                    <svg class="lp-ico" width="17" height="17" style="color:#60A5FA;" aria-hidden="true"><use href="#lp-ico-terminal"></use></svg>
-                    <strong style="color: #93C5FD; font-size: 14px;">macOS Install Guide (Sequoia / Sonoma Gatekeeper Tip)</strong>
+                    <span style="width: 28px; height: 28px; border-radius: 8px; background: #EFF6FF; color: #2563EB; display: inline-flex; align-items: center; justify-content: center;"><svg class="lp-ico" width="15" height="15" aria-hidden="true"><use href="#lp-ico-terminal"></use></svg></span>
+                    <strong style="color: #0F172A; font-size: 14px;">macOS Install Guide (Sequoia / Sonoma Gatekeeper Tip)</strong>
                 </div>
-                <span style="font-size: 11px; color: #475569;">Only needed once after dragging AntiProfiles to Applications</span>
+                <span style="font-size: 11.5px; color: #64748B;">Only needed once after dragging AntiProfiles to Applications</span>
             </div>
-            If macOS shows <em>"AntiProfiles is damaged and can't be opened"</em>, open <strong>Terminal</strong>, paste this command, and press <strong>Enter</strong>:
-            <div style="margin-top: 10px; padding: 10px 14px; background: rgba(15, 23, 42, 0.04); border: 1px solid rgba(15, 23, 42, 0.10); border-radius: 9px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #059669; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
-                <code style="word-break: break-all;">xattr -cr /Applications/AntiProfiles.app &amp;&amp; open /Applications/AntiProfiles.app</code>
-                <button type="button" onclick="(function(btn){var cmd='xattr -cr /Applications/AntiProfiles.app && open /Applications/AntiProfiles.app'; if(navigator.clipboard){navigator.clipboard.writeText(cmd);} btn.textContent='Copied ✓'; setTimeout(function(){btn.textContent='Copy Command';},2000);})(this)" style="background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #04131A; border: none; border-radius: 7px; padding: 6px 12px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;">Copy Command</button>
+            <div style="margin-bottom: 10px;">If macOS shows <em>"AntiProfiles is damaged and can't be opened"</em>, open <strong>Terminal</strong>, paste this command, and press <strong>Enter</strong>:</div>
+            <div style="padding: 10px 14px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #0F172A; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <code style="word-break: break-all; background: transparent !important; border: none !important; padding: 0;">xattr -cr /Applications/AntiProfiles.app &amp;&amp; open /Applications/AntiProfiles.app</code>
+                <button type="button" onclick="(function(btn){var cmd='xattr -cr /Applications/AntiProfiles.app && open /Applications/AntiProfiles.app'; if(navigator.clipboard){navigator.clipboard.writeText(cmd);} btn.textContent='Copied ✓'; setTimeout(function(){btn.textContent='Copy Command';},2000);})(this)" class="btn btn-primary" style="padding: 6px 14px !important; font-size: 12px !important; border-radius: 7px !important; white-space: nowrap;">Copy Command</button>
             </div>
         </div>
 
@@ -5437,8 +5447,8 @@ if (!headers_sent()) {
                     if (isMatch) {
                         var badge = document.createElement('span');
                         badge.className = 'card-rec-badge';
-                        badge.setAttribute('style', 'position: absolute; top: -11px; right: 14px; background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-size: 9.5px; font-weight: 900; padding: 3px 10px; border-radius: 12px; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(45,212,191,0.4); z-index: 10;');
-                        badge.textContent = 'RECOMMENDED FOR YOUR DEVICE';
+                        badge.setAttribute('style', 'position: absolute; top: -10px; right: 14px; background: #2563EB; color: #FFFFFF; font-size: 10px; font-weight: 700; padding: 2px 10px; border-radius: 999px; letter-spacing: 0.03em; z-index: 10;');
+                        badge.textContent = 'Recommended';
                         card.appendChild(badge);
                     }
 
@@ -5446,7 +5456,7 @@ if (!headers_sent()) {
                     if (btn) {
                         if (isMatch) {
                             btn.className = 'btn btn-primary';
-                            btn.setAttribute('style', 'width: 100%; justify-content: center; background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-weight: 800; font-size: 13px; box-shadow: 0 4px 14px rgba(45,212,191,0.35);');
+                            btn.setAttribute('style', 'width: 100%; justify-content: center; font-size: 12.5px;');
                         } else {
                             btn.className = 'btn btn-outline';
                             btn.setAttribute('style', 'width: 100%; justify-content: center; font-size: 12.5px;');
