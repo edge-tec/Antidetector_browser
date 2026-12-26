@@ -9650,33 +9650,33 @@ if (!headers_sent()) {
 
     <!-- MODAL: CUSTOMER PAYMENT & GATEWAY SELECTION -->
     <div id="modalCheckoutPayment" class="modal-overlay" style="display: none; align-items: center; justify-content: center; z-index: 100000;">
-        <div class="checkout-modal-card">
+        <div class="checkout-modal-card" style="max-width: 500px; padding: 26px 28px; border-radius: 18px;">
             <!-- Header -->
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; gap: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; gap: 12px;">
                 <div>
-                    <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #0D9488; background: rgba(45, 212, 191, 0.1); border: 1px solid rgba(45, 212, 191, 0.28); padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;">
+                    <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #2563EB; background: #EFF6FF; border: 1px solid #DBEAFE; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;">
                         <svg class="lp-ico" width="12" height="12" aria-hidden="true"><use href="#lp-ico-lock"></use></svg>
                         <span>256-Bit Encrypted Checkout</span>
                     </div>
-                    <h3 style="font-size: 20px; font-weight: 800; color: #0F172A; margin: 0;" id="checkoutModalTitle">Complete Subscription Upgrade</h3>
+                    <h3 style="font-size: 20px; font-weight: 800; color: #0F172A; margin: 0; letter-spacing: -0.02em;" id="checkoutModalTitle">Complete Subscription Upgrade</h3>
                 </div>
-                <button type="button" onclick="closeCheckoutModal()" aria-label="Close checkout" style="width: 34px; height: 34px; border-radius: 10px; background: rgba(15, 23, 42, 0.04); border: 1px solid rgba(148, 163, 184, 0.18); color: #475569; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;">&times;</button>
+                <button type="button" onclick="closeCheckoutModal()" aria-label="Close checkout" style="width: 34px; height: 34px; border-radius: 9px; background: #F8FAFC; border: 1px solid #E5E7EB; color: #64748B; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">&times;</button>
             </div>
 
             <!-- Order Summary Card -->
-            <div class="checkout-summary-box">
+            <div class="checkout-summary-box" style="background: #F8FAFC !important; border: 1px solid #E5E7EB !important; border-radius: 12px !important; padding: 14px 18px !important; margin-bottom: 16px !important;">
                 <div>
-                    <span style="font-size: 11px; color: #475569; font-weight: 700; letter-spacing: 0.06em;">SELECTED PLAN</span>
-                    <h4 style="font-size: 18px; font-weight: 800; color: #0F172A; margin: 3px 0 4px 0;" id="checkoutPlanNameDisplay">Professional Plan</h4>
+                    <span style="font-size: 10.5px; color: #64748B; font-weight: 700; letter-spacing: 0.06em;">SELECTED PLAN</span>
+                    <h4 style="font-size: 17px; font-weight: 800; color: #0F172A; margin: 2px 0 4px 0;" id="checkoutPlanNameDisplay">Professional Plan</h4>
                     <span style="font-size: 11.5px; color: #475569; display: inline-flex; align-items: center; gap: 5px;">
-                        <svg class="lp-ico" width="12" height="12" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg>
+                        <svg class="lp-ico" width="12" height="12" style="color: #2563EB;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg>
                         <span id="checkoutAccessDurationLabel">Instant activation • 30-day access</span>
                     </span>
                 </div>
                 <div style="text-align: right;">
-                    <span style="font-size: 11px; color: #475569; font-weight: 700; letter-spacing: 0.06em;">TOTAL DUE</span>
-                    <h3 style="font-size: 28px; color: #0D9488; font-weight: 800; margin: 2px 0 0 0; line-height: 1.1;" id="checkoutAmountDisplay">$49.00</h3>
-                    <span id="checkoutCurrencyPeriodLabel" style="font-size: 11px; color: #64748B;">USD / month</span>
+                    <span style="font-size: 10.5px; color: #64748B; font-weight: 700; letter-spacing: 0.06em;">TOTAL DUE</span>
+                    <h3 style="font-size: 26px; color: #2563EB; font-weight: 800; margin: 2px 0 0 0; line-height: 1.1;" id="checkoutAmountDisplay">$49.00</h3>
+                    <span id="checkoutCurrencyPeriodLabel" style="font-size: 11px; color: #64748B; font-weight: 500;">USD / month</span>
                 </div>
             </div>
 
@@ -9686,18 +9686,18 @@ if (!headers_sent()) {
             <!-- Gateway Selection State -->
             <div id="checkoutGatewaySelectSection">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                    <label style="font-size: 11.5px; color: #475569; font-weight: 700; letter-spacing: 0.06em;">CHOOSE PAYMENT METHOD</label>
-                    <span style="font-size: 11px; color: #64748B;">Instant Auto-Unlock</span>
+                    <label style="font-size: 11px; color: #64748B; font-weight: 700; letter-spacing: 0.06em;">CHOOSE PAYMENT METHOD</label>
+                    <span style="font-size: 11px; color: #059669; font-weight: 600;">Instant Auto-Unlock</span>
                 </div>
-                <div id="checkoutGatewaysList" style="display: flex; flex-direction: column; gap: 11px; margin-bottom: 16px;">
+                <div id="checkoutGatewaysList" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
                     <!-- Injected dynamically -->
                 </div>
-                <div id="checkoutCryptoNetworkWrap" style="display: none; margin-bottom: 16px; background: rgba(45, 212, 191, 0.06); border: 1px solid rgba(45, 212, 191, 0.28); border-radius: 12px; padding: 14px;">
-                    <label style="font-size: 11px; color: #0D9488; font-weight: 700; display: flex; align-items: center; gap: 6px; margin-bottom: 8px; letter-spacing: 0.04em;">
+                <div id="checkoutCryptoNetworkWrap" style="display: none; margin-bottom: 16px; background: #EFF6FF; border: 1px solid #DBEAFE; border-radius: 12px; padding: 14px;">
+                    <label style="font-size: 11px; color: #2563EB; font-weight: 700; display: flex; align-items: center; gap: 6px; margin-bottom: 8px; letter-spacing: 0.04em;">
                         <svg class="lp-ico" width="14" height="14" aria-hidden="true"><use href="#lp-ico-coins"></use></svg>
                         <span>SELECT CRYPTO NETWORK (9 SUPPORTED)</span>
                     </label>
-                    <select id="checkoutCryptoNetworkSelect" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; color: #0F172A; font-size: 13px; font-weight: 600;">
+                    <select id="checkoutCryptoNetworkSelect" style="width: 100%; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 9px; padding: 10px 12px; color: #0F172A; font-size: 13px; font-weight: 600;">
                         <option value="usdt-tron">USDT — TRON (TRC20) • Lowest Fee</option>
                         <option value="usdt-bsc">USDT — BNB Smart Chain (BEP20)</option>
                         <option value="usdt-ethereum">USDT — Ethereum (ERC20)</option>
@@ -9709,42 +9709,63 @@ if (!headers_sent()) {
                         <option value="sol-solana">SOL — Solana</option>
                     </select>
                 </div>
-                <button type="button" class="btn btn-primary" id="btnProceedToPay" style="width: 100%; justify-content: center; padding: 14px 18px; font-size: 14.5px; font-weight: 800; border-radius: 12px; background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #04131A; box-shadow: 0 10px 26px rgba(45, 212, 191, 0.28); display: inline-flex; align-items: center; gap: 8px;" onclick="submitCheckoutPayment()">
+                <button type="button" class="btn btn-primary" id="btnProceedToPay" style="width: 100%; justify-content: center; padding: 13px 18px; font-size: 14.5px; font-weight: 700; border-radius: 10px; display: inline-flex; align-items: center; gap: 8px;" onclick="submitCheckoutPayment()">
                     <svg class="lp-ico" width="16" height="16" aria-hidden="true"><use href="#lp-ico-lock"></use></svg>
                     <span>Proceed to Secure Payment</span>
                 </button>
-                <div class="checkout-trust-row">
-                    <span class="checkout-trust-item"><svg class="lp-ico" width="13" height="13" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-shield"></use></svg> PCI-DSS Protected</span>
-                    <span class="checkout-trust-item"><svg class="lp-ico" width="13" height="13" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg> Instant Activation</span>
-                    <span class="checkout-trust-item"><svg class="lp-ico" width="13" height="13" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> No Hidden Fees</span>
+                <div class="checkout-trust-row" style="margin-top: 14px;">
+                    <span class="checkout-trust-item"><svg class="lp-ico" width="13" height="13" style="color: #2563EB;" aria-hidden="true"><use href="#lp-ico-shield"></use></svg> PCI-DSS Protected</span>
+                    <span class="checkout-trust-item"><svg class="lp-ico" width="13" height="13" style="color: #2563EB;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg> Instant Activation</span>
+                    <span class="checkout-trust-item"><svg class="lp-ico" width="13" height="13" style="color: #2563EB;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> No Hidden Fees</span>
                 </div>
             </div>
 
-            <!-- Crypto Invoice Display State -->
-            <div id="checkoutCryptoInvoiceSection" style="display: none; text-align: center;">
-                <div style="background: rgba(45, 212, 191, 0.1); border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 12px; padding: 12px; margin-bottom: 14px; font-size: 13px; color: #0D9488;">
-                    <div id="cryptoNetworkBadge" style="font-size: 11px; color: #475569; margin-bottom: 4px;">USDT — TRON (TRC20)</div>
-                    Send exact <strong id="cryptoPayAmountDisplay">49.00 USDT</strong>
-                    <button type="button" onclick="copyCheckoutText('cryptoPayAmountRaw')" style="margin-left: 6px; background: rgba(45,212,191,0.2); border: none; color: #0D9488; border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer;">Copy</button>
-                    <input type="hidden" id="cryptoPayAmountRaw">
-                    <input type="hidden" id="cryptoActiveInvoiceNumber">
+            <!-- Crypto Invoice Display State (Clean Enterprise Wallet Payment UI) -->
+            <div id="checkoutCryptoInvoiceSection" style="display: none; text-align: left;">
+                <!-- Top Bar: Network Pill + Change Method -->
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;">
+                    <span id="cryptoNetworkBadge" style="display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: #2563EB; background: #EFF6FF; border: 1px solid #DBEAFE; padding: 4px 11px; border-radius: 999px;">USDT — TRON (TRC20)</span>
+                    <button type="button" onclick="if(window._cryptoPollInterval){clearInterval(window._cryptoPollInterval);} document.getElementById('checkoutCryptoInvoiceSection').style.display='none'; document.getElementById('checkoutGatewaySelectSection').style.display='block';" style="background: none; border: none; color: #64748B; font-size: 12px; font-weight: 600; cursor: pointer; padding: 2px 4px;">&larr; Change method</button>
                 </div>
-                <div style="margin: 12px 0;">
-                    <img id="cryptoQrCodeImg" src="" alt="Payment QR Code" style="width: 164px; height: 164px; border-radius: 12px; border: 3px solid #FFF;">
-                </div>
-                <div style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px;">
-                    <span style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 6px;">Dedicated Deposit Address</span>
-                    <div style="display: flex; gap: 6px; align-items: center;">
-                        <input type="text" id="cryptoAddressInput" readonly style="flex: 1; background: transparent; border: none; color: #0F172A; font-family: monospace; font-size: 12px; text-align: center;" onclick="this.select()">
-                        <button type="button" onclick="copyCheckoutText('cryptoAddressInput')" style="background: rgba(129,140,248,0.2); border: none; color: #4F46E5; border-radius: 6px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;">Copy</button>
+
+                <!-- QR Code + Exact Amount Card -->
+                <div style="background: #F8FAFC; border: 1px solid #E5E7EB; border-radius: 14px; padding: 16px; margin-bottom: 14px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
+                    <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 8px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); flex-shrink: 0; margin: 0 auto;">
+                        <img id="cryptoQrCodeImg" src="" alt="Payment QR Code" style="width: 132px; height: 132px; display: block; border-radius: 6px;">
+                    </div>
+                    <div style="flex: 1; min-width: 190px;">
+                        <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Send Exact Amount</div>
+                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+                            <strong id="cryptoPayAmountDisplay" style="font-size: 20px; font-weight: 800; color: #0F172A; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">49.00 USDT</strong>
+                            <button type="button" onclick="copyCheckoutText('cryptoPayAmountRaw')" style="background: #EFF6FF; border: 1px solid #DBEAFE; color: #2563EB; border-radius: 6px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;">Copy</button>
+                        </div>
+                        <p style="font-size: 11.5px; color: #64748B; margin: 0; line-height: 1.5;">Scan the QR code with Trust Wallet, MetaMask, or Binance, or copy the address below.</p>
+                        <input type="hidden" id="cryptoPayAmountRaw">
+                        <input type="hidden" id="cryptoActiveInvoiceNumber">
                     </div>
                 </div>
-                <div style="display: flex; gap: 8px; margin-bottom: 14px;">
-                    <input type="text" id="cryptoManualTxHash" placeholder="Optional: Paste TxHash for instant verification..." style="flex: 1; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; color: #0F172A; font-family: monospace; font-size: 11.5px;">
-                    <button type="button" class="btn btn-primary" style="padding: 9px 14px; font-size: 12px;" onclick="verifyCryptoInvoiceNow()">Verify Now</button>
+
+                <!-- Deposit Address Box -->
+                <div style="margin-bottom: 14px;">
+                    <label style="font-size: 11.5px; font-weight: 700; color: #374151; display: block; margin-bottom: 6px;">Dedicated Deposit Address</label>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <input type="text" id="cryptoAddressInput" readonly onclick="this.select()" style="flex: 1; background: #FFFFFF !important; border: 1px solid #D1D5DB !important; border-radius: 9px !important; padding: 10px 12px !important; color: #0F172A !important; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px !important; font-weight: 600;">
+                        <button type="button" onclick="copyCheckoutText('cryptoAddressInput')" class="btn btn-outline" style="padding: 9px 14px !important; font-size: 12.5px !important; border-radius: 9px !important; color: #2563EB !important; border-color: #BFDBFE !important; background: #EFF6FF !important; white-space: nowrap;">Copy</button>
+                    </div>
                 </div>
-                <div id="cryptoLiveStatusRow" style="display: flex; justify-content: center; align-items: center; gap: 8px; color: #F59E0B; font-size: 12.5px;">
-                    <span class="pulse-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #F59E0B; display: inline-block;"></span>
+
+                <!-- Optional Manual TxHash Verification -->
+                <div style="margin-bottom: 14px;">
+                    <label style="font-size: 11.5px; font-weight: 600; color: #64748B; display: block; margin-bottom: 6px;">Already paid? Paste Transaction Hash for instant verification (optional)</label>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <input type="text" id="cryptoManualTxHash" placeholder="Paste TxHash..." style="flex: 1; background: #FFFFFF !important; border: 1px solid #D1D5DB !important; border-radius: 9px !important; padding: 10px 12px !important; color: #0F172A !important; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px !important;">
+                        <button type="button" class="btn btn-primary" style="padding: 10px 16px !important; font-size: 12.5px !important; border-radius: 9px !important; white-space: nowrap;" onclick="verifyCryptoInvoiceNow()">Verify Now</button>
+                    </div>
+                </div>
+
+                <!-- Live Status Pill -->
+                <div id="cryptoLiveStatusRow" style="display: flex; justify-content: center; align-items: center; gap: 8px; background: #FFFBEB; border: 1px solid #FDE68A; color: #B45309; border-radius: 10px; padding: 10px 14px; font-size: 12px; font-weight: 600;">
+                    <span class="pulse-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #F59E0B; display: inline-block; flex-shrink: 0;"></span>
                     <span id="cryptoLiveStatusText">Auto-scanning blockchain every 10s...</span>
                 </div>
             </div>
@@ -9756,34 +9777,33 @@ if (!headers_sent()) {
     <!-- ═══════════════════════════════════════════════════════════════════ -->
     <style>
         @keyframes pulseGlowLive {
-            0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.6); }
-            70% { box-shadow: 0 0 0 14px rgba(45, 212, 191, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.5); }
+            70% { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
         }
         @keyframes slideUpChat {
             from { opacity: 0; transform: translateY(20px) scale(0.96); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
         .chat-bubble-user {
-            background: linear-gradient(135deg, #2DD4BF, #06B6D4);
-            color: #000;
-            font-weight: 600;
-            border-radius: 16px 16px 4px 16px;
-            padding: 12px 16px;
+            background: #2563EB;
+            color: #FFFFFF;
+            font-weight: 500;
+            border-radius: 14px 14px 4px 14px;
+            padding: 11px 14px;
             max-width: 82%;
             align-self: flex-end;
-            box-shadow: 0 4px 12px rgba(45, 212, 191, 0.2);
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
             word-break: break-word;
         }
         .chat-bubble-agent {
-            background: #F8FAFC;
-            color: #FFF;
-            border: 1px solid #272A3B;
-            border-radius: 16px 16px 16px 4px;
-            padding: 12px 16px;
+            background: #F1F5F9;
+            color: #0F172A;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px 14px 14px 4px;
+            padding: 11px 14px;
             max-width: 82%;
             align-self: flex-start;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
             word-break: break-word;
         }
         .livechat-trigger-btn:hover {
