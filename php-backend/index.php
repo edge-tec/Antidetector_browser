@@ -830,20 +830,21 @@ if (!headers_sent()) {
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #06080F;
-            --bg-card: #0F1320;
-            --bg-input: #0B0E18;
-            --border: rgba(148, 163, 184, 0.14);
-            --border-hover: rgba(45, 212, 191, 0.42);
-            --primary: #6366F1;
-            --primary-glow: rgba(99, 102, 241, 0.35);
-            --accent: #2DD4BF;
-            --accent-cyan: #06B6D4;
-            --accent-glow: rgba(45, 212, 191, 0.28);
-            --text-main: #F8FAFC;
-            --text-muted: #94A3B8;
-            --lp-surface: rgba(15, 19, 32, 0.78);
-            --lp-surface-strong: rgba(17, 22, 37, 0.92);
+            color-scheme: light;
+            --bg-dark: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --bg-input: #F8FAFC;
+            --border: #E2E8F0;
+            --border-hover: rgba(13, 148, 136, 0.45);
+            --primary: #4F46E5;
+            --primary-glow: rgba(79, 70, 229, 0.22);
+            --accent: #0D9488;
+            --accent-cyan: #0891B2;
+            --accent-glow: rgba(13, 148, 136, 0.2);
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --lp-surface: rgba(255, 255, 255, 0.92);
+            --lp-surface-strong: #FFFFFF;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html {
@@ -3015,6 +3016,318 @@ if (!headers_sent()) {
             }
         }
 
+        /* ═══════════════════════════════════════════════
+           GLOBAL WHITE / LIGHT THEME OVERRIDES
+           (Landing Page, User Portal & Admin Workspace)
+           ═══════════════════════════════════════════════ */
+        html, body {
+            background: #F8FAFC !important;
+            color: #0F172A !important;
+        }
+        @keyframes lpNavScrollRefine {
+            from {
+                background: rgba(255, 255, 255, 0.85);
+                border-bottom-color: rgba(15, 23, 42, 0.06);
+                box-shadow: 0 0 0 rgba(15, 23, 42, 0);
+            }
+            to {
+                background: rgba(255, 255, 255, 0.97);
+                border-bottom-color: #E2E8F0;
+                box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            }
+        }
+        .navbar {
+            background: rgba(255, 255, 255, 0.92) !important;
+            border-bottom: 1px solid #E2E8F0 !important;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+        }
+        .navbar.is-scrolled {
+            background: rgba(255, 255, 255, 0.98) !important;
+            border-bottom-color: #CBD5E1 !important;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08) !important;
+        }
+        .logo { color: #0F172A !important; }
+        .nav-links {
+            background: #F1F5F9 !important;
+            border: 1px solid #E2E8F0 !important;
+        }
+        .nav-links a { color: #334155 !important; }
+        .nav-links a:hover { color: #0F172A !important; background: rgba(13, 148, 136, 0.1) !important; }
+        .mobile-nav-toggle {
+            background: #F1F5F9 !important;
+            border: 1px solid #CBD5E1 !important;
+            color: #0F172A !important;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #0D9488 0%, #0891B2 55%, #4F46E5 100%) !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 6px 18px rgba(13, 148, 136, 0.22) !important;
+        }
+        .btn-outline {
+            background: #FFFFFF !important;
+            border: 1px solid #CBD5E1 !important;
+            color: #1E293B !important;
+        }
+        .btn-outline:hover {
+            background: #F1F5F9 !important;
+            border-color: #0D9488 !important;
+            color: #0F172A !important;
+        }
+
+        /* Hero Section */
+        .hero-stage {
+            background:
+                radial-gradient(ellipse 80% 60% at 68% 42%, rgba(13, 148, 136, 0.08) 0%, transparent 62%),
+                radial-gradient(ellipse 65% 55% at 22% 28%, rgba(79, 70, 229, 0.08) 0%, transparent 64%),
+                linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 65%, #F1F5F9 100%) !important;
+            border-bottom: 1px solid #E2E8F0 !important;
+        }
+        .hero-scrim {
+            background:
+                radial-gradient(circle at 24% 48%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.35) 48%, rgba(255, 255, 255, 0.1) 78%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, transparent 18%, transparent 80%, #F8FAFC 100%) !important;
+        }
+        .hero h1, .hero-title, .section-title h2, .feature-card h3, .step-card h3, .plan-card h3, .plan-price, .testimonial-card h4, .download-card h3, .download-card h4 {
+            color: #0F172A !important;
+            -webkit-text-fill-color: unset;
+        }
+        .hero-kicker { color: #475569 !important; }
+        .hero-kicker-ver { color: #0D9488 !important; }
+        .hero-trust-pills { color: #475569 !important; }
+        .hero-trust-pills strong { color: #0F172A !important; }
+        .hero-3d-toggle {
+            background: rgba(255, 255, 255, 0.92) !important;
+            border: 1px solid #CBD5E1 !important;
+            color: #334155 !important;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        }
+        .hero-3d-toggle:hover {
+            background: #FFFFFF !important;
+            border-color: #0D9488 !important;
+            color: #0F172A !important;
+        }
+
+        /* Hero Stealth Cockpit Card */
+        .hero-cockpit {
+            background: #FFFFFF !important;
+            border: 1px solid #E2E8F0 !important;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1), 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+        }
+        .cockpit-topbar { border-bottom-color: #E2E8F0 !important; }
+        .cockpit-title { color: #475569 !important; }
+        .cockpit-score-pill { background: rgba(16, 185, 129, 0.12) !important; color: #059669 !important; border-color: rgba(16, 185, 129, 0.3) !important; }
+        .cockpit-profile-row {
+            background: #F8FAFC !important;
+            border: 1px solid #E2E8F0 !important;
+            color: #0F172A !important;
+        }
+        .cockpit-profile-row:hover, .cockpit-profile-row.is-selected {
+            background: #F0FDFA !important;
+            border-color: #0D9488 !important;
+        }
+        .cockpit-profile-row h4 { color: #0F172A !important; }
+        .cockpit-profile-row p { color: #475569 !important; }
+        .cockpit-status-running { background: rgba(16, 185, 129, 0.12) !important; color: #059669 !important; }
+        .cockpit-status-ready { background: rgba(79, 70, 229, 0.1) !important; color: #4F46E5 !important; }
+        .cockpit-telemetry { border-top-color: #E2E8F0 !important; }
+        .cockpit-metric { background: #F8FAFC !important; border: 1px solid #E2E8F0 !important; }
+        .cockpit-metric-label { color: #64748B !important; }
+        .cockpit-metric-val { color: #0D9488 !important; }
+
+        /* Landing Sections, Cards, Pricing, FAQ, Downloads, Footer */
+        .lp-stats-band {
+            background: #FFFFFF !important;
+            border-bottom: 1px solid #E2E8F0 !important;
+        }
+        .lp-stat-card, .feature-card, .step-card, .plan-card, .testimonial-card, .download-card, .status-box, .faq-item, details.faq-item {
+            background: #FFFFFF !important;
+            border: 1px solid #E2E8F0 !important;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important;
+            color: #0F172A !important;
+        }
+        .lp-stat-card:hover, .feature-card:hover, .step-card:hover, .plan-card:hover, .download-card:hover {
+            border-color: rgba(13, 148, 136, 0.45) !important;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09) !important;
+        }
+        .lp-stat-label, .section-title p, .feature-card p, .step-card p, .plan-features li, .testimonial-card p {
+            color: #475569 !important;
+        }
+        .lp-stat-icon-box, .lp-support-icon-box, .lp-award-icon-box {
+            background: rgba(13, 148, 136, 0.1) !important;
+            border-color: rgba(13, 148, 136, 0.25) !important;
+            color: #0D9488 !important;
+        }
+        .lp-benchmark-strip, .lp-benchmark-card, .lp-cyber-grid {
+            background-color: #FFFFFF !important;
+            border-color: #E2E8F0 !important;
+            color: #0F172A !important;
+        }
+        .platform-chip {
+            background: #FFFFFF !important;
+            border: 1px solid #E2E8F0 !important;
+            color: #0F172A !important;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+        .platform-chip:hover {
+            background: #F0FDFA !important;
+            border-color: #0D9488 !important;
+            box-shadow: 0 10px 24px rgba(13, 148, 136, 0.12) !important;
+        }
+        .faq-item summary, details.faq-item summary {
+            color: #0F172A !important;
+        }
+        .faq-answer, .faq-item p { color: #475569 !important; }
+        .billing-switcher, .billing-toggle {
+            background: #F1F5F9 !important;
+            border-color: #E2E8F0 !important;
+        }
+        .billing-switcher button, .billing-toggle button { color: #334155 !important; }
+        .billing-switcher button.active, .billing-toggle button.active {
+            background: #FFFFFF !important;
+            color: #0F172A !important;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+        }
+        footer {
+            background: #FFFFFF !important;
+            border-top: 1px solid #E2E8F0 !important;
+            color: #475569 !important;
+        }
+        footer h4, footer h5, footer strong { color: #0F172A !important; }
+        footer a { color: #475569 !important; }
+        footer a:hover { color: #0D9488 !important; }
+
+        /* Modals & Checkout */
+        .modal-overlay { background: rgba(15, 23, 42, 0.45) !important; backdrop-filter: blur(6px); }
+        .modal-box, .checkout-modal-card {
+            background: #FFFFFF !important;
+            border: 1px solid #E2E8F0 !important;
+            color: #0F172A !important;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18) !important;
+        }
+        .close-modal { color: #475569 !important; }
+        .close-modal:hover { color: #0F172A !important; }
+
+        /* Form Inputs, Selects & Textareas Everywhere */
+        input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+        select,
+        textarea,
+        .form-group input,
+        .portal-input {
+            background: #FFFFFF !important;
+            border: 1px solid #CBD5E1 !important;
+            color: #0F172A !important;
+        }
+        input::placeholder, textarea::placeholder { color: #94A3B8 !important; }
+        input:focus, select:focus, textarea:focus, .portal-input:focus {
+            border-color: #0D9488 !important;
+            background: #FFFFFF !important;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14) !important;
+        }
+        option { background: #FFFFFF !important; color: #0F172A !important; }
+
+        /* User Account Portal & Admin Workspace */
+        #adminDashboardModal { background: #F8FAFC !important; }
+        #adminDashboardBox, .admin-modal-fullscreen {
+            background: #F8FAFC !important;
+            color: #0F172A !important;
+            border: none !important;
+        }
+        .admin-top-bar {
+            background: #FFFFFF !important;
+            border-bottom: 1px solid #E2E8F0 !important;
+            color: #0F172A !important;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+        }
+        .admin-top-info h2 { color: #0F172A !important; }
+        .admin-top-info p { color: #475569 !important; }
+        .admin-sidebar {
+            background: #FFFFFF !important;
+            border-right: 1px solid #E2E8F0 !important;
+            color: #334155 !important;
+        }
+        .admin-sidebar-toggle {
+            background: #F1F5F9 !important;
+            border: 1px solid #CBD5E1 !important;
+            color: #0F172A !important;
+        }
+        .admin-sidebar-toggle:hover {
+            background: #E2E8F0 !important;
+            border-color: #0D9488 !important;
+            color: #0D9488 !important;
+        }
+        .admin-sidebar-btn {
+            color: #475569 !important;
+            background: transparent !important;
+        }
+        .admin-sidebar-btn:hover {
+            background: #F1F5F9 !important;
+            border-color: #E2E8F0 !important;
+            color: #0F172A !important;
+        }
+        .admin-sidebar-btn.active {
+            background: linear-gradient(135deg, rgba(13, 148, 136, 0.12) 0%, rgba(79, 70, 229, 0.1) 100%) !important;
+            border-color: rgba(13, 148, 136, 0.35) !important;
+            color: #0F172A !important;
+            box-shadow: 0 2px 8px rgba(13, 148, 136, 0.08) !important;
+        }
+        .admin-sidebar-btn.active .lp-ico { color: #0D9488 !important; }
+        .portal-sidebar-user-card {
+            background: #F8FAFC !important;
+            border: 1px solid #E2E8F0 !important;
+            color: #0F172A !important;
+        }
+        .admin-viewport-wrapper {
+            background: #F8FAFC !important;
+            color: #0F172A !important;
+        }
+        .admin-card-box, .portal-kpi-card {
+            background: #FFFFFF !important;
+            border: 1px solid #E2E8F0 !important;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+            color: #0F172A !important;
+        }
+        .admin-card-box:hover, .portal-kpi-card:hover {
+            border-color: #CBD5E1 !important;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07) !important;
+        }
+        .portal-hero-banner {
+            background: linear-gradient(135deg, #F0FDFA 0%, #EEF2FF 55%, #FFFFFF 100%) !important;
+            border: 1px solid #CBD5E1 !important;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important;
+            color: #0F172A !important;
+        }
+        .portal-avatar-circle { color: #FFFFFF !important; }
+        .admin-table-container {
+            background: #FFFFFF !important;
+            border: 1px solid #E2E8F0 !important;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+        }
+        .admin-table-container th, table.admin-table th {
+            background: #F8FAFC !important;
+            color: #475569 !important;
+            border-bottom: 1px solid #E2E8F0 !important;
+        }
+        .admin-table-container td, table.admin-table td {
+            color: #1E293B !important;
+            border-bottom: 1px solid #F1F5F9 !important;
+        }
+        .admin-table-container tr:hover td {
+            background: #F8FAFC !important;
+        }
+        #liveChatWidgetWindow {
+            background: #FFFFFF !important;
+            border: 1px solid #E2E8F0 !important;
+            color: #0F172A !important;
+            box-shadow: 0 18px 44px rgba(15, 23, 42, 0.16) !important;
+        }
+        pre, code {
+            background: #F1F5F9 !important;
+            color: #0F172A !important;
+            border-color: #E2E8F0 !important;
+        }
+
         /* ── Print Styles ── */
         @media print {
             .admin-sidebar, .navbar, #liveChatWidgetTrigger, #liveChatWidgetWindow, .mobile-nav-toggle {
@@ -3168,9 +3481,9 @@ if (!headers_sent()) {
                     <a href="#pricing" class="btn btn-outline" style="padding: 14px 22px; font-size: 14.5px;">View Pricing</a>
                 </div>
                 <div class="hero-trust-pills">
-                    <span><svg class="lp-ico" width="13" height="13" style="color:#2DD4BF;margin-right:4px;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><strong>No credit card</strong> required</span>
-                    <span><svg class="lp-ico" width="13" height="13" style="color:#2DD4BF;margin-right:4px;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><strong>99.8%</strong> Stealth Score</span>
-                    <span><svg class="lp-ico" width="13" height="13" style="color:#2DD4BF;margin-right:4px;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><strong>Win / Mac / Linux</strong> Native</span>
+                    <span><svg class="lp-ico" width="13" height="13" style="color: #0D9488;margin-right:4px;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><strong>No credit card</strong> required</span>
+                    <span><svg class="lp-ico" width="13" height="13" style="color: #0D9488;margin-right:4px;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><strong>99.8%</strong> Stealth Score</span>
+                    <span><svg class="lp-ico" width="13" height="13" style="color: #0D9488;margin-right:4px;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><strong>Win / Mac / Linux</strong> Native</span>
                 </div>
             </div>
 
@@ -3694,19 +4007,19 @@ if (!headers_sent()) {
         <div class="ecosystem-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto;">
             
             <!-- 1. Facebook -->
-            <div class="platform-chip" style="background: rgba(24, 27, 38, 0.7); border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
+            <div class="platform-chip" style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
                 <div style="font-size: 26px; font-weight: 900; color: #1877F2; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; letter-spacing: -1px; margin-bottom: 6px;">facebook</div>
                 <span style="font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Social & Ads</span>
             </div>
 
             <!-- 2. Amazon -->
-            <div class="platform-chip" style="background: rgba(24, 27, 38, 0.7); border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
+            <div class="platform-chip" style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
                 <div style="font-size: 24px; font-weight: 900; color: #FF9900; font-family: sans-serif; letter-spacing: -0.5px; margin-bottom: 6px;">amazon</div>
                 <span style="font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">E-Commerce & Seller</span>
             </div>
 
             <!-- 3. eBay -->
-            <div class="platform-chip" style="background: rgba(24, 27, 38, 0.7); border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
+            <div class="platform-chip" style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
                 <div style="font-size: 26px; font-weight: 900; font-family: sans-serif; margin-bottom: 6px;">
                     <span style="color: #E53238;">e</span><span style="color: #0064D2;">b</span><span style="color: #F5AF02;">a</span><span style="color: #86B817;">y</span>
                 </div>
@@ -3714,15 +4027,15 @@ if (!headers_sent()) {
             </div>
 
             <!-- 4. LinkedIn -->
-            <div class="platform-chip" style="background: rgba(24, 27, 38, 0.7); border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
+            <div class="platform-chip" style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
                 <div style="font-size: 24px; font-weight: 900; color: #0A66C2; font-family: sans-serif; margin-bottom: 6px; display: flex; align-items: center; gap: 2px;">
-                    <span>Linked</span><span style="background: #0A66C2; color: #FFF; font-size: 15px; font-weight: 800; padding: 0 4px; border-radius: 3px;">in</span>
+                    <span>Linked</span><span style="background: #0A66C2; color: #0F172A; font-size: 15px; font-weight: 800; padding: 0 4px; border-radius: 3px;">in</span>
                 </div>
                 <span style="font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Outreach & B2B</span>
             </div>
 
             <!-- 5. Reddit -->
-            <div class="platform-chip" style="background: rgba(24, 27, 38, 0.7); border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
+            <div class="platform-chip" style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
                 <div style="font-size: 24px; font-weight: 900; color: #FF4500; font-family: sans-serif; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
                     <span>reddit</span>
                 </div>
@@ -3730,21 +4043,21 @@ if (!headers_sent()) {
             </div>
 
             <!-- 6. Instagram -->
-            <div class="platform-chip" style="background: rgba(24, 27, 38, 0.7); border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
+            <div class="platform-chip" style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
                 <div style="font-size: 24px; font-weight: 800; background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF, #515BD4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-family: 'Brush Script MT', cursive, sans-serif; margin-bottom: 6px;">Instagram</div>
                 <span style="font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Influencers & Media</span>
             </div>
 
             <!-- 7. TikTok -->
-            <div class="platform-chip" style="background: rgba(24, 27, 38, 0.7); border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
-                <div style="font-size: 24px; font-weight: 900; color: #FFF; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+            <div class="platform-chip" style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
+                <div style="font-size: 24px; font-weight: 900; color: #0F172A; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
                     <svg class="lp-ico" width="18" height="18" style="color:#00F2FE;" aria-hidden="true"><use href="#lp-ico-play"></use></svg><span>TikTok</span>
                 </div>
                 <span style="font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Creators & Ads</span>
             </div>
 
             <!-- 8. Discord -->
-            <div class="platform-chip" style="background: rgba(24, 27, 38, 0.7); border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
+            <div class="platform-chip" style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
                 <div style="font-size: 23px; font-weight: 800; color: #5865F2; font-family: sans-serif; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
                     <svg class="lp-ico" width="18" height="18" aria-hidden="true"><use href="#lp-ico-chat"></use></svg><span>Discord</span>
                 </div>
@@ -3752,7 +4065,7 @@ if (!headers_sent()) {
             </div>
 
             <!-- 9. Gmail -->
-            <div class="platform-chip" style="background: rgba(24, 27, 38, 0.7); border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
+            <div class="platform-chip" style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
                 <div style="font-size: 23px; font-weight: 800; color: #EA4335; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
                     <svg class="lp-ico" width="18" height="18" aria-hidden="true"><use href="#lp-ico-mail"></use></svg><span>Gmail</span>
                 </div>
@@ -3760,7 +4073,7 @@ if (!headers_sent()) {
             </div>
 
             <!-- 10. Google Ads -->
-            <div class="platform-chip" style="background: rgba(24, 27, 38, 0.7); border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
+            <div class="platform-chip" style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
                 <div style="font-size: 23px; font-weight: 800; color: #4285F4; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
                     <svg class="lp-ico" width="18" height="18" style="color:#FBBC04;" aria-hidden="true"><use href="#lp-ico-megaphone"></use></svg><span>Google Ads</span>
                 </div>
@@ -3768,13 +4081,13 @@ if (!headers_sent()) {
             </div>
 
             <!-- 11. Etsy -->
-            <div class="platform-chip" style="background: rgba(24, 27, 38, 0.7); border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
+            <div class="platform-chip" style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
                 <div style="font-size: 26px; font-weight: 900; color: #F16521; font-family: serif; font-style: italic; margin-bottom: 6px;">Etsy</div>
                 <span style="font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Handmade Stores</span>
             </div>
 
             <!-- 12. Pinterest -->
-            <div class="platform-chip" style="background: rgba(24, 27, 38, 0.7); border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
+            <div class="platform-chip" style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
                 <div style="font-size: 24px; font-weight: 800; color: #BD081C; font-family: sans-serif; margin-bottom: 6px; display: flex; align-items: center; gap: 4px;">
                     <svg class="lp-ico" width="18" height="18" aria-hidden="true"><use href="#lp-ico-layers"></use></svg><span>Pinterest</span>
                 </div>
@@ -3782,7 +4095,7 @@ if (!headers_sent()) {
             </div>
 
             <!-- 13. Meta Business -->
-            <div class="platform-chip" style="background: rgba(24, 27, 38, 0.7); border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
+            <div class="platform-chip" style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
                 <div style="font-size: 24px; font-weight: 800; color: #0081FB; font-family: sans-serif; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
                     <svg class="lp-ico" width="18" height="18" aria-hidden="true"><use href="#lp-ico-globe"></use></svg><span>Meta</span>
                 </div>
@@ -3790,13 +4103,13 @@ if (!headers_sent()) {
             </div>
 
             <!-- 14. X / Twitter -->
-            <div class="platform-chip" style="background: rgba(24, 27, 38, 0.7); border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
-                <div style="font-size: 26px; font-weight: 900; color: #FFF; font-family: sans-serif; margin-bottom: 6px;">𝕏</div>
+            <div class="platform-chip" style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
+                <div style="font-size: 26px; font-weight: 900; color: #0F172A; font-family: sans-serif; margin-bottom: 6px;">𝕏</div>
                 <span style="font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Real-Time Media</span>
             </div>
 
             <!-- 15. Airbnb -->
-            <div class="platform-chip" style="background: rgba(24, 27, 38, 0.7); border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
+            <div class="platform-chip" style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
                 <div style="font-size: 23px; font-weight: 800; color: #FF5A5F; font-family: sans-serif; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
                     <svg class="lp-ico" width="18" height="18" aria-hidden="true"><use href="#lp-ico-map-pin"></use></svg><span>airbnb</span>
                 </div>
@@ -3804,7 +4117,7 @@ if (!headers_sent()) {
             </div>
 
             <!-- 16. YouTube -->
-            <div class="platform-chip" style="background: rgba(24, 27, 38, 0.7); border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
+            <div class="platform-chip" style="background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.25s ease;">
                 <div style="font-size: 23px; font-weight: 900; color: #FF0000; font-family: sans-serif; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
                     <span>▶️ YouTube</span>
                 </div>
@@ -3831,15 +4144,15 @@ if (!headers_sent()) {
             <div class="feature-card" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.25s ease;">
                 <div>
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
-                        <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(45, 212, 191, 0.1); border: 1px solid rgba(45, 212, 191, 0.25); display: flex; align-items: center; justify-content: center; font-size: 24px;"><svg class="lp-ico" width="24" height="24" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-shield"></use></svg></div>
-                        <span style="font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 6px; background: rgba(45, 212, 191, 0.15); color: #2DD4BF; border: 1px solid rgba(45, 212, 191, 0.3);">13 Protection Shields</span>
+                        <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(45, 212, 191, 0.1); border: 1px solid rgba(45, 212, 191, 0.25); display: flex; align-items: center; justify-content: center; font-size: 24px;"><svg class="lp-ico" width="24" height="24" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-shield"></use></svg></div>
+                        <span style="font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 6px; background: rgba(45, 212, 191, 0.15); color: #0D9488; border: 1px solid rgba(45, 212, 191, 0.3);">13 Protection Shields</span>
                     </div>
-                    <h3 style="font-size: 18px; font-weight: 700; color: #FFF; margin-bottom: 8px;">Fingerprint Protection</h3>
+                    <h3 style="font-size: 18px; font-weight: 700; color: #0F172A; margin-bottom: 8px;">Fingerprint Protection</h3>
                     <p style="color: var(--text-muted); font-size: 13.5px; line-height: 1.6; margin-bottom: 16px;">
                         Canvas 2D noise injection, WebGL GPU masking, AudioContext waveform protection, ClientRects noise, and zero WebRTC IP leak shields.
                     </p>
                 </div>
-                <a href="/features?category=fingerprint" style="color: #2DD4BF; font-weight: 700; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                <a href="/features?category=fingerprint" style="color: #0D9488; font-weight: 700; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
                     <span>View 13 Fingerprint Shields</span>
                     <span>→</span>
                 </a>
@@ -3849,15 +4162,15 @@ if (!headers_sent()) {
             <div class="feature-card" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.25s ease;">
                 <div>
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
-                        <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(129, 140, 248, 0.1); border: 1px solid rgba(129, 140, 248, 0.25); display: flex; align-items: center; justify-content: center; font-size: 24px;"><svg class="lp-ico" width="24" height="24" style="color:#818CF8;" aria-hidden="true"><use href="#lp-ico-wifi"></use></svg></div>
-                        <span style="font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 6px; background: rgba(129, 140, 248, 0.15); color: #818CF8; border: 1px solid rgba(129, 140, 248, 0.3);">Chromium + Firefox</span>
+                        <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(129, 140, 248, 0.1); border: 1px solid rgba(129, 140, 248, 0.25); display: flex; align-items: center; justify-content: center; font-size: 24px;"><svg class="lp-ico" width="24" height="24" style="color: #4F46E5;" aria-hidden="true"><use href="#lp-ico-wifi"></use></svg></div>
+                        <span style="font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 6px; background: rgba(129, 140, 248, 0.15); color: #4F46E5; border: 1px solid rgba(129, 140, 248, 0.3);">Chromium + Firefox</span>
                     </div>
-                    <h3 style="font-size: 18px; font-weight: 700; color: #FFF; margin-bottom: 8px;">Browser Profiles & Dual Engines</h3>
+                    <h3 style="font-size: 18px; font-weight: 700; color: #0F172A; margin-bottom: 8px;">Browser Profiles & Dual Engines</h3>
                     <p style="color: var(--text-muted); font-size: 13.5px; line-height: 1.6; margin-bottom: 16px;">
                         Execute isolated Chromium & Firefox browser profiles simultaneously with bulk generators, color tags, custom start pages, and trash recovery.
                     </p>
                 </div>
-                <a href="/features?category=browser_profiles" style="color: #818CF8; font-weight: 700; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                <a href="/features?category=browser_profiles" style="color: #4F46E5; font-weight: 700; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
                     <span>View Profile Features</span>
                     <span>→</span>
                 </a>
@@ -3867,15 +4180,15 @@ if (!headers_sent()) {
             <div class="feature-card" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.25s ease;">
                 <div>
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
-                        <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.25); display: flex; align-items: center; justify-content: center; font-size: 24px;"><svg class="lp-ico" width="24" height="24" style="color:#FACC15;" aria-hidden="true"><use href="#lp-ico-link"></use></svg></div>
-                        <span style="font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 6px; background: rgba(250, 204, 21, 0.15); color: #FACC15; border: 1px solid rgba(250, 204, 21, 0.3);">SOCKS5 / HTTP / SSH</span>
+                        <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.25); display: flex; align-items: center; justify-content: center; font-size: 24px;"><svg class="lp-ico" width="24" height="24" style="color: #B45309;" aria-hidden="true"><use href="#lp-ico-link"></use></svg></div>
+                        <span style="font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 6px; background: rgba(250, 204, 21, 0.15); color: #B45309; border: 1px solid rgba(250, 204, 21, 0.3);">SOCKS5 / HTTP / SSH</span>
                     </div>
-                    <h3 style="font-size: 18px; font-weight: 700; color: #FFF; margin-bottom: 8px;">Proxy & Geo-IP Engine</h3>
+                    <h3 style="font-size: 18px; font-weight: 700; color: #0F172A; margin-bottom: 8px;">Proxy & Geo-IP Engine</h3>
                     <p style="color: var(--text-muted); font-size: 13.5px; line-height: 1.6; margin-bottom: 16px;">
                         Smart quick-fill proxy parser, real-time ping health checks, automatic timezone & locale alignment, and zero-leak remote DNS fallback.
                     </p>
                 </div>
-                <a href="/features?category=proxy_network" style="color: #FACC15; font-weight: 700; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                <a href="/features?category=proxy_network" style="color: #B45309; font-weight: 700; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
                     <span>View Proxy Capabilities</span>
                     <span>→</span>
                 </a>
@@ -3888,7 +4201,7 @@ if (!headers_sent()) {
                         <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.25); display: flex; align-items: center; justify-content: center; font-size: 24px;"><svg class="lp-ico" width="24" height="24" style="color:#3B82F6;" aria-hidden="true"><use href="#lp-ico-cpu"></use></svg></div>
                         <span style="font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 6px; background: rgba(59, 130, 246, 0.15); color: #60A5FA; border: 1px solid rgba(59, 130, 246, 0.3);">Puppeteer & Playwright</span>
                     </div>
-                    <h3 style="font-size: 18px; font-weight: 700; color: #FFF; margin-bottom: 8px;">Automation & Developer API</h3>
+                    <h3 style="font-size: 18px; font-weight: 700; color: #0F172A; margin-bottom: 8px;">Automation & Developer API</h3>
                     <p style="color: var(--text-muted); font-size: 13.5px; line-height: 1.6; margin-bottom: 16px;">
                         Control profiles programmatically via dedicated CDP debug ports, Puppeteer, Playwright, Selenium WebDriver, and local REST API.
                     </p>
@@ -3906,7 +4219,7 @@ if (!headers_sent()) {
                         <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.25); display: flex; align-items: center; justify-content: center; font-size: 24px;"><svg class="lp-ico" width="24" height="24" style="color:#A855F7;" aria-hidden="true"><use href="#lp-ico-users"></use></svg></div>
                         <span style="font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 6px; background: rgba(168, 85, 247, 0.15); color: #C084FC; border: 1px solid rgba(168, 85, 247, 0.3);">Granular RBAC</span>
                     </div>
-                    <h3 style="font-size: 18px; font-weight: 700; color: #FFF; margin-bottom: 8px;">Team Workspaces & Roles</h3>
+                    <h3 style="font-size: 18px; font-weight: 700; color: #0F172A; margin-bottom: 8px;">Team Workspaces & Roles</h3>
                     <p style="color: var(--text-muted); font-size: 13.5px; line-height: 1.6; margin-bottom: 16px;">
                         Share browser profiles with team members without sharing credentials. Real-time concurrency locks prevent profile collision.
                     </p>
@@ -3924,7 +4237,7 @@ if (!headers_sent()) {
                         <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(236, 72, 153, 0.1); border: 1px solid rgba(236, 72, 153, 0.25); display: flex; align-items: center; justify-content: center; font-size: 24px;"><svg class="lp-ico" width="24" height="24" style="color:#EC4899;" aria-hidden="true"><use href="#lp-ico-cloud"></use></svg></div>
                         <span style="font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 6px; background: rgba(236, 72, 153, 0.15); color: #F472B6; border: 1px solid rgba(236, 72, 153, 0.3);">E2E Encrypted</span>
                     </div>
-                    <h3 style="font-size: 18px; font-weight: 700; color: #FFF; margin-bottom: 8px;">Cloud Sync & Cookie Robot</h3>
+                    <h3 style="font-size: 18px; font-weight: 700; color: #0F172A; margin-bottom: 8px;">Cloud Sync & Cookie Robot</h3>
                     <p style="color: var(--text-muted); font-size: 13.5px; line-height: 1.6; margin-bottom: 16px;">
                         End-to-end encrypted profile synchronization across Windows, macOS, and Linux devices with automatic cookie warming bots.
                     </p>
@@ -3938,11 +4251,11 @@ if (!headers_sent()) {
         </div>
 
         <!-- Prominent Banner linking to Dedicated All Features Page -->
-        <div style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.9)); border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 20px; padding: 28px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; box-shadow: 0 12px 36px rgba(0,0,0,0.35);">
+        <div style="background: linear-gradient(135deg, #FFFFFF, rgba(30, 41, 59, 0.9)); border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 20px; padding: 28px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; box-shadow: 0 12px 36px rgba(15, 23, 42, 0.04);">
             <div style="max-width: 620px;">
                 <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-                    <svg class="lp-ico" width="14" height="14" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg>
-                    <strong style="color: #FFF; font-size: 18px;">Looking for the Complete 52-Feature Catalog?</strong>
+                    <svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg>
+                    <strong style="color: #0F172A; font-size: 18px;">Looking for the Complete 52-Feature Catalog?</strong>
                 </div>
                 <p style="color: var(--text-muted); font-size: 13.5px; margin: 0;">
                     Explore all 52 audited tools, shields, WebGL/Canvas spoofers, proxy protocols, automation drivers, and desktop shortcuts on our dedicated features page.
@@ -3965,25 +4278,25 @@ if (!headers_sent()) {
             <div class="lp-step-card">
                 <span class="lp-step-badge">STEP 01</span>
                 <div class="lp-step-icon"><svg class="lp-ico" width="22" height="22" aria-hidden="true"><use href="#lp-ico-layers"></use></svg></div>
-                <h3 style="font-size: 17px; color: #FFF; margin-bottom: 8px;">Create Your Profile</h3>
+                <h3 style="font-size: 17px; color: #0F172A; margin-bottom: 8px;">Create Your Profile</h3>
                 <p style="color: var(--text-muted); font-size: 13.5px;">Choose a profile template or start from scratch to configure your isolated environment.</p>
             </div>
             <div class="lp-step-card">
                 <span class="lp-step-badge">STEP 02</span>
                 <div class="lp-step-icon"><svg class="lp-ico" width="22" height="22" aria-hidden="true"><use href="#lp-ico-gear"></use></svg></div>
-                <h3 style="font-size: 17px; color: #FFF; margin-bottom: 8px;">Configure Environment</h3>
+                <h3 style="font-size: 17px; color: #0F172A; margin-bottom: 8px;">Configure Environment</h3>
                 <p style="color: var(--text-muted); font-size: 13.5px;">Set custom User Agent, OS, timezone, language, WebGL fingerprint, and residential proxy.</p>
             </div>
             <div class="lp-step-card">
                 <span class="lp-step-badge">STEP 03</span>
                 <div class="lp-step-icon"><svg class="lp-ico" width="18" height="18" aria-hidden="true"><use href="#lp-ico-rocket"></use></svg></div>
-                <h3 style="font-size: 17px; color: #FFF; margin-bottom: 8px;">Launch Isolated Window</h3>
+                <h3 style="font-size: 17px; color: #0F172A; margin-bottom: 8px;">Launch Isolated Window</h3>
                 <p style="color: var(--text-muted); font-size: 13.5px;">Open an isolated browser window running with dedicated storage, cookies, and masked hardware.</p>
             </div>
             <div class="lp-step-card">
                 <span class="lp-step-badge">STEP 04</span>
                 <div class="lp-step-icon"><svg class="lp-ico" width="22" height="22" aria-hidden="true"><use href="#lp-ico-activity"></use></svg></div>
-                <h3 style="font-size: 17px; color: #FFF; margin-bottom: 8px;">Scale &amp; Manage</h3>
+                <h3 style="font-size: 17px; color: #0F172A; margin-bottom: 8px;">Scale &amp; Manage</h3>
                 <p style="color: var(--text-muted); font-size: 13.5px;">Monitor stealth score, organize into folders, sync across devices, and collaborate with teams.</p>
             </div>
         </div>
@@ -3992,32 +4305,32 @@ if (!headers_sent()) {
     <!-- 5. Desktop Downloads Section -->
     <section id="downloads" class="section container lp-deferred-section">
         <div class="section-title">
-            <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(45, 212, 191, 0.15); color: #2DD4BF; border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 20px; padding: 4px 14px; font-size: 12px; font-weight: 700; margin-bottom: 12px;">
+            <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(45, 212, 191, 0.15); color: #0D9488; border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 20px; padding: 4px 14px; font-size: 12px; font-weight: 700; margin-bottom: 12px;">
                 <svg class="lp-ico" width="14" height="14" aria-hidden="true"><use href="#lp-ico-laptop"></use></svg> Cross-Platform Desktop Client (v2.0.0)
             </div>
             <h2>Download Our Desktop Application</h2>
             <p>Manage your isolated browser profiles directly from your computer with native Windows, macOS, and Linux performance.</p>
             <div id="landingDetectedSystemPill" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 10px; padding: 8px 18px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #10B981; margin-top: 14px; font-weight: 700; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.15);">
-                <svg class="lp-ico" width="13" height="13" style="color:#2DD4BF;margin-right:4px;" aria-hidden="true"><use href="#lp-ico-check"></use></svg>Auto-Detected System: <strong id="landingDetectedSystemPillText"><?= htmlspecialchars($detectedPlatformLabel) ?></strong>
+                <svg class="lp-ico" width="13" height="13" style="color: #0D9488;margin-right:4px;" aria-hidden="true"><use href="#lp-ico-check"></use></svg>Auto-Detected System: <strong id="landingDetectedSystemPillText"><?= htmlspecialchars($detectedPlatformLabel) ?></strong>
             </div>
         </div>
 
         <!-- Featured Intelligent Recommendation Hero Card -->
-        <div id="featuredRecommendationHero" style="background: linear-gradient(135deg, rgba(21, 28, 38, 0.98), rgba(15, 23, 42, 0.98)); border: 1px solid rgba(45, 212, 191, 0.45); border-radius: 20px; padding: 26px 30px; margin-bottom: 32px; box-shadow: 0 10px 40px rgba(0,0,0,0.5), 0 0 30px rgba(45, 212, 191, 0.15); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; position: relative;">
+        <div id="featuredRecommendationHero" style="background: linear-gradient(135deg, rgba(21, 28, 38, 0.98), #FFFFFF); border: 1px solid rgba(45, 212, 191, 0.45); border-radius: 20px; padding: 26px 30px; margin-bottom: 32px; box-shadow: 0 10px 40px rgba(15, 23, 42, 0.04), 0 0 30px rgba(45, 212, 191, 0.15); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; position: relative;">
             <div style="display: flex; gap: 20px; align-items: center; max-width: 600px;">
-                <div id="featuredOsIconBox" style="width: 64px; height: 64px; border-radius: 16px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <div id="featuredOsIconBox" style="width: 64px; height: 64px; border-radius: 16px; background: rgba(15, 23, 42, 0.04); border: 1px solid rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                     <?= $detectedIconSvg ?>
                 </div>
                 <div>
                     <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-                        <svg class="lp-ico" width="14" height="14" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg>
-                        <span style="font-size: 11px; font-weight: 900; letter-spacing: 0.5px; color: #2DD4BF; text-transform: uppercase;">RECOMMENDED FOR YOUR DEVICE</span>
+                        <svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg>
+                        <span style="font-size: 11px; font-weight: 900; letter-spacing: 0.5px; color: #0D9488; text-transform: uppercase;">RECOMMENDED FOR YOUR DEVICE</span>
                     </div>
-                    <h3 id="featuredDeviceTitle" style="font-size: 22px; font-weight: 800; color: #FFF; margin: 0 0 4px 0;"><?= htmlspecialchars($detectedTitle) ?></h3>
+                    <h3 id="featuredDeviceTitle" style="font-size: 22px; font-weight: 800; color: #0F172A; margin: 0 0 4px 0;"><?= htmlspecialchars($detectedTitle) ?></h3>
                     <p id="featuredDeviceSub" style="font-size: 13.5px; color: var(--text-muted); margin: 0 0 10px 0;"><?= htmlspecialchars($detectedSub) ?></p>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                        <span id="featuredVersionBadge" style="font-size: 10.5px; background: rgba(255,255,255,0.06); color: #E2E8F0; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1);"><svg class="lp-ico" width="12" height="12" style="margin-right:3px;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg>v2.2.6 Stable</span>
-                        <span style="font-size: 10.5px; background: rgba(45,212,191,0.1); color: #2DD4BF; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(45,212,191,0.25);">Isolated Fingerprint Sandbox</span>
+                        <span id="featuredVersionBadge" style="font-size: 10.5px; background: rgba(15, 23, 42, 0.04); color: #0F172A; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1);"><svg class="lp-ico" width="12" height="12" style="margin-right:3px;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg>v2.2.6 Stable</span>
+                        <span style="font-size: 10.5px; background: rgba(45,212,191,0.1); color: #0D9488; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(45,212,191,0.25);">Isolated Fingerprint Sandbox</span>
                         <span style="font-size: 10.5px; background: rgba(59,130,246,0.1); color: #60A5FA; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(59,130,246,0.25);"><svg class="lp-ico" width="12" height="12" style="margin-right:3px;" aria-hidden="true"><use href="#lp-ico-rocket"></use></svg>HW Accelerated</span>
                     </div>
                 </div>
@@ -4026,14 +4339,14 @@ if (!headers_sent()) {
                 <a id="featuredDeviceDlBtn" href="<?= htmlspecialchars($detectedDownloadUrl) ?>" download class="btn btn-primary" style="padding: 15px 32px; font-size: 15px; font-weight: 800; background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; box-shadow: 0 6px 20px rgba(45,212,191,0.35); text-decoration: none; border-radius: 12px; width: 100%; justify-content: center;">
                     <?= htmlspecialchars($detectedBtnText) ?>
                 </a>
-                <a href="#allPlatformBuildsGrid" style="font-size: 12px; color: var(--text-muted); text-decoration: underline; transition: color 0.2s;" onmouseover="this.style.color='#2DD4BF'" onmouseout="this.style.color='var(--text-muted)'">
+                <a href="#allPlatformBuildsGrid" style="font-size: 12px; color: var(--text-muted); text-decoration: underline; transition: color 0.2s;" onmouseover="this.style.color = '#0D9488'" onmouseout="this.style.color='var(--text-muted)'">
                     Looking for another platform or architecture? Select below ↓
                 </a>
             </div>
         </div>
 
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
-            <h3 style="font-size: 16px; color: #FFF; font-weight: 700;">All Supported Platform Builds</h3>
+            <h3 style="font-size: 16px; color: #0F172A; font-weight: 700;">All Supported Platform Builds</h3>
             <span style="font-size: 12px; color: var(--text-muted);">Select any card below to switch download</span>
         </div>
 
@@ -4050,8 +4363,8 @@ if (!headers_sent()) {
                         </div>
                         <span style="font-size: 10px; background: rgba(59,130,246,0.15); color: #60A5FA; border: 1px solid rgba(59,130,246,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">WINDOWS x64</span>
                     </div>
-                    <h4 style="font-size: 17px; color: #FFF; margin-bottom: 4px; font-weight: 700;">Windows Client (x64)</h4>
-                    <div style="font-size: 12px; color: #2DD4BF; font-weight: 600; margin-bottom: 8px;" id="landingWinX64VerText">v2.2.6 (Intel &amp; AMD 64-Bit)</div>
+                    <h4 style="font-size: 17px; color: #0F172A; margin-bottom: 4px; font-weight: 700;">Windows Client (x64)</h4>
+                    <div style="font-size: 12px; color: #0D9488; font-weight: 600; margin-bottom: 8px;" id="landingWinX64VerText">v2.2.6 (Intel &amp; AMD 64-Bit)</div>
                     <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 18px; line-height: 1.5;">Installer for Windows 10 & 11 on Intel/AMD CPUs with HW acceleration.</p>
                 </div>
                 <a href="/api/releases?download=1&platform=windows-x64" download class="btn <?= ($detectedPlatform === 'windows-x64') ? 'btn-primary' : 'btn-outline' ?>" style="width: 100%; justify-content: center; <?= ($detectedPlatform === 'windows-x64') ? 'background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-weight: 800; font-size: 13px;' : 'font-size: 12.5px;' ?>" id="landingBtnWinX64Dl">Download Windows x64 .exe</a>
@@ -4064,10 +4377,10 @@ if (!headers_sent()) {
                         <div style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(0, 120, 212, 0.1); border: 1px solid rgba(0, 120, 212, 0.25);">
                             <svg width="24" height="24" viewBox="0 0 88 88" fill="none"><path d="M0 12.402L35.687 7.525V42.062H0V12.402ZM0 45.938H35.687V80.475L0 75.598V45.938ZM39.697 6.974L88 0V42.062H39.697V6.974ZM39.697 45.938H88V88L39.697 81.026V45.938Z" fill="#00A4EF"/></svg>
                         </div>
-                        <span style="font-size: 10px; background: rgba(14,165,233,0.15); color: #38BDF8; border: 1px solid rgba(14,165,233,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">WINDOWS ARM64</span>
+                        <span style="font-size: 10px; background: rgba(14,165,233,0.15); color: #0284C7; border: 1px solid rgba(14,165,233,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">WINDOWS ARM64</span>
                     </div>
-                    <h4 style="font-size: 17px; color: #FFF; margin-bottom: 4px; font-weight: 700;">Windows Client (ARM64)</h4>
-                    <div style="font-size: 12px; color: #2DD4BF; font-weight: 600; margin-bottom: 8px;" id="landingWinArm64VerText">v2.2.6 (Snapdragon / Surface)</div>
+                    <h4 style="font-size: 17px; color: #0F172A; margin-bottom: 4px; font-weight: 700;">Windows Client (ARM64)</h4>
+                    <div style="font-size: 12px; color: #0D9488; font-weight: 600; margin-bottom: 8px;" id="landingWinArm64VerText">v2.2.6 (Snapdragon / Surface)</div>
                     <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 18px; line-height: 1.5;">Native ARM64 build for Snapdragon X Elite, Surface Pro & ARM PCs.</p>
                 </div>
                 <a href="/api/releases?download=1&platform=windows-arm64" download class="btn btn-outline" style="width: 100%; justify-content: center; font-size: 12.5px;" id="landingBtnWinArm64Dl">Download Windows ARM64 .exe</a>
@@ -4080,15 +4393,15 @@ if (!headers_sent()) {
                 <?php endif; ?>
                 <div>
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
-                        <div style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2);">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color: #F8FAFC;">
+                        <div style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(15, 23, 42, 0.04); border: 1px solid rgba(255, 255, 255, 0.2);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color: #0F172A;">
                                 <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.77 1.06-1.85.94-2.93-.93.04-2.03.62-2.69 1.39-.58.67-1.09 1.77-.95 2.82 1.03.08 2.07-.51 2.7-1.28z"/>
                             </svg>
                         </div>
-                        <span style="font-size: 10px; background: rgba(45, 212, 191, 0.15); color: #2DD4BF; border: 1px solid rgba(45,212,191,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">APPLE SILICON (M1-M4)</span>
+                        <span style="font-size: 10px; background: rgba(45, 212, 191, 0.15); color: #0D9488; border: 1px solid rgba(45,212,191,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">APPLE SILICON (M1-M4)</span>
                     </div>
-                    <h4 style="font-size: 17px; color: #FFF; margin-bottom: 4px; font-weight: 700;">macOS Apple Silicon</h4>
-                    <div style="font-size: 12px; color: #2DD4BF; font-weight: 600; margin-bottom: 8px;" id="landingMacArmVerText">v2.2.6 (M1 / M2 / M3 / M4)</div>
+                    <h4 style="font-size: 17px; color: #0F172A; margin-bottom: 4px; font-weight: 700;">macOS Apple Silicon</h4>
+                    <div style="font-size: 12px; color: #0D9488; font-weight: 600; margin-bottom: 8px;" id="landingMacArmVerText">v2.2.6 (M1 / M2 / M3 / M4)</div>
                     <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 18px; line-height: 1.5;">Native ARM64 build engineered for Apple M-series chips.</p>
                 </div>
                 <a href="/api/releases?download=1&platform=macos-arm64" download class="btn <?= ($detectedPlatform === 'macos-arm64') ? 'btn-primary' : 'btn-outline' ?>" style="width: 100%; justify-content: center; <?= ($detectedPlatform === 'macos-arm64') ? 'background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-weight: 800; font-size: 13px;' : 'font-size: 12.5px;' ?>" id="landingBtnMacArmDl">Download Apple Silicon .dmg</a>
@@ -4101,15 +4414,15 @@ if (!headers_sent()) {
                 <?php endif; ?>
                 <div>
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
-                        <div style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2);">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color: #F8FAFC;">
+                        <div style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(15, 23, 42, 0.04); border: 1px solid rgba(255, 255, 255, 0.2);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color: #0F172A;">
                                 <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.77 1.06-1.85.94-2.93-.93.04-2.03.62-2.69 1.39-.58.67-1.09 1.77-.95 2.82 1.03.08 2.07-.51 2.7-1.28z"/>
                             </svg>
                         </div>
-                        <span style="font-size: 10px; background: rgba(148,163,184,0.15); color: #94A3B8; border: 1px solid rgba(148,163,184,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">MACOS INTEL</span>
+                        <span style="font-size: 10px; background: rgba(148,163,184,0.15); color: #475569; border: 1px solid rgba(148,163,184,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">MACOS INTEL</span>
                     </div>
-                    <h4 style="font-size: 17px; color: #FFF; margin-bottom: 4px; font-weight: 700;">macOS Intel (x64)</h4>
-                    <div style="font-size: 12px; color: #2DD4BF; font-weight: 600; margin-bottom: 8px;" id="landingMacIntelVerText">v2.2.6 (Intel Processors)</div>
+                    <h4 style="font-size: 17px; color: #0F172A; margin-bottom: 4px; font-weight: 700;">macOS Intel (x64)</h4>
+                    <div style="font-size: 12px; color: #0D9488; font-weight: 600; margin-bottom: 8px;" id="landingMacIntelVerText">v2.2.6 (Intel Processors)</div>
                     <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 18px; line-height: 1.5;">Disk image for Intel-based Mac computers.</p>
                 </div>
                 <a href="/api/releases?download=1&platform=macos-x64" download class="btn <?= ($detectedPlatform === 'macos-x64') ? 'btn-primary' : 'btn-outline' ?>" style="width: 100%; justify-content: center; <?= ($detectedPlatform === 'macos-x64') ? 'background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-weight: 800; font-size: 13px;' : 'font-size: 12.5px;' ?>" id="landingBtnMacIntelDl">Download macOS Intel .dmg</a>
@@ -4123,14 +4436,14 @@ if (!headers_sent()) {
                 <div>
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
                         <div style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.25);">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color: #FACC15;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color: #B45309;">
                                 <path d="M12 2C9.5 2 7.8 3.5 7.8 6.5c0 1.2.3 2.6.7 3.7C7 11.2 5.5 13.5 5.5 16.5c0 2.8 1.5 4.8 3.8 5.3-.2.4-.3.8-.3 1.2 0 .6.4 1 1 1h4c.6 0 1-.4 1-1 0-.4-.1-.8-.3-1.2 2.3-.5 3.8-2.5 3.8-5.3 0-3-1.5-5.3-3-6.3.4-1.1.7-2.5.7-3.7C16.2 3.5 14.5 2 12 2zm-1.8 4.5c.4 0 .8.4.8.8s-.4.8-.8.8-.8-.4-.8-.8.4-.8.8-.8zm3.6 0c.4 0 .8.4.8.8s-.4.8-.8.8-.8-.4-.8-.8.4-.8.8-.8zm-1.8 1.8c.8 0 1.5.4 1.5 1s-.7 1-1.5 1-1.5-.4-1.5-1 .7-1 1.5-1zm0 4.2c2.2 0 4 2.2 4 5s-1.8 5-4 5-4-2.2-4-5 1.8-5 4-5z"/>
                             </svg>
                         </div>
-                        <span style="font-size: 10px; background: rgba(234,179,8,0.15); color: #FACC15; border: 1px solid rgba(234,179,8,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">LINUX x64</span>
+                        <span style="font-size: 10px; background: rgba(234,179,8,0.15); color: #B45309; border: 1px solid rgba(234,179,8,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">LINUX x64</span>
                     </div>
-                    <h4 style="font-size: 17px; color: #FFF; margin-bottom: 4px; font-weight: 700;">Linux Client (x86_64)</h4>
-                    <div style="font-size: 12px; color: #2DD4BF; font-weight: 600; margin-bottom: 8px;" id="landingLinuxX64VerText">v2.2.6 (Ubuntu / Debian / Fedora)</div>
+                    <h4 style="font-size: 17px; color: #0F172A; margin-bottom: 4px; font-weight: 700;">Linux Client (x86_64)</h4>
+                    <div style="font-size: 12px; color: #0D9488; font-weight: 600; margin-bottom: 8px;" id="landingLinuxX64VerText">v2.2.6 (Ubuntu / Debian / Fedora)</div>
                     <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 18px; line-height: 1.5;">Universal .AppImage & .deb for 64-Bit Linux distributions.</p>
                 </div>
                 <a href="/api/releases?download=1&platform=linux-x64" download class="btn <?= ($detectedPlatform === 'linux-x64') ? 'btn-primary' : 'btn-outline' ?>" style="width: 100%; justify-content: center; <?= ($detectedPlatform === 'linux-x64') ? 'background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-weight: 800; font-size: 13px;' : 'border-color: rgba(250,204,21,0.4); font-size: 12.5px;' ?>" id="landingBtnLinuxX64Dl">Download Linux x64 .AppImage</a>
@@ -4141,14 +4454,14 @@ if (!headers_sent()) {
                 <div>
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
                         <div style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.25);">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color: #FACC15;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color: #B45309;">
                                 <path d="M12 2C9.5 2 7.8 3.5 7.8 6.5c0 1.2.3 2.6.7 3.7C7 11.2 5.5 13.5 5.5 16.5c0 2.8 1.5 4.8 3.8 5.3-.2.4-.3.8-.3 1.2 0 .6.4 1 1 1h4c.6 0 1-.4 1-1 0-.4-.1-.8-.3-1.2 2.3-.5 3.8-2.5 3.8-5.3 0-3-1.5-5.3-3-6.3.4-1.1.7-2.5.7-3.7C16.2 3.5 14.5 2 12 2zm-1.8 4.5c.4 0 .8.4.8.8s-.4.8-.8.8-.8-.4-.8-.8.4-.8.8-.8zm3.6 0c.4 0 .8.4.8.8s-.4.8-.8.8-.8-.4-.8-.8.4-.8.8-.8zm-1.8 1.8c.8 0 1.5.4 1.5 1s-.7 1-1.5 1-1.5-.4-1.5-1 .7-1 1.5-1zm0 4.2c2.2 0 4 2.2 4 5s-1.8 5-4 5-4-2.2-4-5 1.8-5 4-5z"/>
                             </svg>
                         </div>
-                        <span style="font-size: 10px; background: rgba(234,179,8,0.15); color: #FACC15; border: 1px solid rgba(234,179,8,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">LINUX ARM64</span>
+                        <span style="font-size: 10px; background: rgba(234,179,8,0.15); color: #B45309; border: 1px solid rgba(234,179,8,0.3); padding: 2px 8px; border-radius: 8px; font-weight: 800;">LINUX ARM64</span>
                     </div>
-                    <h4 style="font-size: 17px; color: #FFF; margin-bottom: 4px; font-weight: 700;">Linux Client (ARM64)</h4>
-                    <div style="font-size: 12px; color: #2DD4BF; font-weight: 600; margin-bottom: 8px;" id="landingLinuxArm64VerText">v2.2.6 (aarch64 / Pi 5)</div>
+                    <h4 style="font-size: 17px; color: #0F172A; margin-bottom: 4px; font-weight: 700;">Linux Client (ARM64)</h4>
+                    <div style="font-size: 12px; color: #0D9488; font-weight: 600; margin-bottom: 8px;" id="landingLinuxArm64VerText">v2.2.6 (aarch64 / Pi 5)</div>
                     <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 18px; line-height: 1.5;">ARM64 / aarch64 binary for Raspberry Pi 5 & ARM Linux.</p>
                 </div>
                 <a href="/api/releases?download=1&platform=linux-arm64" download class="btn btn-outline" style="width: 100%; justify-content: center; border-color: rgba(250,204,21,0.4); font-size: 12.5px;" id="landingBtnLinuxArm64Dl">Download Linux ARM64 .AppImage</a>
@@ -4156,16 +4469,16 @@ if (!headers_sent()) {
         </div>
 
         <!-- macOS Gatekeeper First-Launch Guide (Landing Page) -->
-        <div style="margin-top: 22px; padding: 18px 20px; background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.28); border-radius: 14px; font-size: 13px; color: #CBD5E1; line-height: 1.6;">
+        <div style="margin-top: 22px; padding: 18px 20px; background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.28); border-radius: 14px; font-size: 13px; color: #334155; line-height: 1.6;">
             <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
                 <div style="display: flex; align-items: center; gap: 8px;">
                     <svg class="lp-ico" width="17" height="17" style="color:#60A5FA;" aria-hidden="true"><use href="#lp-ico-terminal"></use></svg>
                     <strong style="color: #93C5FD; font-size: 14px;">macOS Install Guide (Sequoia / Sonoma Gatekeeper Tip)</strong>
                 </div>
-                <span style="font-size: 11px; color: #94A3B8;">Only needed once after dragging AntiProfiles to Applications</span>
+                <span style="font-size: 11px; color: #475569;">Only needed once after dragging AntiProfiles to Applications</span>
             </div>
             If macOS shows <em>"AntiProfiles is damaged and can't be opened"</em>, open <strong>Terminal</strong>, paste this command, and press <strong>Enter</strong>:
-            <div style="margin-top: 10px; padding: 10px 14px; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.12); border-radius: 9px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #34D399; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <div style="margin-top: 10px; padding: 10px 14px; background: rgba(15, 23, 42, 0.04); border: 1px solid rgba(15, 23, 42, 0.10); border-radius: 9px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #059669; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
                 <code style="word-break: break-all;">xattr -cr /Applications/AntiProfiles.app &amp;&amp; open /Applications/AntiProfiles.app</code>
                 <button type="button" onclick="(function(btn){var cmd='xattr -cr /Applications/AntiProfiles.app && open /Applications/AntiProfiles.app'; if(navigator.clipboard){navigator.clipboard.writeText(cmd);} btn.textContent='Copied ✓'; setTimeout(function(){btn.textContent='Copy Command';},2000);})(this)" style="background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #04131A; border: none; border-radius: 7px; padding: 6px 12px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;">Copy Command</button>
             </div>
@@ -4205,7 +4518,7 @@ if (!headers_sent()) {
                     url: '/api/releases?download=1&platform=macos-arm64',
                     landingCardId: 'landingCardMacArm',
                     userCardId: 'cardMacArmPlatform',
-                    iconSvg: '<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" style="color: #F8FAFC;"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.77 1.06-1.85.94-2.93-.93.04-2.03.62-2.69 1.39-.58.67-1.09 1.77-.95 2.82 1.03.08 2.07-.51 2.7-1.28z"/></svg>'
+                    iconSvg: '<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" style="color: #0F172A;"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.77 1.06-1.85.94-2.93-.93.04-2.03.62-2.69 1.39-.58.67-1.09 1.77-.95 2.82 1.03.08 2.07-.51 2.7-1.28z"/></svg>'
                 },
                 'macos-x64': {
                     key: 'macos-x64',
@@ -4216,7 +4529,7 @@ if (!headers_sent()) {
                     url: '/api/releases?download=1&platform=macos-x64',
                     landingCardId: 'landingCardMacIntel',
                     userCardId: 'cardMacIntelPlatform',
-                    iconSvg: '<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" style="color: #F8FAFC;"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.77 1.06-1.85.94-2.93-.93.04-2.03.62-2.69 1.39-.58.67-1.09 1.77-.95 2.82 1.03.08 2.07-.51 2.7-1.28z"/></svg>'
+                    iconSvg: '<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" style="color: #0F172A;"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.77 1.06-1.85.94-2.93-.93.04-2.03.62-2.69 1.39-.58.67-1.09 1.77-.95 2.82 1.03.08 2.07-.51 2.7-1.28z"/></svg>'
                 },
                 'linux-x64': {
                     key: 'linux-x64',
@@ -4227,7 +4540,7 @@ if (!headers_sent()) {
                     url: '/api/releases?download=1&platform=linux-x64',
                     landingCardId: 'landingCardLinuxX64',
                     userCardId: 'cardLinuxPlatform',
-                    iconSvg: '<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" style="color: #FACC15;"><path d="M12 2C9.5 2 7.8 3.5 7.8 6.5c0 1.2.3 2.6.7 3.7C7 11.2 5.5 13.5 5.5 16.5c0 2.8 1.5 4.8 3.8 5.3-.2.4-.3.8-.3 1.2 0 .6.4 1 1 1h4c.6 0 1-.4 1-1 0-.4-.1-.8-.3-1.2 2.3-.5 3.8-2.5 3.8-5.3 0-3-1.5-5.3-3-6.3.4-1.1.7-2.5.7-3.7C16.2 3.5 14.5 2 12 2zm-1.8 4.5c.4 0 .8.4.8.8s-.4.8-.8.8-.8-.4-.8-.8.4-.8.8-.8zm3.6 0c.4 0 .8.4.8.8s-.4.8-.8.8-.8-.4-.8-.8.4-.8.8-.8zm-1.8 1.8c.8 0 1.5.4 1.5 1s-.7 1-1.5 1-1.5-.4-1.5-1 .7-1 1.5-1zm0 4.2c2.2 0 4 2.2 4 5s-1.8 5-4 5-4-2.2-4-5 1.8-5 4-5z"/></svg>'
+                    iconSvg: '<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" style="color: #B45309;"><path d="M12 2C9.5 2 7.8 3.5 7.8 6.5c0 1.2.3 2.6.7 3.7C7 11.2 5.5 13.5 5.5 16.5c0 2.8 1.5 4.8 3.8 5.3-.2.4-.3.8-.3 1.2 0 .6.4 1 1 1h4c.6 0 1-.4 1-1 0-.4-.1-.8-.3-1.2 2.3-.5 3.8-2.5 3.8-5.3 0-3-1.5-5.3-3-6.3.4-1.1.7-2.5.7-3.7C16.2 3.5 14.5 2 12 2zm-1.8 4.5c.4 0 .8.4.8.8s-.4.8-.8.8-.8-.4-.8-.8.4-.8.8-.8zm3.6 0c.4 0 .8.4.8.8s-.4.8-.8.8-.8-.4-.8-.8.4-.8.8-.8zm-1.8 1.8c.8 0 1.5.4 1.5 1s-.7 1-1.5 1-1.5-.4-1.5-1 .7-1 1.5-1zm0 4.2c2.2 0 4 2.2 4 5s-1.8 5-4 5-4-2.2-4-5 1.8-5 4-5z"/></svg>'
                 },
                 'linux-arm64': {
                     key: 'linux-arm64',
@@ -4238,7 +4551,7 @@ if (!headers_sent()) {
                     url: '/api/releases?download=1&platform=linux-arm64',
                     landingCardId: 'landingCardLinuxArm64',
                     userCardId: 'cardLinuxPlatform',
-                    iconSvg: '<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" style="color: #FACC15;"><path d="M12 2C9.5 2 7.8 3.5 7.8 6.5c0 1.2.3 2.6.7 3.7C7 11.2 5.5 13.5 5.5 16.5c0 2.8 1.5 4.8 3.8 5.3-.2.4-.3.8-.3 1.2 0 .6.4 1 1 1h4c.6 0 1-.4 1-1 0-.4-.1-.8-.3-1.2 2.3-.5 3.8-2.5 3.8-5.3 0-3-1.5-5.3-3-6.3.4-1.1.7-2.5.7-3.7C16.2 3.5 14.5 2 12 2zm-1.8 4.5c.4 0 .8.4.8.8s-.4.8-.8.8-.8-.4-.8-.8.4-.8.8-.8zm3.6 0c.4 0 .8.4.8.8s-.4.8-.8.8-.8-.4-.8-.8.4-.8.8-.8zm-1.8 1.8c.8 0 1.5.4 1.5 1s-.7 1-1.5 1-1.5-.4-1.5-1 .7-1 1.5-1zm0 4.2c2.2 0 4 2.2 4 5s-1.8 5-4 5-4-2.2-4-5 1.8-5 4-5z"/></svg>'
+                    iconSvg: '<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" style="color: #B45309;"><path d="M12 2C9.5 2 7.8 3.5 7.8 6.5c0 1.2.3 2.6.7 3.7C7 11.2 5.5 13.5 5.5 16.5c0 2.8 1.5 4.8 3.8 5.3-.2.4-.3.8-.3 1.2 0 .6.4 1 1 1h4c.6 0 1-.4 1-1 0-.4-.1-.8-.3-1.2 2.3-.5 3.8-2.5 3.8-5.3 0-3-1.5-5.3-3-6.3.4-1.1.7-2.5.7-3.7C16.2 3.5 14.5 2 12 2zm-1.8 4.5c.4 0 .8.4.8.8s-.4.8-.8.8-.8-.4-.8-.8.4-.8.8-.8zm3.6 0c.4 0 .8.4.8.8s-.4.8-.8.8-.8-.4-.8-.8.4-.8.8-.8zm-1.8 1.8c.8 0 1.5.4 1.5 1s-.7 1-1.5 1-1.5-.4-1.5-1 .7-1 1.5-1zm0 4.2c2.2 0 4 2.2 4 5s-1.8 5-4 5-4-2.2-4-5 1.8-5 4-5z"/></svg>'
                 }
             };
 
@@ -4481,34 +4794,34 @@ if (!headers_sent()) {
                 <?php elseif ($hasTrial): ?>
                     <span style="position: absolute; top: -12px; right: 20px; background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-size: 10px; font-weight: 800; padding: 3px 12px; border-radius: 20px;"><svg class="lp-ico" width="13" height="13" style="margin-right:4px;" aria-hidden="true"><use href="#lp-ico-sparkles"></use></svg><?= $trialDays ?>-DAY FREE TRIAL</span>
                 <?php elseif ($pBadge !== ''): ?>
-                    <span style="position: absolute; top: -12px; right: 20px; background: <?= $pPopular ? 'linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000;' : 'rgba(99, 102, 241, 0.2); color: #818CF8; border: 1px solid rgba(99, 102, 241, 0.4);' ?> font-size: 10px; font-weight: 800; padding: 3px 12px; border-radius: 20px;"><?= htmlspecialchars($pBadge, ENT_QUOTES, 'UTF-8') ?></span>
+                    <span style="position: absolute; top: -12px; right: 20px; background: <?= $pPopular ? 'linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000;' : 'rgba(99, 102, 241, 0.2); color: #4F46E5; border: 1px solid rgba(99, 102, 241, 0.4);' ?> font-size: 10px; font-weight: 800; padding: 3px 12px; border-radius: 20px;"><?= htmlspecialchars($pBadge, ENT_QUOTES, 'UTF-8') ?></span>
                 <?php endif; ?>
 
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-                    <h3 style="font-size: 19px; color: #FFF; margin: 0;"><?= $pNameEsc ?></h3>
+                    <h3 style="font-size: 19px; color: #0F172A; margin: 0;"><?= $pNameEsc ?></h3>
                     <?php if ($hasTrial): ?>
-                        <span style="background: rgba(45, 212, 191, 0.15); color: #2DD4BF; border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 12px; padding: 2px 8px; font-size: 11px; font-weight: 700;">Trial Available</span>
+                        <span style="background: rgba(45, 212, 191, 0.15); color: #0D9488; border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 12px; padding: 2px 8px; font-size: 11px; font-weight: 700;">Trial Available</span>
                     <?php endif; ?>
                 </div>
 
-                <div style="font-size: 38px; font-weight: 800; color: #FFF; margin: 16px 0;"><span class="lp-price-num" data-monthly="<?= $mPriceFmt ?>" data-yearly="<?= $yPriceFmt ?>"><?= $mPriceFmt ?></span> <span style="font-size: 14px; color: var(--text-muted); font-weight: 400;">/month</span></div>
+                <div style="font-size: 38px; font-weight: 800; color: #0F172A; margin: 16px 0;"><span class="lp-price-num" data-monthly="<?= $mPriceFmt ?>" data-yearly="<?= $yPriceFmt ?>"><?= $mPriceFmt ?></span> <span style="font-size: 14px; color: var(--text-muted); font-weight: 400;">/month</span></div>
 
                 <?php if ($isFree): ?>
                     <button class="btn btn-outline" style="width: 100%; justify-content: center; margin-bottom: 24px;" onclick="openModal('register', 'free')">Start Free</button>
                 <?php elseif ($hasTrial): ?>
                     <button class="btn btn-primary lp-plan-cta-btn" data-plan-id="<?= htmlspecialchars($pId, ENT_QUOTES, 'UTF-8') ?>" data-plan-name="<?= $pNameEsc ?>" data-plan-amount="<?= $mPrice ?>" style="width: 100%; justify-content: center; margin-bottom: 10px;" onclick='handlePlanAction(<?= $pIdJs ?>, <?= $pNameJs ?>, <?= $mPrice ?>, true)'><svg class="lp-ico" width="13" height="13" style="margin-right:4px;" aria-hidden="true"><use href="#lp-ico-sparkles"></use></svg>Start <?= $trialDays ?>-Day Free Trial</button>
-                    <button class="btn btn-outline lp-plan-direct-pay-btn" style="width: 100%; justify-content: center; margin-bottom: 24px; font-size: 13px; padding: 9px 14px; <?= $pPopular ? 'border-color: rgba(45, 212, 191, 0.4); color: #2DD4BF;' : '' ?>" onclick='handlePlanAction(<?= $pIdJs ?>, <?= $pNameJs ?>, <?= $mPrice ?>, false)'>Pay &amp; Upgrade (<?= $mPriceFmt ?>)</button>
+                    <button class="btn btn-outline lp-plan-direct-pay-btn" style="width: 100%; justify-content: center; margin-bottom: 24px; font-size: 13px; padding: 9px 14px; <?= $pPopular ? 'border-color: rgba(45, 212, 191, 0.4); color: #0D9488;' : '' ?>" onclick='handlePlanAction(<?= $pIdJs ?>, <?= $pNameJs ?>, <?= $mPrice ?>, false)'>Pay &amp; Upgrade (<?= $mPriceFmt ?>)</button>
                 <?php else: ?>
                     <button class="btn <?= $pPopular ? 'btn-primary' : 'btn-outline' ?> lp-plan-cta-btn" data-plan-id="<?= htmlspecialchars($pId, ENT_QUOTES, 'UTF-8') ?>" data-plan-name="<?= $pNameEsc ?>" data-plan-amount="<?= $mPrice ?>" style="width: 100%; justify-content: center; margin-bottom: 24px;" onclick='handlePlanAction(<?= $pIdJs ?>, <?= $pNameJs ?>, <?= $mPrice ?>, false)'>Pay &amp; Upgrade (<?= $mPriceFmt ?>)</button>
                 <?php endif; ?>
 
                 <ul style="list-style: none; font-size: 13.5px; color: var(--text-muted); display: flex; flex-direction: column; gap: 11px;">
-                    <li><svg class="lp-ico" width="14" height="14" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Browser Profiles: <strong style="color: #E2E8F0;"><?= number_format($pProfiles) ?> Profiles</strong></li>
-                    <li><svg class="lp-ico" width="14" height="14" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Proxy Support: <strong style="color: #E2E8F0;"><?= $proxyLabel ?></strong></li>
-                    <li><svg class="lp-ico" width="14" height="14" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Fingerprint Controls: <strong style="color: #E2E8F0;"><?= $fpLabel ?></strong></li>
-                    <li><svg class="lp-ico" width="14" height="14" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Team Users: <strong style="color: #E2E8F0;"><?= $pUsers ?> <?= $pUsers === 1 ? 'User' : 'Users' ?></strong></li>
-                    <li><?= ($isFree && ($pApi === '—' || $pApi === 'None')) ? '— API Access: <strong style="color: #64748B;">—</strong>' : '<svg class="lp-ico" width="14" height="14" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> API Access: <strong style="color: #E2E8F0;">' . $pApi . '</strong>' ?></li>
-                    <li><svg class="lp-ico" width="14" height="14" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Support: <strong style="color: #E2E8F0;"><?= $supportLabel ?></strong></li>
+                    <li><svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Browser Profiles: <strong style="color: #0F172A;"><?= number_format($pProfiles) ?> Profiles</strong></li>
+                    <li><svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Proxy Support: <strong style="color: #0F172A;"><?= $proxyLabel ?></strong></li>
+                    <li><svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Fingerprint Controls: <strong style="color: #0F172A;"><?= $fpLabel ?></strong></li>
+                    <li><svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Team Users: <strong style="color: #0F172A;"><?= $pUsers ?> <?= $pUsers === 1 ? 'User' : 'Users' ?></strong></li>
+                    <li><?= ($isFree && ($pApi === '—' || $pApi === 'None')) ? '— API Access: <strong style="color: #64748B;">—</strong>' : '<svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> API Access: <strong style="color: #0F172A;">' . $pApi . '</strong>' ?></li>
+                    <li><svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Support: <strong style="color: #0F172A;"><?= $supportLabel ?></strong></li>
                 </ul>
             </div>
             <?php endforeach; ?>
@@ -4536,49 +4849,49 @@ if (!headers_sent()) {
         <div style="overflow-x: auto; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;">
             <table style="width: 100%; border-collapse: collapse; text-align: center; font-size: 14px;">
                 <thead>
-                    <tr style="border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02);">
+                    <tr style="border-bottom: 1px solid var(--border); background: rgba(15, 23, 42, 0.04);">
                         <th style="padding: 16px; text-align: left; color: var(--text-muted);">Feature</th>
-                        <th style="padding: 16px; color: #FFF;">Free</th>
-                        <th style="padding: 16px; color: #FFF;">Starter</th>
-                        <th style="padding: 16px; color: #2DD4BF;">Professional</th>
-                        <th style="padding: 16px; color: #818CF8;">Business</th>
+                        <th style="padding: 16px; color: #0F172A;">Free</th>
+                        <th style="padding: 16px; color: #0F172A;">Starter</th>
+                        <th style="padding: 16px; color: #0D9488;">Professional</th>
+                        <th style="padding: 16px; color: #4F46E5;">Business</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr style="border-bottom: 1px solid var(--border);">
-                        <td style="padding: 14px 16px; text-align: left; font-weight: 600; color: #FFF;">Browser Profiles</td>
+                        <td style="padding: 14px 16px; text-align: left; font-weight: 600; color: #0F172A;">Browser Profiles</td>
                         <td style="padding: 14px 16px; color: var(--text-muted);">3</td>
                         <td style="padding: 14px 16px; color: var(--text-muted);">25</td>
-                        <td style="padding: 14px 16px; color: #2DD4BF; font-weight: 700;">100</td>
-                        <td style="padding: 14px 16px; color: #818CF8; font-weight: 700;">500</td>
+                        <td style="padding: 14px 16px; color: #0D9488; font-weight: 700;">100</td>
+                        <td style="padding: 14px 16px; color: #4F46E5; font-weight: 700;">500</td>
                     </tr>
                     <tr style="border-bottom: 1px solid var(--border);">
-                        <td style="padding: 14px 16px; text-align: left; font-weight: 600; color: #FFF;">Team Members</td>
+                        <td style="padding: 14px 16px; text-align: left; font-weight: 600; color: #0F172A;">Team Members</td>
                         <td style="padding: 14px 16px; color: var(--text-muted);">1 User</td>
                         <td style="padding: 14px 16px; color: var(--text-muted);">2 Users</td>
-                        <td style="padding: 14px 16px; color: #2DD4BF; font-weight: 700;">10 Users</td>
-                        <td style="padding: 14px 16px; color: #818CF8; font-weight: 700;">25 Users</td>
+                        <td style="padding: 14px 16px; color: #0D9488; font-weight: 700;">10 Users</td>
+                        <td style="padding: 14px 16px; color: #4F46E5; font-weight: 700;">25 Users</td>
                     </tr>
                     <tr style="border-bottom: 1px solid var(--border);">
-                        <td style="padding: 14px 16px; text-align: left; font-weight: 600; color: #FFF;">Automation API</td>
+                        <td style="padding: 14px 16px; text-align: left; font-weight: 600; color: #0F172A;">Automation API</td>
                         <td style="padding: 14px 16px; color: var(--text-muted);">—</td>
                         <td style="padding: 14px 16px; color: var(--text-muted);">Basic API</td>
-                        <td style="padding: 14px 16px; color: #2DD4BF; font-weight: 700;">Full API</td>
-                        <td style="padding: 14px 16px; color: #818CF8; font-weight: 700;">High-Limit API</td>
+                        <td style="padding: 14px 16px; color: #0D9488; font-weight: 700;">Full API</td>
+                        <td style="padding: 14px 16px; color: #4F46E5; font-weight: 700;">High-Limit API</td>
                     </tr>
                     <tr style="border-bottom: 1px solid var(--border);">
-                        <td style="padding: 14px 16px; text-align: left; font-weight: 600; color: #FFF;">Proxy Support</td>
-                        <td style="padding: 14px 16px; color: var(--text-muted);"><svg class="lp-ico" width="14" height="14" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg></td>
-                        <td style="padding: 14px 16px; color: var(--text-muted);"><svg class="lp-ico" width="14" height="14" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg></td>
-                        <td style="padding: 14px 16px; color: #2DD4BF; font-weight: 700;"><svg class="lp-ico" width="14" height="14" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg></td>
-                        <td style="padding: 14px 16px; color: #818CF8; font-weight: 700;"><svg class="lp-ico" width="14" height="14" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg></td>
+                        <td style="padding: 14px 16px; text-align: left; font-weight: 600; color: #0F172A;">Proxy Support</td>
+                        <td style="padding: 14px 16px; color: var(--text-muted);"><svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg></td>
+                        <td style="padding: 14px 16px; color: var(--text-muted);"><svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg></td>
+                        <td style="padding: 14px 16px; color: #0D9488; font-weight: 700;"><svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg></td>
+                        <td style="padding: 14px 16px; color: #4F46E5; font-weight: 700;"><svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg></td>
                     </tr>
                     <tr>
-                        <td style="padding: 14px 16px; text-align: left; font-weight: 600; color: #FFF;">Fingerprint Control</td>
+                        <td style="padding: 14px 16px; text-align: left; font-weight: 600; color: #0F172A;">Fingerprint Control</td>
                         <td style="padding: 14px 16px; color: var(--text-muted);">Basic</td>
                         <td style="padding: 14px 16px; color: var(--text-muted);">Advanced</td>
-                        <td style="padding: 14px 16px; color: #2DD4BF; font-weight: 700;">Advanced</td>
-                        <td style="padding: 14px 16px; color: #818CF8; font-weight: 700;">Advanced</td>
+                        <td style="padding: 14px 16px; color: #0D9488; font-weight: 700;">Advanced</td>
+                        <td style="padding: 14px 16px; color: #4F46E5; font-weight: 700;">Advanced</td>
                     </tr>
                 </tbody>
             </table>
@@ -4587,7 +4900,7 @@ if (!headers_sent()) {
 
     <!-- 7.5. 24/7 Real-Time Support Showcase & Trust Badges Section -->
     <section id="live-support-showcase" class="section container lp-deferred-section" style="padding-top: 64px; padding-bottom: 64px;">
-        <div style="background: linear-gradient(135deg, rgba(24, 27, 38, 0.8) 0%, rgba(15, 17, 26, 0.95) 100%); border: 1px solid var(--border); border-radius: 24px; padding: 48px 40px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); position: relative; overflow: hidden;">
+        <div style="background: linear-gradient(135deg, #FFFFFF 0%, rgba(15, 17, 26, 0.95) 100%); border: 1px solid var(--border); border-radius: 24px; padding: 48px 40px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.04); position: relative; overflow: hidden;">
             
             <!-- Background Glow -->
             <div style="position: absolute; top: -100px; right: -100px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(45, 212, 191, 0.15) 0%, transparent 70%); pointer-events: none;"></div>
@@ -4596,12 +4909,12 @@ if (!headers_sent()) {
                 
                 <!-- Left Column: Support Info & Channels -->
                 <div>
-                    <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(45, 212, 191, 0.15); color: #2DD4BF; border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 20px; padding: 5px 14px; font-size: 12px; font-weight: 700; margin-bottom: 20px;">
+                    <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(45, 212, 191, 0.15); color: #0D9488; border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 20px; padding: 5px 14px; font-size: 12px; font-weight: 700; margin-bottom: 20px;">
                         <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #10B981; box-shadow: 0 0 8px #10B981;"></span>
                         24/7 Real-Time Support
                     </div>
 
-                    <h2 style="font-size: 40px; font-weight: 900; color: #FFF; line-height: 1.15; margin-bottom: 18px; letter-spacing: -1px;">
+                    <h2 style="font-size: 40px; font-weight: 900; color: #0F172A; line-height: 1.15; margin-bottom: 18px; letter-spacing: -1px;">
                         24/7<br><span style="background: linear-gradient(135deg, #2DD4BF, #60A5FA); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">real-time support</span>
                     </h2>
 
@@ -4613,19 +4926,19 @@ if (!headers_sent()) {
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px;">
                         <div style="display: flex; align-items: center; gap: 10px;">
                             <span style="font-size: 20px;"><svg class="lp-ico" width="16" height="16" aria-hidden="true"><use href="#lp-ico-chat"></use></svg></span>
-                            <span style="color: #FFF; font-size: 14px; font-weight: 600;">Live-chat support</span>
+                            <span style="color: #0F172A; font-size: 14px; font-weight: 600;">Live-chat support</span>
                         </div>
                         <div style="display: flex; align-items: center; gap: 10px;">
-                            <svg class="lp-ico" width="18" height="18" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-chat"></use></svg>
-                            <span style="color: #FFF; font-size: 14px; font-weight: 600;">WhatsApp support</span>
+                            <svg class="lp-ico" width="18" height="18" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-chat"></use></svg>
+                            <span style="color: #0F172A; font-size: 14px; font-weight: 600;">WhatsApp support</span>
                         </div>
                         <div style="display: flex; align-items: center; gap: 10px;">
-                            <svg class="lp-ico" width="18" height="18" style="color:#818CF8;" aria-hidden="true"><use href="#lp-ico-mail"></use></svg>
-                            <span style="color: #FFF; font-size: 14px; font-weight: 600;">Email support</span>
+                            <svg class="lp-ico" width="18" height="18" style="color: #4F46E5;" aria-hidden="true"><use href="#lp-ico-mail"></use></svg>
+                            <span style="color: #0F172A; font-size: 14px; font-weight: 600;">Email support</span>
                         </div>
                         <div style="display: flex; align-items: center; gap: 10px;">
-                            <svg class="lp-ico" width="18" height="18" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-globe"></use></svg>
-                            <span style="color: #FFF; font-size: 14px; font-weight: 600;">Facebook (Meta) support</span>
+                            <svg class="lp-ico" width="18" height="18" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-globe"></use></svg>
+                            <span style="color: #0F172A; font-size: 14px; font-weight: 600;">Facebook (Meta) support</span>
                         </div>
                     </div>
 
@@ -4636,16 +4949,16 @@ if (!headers_sent()) {
 
                 <!-- Right Column: Live Chat Preview Mockup -->
                 <div style="display: flex; justify-content: center;">
-                    <div style="width: 100%; max-width: 360px; background: #0E1017; border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 30px rgba(45, 212, 191, 0.15); overflow: hidden; display: flex; flex-direction: column;">
+                    <div style="width: 100%; max-width: 360px; background: #F8FAFC; border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 20px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.04), 0 0 30px rgba(45, 212, 191, 0.15); overflow: hidden; display: flex; flex-direction: column;">
                         
                         <!-- Mockup Header -->
-                        <div style="background: #181B26; padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                        <div style="background: #F8FAFC; padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
                             <div style="display: flex; align-items: center; gap: 10px;">
                                 <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #2DD4BF, #06B6D4); display: flex; align-items: center; justify-content: center; font-size: 18px; color: #000; font-weight: 900;">
                                     <svg class="lp-ico" width="18" height="18" aria-hidden="true"><use href="#lp-ico-shield"></use></svg>
                                 </div>
                                 <div>
-                                    <h4 style="font-size: 14px; color: #FFF; margin: 0; font-weight: 700;">AntiProfiles Support</h4>
+                                    <h4 style="font-size: 14px; color: #0F172A; margin: 0; font-weight: 700;">AntiProfiles Support</h4>
                                     <span style="font-size: 11px; color: #10B981; font-weight: 600;">● Online • Typical reply &lt; 1 min</span>
                                 </div>
                             </div>
@@ -4656,9 +4969,9 @@ if (!headers_sent()) {
                         <div style="padding: 20px 16px; display: flex; flex-direction: column; gap: 14px; background: rgba(10, 11, 16, 0.9); min-height: 240px;">
                             
                             <!-- Incoming Agent Bubble -->
-                            <div style="align-self: flex-start; max-width: 85%; background: #1F2333; border: 1px solid #2B3046; border-radius: 14px 14px 14px 2px; padding: 12px 14px;">
-                                <span style="font-size: 10px; font-weight: 700; color: #2DD4BF; display: block; margin-bottom: 4px;">Emma (Technical Support)</span>
-                                <p style="font-size: 13px; color: #FFF; margin: 0; line-height: 1.45;">
+                            <div style="align-self: flex-start; max-width: 85%; background: #F8FAFC; border: 1px solid #2B3046; border-radius: 14px 14px 14px 2px; padding: 12px 14px;">
+                                <span style="font-size: 10px; font-weight: 700; color: #0D9488; display: block; margin-bottom: 4px;">Emma (Technical Support)</span>
+                                <p style="font-size: 13px; color: #0F172A; margin: 0; line-height: 1.45;">
                                     Hi there! How can we help you today?
                                 </p>
                                 <span style="font-size: 9px; color: var(--text-muted); display: block; text-align: right; margin-top: 4px;">Just now</span>
@@ -4669,13 +4982,13 @@ if (!headers_sent()) {
                                 <p style="font-size: 13px; font-weight: 600; margin: 0; line-height: 1.45;">
                                     Can I run 50 stealth accounts on Facebook & Amazon safely?
                                 </p>
-                                <span style="font-size: 9px; color: rgba(0,0,0,0.6); display: block; text-align: right; margin-top: 4px;">Just now <svg class="lp-ico" width="14" height="14" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><svg class="lp-ico" width="14" height="14" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg></span>
+                                <span style="font-size: 9px; color: rgba(15, 23, 42, 0.04); display: block; text-align: right; margin-top: 4px;">Just now <svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg></span>
                             </div>
 
                             <!-- Incoming Agent Reply -->
-                            <div style="align-self: flex-start; max-width: 85%; background: #1F2333; border: 1px solid #2B3046; border-radius: 14px 14px 14px 2px; padding: 12px 14px;">
-                                <span style="font-size: 10px; font-weight: 700; color: #2DD4BF; display: block; margin-bottom: 4px;">Emma (Technical Support)</span>
-                                <p style="font-size: 13px; color: #FFF; margin: 0; line-height: 1.45;">
+                            <div style="align-self: flex-start; max-width: 85%; background: #F8FAFC; border: 1px solid #2B3046; border-radius: 14px 14px 14px 2px; padding: 12px 14px;">
+                                <span style="font-size: 10px; font-weight: 700; color: #0D9488; display: block; margin-bottom: 4px;">Emma (Technical Support)</span>
+                                <p style="font-size: 13px; color: #0F172A; margin: 0; line-height: 1.45;">
                                     Yes, 100%! Each profile operates with isolated cookies, dedicated proxies & randomized canvas noise. <svg class="lp-ico" width="15" height="15" aria-hidden="true"><use href="#lp-ico-rocket"></use></svg>
                                 </p>
                                 <span style="font-size: 9px; color: var(--text-muted); display: block; text-align: right; margin-top: 4px;">Just now</span>
@@ -4684,8 +4997,8 @@ if (!headers_sent()) {
                         </div>
 
                         <!-- Mockup Chat Input Box -->
-                        <div style="padding: 12px 16px; background: #181B26; border-top: 1px solid var(--border); display: flex; gap: 8px; align-items: center;">
-                            <input type="text" placeholder="Write your question..." readonly onclick="toggleLiveChat()" style="flex: 1; background: #0A0B10; border: 1px solid #272A3B; border-radius: 20px; padding: 8px 14px; color: #FFF; font-size: 12px; cursor: pointer;">
+                        <div style="padding: 12px 16px; background: #F8FAFC; border-top: 1px solid var(--border); display: flex; gap: 8px; align-items: center;">
+                            <input type="text" placeholder="Write your question..." readonly onclick="toggleLiveChat()" style="flex: 1; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 20px; padding: 8px 14px; color: #0F172A; font-size: 12px; cursor: pointer;">
                             <button type="button" onclick="toggleLiveChat()" style="background: #2DD4BF; border: none; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #000; font-size: 12px; cursor: pointer;">
                                 <svg class="lp-ico" width="14" height="14" aria-hidden="true"><use href="#lp-ico-send"></use></svg>
                             </button>
@@ -4697,52 +5010,52 @@ if (!headers_sent()) {
             </div>
 
             <!-- Trust & Industry Award Badges Row -->
-            <div style="margin-top: 48px; padding-top: 36px; border-top: 1px solid rgba(255, 255, 255, 0.08); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px;">
+            <div style="margin-top: 48px; padding-top: 36px; border-top: 1px solid rgba(15, 23, 42, 0.04); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px;">
                 
-                <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 10px 18px; display: flex; align-items: center; gap: 10px;">
-                    <svg class="lp-ico" width="22" height="22" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-trophy"></use></svg>
+                <div style="background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px 18px; display: flex; align-items: center; gap: 10px;">
+                    <svg class="lp-ico" width="22" height="22" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-trophy"></use></svg>
                     <div>
-                        <div style="font-size: 11px; font-weight: 800; color: #FFF;">Best Support 2026</div>
-                        <div style="font-size: 10px; color: #2DD4BF;">G2 Top Rated</div>
+                        <div style="font-size: 11px; font-weight: 800; color: #0F172A;">Best Support 2026</div>
+                        <div style="font-size: 10px; color: #0D9488;">G2 Top Rated</div>
                     </div>
                 </div>
 
-                <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 10px 18px; display: flex; align-items: center; gap: 10px;">
+                <div style="background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px 18px; display: flex; align-items: center; gap: 10px;">
                     <span style="font-size: 22px;">⭐</span>
                     <div>
-                        <div style="font-size: 11px; font-weight: 800; color: #FFF;">Users Love Us</div>
+                        <div style="font-size: 11px; font-weight: 800; color: #0F172A;">Users Love Us</div>
                         <div style="font-size: 10px; color: #F59E0B;">4.9 / 5.0 Rating</div>
                     </div>
                 </div>
 
-                <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 10px 18px; display: flex; align-items: center; gap: 10px;">
+                <div style="background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px 18px; display: flex; align-items: center; gap: 10px;">
                     <span style="font-size: 22px;"><svg class="lp-ico" width="18" height="18" aria-hidden="true"><use href="#lp-ico-shield"></use></svg></span>
                     <div>
-                        <div style="font-size: 11px; font-weight: 800; color: #FFF;">High Performer</div>
+                        <div style="font-size: 11px; font-weight: 800; color: #0F172A;">High Performer</div>
                         <div style="font-size: 10px; color: #60A5FA;">2026 Leader</div>
                     </div>
                 </div>
 
-                <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 10px 18px; display: flex; align-items: center; gap: 10px;">
-                    <svg class="lp-ico" width="22" height="22" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-lock"></use></svg>
+                <div style="background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px 18px; display: flex; align-items: center; gap: 10px;">
+                    <svg class="lp-ico" width="22" height="22" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-lock"></use></svg>
                     <div>
-                        <div style="font-size: 11px; font-weight: 800; color: #FFF;">Easiest To Use</div>
+                        <div style="font-size: 11px; font-weight: 800; color: #0F172A;">Easiest To Use</div>
                         <div style="font-size: 10px; color: #10B981;">Capterra Verified</div>
                     </div>
                 </div>
 
-                <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 10px 18px; display: flex; align-items: center; gap: 10px;">
-                    <svg class="lp-ico" width="22" height="22" style="color:#818CF8;" aria-hidden="true"><use href="#lp-ico-star"></use></svg>
+                <div style="background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px 18px; display: flex; align-items: center; gap: 10px;">
+                    <svg class="lp-ico" width="22" height="22" style="color: #4F46E5;" aria-hidden="true"><use href="#lp-ico-star"></use></svg>
                     <div>
-                        <div style="font-size: 11px; font-weight: 800; color: #FFF;">Leader Multi-Account</div>
+                        <div style="font-size: 11px; font-weight: 800; color: #0F172A;">Leader Multi-Account</div>
                         <div style="font-size: 10px; color: #A78BFA;">TrustPilot Top Choice</div>
                     </div>
                 </div>
 
-                <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 10px 18px; display: flex; align-items: center; gap: 10px;">
-                    <svg class="lp-ico" width="22" height="22" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg>
+                <div style="background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px 18px; display: flex; align-items: center; gap: 10px;">
+                    <svg class="lp-ico" width="22" height="22" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg>
                     <div>
-                        <div style="font-size: 11px; font-weight: 800; color: #FFF;">Fastest Implementation</div>
+                        <div style="font-size: 11px; font-weight: 800; color: #0F172A;">Fastest Implementation</div>
                         <div style="font-size: 10px; color: #F43F5E;">Enterprise Ready</div>
                     </div>
                 </div>
@@ -4808,14 +5121,14 @@ if (!headers_sent()) {
             <div class="lp-testimonial-card">
                 <div>
                     <div style="color: #F59E0B; font-size: 16px; letter-spacing: 2px; margin-bottom: 14px;"><svg class="lp-ico" width="14" height="14" style="fill:#F59E0B;stroke:#F59E0B;" aria-hidden="true"><use href="#lp-ico-star"></use></svg><svg class="lp-ico" width="14" height="14" style="fill:#F59E0B;stroke:#F59E0B;" aria-hidden="true"><use href="#lp-ico-star"></use></svg><svg class="lp-ico" width="14" height="14" style="fill:#F59E0B;stroke:#F59E0B;" aria-hidden="true"><use href="#lp-ico-star"></use></svg><svg class="lp-ico" width="14" height="14" style="fill:#F59E0B;stroke:#F59E0B;" aria-hidden="true"><use href="#lp-ico-star"></use></svg><svg class="lp-ico" width="14" height="14" style="fill:#F59E0B;stroke:#F59E0B;" aria-hidden="true"><use href="#lp-ico-star"></use></svg></div>
-                    <p style="color: #CBD5E1; font-size: 14.5px; line-height: 1.65; margin-bottom: 22px;">
+                    <p style="color: #334155; font-size: 14.5px; line-height: 1.65; margin-bottom: 22px;">
                         "AntiProfiles completely transformed how our agency manages 50+ accounts. Session isolation and proxy integration are rock solid."
                     </p>
                 </div>
                 <div style="display: flex; align-items: center; gap: 12px;">
                     <div style="width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #6366F1, #8B5CF6); color: #FFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;">AR</div>
                     <div>
-                        <h4 style="font-size: 14.5px; color: #FFF;">Alex Rivera</h4>
+                        <h4 style="font-size: 14.5px; color: #0F172A;">Alex Rivera</h4>
                         <p style="font-size: 12px; color: var(--text-muted);">E-Commerce Manager at Apex Brands</p>
                     </div>
                 </div>
@@ -4824,14 +5137,14 @@ if (!headers_sent()) {
             <div class="lp-testimonial-card">
                 <div>
                     <div style="color: #F59E0B; font-size: 16px; letter-spacing: 2px; margin-bottom: 14px;"><svg class="lp-ico" width="14" height="14" style="fill:#F59E0B;stroke:#F59E0B;" aria-hidden="true"><use href="#lp-ico-star"></use></svg><svg class="lp-ico" width="14" height="14" style="fill:#F59E0B;stroke:#F59E0B;" aria-hidden="true"><use href="#lp-ico-star"></use></svg><svg class="lp-ico" width="14" height="14" style="fill:#F59E0B;stroke:#F59E0B;" aria-hidden="true"><use href="#lp-ico-star"></use></svg><svg class="lp-ico" width="14" height="14" style="fill:#F59E0B;stroke:#F59E0B;" aria-hidden="true"><use href="#lp-ico-star"></use></svg><svg class="lp-ico" width="14" height="14" style="fill:#F59E0B;stroke:#F59E0B;" aria-hidden="true"><use href="#lp-ico-star"></use></svg></div>
-                    <p style="color: #CBD5E1; font-size: 14.5px; line-height: 1.65; margin-bottom: 22px;">
+                    <p style="color: #334155; font-size: 14.5px; line-height: 1.65; margin-bottom: 22px;">
                         "The local automation API and custom WebGL fingerprinting options made automated testing across multiple browser contexts seamless."
                     </p>
                 </div>
                 <div style="display: flex; align-items: center; gap: 12px;">
                     <div style="width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #041014; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;">SC</div>
                     <div>
-                        <h4 style="font-size: 14.5px; color: #FFF;">Sarah Chen</h4>
+                        <h4 style="font-size: 14.5px; color: #0F172A;">Sarah Chen</h4>
                         <p style="font-size: 12px; color: var(--text-muted);">Lead Growth Engineer at Nexus Digital</p>
                     </div>
                 </div>
@@ -4840,14 +5153,14 @@ if (!headers_sent()) {
             <div class="lp-testimonial-card">
                 <div>
                     <div style="color: #F59E0B; font-size: 16px; letter-spacing: 2px; margin-bottom: 14px;"><svg class="lp-ico" width="14" height="14" style="fill:#F59E0B;stroke:#F59E0B;" aria-hidden="true"><use href="#lp-ico-star"></use></svg><svg class="lp-ico" width="14" height="14" style="fill:#F59E0B;stroke:#F59E0B;" aria-hidden="true"><use href="#lp-ico-star"></use></svg><svg class="lp-ico" width="14" height="14" style="fill:#F59E0B;stroke:#F59E0B;" aria-hidden="true"><use href="#lp-ico-star"></use></svg><svg class="lp-ico" width="14" height="14" style="fill:#F59E0B;stroke:#F59E0B;" aria-hidden="true"><use href="#lp-ico-star"></use></svg><svg class="lp-ico" width="14" height="14" style="fill:#F59E0B;stroke:#F59E0B;" aria-hidden="true"><use href="#lp-ico-star"></use></svg></div>
-                    <p style="color: #CBD5E1; font-size: 14.5px; line-height: 1.65; margin-bottom: 22px;">
+                    <p style="color: #334155; font-size: 14.5px; line-height: 1.65; margin-bottom: 22px;">
                         "Solid security architecture, local encrypted database, and clear RBAC user permissions. Exactly what professional teams require."
                     </p>
                 </div>
                 <div style="display: flex; align-items: center; gap: 12px;">
                     <div style="width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #8B5CF6, #EC4899); color: #FFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;">MV</div>
                     <div>
-                        <h4 style="font-size: 14.5px; color: #FFF;">Marcus Vance</h4>
+                        <h4 style="font-size: 14.5px; color: #0F172A;">Marcus Vance</h4>
                         <p style="font-size: 12px; color: var(--text-muted);">Privacy Consultant at CyberShield</p>
                     </div>
                 </div>
@@ -4865,7 +5178,7 @@ if (!headers_sent()) {
             <div style="display: flex; flex-direction: column; gap: 20px;">
                 <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;">
                     <div style="font-size: 12px; color: var(--text-muted); font-weight: 700; margin-bottom: 4px;"><svg class="lp-ico" width="13" height="13" style="margin-right:4px;" aria-hidden="true"><use href="#lp-ico-mail"></use></svg>EMAIL SUPPORT</div>
-                    <a href="mailto:support@antiprofiles.com" style="font-size: 16px; color: #2DD4BF; font-weight: 700; text-decoration: none;">support@antiprofiles.com</a>
+                    <a href="mailto:support@antiprofiles.com" style="font-size: 16px; color: #0D9488; font-weight: 700; text-decoration: none;">support@antiprofiles.com</a>
                 </div>
 
                 <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;">
@@ -4876,20 +5189,20 @@ if (!headers_sent()) {
 
             <!-- Contact Message Form -->
             <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 28px;">
-                <h3 style="font-size: 18px; color: #FFF; margin-bottom: 16px;">Send a Message</h3>
+                <h3 style="font-size: 18px; color: #0F172A; margin-bottom: 16px;">Send a Message</h3>
                 <div id="contactFormStatus" style="display: none; padding: 12px; border-radius: 8px; margin-bottom: 14px; font-size: 13px; font-weight: 600;"></div>
                 <form id="publicContactForm" onsubmit="handlePublicContactSubmit(event)">
                     <div class="form-group" style="margin-bottom: 12px;">
-                        <input type="text" id="contactSenderName" placeholder="Your Name" required style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13.5px;">
+                        <input type="text" id="contactSenderName" placeholder="Your Name" required style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13.5px;">
                     </div>
                     <div class="form-group" style="margin-bottom: 12px;">
-                        <input type="email" id="contactSenderEmail" placeholder="Your Email" required style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13.5px;">
+                        <input type="email" id="contactSenderEmail" placeholder="Your Email" required style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13.5px;">
                     </div>
                     <div class="form-group" style="margin-bottom: 12px;">
-                        <input type="text" id="contactSenderSubject" placeholder="Subject" required style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13.5px;">
+                        <input type="text" id="contactSenderSubject" placeholder="Subject" required style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13.5px;">
                     </div>
                     <div class="form-group" style="margin-bottom: 16px;">
-                        <textarea id="contactSenderMessage" rows="4" placeholder="Your Message..." required style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13.5px;"></textarea>
+                        <textarea id="contactSenderMessage" rows="4" placeholder="Your Message..." required style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13.5px;"></textarea>
                     </div>
                     <div id="contactTurnstileContainer" style="margin-bottom: 16px; display: flex; justify-content: center; min-height: 0;"></div>
                     <button type="submit" id="btnSendContactMsg" class="btn btn-primary" style="width: 100%; justify-content: center; background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-weight: 800; font-size: 14px; padding: 12px;">Send Message</button>
@@ -4902,7 +5215,7 @@ if (!headers_sent()) {
     </section>
 
     <!-- 11. Footer Section -->
-    <footer style="background: #08090C; border-top: 1px solid var(--border); padding: 60px 0 30px;">
+    <footer style="background: #F8FAFC; border-top: 1px solid var(--border); padding: 60px 0 30px;">
         <div class="container footer-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--border);">
             <div class="footer-brand">
                 <div class="footer-logo-wrapper" style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
@@ -4911,7 +5224,7 @@ if (!headers_sent()) {
                 <p style="color: var(--text-muted); font-size: 13px; line-height: 1.6; max-width: 320px;">Professional browser profile isolation and anti-detect privacy management software.</p>
             </div>
             <div>
-                <h4 style="font-size: 14px; color: #FFF; font-weight: 700; margin-bottom: 14px;">Product</h4>
+                <h4 style="font-size: 14px; color: #0F172A; font-weight: 700; margin-bottom: 14px;">Product</h4>
                 <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
                     <li><a href="/features" style="color: var(--text-muted); text-decoration: none;">All Features (52)</a></li>
                     <li><a href="#pricing" style="color: var(--text-muted); text-decoration: none;">Pricing</a></li>
@@ -4920,7 +5233,7 @@ if (!headers_sent()) {
                 </ul>
             </div>
             <div>
-                <h4 style="font-size: 14px; color: #FFF; font-weight: 700; margin-bottom: 14px;">Resources</h4>
+                <h4 style="font-size: 14px; color: #0F172A; font-weight: 700; margin-bottom: 14px;">Resources</h4>
                 <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
                     <li><a href="/terms" style="color: var(--text-muted); text-decoration: none;">Terms & Conditions</a></li>
                     <li><a href="/privacy" style="color: var(--text-muted); text-decoration: none;">Privacy Policy</a></li>
@@ -4928,10 +5241,10 @@ if (!headers_sent()) {
                 </ul>
             </div>
             <div>
-                <h4 style="font-size: 14px; color: #FFF; font-weight: 700; margin-bottom: 14px;">Account</h4>
+                <h4 style="font-size: 14px; color: #0F172A; font-weight: 700; margin-bottom: 14px;">Account</h4>
                 <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
                     <li><a href="#" onclick="openModal('login'); return false;" style="color: var(--text-muted); text-decoration: none;">Sign In</a></li>
-                    <li><a href="#" onclick="openModal('register'); return false;" style="color: #2DD4BF; text-decoration: none; font-weight: 700;">Create Free Account</a></li>
+                    <li><a href="#" onclick="openModal('register'); return false;" style="color: #0D9488; text-decoration: none; font-weight: 700;">Create Free Account</a></li>
                 </ul>
             </div>
         </div>
@@ -4945,7 +5258,7 @@ if (!headers_sent()) {
 
     <!-- Login & Register Modal -->
     <div class="modal-overlay" id="loginModal">
-        <div class="modal-box" style="max-width: 440px; border-radius: 16px; padding: 32px; background: #12141D;">
+        <div class="modal-box" style="max-width: 440px; border-radius: 16px; padding: 32px; background: #F8FAFC;">
             <button class="close-modal" onclick="closeModal()">✕</button>
 
             <!-- Brand Logo Header in Login Modal -->
@@ -4955,7 +5268,7 @@ if (!headers_sent()) {
 
             <!-- Mode Switcher Tabs -->
             <div id="authModeTabs" style="display: flex; background: var(--bg-input); padding: 4px; border-radius: 10px; margin-bottom: 20px; border: 1px solid var(--border);">
-                <button id="modalBtnLogin" class="btn" style="flex: 1; border-radius: 8px; font-weight: 700; padding: 8px; background: var(--primary); color: #FFF;" onclick="switchAuthTab('login')">Sign In</button>
+                <button id="modalBtnLogin" class="btn" style="flex: 1; border-radius: 8px; font-weight: 700; padding: 8px; background: var(--primary); color: #0F172A;" onclick="switchAuthTab('login')">Sign In</button>
                 <button id="modalBtnRegister" class="btn" style="flex: 1; border-radius: 8px; font-weight: 700; padding: 8px; background: transparent; color: var(--text-muted);" onclick="switchAuthTab('register')">Create Account</button>
             </div>
             
@@ -4964,21 +5277,21 @@ if (!headers_sent()) {
             <!-- Login Form (Matches User Screenshot Exactly) -->
             <form id="loginForm" onsubmit="handleLogin(event); return false;">
                 <div class="form-group" style="margin-bottom: 14px;">
-                    <label style="font-size: 13px; color: #E2E8F0; font-weight: 600; margin-bottom: 6px; display: block;">Email Address</label>
-                    <input type="email" id="loginEmail" placeholder="user@example.com" required style="width: 100%; background: #0A0B10; border: 1px solid #272A3B; border-radius: 8px; padding: 12px; color: #FFF; font-size: 14px;">
+                    <label style="font-size: 13px; color: #0F172A; font-weight: 600; margin-bottom: 6px; display: block;">Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="user@example.com" required style="width: 100%; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px; color: #0F172A; font-size: 14px;">
                 </div>
                 
                 <div class="form-group" style="margin-bottom: 20px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                        <label style="font-size: 13px; color: #E2E8F0; font-weight: 600; margin-bottom: 0;">Password</label>
-                        <a href="#" onclick="switchAuthTab('forgot'); return false;" style="font-size: 12px; color: #2DD4BF; text-decoration: none; font-weight: 600;">Forgot Password?</a>
+                        <label style="font-size: 13px; color: #0F172A; font-weight: 600; margin-bottom: 0;">Password</label>
+                        <a href="#" onclick="switchAuthTab('forgot'); return false;" style="font-size: 12px; color: #0D9488; text-decoration: none; font-weight: 600;">Forgot Password?</a>
                     </div>
-                    <input type="password" id="loginPassword" placeholder="••••••••" required style="width: 100%; background: #0A0B10; border: 1px solid #272A3B; border-radius: 8px; padding: 12px; color: #FFF; font-size: 14px;">
+                    <input type="password" id="loginPassword" placeholder="••••••••" required style="width: 100%; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px; color: #0F172A; font-size: 14px;">
                 </div>
 
                 <div class="form-group" id="login2faGroup" style="display: none; margin-bottom: 18px; background: rgba(45, 212, 191, 0.08); border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 10px; padding: 12px;">
-                    <label style="font-size: 12px; color: #2DD4BF; font-weight: 700; display: block; margin-bottom: 6px;">Authenticator 6-Digit 2FA Code</label>
-                    <input type="text" id="loginTotpCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456" style="width: 100%; background: #0A0B10; border: 1px solid #272A3B; border-radius: 8px; padding: 11px; color: #FFF; font-size: 16px; font-family: monospace; letter-spacing: 0.25em; text-align: center;">
+                    <label style="font-size: 12px; color: #0D9488; font-weight: 700; display: block; margin-bottom: 6px;">Authenticator 6-Digit 2FA Code</label>
+                    <input type="text" id="loginTotpCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456" style="width: 100%; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 11px; color: #0F172A; font-size: 16px; font-family: monospace; letter-spacing: 0.25em; text-align: center;">
                 </div>
                 
                 <div id="loginTurnstileContainer" style="margin-bottom: 16px; display: flex; justify-content: center; min-height: 0;"></div>
@@ -4986,13 +5299,13 @@ if (!headers_sent()) {
                 <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 13px; background: #2DD4BF; color: #000; font-weight: 800; border-radius: 8px; font-size: 15px;">Sign In</button>
 
                 <div style="display: flex; align-items: center; gap: 10px; margin: 20px 0;">
-                    <div style="flex: 1; height: 1px; background: #272A3B;"></div>
+                    <div style="flex: 1; height: 1px; background: #E2E8F0;"></div>
                     <span style="font-size: 11px; color: var(--text-muted); font-weight: 700;">OR</span>
-                    <div style="flex: 1; height: 1px; background: #272A3B;"></div>
+                    <div style="flex: 1; height: 1px; background: #E2E8F0;"></div>
                 </div>
 
                 <!-- Google OAuth Button -->
-                <button type="button" id="googleSignInBtnLogin" class="btn btn-outline" style="width: 100%; justify-content: center; padding: 12px; border-color: #272A3B; background: #0A0B10; color: #FFF; font-weight: 600; border-radius: 8px; font-size: 14px;" onclick="handleGoogleSignIn()">
+                <button type="button" id="googleSignInBtnLogin" class="btn btn-outline" style="width: 100%; justify-content: center; padding: 12px; border-color: #E2E8F0; background: #F8FAFC; color: #0F172A; font-weight: 600; border-radius: 8px; font-size: 14px;" onclick="handleGoogleSignIn()">
                     <svg width="18" height="18" viewBox="0 0 24 24" style="margin-right: 8px;"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
                     Sign in with Google
                 </button>
@@ -5002,18 +5315,18 @@ if (!headers_sent()) {
                 </p>
 
                 <p style="text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 20px;">
-                    Don't have an account? <a href="#" onclick="switchAuthTab('register'); return false;" style="color: #2DD4BF; font-weight: 700; text-decoration: none;">Create one</a>
+                    Don't have an account? <a href="#" onclick="switchAuthTab('register'); return false;" style="color: #0D9488; font-weight: 700; text-decoration: none;">Create one</a>
                 </p>
             </form>
 
             <!-- Forgot Password Form -->
             <form id="forgotForm" style="display: none;" onsubmit="handleForgotPassword(event); return false;">
-                <h3 style="font-size: 17px; color: #FFF; margin-bottom: 6px; text-align: center;">Reset Your Password</h3>
+                <h3 style="font-size: 17px; color: #0F172A; margin-bottom: 6px; text-align: center;">Reset Your Password</h3>
                 <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px; text-align: center;">Enter your registered account email address to receive a secure password reset link.</p>
                 
                 <div class="form-group" style="margin-bottom: 20px;">
-                    <label style="font-size: 13px; color: #E2E8F0; font-weight: 600; margin-bottom: 6px; display: block;">Email Address</label>
-                    <input type="email" id="forgotEmail" placeholder="user@example.com" required style="width: 100%; background: #0A0B10; border: 1px solid #272A3B; border-radius: 8px; padding: 12px; color: #FFF; font-size: 14px;">
+                    <label style="font-size: 13px; color: #0F172A; font-weight: 600; margin-bottom: 6px; display: block;">Email Address</label>
+                    <input type="email" id="forgotEmail" placeholder="user@example.com" required style="width: 100%; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px; color: #0F172A; font-size: 14px;">
                 </div>
                 
                 <div id="forgotPwTurnstileContainer" style="margin-bottom: 16px; display: flex; justify-content: center; min-height: 0;"></div>
@@ -5025,36 +5338,36 @@ if (!headers_sent()) {
                 </p>
 
                 <p style="text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 20px;">
-                    Remember your password? <a href="#" onclick="switchAuthTab('login'); return false;" style="color: #2DD4BF; font-weight: 700; text-decoration: none;">Sign in</a>
+                    Remember your password? <a href="#" onclick="switchAuthTab('login'); return false;" style="color: #0D9488; font-weight: 700; text-decoration: none;">Sign in</a>
                 </p>
             </form>
 
             <!-- Register Form (Matches User Screenshot Exactly) -->
             <form id="registerForm" style="display: none;" onsubmit="handleRegister(event); return false;">
-                <div id="registerPlanNotice" style="display: none; background: rgba(45, 212, 191, 0.12); border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px; color: #2DD4BF; text-align: center; font-weight: 600;">
+                <div id="registerPlanNotice" style="display: none; background: rgba(45, 212, 191, 0.12); border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px; color: #0D9488; text-align: center; font-weight: 600;">
                     <div style="font-size: 14px; margin-bottom: 2px;">🎁 <strong>Special Package Pre-Selected!</strong></div>
-                    <div id="registerPlanNoticeText" style="color: #FFF; font-size: 12.5px;">Professional Plan • 7-Day Free Trial Included</div>
+                    <div id="registerPlanNoticeText" style="color: #0F172A; font-size: 12.5px;">Professional Plan • 7-Day Free Trial Included</div>
                 </div>
                 <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px; text-align: center;">Register to start managing antidetect browser profiles</p>
                 
                 <div class="form-group" style="margin-bottom: 14px;">
-                    <label style="font-size: 13px; color: #E2E8F0; font-weight: 600; margin-bottom: 6px; display: block;">Full Name</label>
-                    <input type="text" id="regName" placeholder="John Doe" required style="width: 100%; background: #0A0B10; border: 1px solid #272A3B; border-radius: 8px; padding: 12px; color: #FFF; font-size: 14px;">
+                    <label style="font-size: 13px; color: #0F172A; font-weight: 600; margin-bottom: 6px; display: block;">Full Name</label>
+                    <input type="text" id="regName" placeholder="John Doe" required style="width: 100%; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px; color: #0F172A; font-size: 14px;">
                 </div>
                 
                 <div class="form-group" style="margin-bottom: 14px;">
-                    <label style="font-size: 13px; color: #E2E8F0; font-weight: 600; margin-bottom: 6px; display: block;">Email Address</label>
-                    <input type="email" id="regEmail" placeholder="user@example.com" required style="width: 100%; background: #0A0B10; border: 1px solid #272A3B; border-radius: 8px; padding: 12px; color: #FFF; font-size: 14px;">
+                    <label style="font-size: 13px; color: #0F172A; font-weight: 600; margin-bottom: 6px; display: block;">Email Address</label>
+                    <input type="email" id="regEmail" placeholder="user@example.com" required style="width: 100%; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px; color: #0F172A; font-size: 14px;">
                 </div>
                 
                 <div class="form-group" style="margin-bottom: 14px;">
-                    <label style="font-size: 13px; color: #E2E8F0; font-weight: 600; margin-bottom: 6px; display: block;">Password</label>
-                    <input type="password" id="regPassword" placeholder="At least 6 characters" required style="width: 100%; background: #0A0B10; border: 1px solid #272A3B; border-radius: 8px; padding: 12px; color: #FFF; font-size: 14px;">
+                    <label style="font-size: 13px; color: #0F172A; font-weight: 600; margin-bottom: 6px; display: block;">Password</label>
+                    <input type="password" id="regPassword" placeholder="At least 6 characters" required style="width: 100%; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px; color: #0F172A; font-size: 14px;">
                 </div>
 
                 <div class="form-group" style="margin-bottom: 20px;">
-                    <label style="font-size: 13px; color: #E2E8F0; font-weight: 600; margin-bottom: 6px; display: block;">Confirm Password</label>
-                    <input type="password" id="regConfirmPassword" placeholder="Re-enter password" required style="width: 100%; background: #0A0B10; border: 1px solid #272A3B; border-radius: 8px; padding: 12px; color: #FFF; font-size: 14px;">
+                    <label style="font-size: 13px; color: #0F172A; font-weight: 600; margin-bottom: 6px; display: block;">Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" placeholder="Re-enter password" required style="width: 100%; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px; color: #0F172A; font-size: 14px;">
                 </div>
                 
                 <div id="registerTurnstileContainer" style="margin-bottom: 16px; display: flex; justify-content: center; min-height: 0;"></div>
@@ -5062,13 +5375,13 @@ if (!headers_sent()) {
                 <button type="submit" id="registerSubmitBtn" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 13px; background: #2DD4BF; color: #000; font-weight: 800; border-radius: 8px; font-size: 15px;">Create Account</button>
 
                 <div style="display: flex; align-items: center; gap: 10px; margin: 20px 0;">
-                    <div style="flex: 1; height: 1px; background: #272A3B;"></div>
+                    <div style="flex: 1; height: 1px; background: #E2E8F0;"></div>
                     <span style="font-size: 11px; color: var(--text-muted); font-weight: 700;">OR</span>
-                    <div style="flex: 1; height: 1px; background: #272A3B;"></div>
+                    <div style="flex: 1; height: 1px; background: #E2E8F0;"></div>
                 </div>
 
                 <!-- Google OAuth Button -->
-                <button type="button" id="googleSignInBtnRegister" class="btn btn-outline" style="width: 100%; justify-content: center; padding: 12px; border-color: #272A3B; background: #0A0B10; color: #FFF; font-weight: 600; border-radius: 8px; font-size: 14px;" onclick="handleGoogleSignIn()">
+                <button type="button" id="googleSignInBtnRegister" class="btn btn-outline" style="width: 100%; justify-content: center; padding: 12px; border-color: #E2E8F0; background: #F8FAFC; color: #0F172A; font-weight: 600; border-radius: 8px; font-size: 14px;" onclick="handleGoogleSignIn()">
                     <svg width="18" height="18" viewBox="0 0 24 24" style="margin-right: 8px;"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
                     Sign up with Google
                 </button>
@@ -5078,7 +5391,7 @@ if (!headers_sent()) {
                 </p>
 
                 <p style="text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 20px;">
-                    Already have an account? <a href="#" onclick="switchAuthTab('login'); return false;" style="color: #2DD4BF; font-weight: 700; text-decoration: none;">Sign in</a>
+                    Already have an account? <a href="#" onclick="switchAuthTab('login'); return false;" style="color: #0D9488; font-weight: 700; text-decoration: none;">Sign in</a>
                 </p>
             </form>
         </div>
@@ -5086,20 +5399,20 @@ if (!headers_sent()) {
 
     <!-- Google OAuth Popup Modal -->
     <div class="modal-overlay" id="googleAuthModal" style="z-index: 2100;">
-        <div class="modal-box" style="max-width: 400px; border-radius: 16px; padding: 32px 28px; background: #12141D; border: 1px solid #272A3B; text-align: center; position: relative;">
+        <div class="modal-box" style="max-width: 400px; border-radius: 16px; padding: 32px 28px; background: #F8FAFC; border: 1px solid #E2E8F0; text-align: center; position: relative;">
             <button class="close-modal" onclick="closeGoogleAuthModal()">✕</button>
-            <div style="width: 54px; height: 54px; background: #1A1D2B; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; border: 1px solid #2A2E42;">
+            <div style="width: 54px; height: 54px; background: #F8FAFC; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; border: 1px solid #2A2E42;">
                 <svg width="28" height="28" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
             </div>
-            <h3 style="font-size: 19px; color: #FFF; font-weight: 700; margin-bottom: 6px;">Sign in with Google</h3>
+            <h3 style="font-size: 19px; color: #0F172A; font-weight: 700; margin-bottom: 6px;">Sign in with Google</h3>
             <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 22px;">Fast, secure authentication with your Google Account</p>
             
             <div id="googleAuthMsg" style="display: none; padding: 10px; border-radius: 8px; margin-bottom: 16px; font-size: 13px;"></div>
 
             <form onsubmit="submitGoogleDirectAuth(event); return false;">
                 <div style="margin-bottom: 18px; text-align: left;">
-                    <label style="font-size: 12px; color: #E2E8F0; font-weight: 600; margin-bottom: 6px; display: block;">Google Account Email</label>
-                    <input type="email" id="googleAuthEmailInput" placeholder="name@gmail.com" required style="width: 100%; background: #0A0B10; border: 1px solid #272A3B; border-radius: 8px; padding: 12px; color: #FFF; font-size: 14px;">
+                    <label style="font-size: 12px; color: #0F172A; font-weight: 600; margin-bottom: 6px; display: block;">Google Account Email</label>
+                    <input type="email" id="googleAuthEmailInput" placeholder="name@gmail.com" required style="width: 100%; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px; color: #0F172A; font-size: 14px;">
                 </div>
                 <button type="submit" id="googleAuthSubmitBtn" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 13px; background: #2DD4BF; color: #000; font-weight: 800; border-radius: 8px; font-size: 14px;">Sign in with Google</button>
             </form>
@@ -5108,15 +5421,15 @@ if (!headers_sent()) {
 
     <!-- Edit Application Release Modal -->
     <div class="modal-overlay" id="editReleaseModal" style="z-index: 3500 !important; display: none; align-items: center; justify-content: center;">
-        <div class="modal-box" style="max-width: 640px; width: 92%; max-height: 90vh; overflow-y: auto; border-radius: 16px; padding: 26px; background: #12141D; border: 1px solid #272A3B; box-shadow: 0 25px 60px rgba(0,0,0,0.85); position: relative;">
+        <div class="modal-box" style="max-width: 640px; width: 92%; max-height: 90vh; overflow-y: auto; border-radius: 16px; padding: 26px; background: #F8FAFC; border: 1px solid #E2E8F0; box-shadow: 0 25px 60px rgba(0,0,0,0.85); position: relative;">
             <button class="close-modal" onclick="closeEditReleaseModal()" style="position: absolute; top: 18px; right: 18px; background: transparent; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer;">✕</button>
             
             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
-                <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(45,212,191,0.15); display: flex; align-items: center; justify-content: center; font-size: 20px; color: #2DD4BF;">
+                <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(45,212,191,0.15); display: flex; align-items: center; justify-content: center; font-size: 20px; color: #0D9488;">
                     ✏️
                 </div>
                 <div>
-                    <h3 style="font-size: 18px; color: #FFF; margin: 0; font-weight: 700;">Edit Application Release</h3>
+                    <h3 style="font-size: 18px; color: #0F172A; margin: 0; font-weight: 700;">Edit Application Release</h3>
                     <p style="font-size: 12px; color: var(--text-muted); margin: 2px 0 0 0;">Update release version, name, status, direct download URL, or replace the installer binary.</p>
                 </div>
             </div>
@@ -5132,7 +5445,7 @@ if (!headers_sent()) {
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px;">
                     <div>
                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Target Platform</label>
-                        <select id="editRelPlatform" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 6px; font-size: 13px;">
+                        <select id="editRelPlatform" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 6px; font-size: 13px;">
                             <option value="windows-x64">🪟 Windows Client (x64 Architecture)</option>
                             <option value="macos-arm64">🍏 macOS Apple Silicon (M1 / M2 / M3 / M4)</option>
                             <option value="macos-x64">🍏 macOS Intel (x64 Processors)</option>
@@ -5141,18 +5454,18 @@ if (!headers_sent()) {
                     </div>
                     <div>
                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Version Number</label>
-                        <input type="text" id="editRelVersion" placeholder="2.1.0" required style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 6px; font-size: 13px;">
+                        <input type="text" id="editRelVersion" placeholder="2.1.0" required style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 6px; font-size: 13px;">
                     </div>
                 </div>
 
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px;">
                     <div>
                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Release Name / Headline</label>
-                        <input type="text" id="editRelName" placeholder="Release Headline" required style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 6px; font-size: 13px;">
+                        <input type="text" id="editRelName" placeholder="Release Headline" required style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 6px; font-size: 13px;">
                     </div>
                     <div>
                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Publish Status</label>
-                        <select id="editRelStatus" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 6px; font-size: 13px;">
+                        <select id="editRelStatus" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 6px; font-size: 13px;">
                             <option value="active">Active (Set as current active release)</option>
                             <option value="draft">Save as Draft (Not public)</option>
                             <option value="archived">Archived (Historical version)</option>
@@ -5160,37 +5473,37 @@ if (!headers_sent()) {
                     </div>
                 </div>
 
-                <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;">
+                <div style="background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                         <span style="font-size: 12px; color: var(--text-muted); font-weight: 700;">📦 Current Associated File</span>
-                        <span id="editRelFileBadge" style="font-size: 11px; color: #2DD4BF; font-weight: 700;">Server Storage</span>
+                        <span id="editRelFileBadge" style="font-size: 11px; color: #0D9488; font-weight: 700;">Server Storage</span>
                     </div>
-                    <div id="editRelCurrentFileInfo" style="font-size: 13px; color: #FFF; word-break: break-all;">No binary file attached</div>
+                    <div id="editRelCurrentFileInfo" style="font-size: 13px; color: #0F172A; word-break: break-all;">No binary file attached</div>
                 </div>
 
                 <div style="margin-bottom: 14px;">
                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">External Direct Download URL (Optional)</label>
-                    <input type="text" id="editRelDirectUrl" placeholder="https://github.com/... or Google Drive URL" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 6px; font-size: 13px;">
+                    <input type="text" id="editRelDirectUrl" placeholder="https://github.com/... or Google Drive URL" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 6px; font-size: 13px;">
                     <span style="font-size: 11px; color: var(--text-muted); margin-top: 2px; display: block;">Used if direct URL or external cloud CDN is preferred.</span>
                 </div>
 
                 <div style="margin-bottom: 14px;">
                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Upload Replacement Binary File (Optional)</label>
-                    <input type="file" id="editRelFile" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 8px; color: #FFF; margin-top: 6px; font-size: 12px;">
+                    <input type="file" id="editRelFile" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 8px; color: #0F172A; margin-top: 6px; font-size: 12px;">
                     <span style="font-size: 11px; color: var(--text-muted); margin-top: 2px; display: block;">Leave empty to keep existing binary file. Slices & uploads in fast chunks if a large file is chosen.</span>
                 </div>
 
                 <div style="margin-bottom: 18px;">
                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Release Notes & Changelog</label>
-                    <textarea id="editRelNotes" rows="3" placeholder="List new features, performance improvements, and security enhancements in this version..." style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 6px; font-size: 13px;"></textarea>
+                    <textarea id="editRelNotes" rows="3" placeholder="List new features, performance improvements, and security enhancements in this version..." style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 6px; font-size: 13px;"></textarea>
                 </div>
 
-                <div id="editReleaseProgressBarContainer" style="display: none; margin-bottom: 16px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px;">
-                    <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #FFF; margin-bottom: 8px;">
+                <div id="editReleaseProgressBarContainer" style="display: none; margin-bottom: 16px; background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #0F172A; margin-bottom: 8px;">
                         <span id="editReleaseProgressLabel">⏳ Uploading replacement binary...</span>
-                        <span id="editReleaseProgressPercent" style="color: #2DD4BF; font-weight: 800;">0%</span>
+                        <span id="editReleaseProgressPercent" style="color: #0D9488; font-weight: 800;">0%</span>
                     </div>
-                    <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden;">
+                    <div style="width: 100%; height: 8px; background: rgba(15, 23, 42, 0.04); border-radius: 4px; overflow: hidden;">
                         <div id="editReleaseProgressBar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #2DD4BF, #06B6D4); transition: width 0.1s ease;"></div>
                     </div>
                 </div>
@@ -5221,11 +5534,11 @@ if (!headers_sent()) {
                     </div>
                 </div>
                 <div class="admin-top-right" style="display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;">
-                    <a href="/" target="_blank" class="btn btn-outline" style="font-size: 12px; padding: 7px 13px; text-decoration: none; border-color: rgba(148,163,184,0.22); color: #E2E8F0; display: inline-flex; align-items: center; gap: 6px; border-radius: 10px;">
-                        <svg class="lp-ico" width="14" height="14" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-globe"></use></svg>
+                    <a href="/" target="_blank" class="btn btn-outline" style="font-size: 12px; padding: 7px 13px; text-decoration: none; border-color: rgba(148,163,184,0.22); color: #0F172A; display: inline-flex; align-items: center; gap: 6px; border-radius: 10px;">
+                        <svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-globe"></use></svg>
                         <span>Website</span>
                     </a>
-                    <button type="button" class="btn btn-outline admin-only-section" onclick="switchAdminTab('releases')" style="font-size: 12px; padding: 7px 13px; border-color: rgba(45,212,191,0.45); color: #2DD4BF; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; background: rgba(45,212,191,0.1); cursor: pointer; border-radius: 10px;" title="Manage software version releases and broadcast real-time update alerts to all devices">
+                    <button type="button" class="btn btn-outline admin-only-section" onclick="switchAdminTab('releases')" style="font-size: 12px; padding: 7px 13px; border-color: rgba(45,212,191,0.45); color: #0D9488; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; background: rgba(45,212,191,0.1); cursor: pointer; border-radius: 10px;" title="Manage software version releases and broadcast real-time update alerts to all devices">
                         <svg class="lp-ico" width="14" height="14" aria-hidden="true"><use href="#lp-ico-rocket"></use></svg>
                         <span>Releases</span>
                     </button>
@@ -5249,10 +5562,10 @@ if (!headers_sent()) {
                 <!-- Left Navigation Sidebar -->
                 <div class="admin-sidebar" id="adminSidebar">
                     <!-- Mobile Sidebar Close Button -->
-                    <div class="admin-sidebar-close-row" style="display: none; padding: 10px 8px 14px 8px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 12px;">
+                    <div class="admin-sidebar-close-row" style="display: none; padding: 10px 8px 14px 8px; border-bottom: 1px solid rgba(15, 23, 42, 0.04); margin-bottom: 12px;">
                         <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <span style="font-size: 13px; font-weight: 700; color: #FFF; display: flex; align-items: center; gap: 7px;"><svg class="lp-ico" width="15" height="15" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-layers"></use></svg> Navigation</span>
-                            <button onclick="toggleAdminSidebar(true)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: #FFF; font-size: 12px; padding: 5px 10px; border-radius: 8px; cursor: pointer; font-weight: 600;">&times; Close</button>
+                            <span style="font-size: 13px; font-weight: 700; color: #0F172A; display: flex; align-items: center; gap: 7px;"><svg class="lp-ico" width="15" height="15" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-layers"></use></svg> Navigation</span>
+                            <button onclick="toggleAdminSidebar(true)" style="background: rgba(15, 23, 42, 0.04); border: 1px solid rgba(15, 23, 42, 0.10); color: #0F172A; font-size: 12px; padding: 5px 10px; border-radius: 8px; cursor: pointer; font-weight: 600;">&times; Close</button>
                         </div>
                     </div>
                     <!-- User Profile & Controls Section (Visible to ALL users) -->
@@ -5264,7 +5577,7 @@ if (!headers_sent()) {
                     <button class="admin-sidebar-btn" id="btnTabUserSupport" onclick="switchAdminTab('user-support', this)"><svg class="lp-ico" width="16" height="16" aria-hidden="true"><use href="#lp-ico-headset"></use></svg><span>Help &amp; Live Support</span></button>
 
                     <!-- Admin Control Sections (Hidden for regular users, visible ONLY for admins) -->
-                    <div class="admin-sidebar-header admin-only-section" style="font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; color: #818CF8; text-transform: uppercase; padding: 18px 12px 8px 12px; margin-top: 8px; border-top: 1px solid rgba(148,163,184,0.1);">ADMIN CONTROL PANEL</div>
+                    <div class="admin-sidebar-header admin-only-section" style="font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; color: #4F46E5; text-transform: uppercase; padding: 18px 12px 8px 12px; margin-top: 8px; border-top: 1px solid rgba(148,163,184,0.1);">ADMIN CONTROL PANEL</div>
                     <button class="admin-sidebar-btn admin-only-section" id="btnTabUsers" onclick="switchAdminTab('users', this)"><svg class="lp-ico" width="16" height="16" aria-hidden="true"><use href="#lp-ico-users"></use></svg><span>All Users &amp; Accounts</span></button>
                     <button class="admin-sidebar-btn admin-only-section" id="btnTabAdminAffiliates" onclick="switchAdminTab('admin-affiliates', this)"><svg class="lp-ico" width="16" height="16" aria-hidden="true"><use href="#lp-ico-link"></use></svg><span>Affiliate &amp; CPA Control</span></button>
                     <button class="admin-sidebar-btn admin-only-section" onclick="switchAdminTab('subscriptions', this)"><svg class="lp-ico" width="16" height="16" aria-hidden="true"><use href="#lp-ico-award"></use></svg><span>Subscription Manager</span></button>
@@ -5294,7 +5607,7 @@ if (!headers_sent()) {
                     <div class="portal-sidebar-user-card" style="margin-top: 16px;">
                         <div class="portal-avatar-circle" id="portalSidebarAvatar" style="width: 36px; height: 36px; border-radius: 10px; font-size: 13px;">U</div>
                         <div style="min-width: 0; flex: 1;">
-                            <div id="portalSidebarUserName" style="font-size: 12.5px; font-weight: 700; color: #F8FAFC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Account</div>
+                            <div id="portalSidebarUserName" style="font-size: 12.5px; font-weight: 700; color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Account</div>
                             <div id="portalSidebarUserEmail" style="font-size: 11px; color: #64748B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">member@antiprofiles.com</div>
                         </div>
                     </div>
@@ -5312,7 +5625,7 @@ if (!headers_sent()) {
                                 </div>
                                 <div>
                                     <h4 style="color: #FCA5A5; margin: 0; font-weight: 800; font-size: 15.5px;">Your Free Trial Has Expired (All Options Locked)</h4>
-                                    <p style="color: #CBD5E1; font-size: 12.5px; margin: 3px 0 0 0;">Browser profile launching, new profile creation, proxy setup, and team options are locked. Subscribe to an active plan to unlock immediately.</p>
+                                    <p style="color: #334155; font-size: 12.5px; margin: 3px 0 0 0;">Browser profile launching, new profile creation, proxy setup, and team options are locked. Subscribe to an active plan to unlock immediately.</p>
                                 </div>
                             </div>
                             <button type="button" onclick="openSubscriptionUpgradeTab()" class="btn btn-primary" style="background: linear-gradient(135deg, #F87171, #EF4444); color: #FFF; font-weight: 800; padding: 10px 20px; border-radius: 11px; font-size: 13px; box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4); display: inline-flex; align-items: center; gap: 8px;">
@@ -5330,10 +5643,10 @@ if (!headers_sent()) {
                                 <div class="portal-avatar-circle" id="portalHeroAvatar">U</div>
                                 <div style="min-width: 0;">
                                     <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                                        <h3 style="font-size: 20px; font-weight: 800; color: #FFF; margin: 0;" id="portalHeroName">My Personal Account</h3>
-                                        <span id="portalHeroStatus" style="display: inline-flex; align-items: center; gap: 5px; background: rgba(16, 185, 129, 0.16); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.35); font-size: 10.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; letter-spacing: 0.04em;">ACTIVE</span>
+                                        <h3 style="font-size: 20px; font-weight: 800; color: #0F172A; margin: 0;" id="portalHeroName">My Personal Account</h3>
+                                        <span id="portalHeroStatus" style="display: inline-flex; align-items: center; gap: 5px; background: rgba(16, 185, 129, 0.16); color: #059669; border: 1px solid rgba(16, 185, 129, 0.35); font-size: 10.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; letter-spacing: 0.04em;">ACTIVE</span>
                                     </div>
-                                    <p style="color: #94A3B8; font-size: 13px; margin: 4px 0 0 0;" id="portalHeroEmail">Manage your profile identity, security credentials, and workspace preferences.</p>
+                                    <p style="color: #475569; font-size: 13px; margin: 4px 0 0 0;" id="portalHeroEmail">Manage your profile identity, security credentials, and workspace preferences.</p>
                                 </div>
                             </div>
                             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
@@ -5341,8 +5654,8 @@ if (!headers_sent()) {
                                     <svg class="lp-ico" width="15" height="15" aria-hidden="true"><use href="#lp-ico-credit-card"></use></svg>
                                     <span>Manage Plan</span>
                                 </button>
-                                <button type="button" onclick="switchAdminTab('user-downloads', document.getElementById('btnTabUserDownloads'))" class="btn btn-outline" style="padding: 10px 16px; border-radius: 11px; font-size: 13px; border-color: rgba(148,163,184,0.28); color: #E2E8F0; display: inline-flex; align-items: center; gap: 7px;">
-                                    <svg class="lp-ico" width="15" height="15" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-download"></use></svg>
+                                <button type="button" onclick="switchAdminTab('user-downloads', document.getElementById('btnTabUserDownloads'))" class="btn btn-outline" style="padding: 10px 16px; border-radius: 11px; font-size: 13px; border-color: rgba(148,163,184,0.28); color: #0F172A; display: inline-flex; align-items: center; gap: 7px;">
+                                    <svg class="lp-ico" width="15" height="15" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-download"></use></svg>
                                     <span>Desktop App</span>
                                 </button>
                             </div>
@@ -5353,17 +5666,17 @@ if (!headers_sent()) {
                                 <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid rgba(148,163,184,0.12);">
                                     <span class="portal-card-icon"><svg class="lp-ico" width="18" height="18" aria-hidden="true"><use href="#lp-ico-user"></use></svg></span>
                                     <div>
-                                        <h4 style="font-size: 16px; font-weight: 700; color: #FFF; margin: 0;">Profile Information</h4>
+                                        <h4 style="font-size: 16px; font-weight: 700; color: #0F172A; margin: 0;">Profile Information</h4>
                                         <span style="font-size: 12px; color: #64748B;">Update your display name and primary contact email</span>
                                     </div>
                                 </div>
                                 <form id="formMyProfile" onsubmit="return updateMyProfileInfo(event)">
                                     <div style="margin-bottom: 16px;">
-                                        <label style="font-size: 12px; color: #94A3B8; font-weight: 700; letter-spacing: 0.02em;">Full Name</label>
+                                        <label style="font-size: 12px; color: #475569; font-weight: 700; letter-spacing: 0.02em;">Full Name</label>
                                         <input type="text" id="myProfileName" required placeholder="Enter your full name" class="portal-input">
                                     </div>
                                     <div style="margin-bottom: 22px;">
-                                        <label style="font-size: 12px; color: #94A3B8; font-weight: 700; letter-spacing: 0.02em;">Email Address</label>
+                                        <label style="font-size: 12px; color: #475569; font-weight: 700; letter-spacing: 0.02em;">Email Address</label>
                                         <input type="email" id="myProfileEmail" required placeholder="you@example.com" class="portal-input">
                                     </div>
                                     <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px 20px; font-weight: 800; border-radius: 12px; background: linear-gradient(135deg, #2DD4BF, #3B82F6); color: #04131A; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
@@ -5377,20 +5690,20 @@ if (!headers_sent()) {
                                 <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid rgba(148,163,184,0.12);">
                                     <span class="portal-card-icon indigo"><svg class="lp-ico" width="18" height="18" aria-hidden="true"><use href="#lp-ico-lock"></use></svg></span>
                                     <div>
-                                        <h4 style="font-size: 16px; font-weight: 700; color: #FFF; margin: 0;">Change Security Password</h4>
+                                        <h4 style="font-size: 16px; font-weight: 700; color: #0F172A; margin: 0;">Change Security Password</h4>
                                         <span style="font-size: 12px; color: #64748B;">Protect your vault with a strong unique password</span>
                                     </div>
                                 </div>
                                 <form id="formMyPassword" onsubmit="return updateMyPassword(event)">
                                     <div style="margin-bottom: 16px;">
-                                        <label style="font-size: 12px; color: #94A3B8; font-weight: 700; letter-spacing: 0.02em;">Current Password</label>
+                                        <label style="font-size: 12px; color: #475569; font-weight: 700; letter-spacing: 0.02em;">Current Password</label>
                                         <input type="password" id="myCurrentPassword" required placeholder="Enter current password" class="portal-input">
                                     </div>
                                     <div style="margin-bottom: 22px;">
-                                        <label style="font-size: 12px; color: #94A3B8; font-weight: 700; letter-spacing: 0.02em;">New Secure Password</label>
+                                        <label style="font-size: 12px; color: #475569; font-weight: 700; letter-spacing: 0.02em;">New Secure Password</label>
                                         <input type="password" id="myNewPassword" required minlength="6" placeholder="At least 6 characters" class="portal-input">
                                     </div>
-                                    <button type="submit" class="btn btn-outline" style="width: 100%; padding: 12px 20px; font-weight: 700; border-radius: 12px; border-color: rgba(129, 140, 248, 0.5); color: #A5B4FC; background: rgba(99, 102, 241, 0.08); display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                                    <button type="submit" class="btn btn-outline" style="width: 100%; padding: 12px 20px; font-weight: 700; border-radius: 12px; border-color: rgba(129, 140, 248, 0.5); color: #4F46E5; background: rgba(99, 102, 241, 0.08); display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
                                         <svg class="lp-ico" width="16" height="16" aria-hidden="true"><use href="#lp-ico-shield"></use></svg>
                                         <span>Update Security Password</span>
                                     </button>
@@ -5404,11 +5717,11 @@ if (!headers_sent()) {
                                 <div style="display: flex; align-items: center; gap: 12px;">
                                     <span class="portal-card-icon emerald"><svg class="lp-ico" width="18" height="18" aria-hidden="true"><use href="#lp-ico-lock"></use></svg></span>
                                     <div>
-                                        <h4 style="color: #FFF; margin: 0; font-size: 15.5px; font-weight: 700;">Two-Factor Authentication (2FA) &amp; Active Devices</h4>
+                                        <h4 style="color: #0F172A; margin: 0; font-size: 15.5px; font-weight: 700;">Two-Factor Authentication (2FA) &amp; Active Devices</h4>
                                         <span style="font-size: 12px; color: #64748B;">Protect your account with Google Authenticator / Authy TOTP and manage active login sessions</span>
                                     </div>
                                 </div>
-                                <span id="my2faStatusBadge" style="padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(148,163,184,0.16); color: #94A3B8;">CHECKING...</span>
+                                <span id="my2faStatusBadge" style="padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(148,163,184,0.16); color: #475569;">CHECKING...</span>
                             </div>
 
                             <div id="my2faMessageBox" style="display: none; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 12.5px; font-weight: 600;"></div>
@@ -5417,21 +5730,21 @@ if (!headers_sent()) {
                                 <button type="button" id="btnStart2faSetup" onclick="startMy2faSetup()" class="btn btn-primary" style="padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 13px; background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #04131A;">
                                     Enable Google Authenticator 2FA
                                 </button>
-                                <button type="button" id="btnDisable2faToggle" onclick="disableMy2fa()" class="btn btn-outline" style="display: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 13px; border-color: rgba(248,113,113,0.5); color: #F87171;">
+                                <button type="button" id="btnDisable2faToggle" onclick="disableMy2fa()" class="btn btn-outline" style="display: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 13px; border-color: rgba(248,113,113,0.5); color: #DC2626;">
                                     Disable 2FA
                                 </button>
-                                <button type="button" onclick="revokeAllOtherSessions()" class="btn btn-outline" style="padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 13px; border-color: rgba(245,158,11,0.45); color: #FBBF24;">
+                                <button type="button" onclick="revokeAllOtherSessions()" class="btn btn-outline" style="padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 13px; border-color: rgba(245,158,11,0.45); color: #B45309;">
                                     Log Out All Other Devices
                                 </button>
                             </div>
 
                             <!-- 2FA QR Setup Panel (Hidden until user clicks Enable) -->
-                            <div id="my2faSetupPanel" style="display: none; margin-top: 16px; padding: 16px; border-radius: 12px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(45, 212, 191, 0.3);">
+                            <div id="my2faSetupPanel" style="display: none; margin-top: 16px; padding: 16px; border-radius: 12px; background: #FFFFFF; border: 1px solid rgba(45, 212, 191, 0.3);">
                                 <div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: center;">
                                     <img id="my2faQrImg" src="" alt="2FA QR Code" style="width: 150px; height: 150px; border-radius: 10px; border: 4px solid #FFF; background: #FFF;">
                                     <div style="flex: 1; min-width: 220px;">
-                                        <p style="font-size: 12.5px; color: #E2E8F0; margin: 0 0 8px 0;">1. Scan this QR code with <strong>Google Authenticator</strong>, <strong>Authy</strong>, or <strong>1Password</strong>.</p>
-                                        <p style="font-size: 11.5px; color: #94A3B8; margin: 0 0 10px 0;">Manual Secret Key: <code id="my2faSecretText" style="color: #2DD4BF; background: rgba(45,212,191,0.12); padding: 2px 6px; border-radius: 4px;"></code></p>
+                                        <p style="font-size: 12.5px; color: #0F172A; margin: 0 0 8px 0;">1. Scan this QR code with <strong>Google Authenticator</strong>, <strong>Authy</strong>, or <strong>1Password</strong>.</p>
+                                        <p style="font-size: 11.5px; color: #475569; margin: 0 0 10px 0;">Manual Secret Key: <code id="my2faSecretText" style="color: #0D9488; background: rgba(45,212,191,0.12); padding: 2px 6px; border-radius: 4px;"></code></p>
                                         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                                             <input type="text" id="my2faVerifyCodeInput" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit code" class="portal-input" style="max-width: 180px; margin: 0; font-family: monospace; letter-spacing: 0.2em; text-align: center;">
                                             <button type="button" onclick="confirmMy2faEnable()" class="btn btn-primary" style="padding: 10px 18px; border-radius: 10px; font-weight: 700;">Verify &amp; Activate 2FA</button>
@@ -5447,8 +5760,8 @@ if (!headers_sent()) {
                                 <div style="display: flex; align-items: center; gap: 12px;">
                                     <span class="portal-card-icon indigo"><svg class="lp-ico" width="18" height="18" aria-hidden="true"><use href="#lp-ico-layers"></use></svg></span>
                                     <div>
-                                        <h4 style="color: #FFF; margin: 0; font-size: 15.5px; font-weight: 700;">Cloud Team Workspaces &amp; Distributed Locks</h4>
-                                        <p style="color: #94A3B8; font-size: 12px; margin: 2px 0 0 0;">Collaborate across PCs with RBAC roles and automatic 90s profile lock protection.</p>
+                                        <h4 style="color: #0F172A; margin: 0; font-size: 15.5px; font-weight: 700;">Cloud Team Workspaces &amp; Distributed Locks</h4>
+                                        <p style="color: #475569; font-size: 12px; margin: 2px 0 0 0;">Collaborate across PCs with RBAC roles and automatic 90s profile lock protection.</p>
                                     </div>
                                 </div>
                                 <button type="button" onclick="loadMyCloudTeams()" class="btn btn-outline" style="padding: 7px 14px; border-radius: 8px; font-size: 12px;">Refresh</button>
@@ -5473,12 +5786,12 @@ if (!headers_sent()) {
                                 <div style="display: flex; align-items: center; gap: 12px;">
                                     <span class="portal-card-icon"><svg class="lp-ico" width="18" height="18" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg></span>
                                     <div>
-                                        <h4 style="color: #FFF; margin: 0; font-size: 15.5px; font-weight: 700;">Built-in Proxy Store (Residential • ISP • 4G/5G Mobile)</h4>
-                                        <p style="color: #94A3B8; font-size: 12px; margin: 2px 0 0 0;">Buy clean geo-matched proxies and sync them directly to your AntiProfiles Desktop App.</p>
+                                        <h4 style="color: #0F172A; margin: 0; font-size: 15.5px; font-weight: 700;">Built-in Proxy Store (Residential • ISP • 4G/5G Mobile)</h4>
+                                        <p style="color: #475569; font-size: 12px; margin: 2px 0 0 0;">Buy clean geo-matched proxies and sync them directly to your AntiProfiles Desktop App.</p>
                                     </div>
                                 </div>
                                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                                    <span id="myProxyWalletBadge" style="padding: 5px 12px; border-radius: 999px; background: rgba(16,185,129,0.16); color: #34D399; font-size: 12px; font-weight: 700;">Wallet: $0.00</span>
+                                    <span id="myProxyWalletBadge" style="padding: 5px 12px; border-radius: 999px; background: rgba(16,185,129,0.16); color: #059669; font-size: 12px; font-weight: 700;">Wallet: $0.00</span>
                                     <select id="myProxyStoreCountry" class="portal-input" style="width: auto; margin: 0; padding: 6px 10px; font-size: 12px;">
                                         <option value="US">Country: US</option>
                                         <option value="GB">Country: GB</option>
@@ -5504,8 +5817,8 @@ if (!headers_sent()) {
                             <div style="display: flex; align-items: center; gap: 12px;">
                                 <span class="portal-card-icon"><svg class="lp-ico" width="19" height="19" aria-hidden="true"><use href="#lp-ico-credit-card"></use></svg></span>
                                 <div>
-                                    <h3 style="font-size: 20px; font-weight: 800; color: #FFF; margin: 0 0 3px 0;">My Subscription &amp; Quota Usage</h3>
-                                    <p style="color: #94A3B8; font-size: 13px; margin: 0;">View your active subscription tier, device allocation, and profile quota.</p>
+                                    <h3 style="font-size: 20px; font-weight: 800; color: #0F172A; margin: 0 0 3px 0;">My Subscription &amp; Quota Usage</h3>
+                                    <p style="color: #475569; font-size: 13px; margin: 0;">View your active subscription tier, device allocation, and profile quota.</p>
                                 </div>
                             </div>
                             <button type="button" onclick="scrollToPortalUpgradePlans()" class="btn btn-primary" style="background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #04131A; font-weight: 800; padding: 11px 20px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px;">
@@ -5518,73 +5831,73 @@ if (!headers_sent()) {
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-bottom: 24px;">
                             <div class="portal-kpi-card">
                                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                                    <span style="font-size: 11px; color: #94A3B8; font-weight: 700; letter-spacing: 0.06em;">CURRENT PLAN</span>
+                                    <span style="font-size: 11px; color: #475569; font-weight: 700; letter-spacing: 0.06em;">CURRENT PLAN</span>
                                     <span class="portal-card-icon" style="width: 32px; height: 32px; border-radius: 9px;"><svg class="lp-ico" width="16" height="16" aria-hidden="true"><use href="#lp-ico-award"></use></svg></span>
                                 </div>
-                                <h2 style="font-size: 23px; font-weight: 800; color: #2DD4BF; margin: 0 0 8px 0;" id="userSubPlanName">Starter Plan</h2>
-                                <span style="background: rgba(16, 185, 129, 0.16); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.35); padding: 3px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800;" id="userSubStatus">ACTIVE</span>
+                                <h2 style="font-size: 23px; font-weight: 800; color: #0D9488; margin: 0 0 8px 0;" id="userSubPlanName">Starter Plan</h2>
+                                <span style="background: rgba(16, 185, 129, 0.16); color: #059669; border: 1px solid rgba(16, 185, 129, 0.35); padding: 3px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800;" id="userSubStatus">ACTIVE</span>
                             </div>
 
                             <div class="portal-kpi-card">
                                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                                    <span style="font-size: 11px; color: #94A3B8; font-weight: 700; letter-spacing: 0.06em;">PROFILE LIMIT &amp; USAGE</span>
+                                    <span style="font-size: 11px; color: #475569; font-weight: 700; letter-spacing: 0.06em;">PROFILE LIMIT &amp; USAGE</span>
                                     <span class="portal-card-icon indigo" style="width: 32px; height: 32px; border-radius: 9px;"><svg class="lp-ico" width="16" height="16" aria-hidden="true"><use href="#lp-ico-layers"></use></svg></span>
                                 </div>
-                                <h2 style="font-size: 23px; font-weight: 800; color: #FFF; margin: 0 0 6px 0;" id="userProfileQuotaDisplay">0 / 25 Profiles</h2>
+                                <h2 style="font-size: 23px; font-weight: 800; color: #0F172A; margin: 0 0 6px 0;" id="userProfileQuotaDisplay">0 / 25 Profiles</h2>
                                 <p style="font-size: 12px; color: #64748B; margin: 0;">Managed browser profile capacity</p>
                             </div>
 
                             <div class="portal-kpi-card">
                                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                                    <span style="font-size: 11px; color: #94A3B8; font-weight: 700; letter-spacing: 0.06em;">DEVICE LIMIT &amp; USAGE</span>
+                                    <span style="font-size: 11px; color: #475569; font-weight: 700; letter-spacing: 0.06em;">DEVICE LIMIT &amp; USAGE</span>
                                     <span class="portal-card-icon emerald" style="width: 32px; height: 32px; border-radius: 9px;"><svg class="lp-ico" width="16" height="16" aria-hidden="true"><use href="#lp-ico-laptop"></use></svg></span>
                                 </div>
-                                <h2 style="font-size: 23px; font-weight: 800; color: #FFF; margin: 0 0 6px 0;" id="userDeviceQuotaDisplay">1 / 2 Devices</h2>
+                                <h2 style="font-size: 23px; font-weight: 800; color: #0F172A; margin: 0 0 6px 0;" id="userDeviceQuotaDisplay">1 / 2 Devices</h2>
                                 <p style="font-size: 12px; color: #64748B; margin: 0;">Active desktop installations</p>
                             </div>
 
                             <div class="portal-kpi-card">
                                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                                    <span style="font-size: 11px; color: #94A3B8; font-weight: 700; letter-spacing: 0.06em;">EXPIRATION DATE</span>
+                                    <span style="font-size: 11px; color: #475569; font-weight: 700; letter-spacing: 0.06em;">EXPIRATION DATE</span>
                                     <span class="portal-card-icon amber" style="width: 32px; height: 32px; border-radius: 9px;"><svg class="lp-ico" width="16" height="16" aria-hidden="true"><use href="#lp-ico-clock"></use></svg></span>
                                 </div>
-                                <h2 style="font-size: 19px; font-weight: 800; color: #FFF; margin: 0 0 6px 0;" id="userSubExpiresAt">September 15, 2027</h2>
+                                <h2 style="font-size: 19px; font-weight: 800; color: #0F172A; margin: 0 0 6px 0;" id="userSubExpiresAt">September 15, 2027</h2>
                                 <p style="font-size: 12px; color: #64748B; margin: 0;">Grace Period: 3 Days</p>
                             </div>
                         </div>
 
                         <!-- Read-Only Features Matrix -->
                         <div class="admin-card-box">
-                            <h4 style="font-size: 15.5px; font-weight: 700; color: #FFF; margin: 0 0 16px 0; display: flex; align-items: center; gap: 8px;">
-                                <svg class="lp-ico" width="17" height="17" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-shield"></use></svg>
+                            <h4 style="font-size: 15.5px; font-weight: 700; color: #0F172A; margin: 0 0 16px 0; display: flex; align-items: center; gap: 8px;">
+                                <svg class="lp-ico" width="17" height="17" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-shield"></use></svg>
                                 <span>Included Features &amp; API Access</span>
                             </h4>
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;">
                                 <div style="display: flex; gap: 11px; align-items: center; background: rgba(8, 11, 19, 0.75); padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.14);">
                                     <span class="portal-card-icon emerald" style="width: 32px; height: 32px; border-radius: 9px;"><svg class="lp-ico" width="15" height="15" aria-hidden="true"><use href="#lp-ico-check"></use></svg></span>
                                     <div>
-                                        <h5 style="font-size: 13px; color: #FFF; margin: 0;">Browser Profile Isolation</h5>
+                                        <h5 style="font-size: 13px; color: #0F172A; margin: 0;">Browser Profile Isolation</h5>
                                         <span style="font-size: 11px; color: #64748B;">Canvas &amp; WebGL noise</span>
                                     </div>
                                 </div>
                                 <div style="display: flex; gap: 11px; align-items: center; background: rgba(8, 11, 19, 0.75); padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.14);">
                                     <span class="portal-card-icon emerald" style="width: 32px; height: 32px; border-radius: 9px;"><svg class="lp-ico" width="15" height="15" aria-hidden="true"><use href="#lp-ico-check"></use></svg></span>
                                     <div>
-                                        <h5 style="font-size: 13px; color: #FFF; margin: 0;">Proxy Manager</h5>
+                                        <h5 style="font-size: 13px; color: #0F172A; margin: 0;">Proxy Manager</h5>
                                         <span style="font-size: 11px; color: #64748B;">HTTP / SOCKS5 bridge</span>
                                     </div>
                                 </div>
                                 <div style="display: flex; gap: 11px; align-items: center; background: rgba(8, 11, 19, 0.75); padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.14);">
                                     <span class="portal-card-icon emerald" style="width: 32px; height: 32px; border-radius: 9px;"><svg class="lp-ico" width="15" height="15" aria-hidden="true"><use href="#lp-ico-check"></use></svg></span>
                                     <div>
-                                        <h5 style="font-size: 13px; color: #FFF; margin: 0;">Cross-Platform Desktop Client</h5>
+                                        <h5 style="font-size: 13px; color: #0F172A; margin: 0;">Cross-Platform Desktop Client</h5>
                                         <span style="font-size: 11px; color: #64748B;">Windows, macOS &amp; Linux</span>
                                     </div>
                                 </div>
                                 <div style="display: flex; gap: 11px; align-items: center; background: rgba(8, 11, 19, 0.75); padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.14);">
                                     <span class="portal-card-icon emerald" style="width: 32px; height: 32px; border-radius: 9px;"><svg class="lp-ico" width="15" height="15" aria-hidden="true"><use href="#lp-ico-check"></use></svg></span>
                                     <div>
-                                        <h5 style="font-size: 13px; color: #FFF; margin: 0;">Local Storage Encryption</h5>
+                                        <h5 style="font-size: 13px; color: #0F172A; margin: 0;">Local Storage Encryption</h5>
                                         <span style="font-size: 11px; color: #64748B;">AES-256 GCM vault</span>
                                     </div>
                                 </div>
@@ -5595,25 +5908,25 @@ if (!headers_sent()) {
                         <div class="admin-card-box" id="userInvoicesDeliverySection" style="margin-top: 20px; border-color: rgba(99, 102, 241, 0.28);">
                             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
                                 <div>
-                                    <h4 style="font-size: 16px; font-weight: 800; color: #FFF; margin: 0 0 3px 0;">🧾 My Invoices, Delivery &amp; Service Details</h4>
-                                    <p style="font-size: 12.5px; color: #94A3B8; margin: 0;">Complete billing invoices, instant digital license delivery proof, service quotas, and expiration dates.</p>
+                                    <h4 style="font-size: 16px; font-weight: 800; color: #0F172A; margin: 0 0 3px 0;">🧾 My Invoices, Delivery &amp; Service Details</h4>
+                                    <p style="font-size: 12.5px; color: #475569; margin: 0;">Complete billing invoices, instant digital license delivery proof, service quotas, and expiration dates.</p>
                                 </div>
                                 <button type="button" class="btn btn-outline" style="padding: 7px 14px; font-size: 12px;" onclick="loadUserMyInvoices()">🔄 Refresh Invoices</button>
                             </div>
                             <div style="overflow-x: auto; background: rgba(8, 11, 19, 0.72); border: 1px solid rgba(148,163,184,0.14); border-radius: 12px;">
                                 <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 13px;">
                                     <thead>
-                                        <tr style="border-bottom: 1px solid rgba(148,163,184,0.14); background: rgba(255,255,255,0.02);">
-                                            <th style="padding: 11px 14px; color: #94A3B8;">Invoice &amp; TX ID</th>
-                                            <th style="padding: 11px 14px; color: #94A3B8;">Service &amp; Plan Details</th>
-                                            <th style="padding: 11px 14px; color: #94A3B8;">Digital Delivery &amp; Expiry</th>
-                                            <th style="padding: 11px 14px; color: #94A3B8;">Payment</th>
-                                            <th style="padding: 11px 14px; color: #94A3B8;">Status</th>
-                                            <th style="padding: 11px 14px; color: #94A3B8;">Receipt</th>
+                                        <tr style="border-bottom: 1px solid rgba(148,163,184,0.14); background: rgba(15, 23, 42, 0.04);">
+                                            <th style="padding: 11px 14px; color: #475569;">Invoice &amp; TX ID</th>
+                                            <th style="padding: 11px 14px; color: #475569;">Service &amp; Plan Details</th>
+                                            <th style="padding: 11px 14px; color: #475569;">Digital Delivery &amp; Expiry</th>
+                                            <th style="padding: 11px 14px; color: #475569;">Payment</th>
+                                            <th style="padding: 11px 14px; color: #475569;">Status</th>
+                                            <th style="padding: 11px 14px; color: #475569;">Receipt</th>
                                         </tr>
                                     </thead>
                                     <tbody id="userInvoicesTableBody">
-                                        <tr><td colspan="6" style="padding: 18px; text-align: center; color: #94A3B8;">Loading your invoices &amp; delivery details...</td></tr>
+                                        <tr><td colspan="6" style="padding: 18px; text-align: center; color: #475569;">Loading your invoices &amp; delivery details...</td></tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -5625,8 +5938,8 @@ if (!headers_sent()) {
                                 <div style="display: flex; align-items: center; gap: 12px;">
                                     <span class="portal-card-icon"><svg class="lp-ico" width="18" height="18" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg></span>
                                     <div>
-                                        <h4 style="font-size: 17px; font-weight: 800; color: #FFF; margin: 0;">Upgrade or Renew Your Plan Directly</h4>
-                                        <p style="font-size: 12.5px; color: #94A3B8; margin: 3px 0 0 0;">Select a plan below to pay securely with Card or Cryptocurrency for instant activation.</p>
+                                        <h4 style="font-size: 17px; font-weight: 800; color: #0F172A; margin: 0;">Upgrade or Renew Your Plan Directly</h4>
+                                        <p style="font-size: 12.5px; color: #475569; margin: 3px 0 0 0;">Select a plan below to pay securely with Card or Cryptocurrency for instant activation.</p>
                                     </div>
                                 </div>
                             </div>
@@ -5647,17 +5960,17 @@ if (!headers_sent()) {
                                 <div style="background: <?= $upPopular ? 'linear-gradient(180deg, rgba(45, 212, 191, 0.1), rgba(8, 11, 19, 0.9))' : 'rgba(8, 11, 19, 0.85)' ?>; border: <?= $upPopular ? '1.5px solid #2DD4BF; box-shadow: 0 12px 30px rgba(45, 212, 191, 0.12);' : '1px solid rgba(148,163,184,0.18);' ?> border-radius: 16px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between;">
                                     <div>
                                         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-                                            <span style="font-size: 15px; font-weight: 700; color: #FFF;"><?= $upNameEsc ?></span>
+                                            <span style="font-size: 15px; font-weight: 700; color: #0F172A;"><?= $upNameEsc ?></span>
                                             <?php if ($upBadge !== ''): ?>
-                                                <span style="background: <?= $upPopular ? '#2DD4BF; color: #04131A;' : 'rgba(129, 140, 248, 0.2); color: #A5B4FC;' ?> font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px;"><?= htmlspecialchars($upBadge, ENT_QUOTES, 'UTF-8') ?></span>
+                                                <span style="background: <?= $upPopular ? '#2DD4BF; color: #04131A;' : 'rgba(129, 140, 248, 0.2); color: #4F46E5;' ?> font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px;"><?= htmlspecialchars($upBadge, ENT_QUOTES, 'UTF-8') ?></span>
                                             <?php endif; ?>
                                         </div>
-                                        <div style="font-size: 30px; font-weight: 800; color: #2DD4BF; margin: 10px 0 14px 0;"><?= $upPriceFmt ?> <span style="font-size: 12px; color: #64748B; font-weight: 500;">/month</span></div>
+                                        <div style="font-size: 30px; font-weight: 800; color: #0D9488; margin: 10px 0 14px 0;"><?= $upPriceFmt ?> <span style="font-size: 12px; color: #64748B; font-weight: 500;">/month</span></div>
                                         <ul style="list-style: none; padding: 0; margin: 0 0 20px 0; font-size: 12.5px; color: <?= $upPopular ? '#CBD5E1' : '#94A3B8' ?>; display: flex; flex-direction: column; gap: 8px;">
-                                            <li style="display:flex;align-items:center;gap:7px;"><svg class="lp-ico" width="13" height="13" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><span><?= number_format($upProfiles) ?> Browser Profiles</span></li>
-                                            <li style="display:flex;align-items:center;gap:7px;"><svg class="lp-ico" width="13" height="13" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><span><?= $upUsers ?> Team Users &amp; Devices</span></li>
-                                            <li style="display:flex;align-items:center;gap:7px;"><svg class="lp-ico" width="13" height="13" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><span>HTTP/HTTPS/SOCKS5 Proxies</span></li>
-                                            <li style="display:flex;align-items:center;gap:7px;"><svg class="lp-ico" width="13" height="13" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><span><?= $upApi ?></span></li>
+                                            <li style="display:flex;align-items:center;gap:7px;"><svg class="lp-ico" width="13" height="13" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><span><?= number_format($upProfiles) ?> Browser Profiles</span></li>
+                                            <li style="display:flex;align-items:center;gap:7px;"><svg class="lp-ico" width="13" height="13" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><span><?= $upUsers ?> Team Users &amp; Devices</span></li>
+                                            <li style="display:flex;align-items:center;gap:7px;"><svg class="lp-ico" width="13" height="13" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><span>HTTP/HTTPS/SOCKS5 Proxies</span></li>
+                                            <li style="display:flex;align-items:center;gap:7px;"><svg class="lp-ico" width="13" height="13" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><span><?= $upApi ?></span></li>
                                         </ul>
                                     </div>
                                     <button type="button" class="btn <?= $upPopular ? 'btn-primary' : 'btn-outline' ?>" style="width: 100%; justify-content: center; border-radius: 11px; padding: 11px; <?= $upPopular ? 'background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #04131A; font-weight: 800;' : 'font-weight: 700;' ?> display: inline-flex; align-items: center; gap: 7px;" onclick='initiatePackagePayment(<?= json_encode($upId) ?>, <?= json_encode($upName) ?>, <?= $upPrice ?>)'><svg class="lp-ico" width="14" height="14" aria-hidden="true"><use href="#lp-ico-credit-card"></use></svg><span>Pay &amp; Upgrade (<?= $upPriceFmt ?>)</span></button>
@@ -5675,12 +5988,12 @@ if (!headers_sent()) {
                                 <span class="portal-card-icon" style="width: 46px; height: 46px; border-radius: 13px;"><svg class="lp-ico" width="22" height="22" aria-hidden="true"><use href="#lp-ico-link"></use></svg></span>
                                 <div>
                                     <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px; flex-wrap: wrap;">
-                                        <h3 style="font-size: 20px; font-weight: 800; color: #FFF; margin: 0;">CPA Affiliate &amp; Referral Partner Portal</h3>
-                                        <span id="userAffStatusBadge" style="background: rgba(16,185,129,0.2); color: #34D399; border: 1px solid rgba(16,185,129,0.4); font-size: 10.5px; font-weight: 800; padding: 2px 10px; border-radius: 999px;">ACTIVE</span>
+                                        <h3 style="font-size: 20px; font-weight: 800; color: #0F172A; margin: 0;">CPA Affiliate &amp; Referral Partner Portal</h3>
+                                        <span id="userAffStatusBadge" style="background: rgba(16,185,129,0.2); color: #059669; border: 1px solid rgba(16,185,129,0.4); font-size: 10.5px; font-weight: 800; padding: 2px 10px; border-radius: 999px;">ACTIVE</span>
                                     </div>
-                                    <p style="color: #94A3B8; font-size: 13px; margin: 0;">
-                                        Affiliate ID: <strong id="userAffIdDisplay" style="color: #2DD4BF; font-family: monospace;">AFF-...</strong> • 
-                                        Referral Code: <strong id="userRefCodeDisplay" style="color: #A5B4FC; font-family: monospace;">REF_...</strong>
+                                    <p style="color: #475569; font-size: 13px; margin: 0;">
+                                        Affiliate ID: <strong id="userAffIdDisplay" style="color: #0D9488; font-family: monospace;">AFF-...</strong> • 
+                                        Referral Code: <strong id="userRefCodeDisplay" style="color: #4F46E5; font-family: monospace;">REF_...</strong>
                                     </p>
                                 </div>
                             </div>
@@ -5695,8 +6008,8 @@ if (!headers_sent()) {
                             <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
                                 <span class="portal-card-icon" style="width: 38px; height: 38px; border-radius: 10px;"><svg class="lp-ico" width="17" height="17" aria-hidden="true"><use href="#lp-ico-link"></use></svg></span>
                                 <div style="min-width: 0;">
-                                    <div style="font-size: 11px; font-weight: 700; color: #2DD4BF; text-transform: uppercase; letter-spacing: 0.05em;">Your Personal Referral Invite Link</div>
-                                    <div style="font-size: 13px; color: #FFF; font-family: monospace; font-weight: 600; word-break: break-all;" id="userMainRefLinkDisplay">https://antiprofiles.com/register?ref=REF_...</div>
+                                    <div style="font-size: 11px; font-weight: 700; color: #0D9488; text-transform: uppercase; letter-spacing: 0.05em;">Your Personal Referral Invite Link</div>
+                                    <div style="font-size: 13px; color: #0F172A; font-family: monospace; font-weight: 600; word-break: break-all;" id="userMainRefLinkDisplay">https://antiprofiles.com/register?ref=REF_...</div>
                                 </div>
                             </div>
                             <button class="btn btn-primary" onclick="copyMainReferralLink()" style="padding: 8px 16px; font-size: 12.5px; font-weight: 700; border-radius: 10px; display: inline-flex; align-items: center; gap: 6px;"><svg class="lp-ico" width="14" height="14" aria-hidden="true"><use href="#lp-ico-copy"></use></svg><span>Copy Referral Link</span></button>
@@ -5706,35 +6019,35 @@ if (!headers_sent()) {
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px;">
                             <div class="portal-kpi-card">
                                 <div style="display:flex;justify-content:space-between;align-items:center;">
-                                    <span style="font-size: 11px; color: #94A3B8; font-weight: 700; text-transform: uppercase;">Total Clicks</span>
-                                    <svg class="lp-ico" width="16" height="16" style="color:#818CF8;" aria-hidden="true"><use href="#lp-ico-activity"></use></svg>
+                                    <span style="font-size: 11px; color: #475569; font-weight: 700; text-transform: uppercase;">Total Clicks</span>
+                                    <svg class="lp-ico" width="16" height="16" style="color: #4F46E5;" aria-hidden="true"><use href="#lp-ico-activity"></use></svg>
                                 </div>
-                                <h3 style="font-size: 26px; font-weight: 800; color: #FFF; margin: 8px 0 3px 0;" id="userAffTotalClicks">0</h3>
-                                <span style="font-size: 12px; color: #A5B4FC;"><span id="userAffUniqueClicks">0</span> unique IPs</span>
+                                <h3 style="font-size: 26px; font-weight: 800; color: #0F172A; margin: 8px 0 3px 0;" id="userAffTotalClicks">0</h3>
+                                <span style="font-size: 12px; color: #4F46E5;"><span id="userAffUniqueClicks">0</span> unique IPs</span>
                             </div>
                             <div class="portal-kpi-card">
                                 <div style="display:flex;justify-content:space-between;align-items:center;">
-                                    <span style="font-size: 11px; color: #94A3B8; font-weight: 700; text-transform: uppercase;">Conversions</span>
-                                    <svg class="lp-ico" width="16" height="16" style="color:#34D399;" aria-hidden="true"><use href="#lp-ico-check"></use></svg>
+                                    <span style="font-size: 11px; color: #475569; font-weight: 700; text-transform: uppercase;">Conversions</span>
+                                    <svg class="lp-ico" width="16" height="16" style="color: #059669;" aria-hidden="true"><use href="#lp-ico-check"></use></svg>
                                 </div>
-                                <h3 style="font-size: 26px; font-weight: 800; color: #FFF; margin: 8px 0 3px 0;" id="userAffTotalConv">0</h3>
-                                <span style="font-size: 12px; color: #34D399;"><span id="userAffCrRate">0</span>% CR</span>
+                                <h3 style="font-size: 26px; font-weight: 800; color: #0F172A; margin: 8px 0 3px 0;" id="userAffTotalConv">0</h3>
+                                <span style="font-size: 12px; color: #059669;"><span id="userAffCrRate">0</span>% CR</span>
                             </div>
                             <div class="portal-kpi-card">
                                 <div style="display:flex;justify-content:space-between;align-items:center;">
-                                    <span style="font-size: 11px; color: #94A3B8; font-weight: 700; text-transform: uppercase;">Lifetime Earnings</span>
-                                    <svg class="lp-ico" width="16" height="16" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-coins"></use></svg>
+                                    <span style="font-size: 11px; color: #475569; font-weight: 700; text-transform: uppercase;">Lifetime Earnings</span>
+                                    <svg class="lp-ico" width="16" height="16" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-coins"></use></svg>
                                 </div>
-                                <h3 style="font-size: 26px; font-weight: 800; color: #2DD4BF; margin: 8px 0 3px 0;">$<span id="userAffLifetimeEarn">0.00</span></h3>
+                                <h3 style="font-size: 26px; font-weight: 800; color: #0D9488; margin: 8px 0 3px 0;">$<span id="userAffLifetimeEarn">0.00</span></h3>
                                 <span style="font-size: 12px; color: #64748B;">Gross attributed</span>
                             </div>
                             <div class="portal-kpi-card" style="background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(45,212,191,0.06)); border-color: rgba(16,185,129,0.34);">
                                 <div style="display:flex;justify-content:space-between;align-items:center;">
-                                    <span style="font-size: 11px; color: #34D399; font-weight: 800; text-transform: uppercase;">Available Balance</span>
-                                    <svg class="lp-ico" width="16" height="16" style="color:#34D399;" aria-hidden="true"><use href="#lp-ico-credit-card"></use></svg>
+                                    <span style="font-size: 11px; color: #059669; font-weight: 800; text-transform: uppercase;">Available Balance</span>
+                                    <svg class="lp-ico" width="16" height="16" style="color: #059669;" aria-hidden="true"><use href="#lp-ico-credit-card"></use></svg>
                                 </div>
-                                <h3 style="font-size: 26px; font-weight: 800; color: #34D399; margin: 8px 0 3px 0;">$<span id="userAffAvailableBal">0.00</span></h3>
-                                <span style="font-size: 12px; color: #94A3B8;">Ready for withdrawal</span>
+                                <h3 style="font-size: 26px; font-weight: 800; color: #059669; margin: 8px 0 3px 0;">$<span id="userAffAvailableBal">0.00</span></h3>
+                                <span style="font-size: 12px; color: #475569;">Ready for withdrawal</span>
                             </div>
                         </div>
 
@@ -5742,11 +6055,11 @@ if (!headers_sent()) {
                         <div style="margin-bottom: 24px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
                                 <div>
-                                    <h4 style="font-size: 16px; font-weight: 700; color: #FFF; margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px;">
-                                        <svg class="lp-ico" width="17" height="17" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-megaphone"></use></svg>
+                                    <h4 style="font-size: 16px; font-weight: 700; color: #0F172A; margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px;">
+                                        <svg class="lp-ico" width="17" height="17" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-megaphone"></use></svg>
                                         <span>Available CPA Campaign Offers</span>
                                     </h4>
-                                    <p style="font-size: 12px; color: #94A3B8; margin: 0;">
+                                    <p style="font-size: 12px; color: #475569; margin: 0;">
                                         Select any active campaign offer to promote and earn recurring revshare or instant fixed bounties.
                                     </p>
                                 </div>
@@ -5764,22 +6077,22 @@ if (!headers_sent()) {
                             
                             <!-- CPA Link Builder Card -->
                             <div class="admin-card-box" style="margin-bottom: 0;">
-                                <h4 style="font-size: 16px; color: #FFF; margin-bottom: 10px; display: flex; align-items: center; gap: 9px;">
-                                    <svg class="lp-ico" width="17" height="17" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-link"></use></svg>
+                                <h4 style="font-size: 16px; color: #0F172A; margin-bottom: 10px; display: flex; align-items: center; gap: 9px;">
+                                    <svg class="lp-ico" width="17" height="17" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-link"></use></svg>
                                     <span>CPA Campaign Link Generator</span>
                                 </h4>
-                                <p style="font-size: 12px; color: #94A3B8; margin-bottom: 16px;">
+                                <p style="font-size: 12px; color: #475569; margin-bottom: 16px;">
                                     Select an offer and attach sub-tracking IDs to track conversions from different traffic sources (Google Ads, Facebook, TikTok).
                                 </p>
                                 <div style="display: flex; flex-direction: column; gap: 12px;">
                                     <div>
-                                        <label style="font-size: 12px; color: #94A3B8; font-weight: 600;">Select Offer / Campaign</label>
+                                        <label style="font-size: 12px; color: #475569; font-weight: 600;">Select Offer / Campaign</label>
                                         <select id="userLinkOfferSelect" class="portal-input" style="padding: 10px 12px;" onchange="onUserOfferChange()">
                                             <option value="offer_main_saas">AntiProfiles Pro &amp; Team Subscription Plan (15% Recurring RevShare)</option>
                                         </select>
                                     </div>
                                     <div>
-                                        <label style="font-size: 12px; color: #2DD4BF; font-weight: 700;">Target Landing Page</label>
+                                        <label style="font-size: 12px; color: #0D9488; font-weight: 700;">Target Landing Page</label>
                                         <select id="userLinkLandingPageSelect" class="portal-input" style="padding: 10px 12px; border-color: rgba(45,212,191,0.35);" onchange="generateCustomAffiliateLink()">
                                             <option value="offer_default">Offer Dedicated Landing Page (Recommended)</option>
                                             <option value="main_home">Main Homepage (/)</option>
@@ -5789,18 +6102,18 @@ if (!headers_sent()) {
                                     </div>
                                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                                         <div>
-                                            <label style="font-size: 12px; color: #94A3B8; font-weight: 600;">Sub ID 1 (e.g. google_ad1)</label>
+                                            <label style="font-size: 12px; color: #475569; font-weight: 600;">Sub ID 1 (e.g. google_ad1)</label>
                                             <input type="text" id="userLinkSubId1" placeholder="google_camp_1" class="portal-input" style="padding: 9px 11px;" oninput="generateCustomAffiliateLink()">
                                         </div>
                                         <div>
-                                            <label style="font-size: 12px; color: #94A3B8; font-weight: 600;">Sub ID 2 (Optional)</label>
+                                            <label style="font-size: 12px; color: #475569; font-weight: 600;">Sub ID 2 (Optional)</label>
                                             <input type="text" id="userLinkSubId2" placeholder="fb_retarget" class="portal-input" style="padding: 9px 11px;" oninput="generateCustomAffiliateLink()">
                                         </div>
                                     </div>
                                     <div>
-                                        <label style="font-size: 12px; color: #2DD4BF; font-weight: 700;">Your Generated Tracking Link</label>
+                                        <label style="font-size: 12px; color: #0D9488; font-weight: 700;">Your Generated Tracking Link</label>
                                         <div style="display: flex; gap: 8px; margin-top: 6px;">
-                                            <input type="text" id="userGeneratedTrackingUrl" readonly style="flex: 1; background: #07090F; border: 1px solid rgba(45,212,191,0.45); border-radius: 10px; padding: 10px; color: #2DD4BF; font-family: monospace; font-size: 12px;">
+                                            <input type="text" id="userGeneratedTrackingUrl" readonly style="flex: 1; background: #F8FAFC; border: 1px solid rgba(45,212,191,0.45); border-radius: 10px; padding: 10px; color: #0D9488; font-family: monospace; font-size: 12px;">
                                             <button class="btn btn-primary" onclick="copyAffiliateLink()" style="padding: 0 16px; font-weight: 700; border-radius: 10px; display: inline-flex; align-items: center; gap: 6px;"><svg class="lp-ico" width="14" height="14" aria-hidden="true"><use href="#lp-ico-copy"></use></svg><span>Copy</span></button>
                                         </div>
                                     </div>
@@ -5809,20 +6122,20 @@ if (!headers_sent()) {
 
                             <!-- Server-to-Server Postback Webhook Card -->
                             <div class="admin-card-box" style="margin-bottom: 0;">
-                                <h4 style="font-size: 16px; color: #FFF; margin-bottom: 10px; display: flex; align-items: center; gap: 9px;">
-                                    <svg class="lp-ico" width="17" height="17" style="color:#818CF8;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg>
+                                <h4 style="font-size: 16px; color: #0F172A; margin-bottom: 10px; display: flex; align-items: center; gap: 9px;">
+                                    <svg class="lp-ico" width="17" height="17" style="color: #4F46E5;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg>
                                     <span>Server-to-Server (S2S) Postback Webhook</span>
                                 </h4>
-                                <p style="font-size: 12px; color: #94A3B8; margin-bottom: 14px;">
+                                <p style="font-size: 12px; color: #475569; margin-bottom: 14px;">
                                     Forward conversion data into your tracking platform (Voluum, Keitaro, RedTrack, Binom). Macros are dynamically replaced on approved orders.
                                 </p>
                                 <div style="display: flex; flex-direction: column; gap: 12px;">
                                     <div>
-                                        <label style="font-size: 12px; color: #94A3B8; font-weight: 600;">Postback URL</label>
+                                        <label style="font-size: 12px; color: #475569; font-weight: 600;">Postback URL</label>
                                         <input type="url" id="userPostbackUrlInput" placeholder="https://your-tracker.com/postback?click_id={CLICK_ID}&payout={PAYOUT}&status={STATUS}" class="portal-input" style="font-family: monospace; font-size: 12px;">
                                     </div>
                                     <div>
-                                        <label style="font-size: 11px; color: #94A3B8; font-weight: 600;">Click to Insert Dynamic Macro:</label>
+                                        <label style="font-size: 11px; color: #475569; font-weight: 600;">Click to Insert Dynamic Macro:</label>
                                         <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px;">
                                             <button type="button" class="btn btn-outline" style="padding: 3px 9px; font-size: 11px; border-radius: 7px;" onclick="insertPostbackMacro('{CLICK_ID}')">{CLICK_ID}</button>
                                             <button type="button" class="btn btn-outline" style="padding: 3px 9px; font-size: 11px; border-radius: 7px;" onclick="insertPostbackMacro('{PAYOUT}')">{PAYOUT}</button>
@@ -5833,8 +6146,8 @@ if (!headers_sent()) {
                                     </div>
                                     <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
                                         <div style="display: flex; align-items: center; gap: 8px;">
-                                            <label style="font-size: 12px; color: #94A3B8;">Method:</label>
-                                            <select id="userPostbackMethod" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; color: #FFF; font-size: 12px;">
+                                            <label style="font-size: 12px; color: #475569;">Method:</label>
+                                            <select id="userPostbackMethod" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; color: #0F172A; font-size: 12px;">
                                                 <option value="GET">GET</option>
                                                 <option value="POST">POST</option>
                                             </select>
@@ -5850,7 +6163,7 @@ if (!headers_sent()) {
                             
                             <!-- Clicks Table -->
                             <div class="admin-card-box" style="margin-bottom: 0; padding: 20px;">
-                                <h4 style="font-size: 15px; color: #FFF; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;"><svg class="lp-ico" width="16" height="16" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-activity"></use></svg><span>Live Click Stream</span></h4>
+                                <h4 style="font-size: 15px; color: #0F172A; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;"><svg class="lp-ico" width="16" height="16" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-activity"></use></svg><span>Live Click Stream</span></h4>
                                 <div style="overflow-x: auto;">
                                     <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 12px;">
                                         <thead>
@@ -5871,7 +6184,7 @@ if (!headers_sent()) {
 
                             <!-- Conversions Table -->
                             <div class="admin-card-box" style="margin-bottom: 0; padding: 20px;">
-                                <h4 style="font-size: 15px; color: #FFF; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;"><svg class="lp-ico" width="16" height="16" style="color:#34D399;" aria-hidden="true"><use href="#lp-ico-coins"></use></svg><span>Recent Conversions</span></h4>
+                                <h4 style="font-size: 15px; color: #0F172A; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;"><svg class="lp-ico" width="16" height="16" style="color: #059669;" aria-hidden="true"><use href="#lp-ico-coins"></use></svg><span>Recent Conversions</span></h4>
                                 <div style="overflow-x: auto;">
                                     <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 12px;">
                                         <thead>
@@ -5894,7 +6207,7 @@ if (!headers_sent()) {
                         <!-- Withdrawal History Table -->
                         <div class="admin-card-box" style="padding: 20px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
-                                <h4 style="font-size: 15px; color: #FFF; margin: 0; display: flex; align-items: center; gap: 8px;"><svg class="lp-ico" width="16" height="16" style="color:#A5B4FC;" aria-hidden="true"><use href="#lp-ico-file-text"></use></svg><span>Withdrawal &amp; Payout History</span></h4>
+                                <h4 style="font-size: 15px; color: #0F172A; margin: 0; display: flex; align-items: center; gap: 8px;"><svg class="lp-ico" width="16" height="16" style="color: #4F46E5;" aria-hidden="true"><use href="#lp-ico-file-text"></use></svg><span>Withdrawal &amp; Payout History</span></h4>
                                 <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px; border-radius: 9px; display: inline-flex; align-items: center; gap: 6px;" onclick="openUserWithdrawalModal()"><svg class="lp-ico" width="13" height="13" aria-hidden="true"><use href="#lp-ico-plus"></use></svg><span>New Withdrawal</span></button>
                             </div>
                             <div style="overflow-x: auto;">
@@ -5925,14 +6238,14 @@ if (!headers_sent()) {
                             <div style="display: flex; align-items: center; gap: 12px;">
                                 <span class="portal-card-icon"><svg class="lp-ico" width="19" height="19" aria-hidden="true"><use href="#lp-ico-download"></use></svg></span>
                                 <div>
-                                    <h3 style="color: #FFF; font-size: 20px; font-weight: 800; margin: 0 0 4px 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                                    <h3 style="color: #0F172A; font-size: 20px; font-weight: 800; margin: 0 0 4px 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
                                         <span>Download Official Desktop Application</span>
-                                        <span style="background: rgba(45,212,191,0.15); color: #2DD4BF; border: 1px solid rgba(45,212,191,0.3); font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;">v2.0 Stable</span>
+                                        <span style="background: rgba(45,212,191,0.15); color: #0D9488; border: 1px solid rgba(45,212,191,0.3); font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;">v2.0 Stable</span>
                                     </h3>
-                                    <p style="color: #94A3B8; font-size: 13px; margin: 0;">Download and install the native AntiProfiles anti-detect browser application for Windows, macOS, or Linux.</p>
+                                    <p style="color: #475569; font-size: 13px; margin: 0;">Download and install the native AntiProfiles anti-detect browser application for Windows, macOS, or Linux.</p>
                                 </div>
                             </div>
-                            <div style="display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: #34D399; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.28); padding: 6px 12px; border-radius: 999px; font-weight: 700;">
+                            <div style="display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: #059669; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.28); padding: 6px 12px; border-radius: 999px; font-weight: 700;">
                                 <svg class="lp-ico" width="14" height="14" aria-hidden="true"><use href="#lp-ico-shield"></use></svg>
                                 <span>All builds verified &amp; signed</span>
                             </div>
@@ -5941,19 +6254,19 @@ if (!headers_sent()) {
                         <!-- Intelligent OS Auto-Detection Hero Banner -->
                         <div id="userOsDetectedHero" class="portal-hero-banner">
                             <div style="display: flex; align-items: center; gap: 14px;">
-                                <div id="userDetectedOsIcon" style="width: 48px; height: 48px; border-radius: 13px; background: rgba(255,255,255,0.06); border: 1px solid rgba(148,163,184,0.18); display: flex; align-items: center; justify-content: center;">
+                                <div id="userDetectedOsIcon" style="width: 48px; height: 48px; border-radius: 13px; background: rgba(15, 23, 42, 0.04); border: 1px solid rgba(148,163,184,0.18); display: flex; align-items: center; justify-content: center;">
                                     <?php if ($detectedPlatform === 'windows-x64'): ?>
                                         <svg width="26" height="26" viewBox="0 0 88 88" fill="none"><path d="M0 12.402L35.687 7.525V42.062H0V12.402ZM0 45.938H35.687V80.475L0 75.598V45.938ZM39.697 6.974L88 0V42.062H39.697V6.974ZM39.697 45.938H88V88L39.697 81.026V45.938Z" fill="#00A4EF"/></svg>
                                     <?php elseif ($detectedPlatform === 'linux-x64'): ?>
-                                        <svg class="lp-ico" width="24" height="24" style="color:#FACC15;" aria-hidden="true"><use href="#lp-ico-linux"></use></svg>
+                                        <svg class="lp-ico" width="24" height="24" style="color: #B45309;" aria-hidden="true"><use href="#lp-ico-linux"></use></svg>
                                     <?php else: ?>
-                                        <svg class="lp-ico" width="24" height="24" style="color:#F8FAFC;" aria-hidden="true"><use href="#lp-ico-apple"></use></svg>
+                                        <svg class="lp-ico" width="24" height="24" style="color: #0F172A;" aria-hidden="true"><use href="#lp-ico-apple"></use></svg>
                                     <?php endif; ?>
                                 </div>
                                 <div>
-                                    <div style="font-size: 11px; font-weight: 800; color: #2DD4BF; text-transform: uppercase; letter-spacing: 0.06em;">RECOMMENDED FOR YOUR OPERATING SYSTEM</div>
-                                    <h4 id="userDetectedOsTitle" style="color: #FFF; margin: 3px 0 0 0; font-weight: 800; font-size: clamp(15px, 2vw, 18px);"><?= ($detectedPlatform === 'windows-x64') ? 'AntiProfiles for Windows (64-Bit)' : (($detectedPlatform === 'linux-x64') ? 'AntiProfiles for Linux' : 'AntiProfiles for macOS (Apple Silicon)') ?></h4>
-                                    <p id="userDetectedOsSub" style="color: #94A3B8; font-size: 12px; margin: 2px 0 0 0;">Automatic architecture and OS optimization detected • v<?= htmlspecialchars($activeLandingReleases[$detectedPlatform]['version']) ?></p>
+                                    <div style="font-size: 11px; font-weight: 800; color: #0D9488; text-transform: uppercase; letter-spacing: 0.06em;">RECOMMENDED FOR YOUR OPERATING SYSTEM</div>
+                                    <h4 id="userDetectedOsTitle" style="color: #0F172A; margin: 3px 0 0 0; font-weight: 800; font-size: clamp(15px, 2vw, 18px);"><?= ($detectedPlatform === 'windows-x64') ? 'AntiProfiles for Windows (64-Bit)' : (($detectedPlatform === 'linux-x64') ? 'AntiProfiles for Linux' : 'AntiProfiles for macOS (Apple Silicon)') ?></h4>
+                                    <p id="userDetectedOsSub" style="color: #475569; font-size: 12px; margin: 2px 0 0 0;">Automatic architecture and OS optimization detected • v<?= htmlspecialchars($activeLandingReleases[$detectedPlatform]['version']) ?></p>
                                 </div>
                             </div>
                             <div style="display: flex; align-items: center; gap: 10px;">
@@ -5966,7 +6279,7 @@ if (!headers_sent()) {
 
                         <!-- Section Subtitle -->
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                            <h5 style="color: #94A3B8; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; margin: 0;">ALL SUPPORTED PLATFORMS &amp; PACKAGES</h5>
+                            <h5 style="color: #475569; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; margin: 0;">ALL SUPPORTED PLATFORMS &amp; PACKAGES</h5>
                             <span style="font-size: 11px; color: #64748B;">64-Bit Native Binaries</span>
                         </div>
 
@@ -5985,8 +6298,8 @@ if (!headers_sent()) {
                                         </div>
                                         <span style="background: rgba(59,130,246,0.15); color: #60A5FA; border: 1px solid rgba(59,130,246,0.3); font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 8px;">WINDOWS</span>
                                     </div>
-                                    <h4 style="color: #FFF; margin-bottom: 2px; font-weight: 700; font-size: 17px;">Windows Client</h4>
-                                    <div style="color: #2DD4BF; font-size: 12px; font-weight: 600; margin-bottom: 8px;" id="userWinVerText">v<?= htmlspecialchars($activeLandingReleases['windows-x64']['version']) ?> (x64 Architecture)</div>
+                                    <h4 style="color: #0F172A; margin-bottom: 2px; font-weight: 700; font-size: 17px;">Windows Client</h4>
+                                    <div style="color: #0D9488; font-size: 12px; font-weight: 600; margin-bottom: 8px;" id="userWinVerText">v<?= htmlspecialchars($activeLandingReleases['windows-x64']['version']) ?> (x64 Architecture)</div>
                                     <p style="color: var(--text-muted); font-size: 12.5px; margin-bottom: 18px; line-height: 1.5;">Native standalone installer for Windows 10 &amp; 11 (64-bit systems).</p>
                                 </div>
                                 <a href="<?= htmlspecialchars($activeLandingReleases['windows-x64']['url']) ?>" download class="btn <?= ($detectedPlatform === 'windows-x64') ? 'btn-primary' : 'btn-outline' ?>" style="width: 100%; justify-content: center; padding: 10px 12px; border-radius: 10px; display: inline-flex; align-items: center; gap: 7px; text-decoration: none; <?= ($detectedPlatform === 'windows-x64') ? 'background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #04131A; font-weight: 800; font-size: 13px;' : 'font-weight: 700; border-color: rgba(96,165,250,0.4); font-size: 13px;' ?>" id="userBtnWinDl">
@@ -6002,13 +6315,13 @@ if (!headers_sent()) {
                                 <?php endif; ?>
                                 <div>
                                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
-                                        <div style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2);">
-                                            <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" style="color: #F8FAFC;"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.77 1.06-1.85.94-2.93-.93.04-2.03.62-2.69 1.39-.58.67-1.09 1.77-.95 2.82 1.03.08 2.07-.51 2.7-1.28z"/></svg>
+                                        <div style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(15, 23, 42, 0.04); border: 1px solid rgba(255, 255, 255, 0.2);">
+                                            <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" style="color: #0F172A;"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.77 1.06-1.85.94-2.93-.93.04-2.03.62-2.69 1.39-.58.67-1.09 1.77-.95 2.82 1.03.08 2.07-.51 2.7-1.28z"/></svg>
                                         </div>
-                                        <span style="background: rgba(45,212,191,0.15); color: #2DD4BF; border: 1px solid rgba(45,212,191,0.3); font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 8px;">APPLE SILICON</span>
+                                        <span style="background: rgba(45,212,191,0.15); color: #0D9488; border: 1px solid rgba(45,212,191,0.3); font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 8px;">APPLE SILICON</span>
                                     </div>
-                                    <h4 style="color: #FFF; margin-bottom: 2px; font-weight: 700; font-size: 17px;">macOS Silicon</h4>
-                                    <div style="color: #2DD4BF; font-size: 12px; font-weight: 600; margin-bottom: 8px;" id="userMacArmVerText">v<?= htmlspecialchars($activeLandingReleases['macos-arm64']['version']) ?> (M1 / M2 / M3 / M4)</div>
+                                    <h4 style="color: #0F172A; margin-bottom: 2px; font-weight: 700; font-size: 17px;">macOS Silicon</h4>
+                                    <div style="color: #0D9488; font-size: 12px; font-weight: 600; margin-bottom: 8px;" id="userMacArmVerText">v<?= htmlspecialchars($activeLandingReleases['macos-arm64']['version']) ?> (M1 / M2 / M3 / M4)</div>
                                     <p style="color: var(--text-muted); font-size: 12.5px; margin-bottom: 18px; line-height: 1.5;">Native ARM64 disk image for Apple M-series chips (M1 to M4).</p>
                                 </div>
                                 <a href="<?= htmlspecialchars($activeLandingReleases['macos-arm64']['url']) ?>" download class="btn <?= ($detectedPlatform === 'macos-arm64') ? 'btn-primary' : 'btn-outline' ?>" style="width: 100%; justify-content: center; padding: 10px 12px; border-radius: 10px; display: inline-flex; align-items: center; gap: 7px; text-decoration: none; <?= ($detectedPlatform === 'macos-arm64') ? 'background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #04131A; font-weight: 800; font-size: 13px;' : 'font-weight: 700; font-size: 13px;' ?>" id="userBtnMacArmDl">
@@ -6024,13 +6337,13 @@ if (!headers_sent()) {
                                 <?php endif; ?>
                                 <div>
                                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
-                                        <div style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2);">
-                                            <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" style="color: #F8FAFC;"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.77 1.06-1.85.94-2.93-.93.04-2.03.62-2.69 1.39-.58.67-1.09 1.77-.95 2.82 1.03.08 2.07-.51 2.7-1.28z"/></svg>
+                                        <div style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(15, 23, 42, 0.04); border: 1px solid rgba(255, 255, 255, 0.2);">
+                                            <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" style="color: #0F172A;"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.77 1.06-1.85.94-2.93-.93.04-2.03.62-2.69 1.39-.58.67-1.09 1.77-.95 2.82 1.03.08 2.07-.51 2.7-1.28z"/></svg>
                                         </div>
-                                        <span style="background: rgba(148,163,184,0.15); color: #94A3B8; border: 1px solid rgba(148,163,184,0.3); font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 8px;">MACOS INTEL</span>
+                                        <span style="background: rgba(148,163,184,0.15); color: #475569; border: 1px solid rgba(148,163,184,0.3); font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 8px;">MACOS INTEL</span>
                                     </div>
-                                    <h4 style="color: #FFF; margin-bottom: 2px; font-weight: 700; font-size: 17px;">macOS Intel</h4>
-                                    <div style="color: #2DD4BF; font-size: 12px; font-weight: 600; margin-bottom: 8px;" id="userMacIntelVerText">v<?= htmlspecialchars($activeLandingReleases['macos-x64']['version']) ?> (Intel Processors)</div>
+                                    <h4 style="color: #0F172A; margin-bottom: 2px; font-weight: 700; font-size: 17px;">macOS Intel</h4>
+                                    <div style="color: #0D9488; font-size: 12px; font-weight: 600; margin-bottom: 8px;" id="userMacIntelVerText">v<?= htmlspecialchars($activeLandingReleases['macos-x64']['version']) ?> (Intel Processors)</div>
                                     <p style="color: var(--text-muted); font-size: 12.5px; margin-bottom: 18px; line-height: 1.5;">Disk image optimized for Intel Macs manufactured prior to late 2020.</p>
                                 </div>
                                 <a href="<?= htmlspecialchars($activeLandingReleases['macos-x64']['url']) ?>" download class="btn <?= ($detectedPlatform === 'macos-x64') ? 'btn-primary' : 'btn-outline' ?>" style="width: 100%; justify-content: center; padding: 10px 12px; border-radius: 10px; display: inline-flex; align-items: center; gap: 7px; text-decoration: none; <?= ($detectedPlatform === 'macos-x64') ? 'background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #04131A; font-weight: 800; font-size: 13px;' : 'font-weight: 700; font-size: 13px;' ?>" id="userBtnMacIntelDl">
@@ -6047,12 +6360,12 @@ if (!headers_sent()) {
                                 <div>
                                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
                                         <div style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.25);">
-                                            <svg class="lp-ico" width="22" height="22" style="color:#FACC15;" aria-hidden="true"><use href="#lp-ico-linux"></use></svg>
+                                            <svg class="lp-ico" width="22" height="22" style="color: #B45309;" aria-hidden="true"><use href="#lp-ico-linux"></use></svg>
                                         </div>
-                                        <span style="background: rgba(234,179,8,0.15); color: #FACC15; border: 1px solid rgba(234,179,8,0.3); font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 8px;">LINUX</span>
+                                        <span style="background: rgba(234,179,8,0.15); color: #B45309; border: 1px solid rgba(234,179,8,0.3); font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 8px;">LINUX</span>
                                     </div>
-                                    <h4 style="color: #FFF; margin-bottom: 2px; font-weight: 700; font-size: 17px;">Linux Client</h4>
-                                    <div style="color: #2DD4BF; font-size: 12px; font-weight: 600; margin-bottom: 8px;" id="userLinuxVerText">v<?= htmlspecialchars($activeLandingReleases['linux-x64']['version']) ?> (AppImage &amp; .deb)</div>
+                                    <h4 style="color: #0F172A; margin-bottom: 2px; font-weight: 700; font-size: 17px;">Linux Client</h4>
+                                    <div style="color: #0D9488; font-size: 12px; font-weight: 600; margin-bottom: 8px;" id="userLinuxVerText">v<?= htmlspecialchars($activeLandingReleases['linux-x64']['version']) ?> (AppImage &amp; .deb)</div>
                                     <p style="color: var(--text-muted); font-size: 12.5px; margin-bottom: 18px; line-height: 1.5;">Universal standalone package for Ubuntu, Debian, Fedora &amp; Arch.</p>
                                 </div>
                                 <a href="<?= htmlspecialchars($activeLandingReleases['linux-x64']['url']) ?>" download class="btn <?= ($detectedPlatform === 'linux-x64') ? 'btn-primary' : 'btn-outline' ?>" style="width: 100%; justify-content: center; padding: 10px 12px; border-radius: 10px; display: inline-flex; align-items: center; gap: 7px; text-decoration: none; <?= ($detectedPlatform === 'linux-x64') ? 'background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #04131A; font-weight: 800; font-size: 13px;' : 'font-weight: 700; border-color: rgba(250,204,21,0.4); font-size: 13px;' ?>" id="userBtnLinuxDl">
@@ -6064,13 +6377,13 @@ if (!headers_sent()) {
                         </div>
 
                         <!-- macOS Gatekeeper Installation Helper Box -->
-                        <div style="margin-top: 18px; margin-bottom: 20px; padding: 15px 18px; background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 14px; font-size: 12px; color: #94A3B8; line-height: 1.6;">
+                        <div style="margin-top: 18px; margin-bottom: 20px; padding: 15px 18px; background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 14px; font-size: 12px; color: #475569; line-height: 1.6;">
                             <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
                                 <svg class="lp-ico" width="16" height="16" style="color:#60A5FA;" aria-hidden="true"><use href="#lp-ico-terminal"></use></svg>
                                 <strong style="color: #60A5FA; font-size: 13px;">macOS Installation Guide (Sequoia / Sonoma Gatekeeper Tip)</strong>
                             </div>
                             If macOS displays <em>"AntiProfiles is damaged and can't be opened. You should move it to the Trash."</em>, drag <strong>AntiProfiles</strong> to <strong>Applications</strong>, open <strong>Terminal</strong>, and run:
-                            <div style="margin-top: 8px; padding: 9px 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; font-family: monospace; color: #34D399; font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+                            <div style="margin-top: 8px; padding: 9px 12px; background: rgba(15, 23, 42, 0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; font-family: monospace; color: #059669; font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
                                 <code style="word-break: break-all;">xattr -cr /Applications/AntiProfiles.app &amp;&amp; open /Applications/AntiProfiles.app</code>
                                 <button type="button" onclick="(function(btn){var cmd='xattr -cr /Applications/AntiProfiles.app && open /Applications/AntiProfiles.app'; if(navigator.clipboard){navigator.clipboard.writeText(cmd);} var s=btn.querySelector('span'); if(s){s.textContent='Copied ✓'; setTimeout(function(){s.textContent='Copy';},2000);}})(this)" style="background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #04131A; border: none; border-radius: 6px; padding: 5px 11px; font-size: 11px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;"><svg class="lp-ico" width="12" height="12" aria-hidden="true"><use href="#lp-ico-copy"></use></svg><span>Copy</span></button>
                             </div>
@@ -6081,28 +6394,28 @@ if (!headers_sent()) {
                             <div style="display: flex; gap: 12px; align-items: center;">
                                 <span class="portal-card-icon"><svg class="lp-ico" width="17" height="17" aria-hidden="true"><use href="#lp-ico-shield"></use></svg></span>
                                 <div>
-                                    <h5 style="color: #FFF; margin: 0 0 2px 0; font-weight: 700; font-size: 13px;">Isolated Sandbox Engine</h5>
+                                    <h5 style="color: #0F172A; margin: 0 0 2px 0; font-weight: 700; font-size: 13px;">Isolated Sandbox Engine</h5>
                                     <p style="color: #64748B; font-size: 11px; margin: 0;">100% separate cookies &amp; storage per profile</p>
                                 </div>
                             </div>
                             <div style="display: flex; gap: 12px; align-items: center;">
                                 <span class="portal-card-icon amber"><svg class="lp-ico" width="17" height="17" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg></span>
                                 <div>
-                                    <h5 style="color: #FFF; margin: 0 0 2px 0; font-weight: 700; font-size: 13px;">Native HW Acceleration</h5>
+                                    <h5 style="color: #0F172A; margin: 0 0 2px 0; font-weight: 700; font-size: 13px;">Native HW Acceleration</h5>
                                     <p style="color: #64748B; font-size: 11px; margin: 0;">Multi-core GPU spoofing with zero lag</p>
                                 </div>
                             </div>
                             <div style="display: flex; gap: 12px; align-items: center;">
                                 <span class="portal-card-icon indigo"><svg class="lp-ico" width="17" height="17" aria-hidden="true"><use href="#lp-ico-refresh"></use></svg></span>
                                 <div>
-                                    <h5 style="color: #FFF; margin: 0 0 2px 0; font-weight: 700; font-size: 13px;">Auto-Update Ready</h5>
+                                    <h5 style="color: #0F172A; margin: 0 0 2px 0; font-weight: 700; font-size: 13px;">Auto-Update Ready</h5>
                                     <p style="color: #64748B; font-size: 11px; margin: 0;">Direct seamless OTA patch delivery</p>
                                 </div>
                             </div>
                             <div style="display: flex; gap: 12px; align-items: center;">
                                 <span class="portal-card-icon emerald"><svg class="lp-ico" width="17" height="17" aria-hidden="true"><use href="#lp-ico-lock"></use></svg></span>
                                 <div>
-                                    <h5 style="color: #FFF; margin: 0 0 2px 0; font-weight: 700; font-size: 13px;">Encrypted Credentials</h5>
+                                    <h5 style="color: #0F172A; margin: 0 0 2px 0; font-weight: 700; font-size: 13px;">Encrypted Credentials</h5>
                                     <p style="color: #64748B; font-size: 11px; margin: 0;">AES-256 GCM client storage</p>
                                 </div>
                             </div>
@@ -6115,11 +6428,11 @@ if (!headers_sent()) {
                             <div style="display: flex; align-items: center; gap: 12px;">
                                 <span class="portal-card-icon"><svg class="lp-ico" width="19" height="19" aria-hidden="true"><use href="#lp-ico-headset"></use></svg></span>
                                 <div>
-                                    <h3 style="font-size: 20px; font-weight: 800; color: #FFF; margin: 0 0 3px 0;">Live Help &amp; Support Chat</h3>
-                                    <p style="color: #94A3B8; font-size: 13px; margin: 0;">Chat directly with AntiProfiles technical support engineers.</p>
+                                    <h3 style="font-size: 20px; font-weight: 800; color: #0F172A; margin: 0 0 3px 0;">Live Help &amp; Support Chat</h3>
+                                    <p style="color: #475569; font-size: 13px; margin: 0;">Chat directly with AntiProfiles technical support engineers.</p>
                                 </div>
                             </div>
-                            <span style="display: inline-flex; align-items: center; gap: 7px; background: rgba(16, 185, 129, 0.14); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.32); padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800;">
+                            <span style="display: inline-flex; align-items: center; gap: 7px; background: rgba(16, 185, 129, 0.14); color: #059669; border: 1px solid rgba(16, 185, 129, 0.32); padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800;">
                                 <svg class="lp-ico" width="14" height="14" aria-hidden="true"><use href="#lp-ico-activity"></use></svg>
                                 <span>Support Team Online</span>
                             </span>
@@ -6129,8 +6442,8 @@ if (!headers_sent()) {
                         <div class="admin-card-box" style="height: 460px; display: flex; flex-direction: column; padding: 20px;">
                             <div id="userChatThread" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 8px;">
                                 <div style="background: rgba(24, 29, 46, 0.9); border: 1px solid rgba(148,163,184,0.16); border-radius: 14px; padding: 15px 16px; max-width: 80%; align-self: flex-start;">
-                                    <span style="font-size: 11px; color: #2DD4BF; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;"><svg class="lp-ico" width="13" height="13" aria-hidden="true"><use href="#lp-ico-headset"></use></svg><span>AntiProfiles Support Team</span></span>
-                                    <p style="font-size: 13.5px; color: #F1F5F9; margin: 6px 0 0 0; line-height: 1.55;">Hello! Welcome to AntiProfiles Support. How can we assist you with your browser profiles, subscriptions, or proxy configurations today?</p>
+                                    <span style="font-size: 11px; color: #0D9488; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;"><svg class="lp-ico" width="13" height="13" aria-hidden="true"><use href="#lp-ico-headset"></use></svg><span>AntiProfiles Support Team</span></span>
+                                    <p style="font-size: 13.5px; color: #0F172A; margin: 6px 0 0 0; line-height: 1.55;">Hello! Welcome to AntiProfiles Support. How can we assist you with your browser profiles, subscriptions, or proxy configurations today?</p>
                                     <span style="font-size: 10.5px; color: #64748B; display: block; margin-top: 6px;">Online • Instant reply</span>
                                 </div>
                             </div>
@@ -6138,7 +6451,7 @@ if (!headers_sent()) {
                             <!-- Chat Input Form -->
                             <form onsubmit="handleSendUserSupportMessage(event)" style="display: flex; gap: 10px; margin-top: 16px; border-top: 1px solid rgba(148,163,184,0.14); padding-top: 16px;">
                                 <input type="text" id="userSupportInput" placeholder="Type your message here..." required class="portal-input" style="margin-top: 0; flex: 1;">
-                                <button type="button" class="btn btn-outline" style="padding: 0 14px; border-radius: 11px; border-color: rgba(148,163,184,0.22); color: #94A3B8;" onclick="alert('File attachment feature ready.')" aria-label="Attach file"><svg class="lp-ico" width="16" height="16" aria-hidden="true"><use href="#lp-ico-paperclip"></use></svg></button>
+                                <button type="button" class="btn btn-outline" style="padding: 0 14px; border-radius: 11px; border-color: rgba(148,163,184,0.22); color: #475569;" onclick="alert('File attachment feature ready.')" aria-label="Attach file"><svg class="lp-ico" width="16" height="16" aria-hidden="true"><use href="#lp-ico-paperclip"></use></svg></button>
                                 <button type="submit" class="btn btn-primary" style="padding: 11px 22px; border-radius: 11px; background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #04131A; font-weight: 800; display: inline-flex; align-items: center; gap: 7px;"><svg class="lp-ico" width="15" height="15" aria-hidden="true"><use href="#lp-ico-send"></use></svg><span>Send</span></button>
                             </form>
                         </div>
@@ -6147,11 +6460,11 @@ if (!headers_sent()) {
                     <!-- TAB 1: USERS -->
                     <div id="tab-users" class="admin-tab-content">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
-                            <h3 style="font-size: 18px; color: #FFF;">Registered User Accounts & Access Controls</h3>
+                            <h3 style="font-size: 18px; color: #0F172A;">Registered User Accounts & Access Controls</h3>
                             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                                 <button class="btn btn-primary" onclick="showCreateUserForm()">➕ Create User</button>
                                 <button class="btn btn-outline" style="border-color: #F59E0B; color: #FBBF24;" onclick="triggerCronRunner()">⏳ Run Expiration & Reminders</button>
-                                <button class="btn btn-outline" style="border-color: #38BDF8; color: #38BDF8;" onclick="triggerRetryFailedEmails()">🔁 Retry Failed Emails</button>
+                                <button class="btn btn-outline" style="border-color: #38BDF8; color: #0284C7;" onclick="triggerRetryFailedEmails()">🔁 Retry Failed Emails</button>
                                 <button class="btn btn-outline" onclick="loadUsersTable()">🔄 Refresh</button>
                             </div>
                         </div>
@@ -6159,10 +6472,10 @@ if (!headers_sent()) {
                         <div id="createUserBox" style="display: none; background: var(--bg-input); border: 1px solid var(--primary); border-radius: 12px; padding: 20px; margin-bottom: 20px;">
                             <h4 style="margin-bottom: 12px; color: var(--accent);">Create New User Account</h4>
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px;">
-                                <input type="text" id="newUserName" placeholder="Full Name" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF;">
-                                <input type="email" id="newUserEmail" placeholder="Email Address" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF;">
-                                <input type="password" id="newUserPassword" placeholder="Password" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF;">
-                                <select id="newUserRole" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF;">
+                                <input type="text" id="newUserName" placeholder="Full Name" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A;">
+                                <input type="email" id="newUserEmail" placeholder="Email Address" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A;">
+                                <input type="password" id="newUserPassword" placeholder="Password" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A;">
+                                <select id="newUserRole" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A;">
                                     <option value="user">User</option>
                                     <option value="admin">Admin</option>
                                 </select>
@@ -6174,7 +6487,7 @@ if (!headers_sent()) {
                         <div style="overflow-x: auto; background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px;">
                             <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
                                 <thead>
-                                    <tr style="border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02);">
+                                    <tr style="border-bottom: 1px solid var(--border); background: rgba(15, 23, 42, 0.04);">
                                         <th style="padding: 12px 16px; color: var(--text-muted);">Name</th>
                                         <th style="padding: 12px 16px; color: var(--text-muted);">Email</th>
                                         <th style="padding: 12px 16px; color: var(--text-muted);">Role</th>
@@ -6194,11 +6507,11 @@ if (!headers_sent()) {
                     <div id="tab-admin-affiliates" class="admin-tab-content" style="display: none;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
                             <div>
-                                <h3 style="font-size: 18px; color: #FFF; margin-bottom: 4px;">🤝 Affiliate Control & CPA Campaign Manager</h3>
+                                <h3 style="font-size: 18px; color: #0F172A; margin-bottom: 4px;">🤝 Affiliate Control & CPA Campaign Manager</h3>
                                 <p style="color: var(--text-muted); font-size: 13px; margin: 0;">Manage CPA offers, affiliate statuses, click traffic, conversions, server-to-server postbacks, and payout settlements.</p>
                             </div>
                             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                                <button class="btn btn-outline" style="border-color: #818CF8; color: #A5B4FC;" onclick="openAdminAffiliateSettingsModal()">⚙️ Global Settings</button>
+                                <button class="btn btn-outline" style="border-color: #818CF8; color: #4F46E5;" onclick="openAdminAffiliateSettingsModal()">⚙️ Global Settings</button>
                                 <button class="btn btn-primary" onclick="openAdminCpaOfferModal()">➕ Create CPA Offer</button>
                                 <button class="btn btn-outline" onclick="loadAdminAffiliateControl()">🔄 Refresh</button>
                             </div>
@@ -6208,12 +6521,12 @@ if (!headers_sent()) {
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 24px;">
                             <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;">
                                 <span style="font-size: 11px; color: var(--text-muted); font-weight: 700;">TOTAL AFFILIATES</span>
-                                <h3 style="font-size: 22px; color: #FFF; margin: 4px 0 0 0;" id="adminAffTotalCount">0</h3>
+                                <h3 style="font-size: 22px; color: #0F172A; margin: 4px 0 0 0;" id="adminAffTotalCount">0</h3>
                                 <span style="font-size: 11px; color: #10B981;"><span id="adminAffActiveCount">0</span> active</span>
                             </div>
                             <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;">
                                 <span style="font-size: 11px; color: var(--text-muted); font-weight: 700;">TOTAL CLICKS</span>
-                                <h3 style="font-size: 22px; color: #818CF8; margin: 4px 0 0 0;" id="adminAffTotalClicks">0</h3>
+                                <h3 style="font-size: 22px; color: #4F46E5; margin: 4px 0 0 0;" id="adminAffTotalClicks">0</h3>
                                 <span style="font-size: 11px; color: var(--text-muted);">Incoming traffic</span>
                             </div>
                             <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;">
@@ -6223,12 +6536,12 @@ if (!headers_sent()) {
                             </div>
                             <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;">
                                 <span style="font-size: 11px; color: var(--text-muted); font-weight: 700;">COMMISSIONS GENERATED</span>
-                                <h3 style="font-size: 22px; color: #2DD4BF; margin: 4px 0 0 0;">$<span id="adminAffTotalCommission">0.00</span></h3>
+                                <h3 style="font-size: 22px; color: #0D9488; margin: 4px 0 0 0;">$<span id="adminAffTotalCommission">0.00</span></h3>
                                 <span style="font-size: 11px; color: var(--text-muted);">From $<span id="adminAffTotalRev">0.00</span> orders</span>
                             </div>
                             <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;">
                                 <span style="font-size: 11px; color: var(--text-muted); font-weight: 700;">TOTAL PAID OUT</span>
-                                <h3 style="font-size: 22px; color: #FFF; margin: 4px 0 0 0;">$<span id="adminAffTotalPaidOut">0.00</span></h3>
+                                <h3 style="font-size: 22px; color: #0F172A; margin: 4px 0 0 0;">$<span id="adminAffTotalPaidOut">0.00</span></h3>
                                 <span style="font-size: 11px; color: var(--text-muted);">Settled payouts</span>
                             </div>
                             <div style="background: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(239,68,68,0.05)); border: 1px solid rgba(245,158,11,0.3); border-radius: 12px; padding: 16px;">
@@ -6340,7 +6653,7 @@ if (!headers_sent()) {
                             <div style="display: flex; flex-direction: column; gap: 20px;">
                                 <!-- Section 1: User S2S Postback Webhook Configurations -->
                                 <div>
-                                    <h4 style="margin: 0 0 10px 0; font-size: 14px; color: #FFF;">⚡ User S2S Postback Webhook Configurations</h4>
+                                    <h4 style="margin: 0 0 10px 0; font-size: 14px; color: #0F172A;">⚡ User S2S Postback Webhook Configurations</h4>
                                     <div style="overflow-x: auto; background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px;">
                                         <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 12px;">
                                             <thead>
@@ -6362,7 +6675,7 @@ if (!headers_sent()) {
 
                                 <!-- Section 2: Postback Delivery History Logs -->
                                 <div>
-                                    <h4 style="margin: 0 0 10px 0; font-size: 14px; color: #FFF;">📜 Server-to-Server Postback Delivery Logs</h4>
+                                    <h4 style="margin: 0 0 10px 0; font-size: 14px; color: #0F172A;">📜 Server-to-Server Postback Delivery Logs</h4>
                                     <div style="overflow-x: auto; background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px;">
                                         <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 12px;">
                                             <thead>
@@ -6412,28 +6725,28 @@ if (!headers_sent()) {
                     <div id="tab-subscriptions" class="admin-tab-content" style="display: none;">
                         
                         <!-- Global Free Trial Policy & Duration Configuration Panel -->
-                        <div style="background: linear-gradient(135deg, rgba(45, 212, 191, 0.08), rgba(99, 102, 241, 0.06)); border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 16px; padding: 22px; margin-bottom: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
+                        <div style="background: linear-gradient(135deg, rgba(45, 212, 191, 0.08), rgba(99, 102, 241, 0.06)); border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 16px; padding: 22px; margin-bottom: 24px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 12px;">
                                 <div>
                                     <div style="display: flex; align-items: center; gap: 8px;">
                                         <span style="font-size: 20px;">🎁</span>
-                                        <h4 style="color: #FFF; font-size: 16px; font-weight: 800; margin: 0;">Global Free Trial Policy & Auto-Enrollment System</h4>
+                                        <h4 style="color: #0F172A; font-size: 16px; font-weight: 800; margin: 0;">Global Free Trial Policy & Auto-Enrollment System</h4>
                                     </div>
                                     <p style="color: var(--text-muted); font-size: 12.5px; margin: 4px 0 0 0;">Control trial duration (7, 14, 30 days) and automatic feature locking on expiration.</p>
                                 </div>
                                 <div style="display: flex; align-items: center; gap: 10px;">
-                                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: #FFF; font-size: 13px; font-weight: 700;">
+                                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: #0F172A; font-size: 13px; font-weight: 700;">
                                         <input type="checkbox" id="globalTrialEnabled" checked onchange="toggleTrialEnabledLabel(this.checked)" style="width: 18px; height: 18px; accent-color: #2DD4BF;">
-                                        <span id="globalTrialEnabledLabel" style="color: #2DD4BF;">Free Trial Enabled</span>
+                                        <span id="globalTrialEnabledLabel" style="color: #0D9488;">Free Trial Enabled</span>
                                     </label>
                                 </div>
                             </div>
 
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px;">
                                 <div>
-                                    <label style="display: block; font-size: 11px; font-weight: 700; color: #94A3B8; text-transform: uppercase; margin-bottom: 6px;">Trial Duration (Days)</label>
+                                    <label style="display: block; font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 6px;">Trial Duration (Days)</label>
                                     <div style="display: flex; gap: 8px; align-items: center;">
-                                        <input type="number" id="globalTrialDuration" value="7" min="1" max="365" style="width: 75px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; color: #2DD4BF; font-weight: 800; font-size: 14px; text-align: center;">
+                                        <input type="number" id="globalTrialDuration" value="7" min="1" max="365" style="width: 75px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; color: #0D9488; font-weight: 800; font-size: 14px; text-align: center;">
                                         <div style="display: flex; gap: 4px;">
                                             <button type="button" class="btn btn-outline" style="padding: 6px 10px; font-size: 11px; font-weight: 700;" onclick="setTrialDurationPill(7)">7 Days</button>
                                             <button type="button" class="btn btn-outline" style="padding: 6px 10px; font-size: 11px; font-weight: 700;" onclick="setTrialDurationPill(14)">14 Days</button>
@@ -6443,8 +6756,8 @@ if (!headers_sent()) {
                                 </div>
 
                                 <div>
-                                    <label style="display: block; font-size: 11px; font-weight: 700; color: #94A3B8; text-transform: uppercase; margin-bottom: 6px;">Default Trial Package</label>
-                                    <select id="globalTrialDefaultPlan" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; color: #FFF; font-size: 13px;">
+                                    <label style="display: block; font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 6px;">Default Trial Package</label>
+                                    <select id="globalTrialDefaultPlan" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; color: #0F172A; font-size: 13px;">
                                         <option value="plan_starter">Starter (25 Profiles, 2 Devices)</option>
                                         <option value="plan_pro">Professional (100 Profiles, 10 Devices)</option>
                                         <option value="plan_business">Business (500 Profiles, 25 Devices)</option>
@@ -6452,15 +6765,15 @@ if (!headers_sent()) {
                                 </div>
 
                                 <div>
-                                    <label style="display: block; font-size: 11px; font-weight: 700; color: #94A3B8; text-transform: uppercase; margin-bottom: 6px;">Landing Page Scope</label>
-                                    <select id="globalTrialAppliesTo" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; color: #FFF; font-size: 13px;">
+                                    <label style="display: block; font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 6px;">Landing Page Scope</label>
+                                    <select id="globalTrialAppliesTo" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; color: #0F172A; font-size: 13px;">
                                         <option value="all">All Packages (Starter, Pro, Business)</option>
                                         <option value="default_only">Default Package Only</option>
                                     </select>
                                 </div>
                             </div>
 
-                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 14px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-top: 1px solid rgba(15, 23, 42, 0.04); padding-top: 14px;">
                                 <span style="font-size: 12px; color: var(--text-muted);">ℹ️ Upon trial expiration, if user does not update package, all options are locked automatically.</span>
                                 <div style="display: flex; gap: 10px;">
                                     <button type="button" class="btn btn-outline" style="font-size: 12px; font-weight: 700;" onclick="openGrantTrialToAllModal()">🎁 Grant Trial To All Users</button>
@@ -6470,7 +6783,7 @@ if (!headers_sent()) {
                         </div>
 
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
-                            <h3 style="font-size: 18px; color: #FFF; margin: 0;">User Subscriptions &amp; Account Expiration Manager</h3>
+                            <h3 style="font-size: 18px; color: #0F172A; margin: 0;">User Subscriptions &amp; Account Expiration Manager</h3>
                             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                                 <button type="button" class="btn btn-primary" style="background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #04131A; font-weight: 800; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px;" onclick="switchAdminTab('landing'); setTimeout(() => { openNewPlanForm(); const el = document.getElementById('adminPackageBuilderSection'); if (el) el.scrollIntoView({behavior:'smooth'}); }, 120);"><svg class="lp-ico" width="14" height="14" aria-hidden="true"><use href="#lp-ico-plus"></use></svg><span>Create New Package</span></button>
                                 <button class="btn btn-outline" onclick="loadSubscriptionsTable()">🔄 Refresh Subscriptions</button>
@@ -6479,7 +6792,7 @@ if (!headers_sent()) {
                         <div style="overflow-x: auto; background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px;">
                             <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
                                 <thead>
-                                    <tr style="border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02);">
+                                    <tr style="border-bottom: 1px solid var(--border); background: rgba(15, 23, 42, 0.04);">
                                         <th style="padding: 12px 16px; color: var(--text-muted);">User Account</th>
                                         <th style="padding: 12px 16px; color: var(--text-muted);">Package Plan</th>
                                         <th style="padding: 12px 16px; color: var(--text-muted);">Profile Limit</th>
@@ -6500,7 +6813,7 @@ if (!headers_sent()) {
                     <div id="tab-gateways" class="admin-tab-content" style="display: none;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
                             <div>
-                                <h3 style="font-size: 18px; color: #FFF; margin-bottom: 4px;">Payment Gateway Manager</h3>
+                                <h3 style="font-size: 18px; color: #0F172A; margin-bottom: 4px;">Payment Gateway Manager</h3>
                                 <p style="color: var(--text-muted); font-size: 13px;">Manage active payment gateways, API credentials, Webhook endpoints, and live connection diagnostics.</p>
                             </div>
                             <button class="btn btn-outline" onclick="loadPaymentGatewaysTable()">🔄 Refresh Gateways</button>
@@ -6515,7 +6828,7 @@ if (!headers_sent()) {
                         <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-top: 8px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
                                 <div>
-                                    <h4 style="font-size: 16px; color: #FFF; margin: 0 0 4px 0;">🔐 In-House HD Wallet & Auto-Sweep Monitor (Trust Wallet)</h4>
+                                    <h4 style="font-size: 16px; color: #0F172A; margin: 0 0 4px 0;">🔐 In-House HD Wallet & Auto-Sweep Monitor (Trust Wallet)</h4>
                                     <p style="color: var(--text-muted); font-size: 12px; margin: 0;">Track per-order HD deposit addresses, instant package activations, and automatic sweeps into your Trust Wallet.</p>
                                 </div>
                                 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -6527,7 +6840,7 @@ if (!headers_sent()) {
                             <div style="overflow-x: auto; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px;">
                                 <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 12px;">
                                     <thead>
-                                        <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted); background: rgba(255,255,255,0.02);">
+                                        <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted); background: rgba(15, 23, 42, 0.04);">
                                             <th style="padding: 10px 12px;">Invoice #</th>
                                             <th style="padding: 10px 12px;">Network</th>
                                             <th style="padding: 10px 12px;">HD Deposit Address</th>
@@ -6549,7 +6862,7 @@ if (!headers_sent()) {
                     <div id="tab-payments" class="admin-tab-content" style="display: none;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
                             <div>
-                                <h3 style="font-size: 18px; color: #FFF; margin-bottom: 4px;">Payments, Invoices & Transaction History</h3>
+                                <h3 style="font-size: 18px; color: #0F172A; margin-bottom: 4px;">Payments, Invoices & Transaction History</h3>
                                 <p style="color: var(--text-muted); font-size: 13px;">Track all user subscription orders, verified gateway transactions, and live webhook logs.</p>
                             </div>
                             <button class="btn btn-outline" onclick="loadPaymentsTable()">🔄 Refresh Transactions</button>
@@ -6557,14 +6870,14 @@ if (!headers_sent()) {
 
                         <!-- Filters -->
                         <div style="display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;">
-                            <input type="text" id="paySearchInput" placeholder="Search by customer email, name, invoice or transaction ID..." style="flex: 1; min-width: 240px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; color: #FFF;" oninput="loadPaymentsTable()">
-                            <select id="payGatewayFilter" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; color: #FFF;" onchange="loadPaymentsTable()">
+                            <input type="text" id="paySearchInput" placeholder="Search by customer email, name, invoice or transaction ID..." style="flex: 1; min-width: 240px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; color: #0F172A;" oninput="loadPaymentsTable()">
+                            <select id="payGatewayFilter" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; color: #0F172A;" onchange="loadPaymentsTable()">
                                 <option value="">All Gateways</option>
                                 <option value="stripe">Stripe</option>
                                 <option value="bachs">Bachs.io</option>
                                 <option value="crypto">Cryptocurrency</option>
                             </select>
-                            <select id="payStatusFilter" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; color: #FFF;" onchange="loadPaymentsTable()">
+                            <select id="payStatusFilter" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; color: #0F172A;" onchange="loadPaymentsTable()">
                                 <option value="">All Statuses</option>
                                 <option value="paid">Paid</option>
                                 <option value="pending">Pending</option>
@@ -6576,7 +6889,7 @@ if (!headers_sent()) {
                         <div style="overflow-x: auto; background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 24px;">
                             <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
                                 <thead>
-                                    <tr style="border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02);">
+                                    <tr style="border-bottom: 1px solid var(--border); background: rgba(15, 23, 42, 0.04);">
                                         <th style="padding: 12px 16px; color: var(--text-muted);">Invoice &amp; Transaction ID</th>
                                         <th style="padding: 12px 16px; color: var(--text-muted);">Customer</th>
                                         <th style="padding: 12px 16px; color: var(--text-muted);">Plan &amp; Description</th>
@@ -6597,12 +6910,12 @@ if (!headers_sent()) {
                         <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 24px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
                                 <div>
-                                    <h4 style="font-size: 15px; color: #FFF; margin-bottom: 2px;">All Invoices (Pending, Paid &amp; Expired)</h4>
+                                    <h4 style="font-size: 15px; color: #0F172A; margin-bottom: 2px;">All Invoices (Pending, Paid &amp; Expired)</h4>
                                     <p style="font-size: 12px; color: var(--text-muted); margin: 0;">Search or permanently delete test, duplicate, or unpaid invoices.</p>
                                 </div>
                                 <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-                                    <input type="text" id="adminInvSearchInput" placeholder="Search invoice # or email..." style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; color: #FFF; font-size: 12px;" oninput="loadAdminInvoicesTable()">
-                                    <select id="adminInvStatusFilter" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; color: #FFF; font-size: 12px;" onchange="loadAdminInvoicesTable()">
+                                    <input type="text" id="adminInvSearchInput" placeholder="Search invoice # or email..." style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; color: #0F172A; font-size: 12px;" oninput="loadAdminInvoicesTable()">
+                                    <select id="adminInvStatusFilter" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; color: #0F172A; font-size: 12px;" onchange="loadAdminInvoicesTable()">
                                         <option value="">All Statuses</option>
                                         <option value="pending">Pending</option>
                                         <option value="paid">Paid</option>
@@ -6636,7 +6949,7 @@ if (!headers_sent()) {
                         <!-- Webhook Event Audit Log Sub-Panel -->
                         <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 20px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                                <h4 style="font-size: 15px; color: #FFF;">Webhook Ingestion & Idempotency Audit Log</h4>
+                                <h4 style="font-size: 15px; color: #0F172A;">Webhook Ingestion & Idempotency Audit Log</h4>
                                 <button class="btn btn-outline" style="padding: 4px 10px; font-size: 12px;" onclick="loadWebhookEventsTable()">🔄 Refresh Webhook Logs</button>
                             </div>
                             <div style="overflow-x: auto;">
@@ -6660,37 +6973,37 @@ if (!headers_sent()) {
 
                     <!-- TAB 4: BROWSER PROFILES -->
                     <div id="tab-profiles" class="admin-tab-content" style="display: none;">
-                        <h3 style="font-size: 18px; color: #FFF; margin-bottom: 16px;">Browser Profile Limits & Fingerprint Engine Controls</h3>
+                        <h3 style="font-size: 18px; color: #0F172A; margin-bottom: 16px;">Browser Profile Limits & Fingerprint Engine Controls</h3>
                         <div style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px;">
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
                                 <div>
                                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Max Profiles (Starter Plan)</label>
-                                    <input type="number" id="profLimitStarter" value="25" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 4px;">
+                                    <input type="number" id="profLimitStarter" value="25" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 4px;">
                                 </div>
                                 <div>
                                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Max Profiles (Professional Plan)</label>
-                                    <input type="number" id="profLimitPro" value="100" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 4px;">
+                                    <input type="number" id="profLimitPro" value="100" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 4px;">
                                 </div>
                                 <div>
                                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Max Profiles (Business Plan)</label>
-                                    <input type="number" id="profLimitBiz" value="500" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 4px;">
+                                    <input type="number" id="profLimitBiz" value="500" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 4px;">
                                 </div>
                                 <div>
                                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Default Profile Storage Limit (MB)</label>
-                                    <input type="number" id="profStorageLimit" value="500" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 4px;">
+                                    <input type="number" id="profStorageLimit" value="500" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 4px;">
                                 </div>
                             </div>
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
                                 <div>
                                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">WebRTC Policy</label>
-                                    <select id="profWebrtcPolicy" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 4px;">
+                                    <select id="profWebrtcPolicy" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 4px;">
                                         <option value="proxy_bind">Force Proxy IP (Mask Local LAN IP)</option>
                                         <option value="disabled">Disable WebRTC Completely</option>
                                     </select>
                                 </div>
                                 <div>
                                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Canvas Fingerprint Noise</label>
-                                    <select id="profCanvasNoise" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 4px;">
+                                    <select id="profCanvasNoise" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 4px;">
                                         <option value="random">Randomized Hardware Noise Injection</option>
                                         <option value="off">Off (Native Canvas Rendering)</option>
                                     </select>
@@ -6702,11 +7015,11 @@ if (!headers_sent()) {
 
                     <!-- TAB 5: 7-LAYER SETTINGS AUDIT -->
                     <div id="tab-profile-audit" class="admin-tab-content" style="display: none;">
-                        <h3 style="font-size: 18px; color: #FFF; margin-bottom: 16px;">7-Layer Profile Settings Diagnostic Audit</h3>
+                        <h3 style="font-size: 18px; color: #0F172A; margin-bottom: 16px;">7-Layer Profile Settings Diagnostic Audit</h3>
                         <div style="overflow-x: auto; background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px;">
                             <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 13px;">
                                 <thead>
-                                    <tr style="border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02);">
+                                    <tr style="border-bottom: 1px solid var(--border); background: rgba(15, 23, 42, 0.04);">
                                         <th style="padding: 12px 16px; color: var(--text-muted);">Setting Key</th>
                                         <th style="padding: 12px 16px; color: var(--text-muted);">UI</th>
                                         <th style="padding: 12px 16px; color: var(--text-muted);">State</th>
@@ -6727,7 +7040,7 @@ if (!headers_sent()) {
                     <div id="tab-releases" class="admin-tab-content" style="display: none;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
                             <div>
-                                <h3 style="font-size: 18px; color: #FFF; margin-bottom: 4px;">Centralized Application Download & Release Management</h3>
+                                <h3 style="font-size: 18px; color: #0F172A; margin-bottom: 4px;">Centralized Application Download & Release Management</h3>
                                 <p style="color: var(--text-muted); font-size: 13px;">Upload installer binaries, publish new app versions, and manage release history across all desktop platforms.</p>
                             </div>
                             <button class="btn btn-outline" onclick="loadAppReleasesTable()">🔄 Refresh Release History</button>
@@ -6737,14 +7050,14 @@ if (!headers_sent()) {
 
                         <!-- 1. Publish New Release Box -->
                         <div style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 24px;">
-                            <h4 style="color: #2DD4BF; font-size: 15px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;">
+                            <h4 style="color: #0D9488; font-size: 15px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;">
                                 🚀 Publish New Desktop Application Release
                             </h4>
                             <form id="formPublishRelease" onsubmit="handlePublishRelease(event)" enctype="multipart/form-data">
                                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px;">
                                     <div>
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Target Platform</label>
-                                        <select id="relPlatform" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 6px;">
+                                        <select id="relPlatform" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 6px;">
                                             <option value="windows-x64">🪟 Windows Client (x64 Architecture)</option>
                                             <option value="macos-arm64">🍏 macOS Apple Silicon (M1 / M2 / M3 / M4)</option>
                                             <option value="macos-x64">🍏 macOS Intel (x64 Processors)</option>
@@ -6753,15 +7066,15 @@ if (!headers_sent()) {
                                     </div>
                                     <div>
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Version Number</label>
-                                        <input type="text" id="relVersion" placeholder="2.1.0" required style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 6px;">
+                                        <input type="text" id="relVersion" placeholder="2.1.0" required style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 6px;">
                                     </div>
                                     <div>
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Release Name / Headline</label>
-                                        <input type="text" id="relName" placeholder="AntiProfiles v2.1.0 Feature & Performance Release" required style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 6px;">
+                                        <input type="text" id="relName" placeholder="AntiProfiles v2.1.0 Feature & Performance Release" required style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 6px;">
                                     </div>
                                     <div>
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Publish Status</label>
-                                        <select id="relStatus" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 6px;">
+                                        <select id="relStatus" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 6px;">
                                             <option value="active">Active (Set as current active release)</option>
                                             <option value="draft">Save as Draft (Not public)</option>
                                         </select>
@@ -6771,27 +7084,27 @@ if (!headers_sent()) {
                                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 16px;">
                                     <div>
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Upload Application File (.exe, .dmg, .AppImage, .zip)</label>
-                                        <input type="file" id="relFile" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 8px; color: #FFF; margin-top: 6px;">
+                                        <input type="file" id="relFile" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 8px; color: #0F172A; margin-top: 6px;">
                                         <span style="font-size: 11px; color: var(--text-muted);">Directly uploads binary installer file to server storage</span>
                                     </div>
                                     <div>
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">OR External Direct Download URL (Google Drive / S3 / GitHub)</label>
-                                        <input type="url" id="relDirectUrl" placeholder="https://github.com/.../AntiProfiles-2.1.0.exe" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 6px;">
+                                        <input type="url" id="relDirectUrl" placeholder="https://github.com/.../AntiProfiles-2.1.0.exe" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 6px;">
                                         <span style="font-size: 11px; color: var(--text-muted);">Optional if uploading binary file above</span>
                                     </div>
                                 </div>
 
                                 <div style="margin-bottom: 16px;">
                                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Release Notes & Changelog</label>
-                                    <textarea id="relNotes" rows="3" placeholder="List new features, performance improvements, and security enhancements in this version..." style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 6px;"></textarea>
+                                    <textarea id="relNotes" rows="3" placeholder="List new features, performance improvements, and security enhancements in this version..." style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 6px;"></textarea>
                                 </div>
 
-                                <div id="releaseUploadProgressBarContainer" style="display: none; margin-bottom: 16px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px;">
-                                    <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #FFF; margin-bottom: 8px;">
+                                <div id="releaseUploadProgressBarContainer" style="display: none; margin-bottom: 16px; background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px;">
+                                    <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #0F172A; margin-bottom: 8px;">
                                         <span id="releaseUploadProgressLabel">⏳ Uploading installer binary...</span>
-                                        <span id="releaseUploadProgressPercent" style="color: #2DD4BF; font-weight: 800;">0%</span>
+                                        <span id="releaseUploadProgressPercent" style="color: #0D9488; font-weight: 800;">0%</span>
                                     </div>
-                                    <div style="width: 100%; height: 10px; background: rgba(255,255,255,0.08); border-radius: 6px; overflow: hidden;">
+                                    <div style="width: 100%; height: 10px; background: rgba(15, 23, 42, 0.04); border-radius: 6px; overflow: hidden;">
                                         <div id="releaseUploadProgressBar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #2DD4BF, #06B6D4); transition: width 0.1s ease;"></div>
                                     </div>
                                 </div>
@@ -6801,11 +7114,11 @@ if (!headers_sent()) {
                         </div>
 
                         <!-- 2. Release History Table -->
-                        <h4 style="color: #FFF; font-size: 16px; margin-bottom: 12px;">Version History & Published Releases</h4>
+                        <h4 style="color: #0F172A; font-size: 16px; margin-bottom: 12px;">Version History & Published Releases</h4>
                         <div style="overflow-x: auto; background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px;">
                             <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 13px;">
                                 <thead>
-                                    <tr style="border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02);">
+                                    <tr style="border-bottom: 1px solid var(--border); background: rgba(15, 23, 42, 0.04);">
                                         <th style="padding: 12px 16px; color: var(--text-muted);">Platform</th>
                                         <th style="padding: 12px 16px; color: var(--text-muted);">Version</th>
                                         <th style="padding: 12px 16px; color: var(--text-muted);">Release Name</th>
@@ -6826,7 +7139,7 @@ if (!headers_sent()) {
                     <div id="tab-support" class="admin-tab-content" style="display: none;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
                             <div>
-                                <h3 style="font-size: 18px; color: #FFF; margin-bottom: 4px;">Real-Time Support Inbox & Live Tickets</h3>
+                                <h3 style="font-size: 18px; color: #0F172A; margin-bottom: 4px;">Real-Time Support Inbox & Live Tickets</h3>
                                 <p style="color: var(--text-muted); font-size: 13px;">Live two-way communications with website visitors and registered users.</p>
                             </div>
                             <div style="display: flex; gap: 10px;">
@@ -6840,8 +7153,8 @@ if (!headers_sent()) {
                             <!-- Left Column: Conversations List -->
                             <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden;">
                                 <!-- Search & Status Tabs -->
-                                <div style="padding: 14px; border-bottom: 1px solid var(--border); background: #12141F;">
-                                    <input type="text" id="suppSearchInput" placeholder="Search conversations..." style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; color: #FFF; font-size: 13px; margin-bottom: 10px;" oninput="filterSupportConversations()">
+                                <div style="padding: 14px; border-bottom: 1px solid var(--border); background: #F8FAFC;">
+                                    <input type="text" id="suppSearchInput" placeholder="Search conversations..." style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; color: #0F172A; font-size: 13px; margin-bottom: 10px;" oninput="filterSupportConversations()">
                                     <div style="display: flex; gap: 6px;">
                                         <button class="btn btn-primary" id="filterTabAll" style="flex: 1; padding: 4px 8px; font-size: 11px;" onclick="setSupportFilter('all')">All</button>
                                         <button class="btn btn-outline" id="filterTabOpen" style="flex: 1; padding: 4px 8px; font-size: 11px;" onclick="setSupportFilter('open')">Open</button>
@@ -6859,7 +7172,7 @@ if (!headers_sent()) {
                             <div id="adminSupportActiveThreadPanel" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden;">
                                 <div style="flex: 1; display: flex; align-items: center; justify-content: center; color: var(--text-muted); flex-direction: column; gap: 12px; padding: 40px; text-align: center;">
                                     <div style="font-size: 48px;">💬</div>
-                                    <h4 style="color: #FFF; font-size: 18px;">Select a conversation to start chatting</h4>
+                                    <h4 style="color: #0F172A; font-size: 18px;">Select a conversation to start chatting</h4>
                                     <p style="font-size: 13px; max-width: 320px;">Choose a visitor or user conversation thread from the left list to view chat history and reply in real time.</p>
                                 </div>
                             </div>
@@ -6869,21 +7182,21 @@ if (!headers_sent()) {
                     <!-- TAB 8: NOTIFICATIONS -->
                     <div id="tab-notifications" class="admin-tab-content" style="display: none;">
                         <div style="margin-bottom: 20px;">
-                            <h3 style="font-size: 20px; color: #FFF; margin-bottom: 4px;">System Broadcast Notifications</h3>
+                            <h3 style="font-size: 20px; color: #0F172A; margin-bottom: 4px;">System Broadcast Notifications</h3>
                             <p style="font-size: 13px; color: var(--text-muted);">Send multi-channel announcement broadcasts to active desktop application users and web accounts.</p>
                         </div>
 
                         <div class="admin-grid-2col">
                             <!-- Left: Compose Form -->
                             <div class="admin-card-box">
-                                <h4 style="font-size: 16px; color: #FFF; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                                <h4 style="font-size: 16px; color: #0F172A; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
                                     <span>📢</span> Compose Broadcast
                                 </h4>
                                 <div style="display: flex; flex-direction: column; gap: 16px;">
                                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px;">
                                         <div>
                                             <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">Target Audience</label>
-                                            <select id="notifTarget" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13px;">
+                                            <select id="notifTarget" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13px;">
                                                 <option value="all">👥 All Registered Users</option>
                                                 <option value="verified">✅ Email Verified Users Only</option>
                                                 <option value="admins">👑 Administrators Only</option>
@@ -6891,7 +7204,7 @@ if (!headers_sent()) {
                                         </div>
                                         <div>
                                             <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">Notification Type</label>
-                                            <select id="notifType" onchange="updateBroadcastLivePreview()" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13px;">
+                                            <select id="notifType" onchange="updateBroadcastLivePreview()" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13px;">
                                                 <option value="info">📢 Information (Blue)</option>
                                                 <option value="update">🚀 App Update (Green)</option>
                                                 <option value="alert">⚠️ Security Alert (Red)</option>
@@ -6900,32 +7213,32 @@ if (!headers_sent()) {
                                     </div>
                                     <div>
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">Broadcast Title</label>
-                                        <input type="text" id="notifTitle" oninput="updateBroadcastLivePreview()" placeholder="e.g. AntiProfiles Desktop v1.0.1 Released!" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13px;">
+                                        <input type="text" id="notifTitle" oninput="updateBroadcastLivePreview()" placeholder="e.g. AntiProfiles Desktop v1.0.1 Released!" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13px;">
                                     </div>
                                     <div>
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">Broadcast Message Body</label>
-                                        <textarea id="notifMsg" oninput="updateBroadcastLivePreview()" rows="4" placeholder="Enter announcement text to send via email and in-app notifications..." style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13px;"></textarea>
+                                        <textarea id="notifMsg" oninput="updateBroadcastLivePreview()" rows="4" placeholder="Enter announcement text to send via email and in-app notifications..." style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13px;"></textarea>
                                     </div>
                                     <button class="btn btn-primary" style="padding: 12px 24px; font-weight: 700; align-self: flex-start;" onclick="sendBroadcastNotification()">🚀 Send System Broadcast</button>
                                 </div>
                             </div>
 
                             <!-- Right: Live Preview & Delivery Info -->
-                            <div class="admin-card-box" style="background: #11131C;">
-                                <h4 style="font-size: 16px; color: #818CF8; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                            <div class="admin-card-box" style="background: #F8FAFC;">
+                                <h4 style="font-size: 16px; color: #4F46E5; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
                                     <span>👁️</span> Live Notification Preview
                                 </h4>
                                 <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 20px;">
                                     <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
-                                        <span id="previewNotifBadge" style="background: rgba(99,102,241,0.2); color: #818CF8; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px;">ANNOUNCEMENT</span>
+                                        <span id="previewNotifBadge" style="background: rgba(99,102,241,0.2); color: #4F46E5; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px;">ANNOUNCEMENT</span>
                                         <span style="font-size: 11px; color: var(--text-muted);">Just now</span>
                                     </div>
-                                    <h5 id="previewNotifTitle" style="color: #FFF; font-size: 14px; margin-bottom: 6px;">AntiProfiles Desktop v1.0.1 Released!</h5>
+                                    <h5 id="previewNotifTitle" style="color: #0F172A; font-size: 14px; margin-bottom: 6px;">AntiProfiles Desktop v1.0.1 Released!</h5>
                                     <p id="previewNotifMsg" style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Enter announcement text to send via email and in-app notifications...</p>
                                 </div>
 
                                 <div style="background: rgba(45,212,191,0.05); border: 1px solid rgba(45,212,191,0.2); border-radius: 12px; padding: 16px;">
-                                    <h5 style="color: #2DD4BF; font-size: 13px; margin-bottom: 8px;">📡 Delivery Channels</h5>
+                                    <h5 style="color: #0D9488; font-size: 13px; margin-bottom: 8px;">📡 Delivery Channels</h5>
                                     <ul style="font-size: 12px; color: var(--text-muted); padding-left: 18px; line-height: 1.6;">
                                         <li><strong>Windows Desktop Software:</strong> Real-time in-app toast & notification bell.</li>
                                         <li><strong>Web Dashboard:</strong> Broadcast banner upon user login.</li>
@@ -6940,7 +7253,7 @@ if (!headers_sent()) {
                     <div id="tab-google-oauth" class="admin-tab-content" style="display: none;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
                             <div>
-                                <h3 style="font-size: 20px; color: #FFF; margin-bottom: 4px;">Google OAuth 2.0 & Social Login Configuration</h3>
+                                <h3 style="font-size: 20px; color: #0F172A; margin-bottom: 4px;">Google OAuth 2.0 & Social Login Configuration</h3>
                                 <p style="font-size: 13px; color: var(--text-muted);">Manage Google Single Sign-On (SSO) credentials, Client ID, and authentication policies.</p>
                             </div>
                             <button class="btn btn-outline" onclick="loadGoogleOAuthConfig()" style="font-size: 12px; padding: 6px 14px;">🔄 Refresh Config</button>
@@ -6951,20 +7264,20 @@ if (!headers_sent()) {
                         <div class="admin-grid-2col">
                             <!-- Left: Credentials Card -->
                             <div class="admin-card-box">
-                                <h4 style="font-size: 16px; color: #FFF; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                                <h4 style="font-size: 16px; color: #0F172A; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
                                     <span>🔑</span> OAuth Credentials
                                 </h4>
                                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 18px;">
                                     <div>
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">Google OAuth Status</label>
-                                        <select id="googleOauthEnabled" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13px;">
+                                        <select id="googleOauthEnabled" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13px;">
                                             <option value="true">✅ Enabled (Allow Google Login)</option>
                                             <option value="false">❌ Disabled (Hide Google Sign In)</option>
                                         </select>
                                     </div>
                                     <div>
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">Google One-Tap Prompt</label>
-                                        <select id="googleOauthOneTap" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13px;">
+                                        <select id="googleOauthOneTap" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13px;">
                                             <option value="true">⚡ Enabled (One-Tap Popup)</option>
                                             <option value="false">Off (Standard Button Only)</option>
                                         </select>
@@ -6973,38 +7286,38 @@ if (!headers_sent()) {
 
                                 <div style="margin-bottom: 18px;">
                                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">Google OAuth Client ID</label>
-                                    <input type="text" id="googleOauthClientId" placeholder="e.g. 1234567890-abcdefg.apps.googleusercontent.com" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13px;">
+                                    <input type="text" id="googleOauthClientId" placeholder="e.g. 1234567890-abcdefg.apps.googleusercontent.com" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13px;">
                                     <p style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Obtained from Google Cloud Console > APIs & Services > Credentials.</p>
                                 </div>
 
                                 <div style="margin-bottom: 24px;">
                                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">Google OAuth Client Secret (Optional)</label>
-                                    <input type="password" id="googleOauthClientSecret" placeholder="••••••••••••••••••••••••••••" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13px;">
+                                    <input type="password" id="googleOauthClientSecret" placeholder="••••••••••••••••••••••••••••" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13px;">
                                 </div>
 
                                 <button class="btn btn-primary" id="btnSaveGoogleOauth" onclick="saveGoogleOAuthConfig()" style="width: 100%; padding: 11px 24px; font-weight: 700;">💾 Save Google OAuth Configuration</button>
                             </div>
 
                             <!-- Right: Google Cloud Setup Helper -->
-                            <div class="admin-card-box" style="background: #11131C;">
-                                <h4 style="color: #818CF8; font-size: 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                            <div class="admin-card-box" style="background: #F8FAFC;">
+                                <h4 style="color: #4F46E5; font-size: 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
                                     <span>📋</span> Google Cloud Console Setup Helper
                                 </h4>
-                                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5;">When configuring your OAuth 2.0 Web Application in <a href="https://console.cloud.google.com/apis/credentials" target="_blank" style="color: #2DD4BF; font-weight: 700; text-decoration: underline;">Google Cloud Console</a>, paste these exact URLs:</p>
+                                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5;">When configuring your OAuth 2.0 Web Application in <a href="https://console.cloud.google.com/apis/credentials" target="_blank" style="color: #0D9488; font-weight: 700; text-decoration: underline;">Google Cloud Console</a>, paste these exact URLs:</p>
                                 
                                 <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px;">
                                     <div style="background: var(--bg-card); padding: 12px 16px; border-radius: 10px; border: 1px solid var(--border);">
                                         <span style="color: var(--text-muted); font-size: 11px; text-transform: uppercase; font-weight: 800; display: block; margin-bottom: 4px;">Authorized JavaScript origins</span>
-                                        <code style="color: #2DD4BF; font-size: 13px; word-break: break-all;"><?php echo APP_URL; ?></code>
+                                        <code style="color: #0D9488; font-size: 13px; word-break: break-all;"><?php echo APP_URL; ?></code>
                                     </div>
                                     <div style="background: var(--bg-card); padding: 12px 16px; border-radius: 10px; border: 1px solid var(--border);">
                                         <span style="color: var(--text-muted); font-size: 11px; text-transform: uppercase; font-weight: 800; display: block; margin-bottom: 4px;">Authorized redirect URIs</span>
-                                        <code style="color: #2DD4BF; font-size: 13px; word-break: break-all;"><?php echo APP_URL; ?>/api/auth/google</code>
+                                        <code style="color: #0D9488; font-size: 13px; word-break: break-all;"><?php echo APP_URL; ?>/api/auth/google</code>
                                     </div>
                                 </div>
 
                                 <div style="background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.25); border-radius: 10px; padding: 14px; font-size: 12px; color: var(--text-muted); line-height: 1.5;">
-                                    💡 <strong>Setup Checklist:</strong> Enable <em>Google Identity Services</em> in Cloud Console, add your domain to <em>OAuth consent screen</em>, and ensure user profile scopes (<code style="color: #818CF8;">email, profile, openid</code>) are active.
+                                    💡 <strong>Setup Checklist:</strong> Enable <em>Google Identity Services</em> in Cloud Console, add your domain to <em>OAuth consent screen</em>, and ensure user profile scopes (<code style="color: #4F46E5;">email, profile, openid</code>) are active.
                                 </div>
                             </div>
                         </div>
@@ -7014,7 +7327,7 @@ if (!headers_sent()) {
                     <div id="tab-captcha" class="admin-tab-content" style="display: none;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
                             <div>
-                                <h3 style="font-size: 20px; color: #FFF; margin-bottom: 4px;">Bot Protection & Captcha Verification</h3>
+                                <h3 style="font-size: 20px; color: #0F172A; margin-bottom: 4px;">Bot Protection & Captcha Verification</h3>
                                 <p style="font-size: 13px; color: var(--text-muted);">Protect registration, login, password resets, and contact forms using Google reCAPTCHA v3 or Cloudflare Turnstile.</p>
                             </div>
                             <div style="display: flex; gap: 8px;">
@@ -7027,13 +7340,13 @@ if (!headers_sent()) {
                         <div class="admin-grid-2col">
                             <!-- Left: Provider & Credentials Form -->
                             <div class="admin-card-box">
-                                <h4 style="font-size: 16px; color: #FFF; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                                <h4 style="font-size: 16px; color: #0F172A; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
                                     <span>🛡️</span> Active Protection Provider
                                 </h4>
 
                                 <div style="margin-bottom: 20px;">
                                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 8px;">Select Bot Protection Provider</label>
-                                    <select id="captchaProviderSelect" onchange="handleCaptchaProviderChange()" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 12px; color: #FFF; font-size: 14px; font-weight: 600;">
+                                    <select id="captchaProviderSelect" onchange="handleCaptchaProviderChange()" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 12px; color: #0F172A; font-size: 14px; font-weight: 600;">
                                         <option value="none">⭕ Disabled (No Captcha Verification)</option>
                                         <option value="turnstile">🛡️ Cloudflare Turnstile (Privacy-friendly & Seamless)</option>
                                         <option value="recaptcha_v3">🤖 Google reCAPTCHA v3 (Invisible Risk-based Scoring)</option>
@@ -7041,64 +7354,64 @@ if (!headers_sent()) {
                                 </div>
 
                                 <!-- Cloudflare Turnstile Block -->
-                                <div id="turnstileConfigSection" style="display: none; background: #0E1017; border: 1px solid #1E2333; border-radius: 12px; padding: 18px; margin-bottom: 20px;">
+                                <div id="turnstileConfigSection" style="display: none; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 18px; margin-bottom: 20px;">
                                     <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
                                         <span style="font-size: 18px;">🛡️</span>
-                                        <h5 style="color: #38BDF8; font-size: 14px; margin: 0; font-weight: 700;">Cloudflare Turnstile Settings</h5>
+                                        <h5 style="color: #0284C7; font-size: 14px; margin: 0; font-weight: 700;">Cloudflare Turnstile Settings</h5>
                                     </div>
                                     <div style="margin-bottom: 14px;">
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">Turnstile Site Key</label>
-                                        <input type="text" id="captchaTurnstileSiteKey" placeholder="e.g. 0x4AAAAAA..." style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-size: 13px;">
+                                        <input type="text" id="captchaTurnstileSiteKey" placeholder="e.g. 0x4AAAAAA..." style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-size: 13px;">
                                     </div>
                                     <div style="margin-bottom: 14px;">
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">Turnstile Secret Key</label>
-                                        <input type="password" id="captchaTurnstileSecretKey" placeholder="••••••••••••••••••••" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-size: 13px;">
+                                        <input type="password" id="captchaTurnstileSecretKey" placeholder="••••••••••••••••••••" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-size: 13px;">
                                     </div>
-                                    <button type="button" class="btn btn-outline" style="border-color: #38BDF8; color: #38BDF8; font-size: 12px; padding: 6px 14px;" onclick="testCaptchaConnection('turnstile')">⚡ Test Turnstile Connection</button>
+                                    <button type="button" class="btn btn-outline" style="border-color: #38BDF8; color: #0284C7; font-size: 12px; padding: 6px 14px;" onclick="testCaptchaConnection('turnstile')">⚡ Test Turnstile Connection</button>
                                 </div>
 
                                 <!-- Google reCAPTCHA v3 Block -->
-                                <div id="recaptchaConfigSection" style="display: none; background: #0E1017; border: 1px solid #1E2333; border-radius: 12px; padding: 18px; margin-bottom: 20px;">
+                                <div id="recaptchaConfigSection" style="display: none; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 18px; margin-bottom: 20px;">
                                     <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
                                         <span style="font-size: 18px;">🤖</span>
-                                        <h5 style="color: #818CF8; font-size: 14px; margin: 0; font-weight: 700;">Google reCAPTCHA v3 Settings</h5>
+                                        <h5 style="color: #4F46E5; font-size: 14px; margin: 0; font-weight: 700;">Google reCAPTCHA v3 Settings</h5>
                                     </div>
                                     <div style="margin-bottom: 14px;">
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">reCAPTCHA v3 Site Key</label>
-                                        <input type="text" id="captchaRecaptchaSiteKey" placeholder="e.g. 6Ld..." style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-size: 13px;">
+                                        <input type="text" id="captchaRecaptchaSiteKey" placeholder="e.g. 6Ld..." style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-size: 13px;">
                                     </div>
                                     <div style="margin-bottom: 14px;">
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">reCAPTCHA v3 Secret Key</label>
-                                        <input type="password" id="captchaRecaptchaSecretKey" placeholder="••••••••••••••••••••" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-size: 13px;">
+                                        <input type="password" id="captchaRecaptchaSecretKey" placeholder="••••••••••••••••••••" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-size: 13px;">
                                     </div>
                                     <div style="margin-bottom: 14px;">
                                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                                             <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Minimum Risk Score Threshold (0.1 - 1.0)</label>
-                                            <span id="scoreThresholdValue" style="color: #2DD4BF; font-weight: 800; font-size: 13px;">0.5</span>
+                                            <span id="scoreThresholdValue" style="color: #0D9488; font-weight: 800; font-size: 13px;">0.5</span>
                                         </div>
                                         <input type="range" id="captchaRecaptchaThreshold" min="0.1" max="0.9" step="0.1" value="0.5" oninput="document.getElementById('scoreThresholdValue').innerText = this.value" style="width: 100%; accent-color: #2DD4BF;">
                                         <p style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Scores: 1.0 is very likely a human, 0.0 is very likely a bot. Recommended: 0.5</p>
                                     </div>
-                                    <button type="button" class="btn btn-outline" style="border-color: #818CF8; color: #818CF8; font-size: 12px; padding: 6px 14px;" onclick="testCaptchaConnection('recaptcha_v3')">⚡ Test reCAPTCHA Connection</button>
+                                    <button type="button" class="btn btn-outline" style="border-color: #818CF8; color: #4F46E5; font-size: 12px; padding: 6px 14px;" onclick="testCaptchaConnection('recaptcha_v3')">⚡ Test reCAPTCHA Connection</button>
                                 </div>
 
                                 <!-- Protected Areas Toggles -->
                                 <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 24px;">
-                                    <h5 style="color: #FFF; font-size: 13px; margin: 0 0 12px 0; font-weight: 700;">Enforce Captcha On Specific Actions:</h5>
+                                    <h5 style="color: #0F172A; font-size: 13px; margin: 0 0 12px 0; font-weight: 700;">Enforce Captcha On Specific Actions:</h5>
                                     <div style="display: flex; flex-direction: column; gap: 10px;">
-                                        <label style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #E2E8F0; cursor: pointer;">
+                                        <label style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #0F172A; cursor: pointer;">
                                             <input type="checkbox" id="captchaEnableRegister" checked style="accent-color: #2DD4BF; width: 16px; height: 16px;">
                                             <span>User Registration (Blocks fake bot registrations)</span>
                                         </label>
-                                        <label style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #E2E8F0; cursor: pointer;">
+                                        <label style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #0F172A; cursor: pointer;">
                                             <input type="checkbox" id="captchaEnableReset" checked style="accent-color: #2DD4BF; width: 16px; height: 16px;">
                                             <span>Password Reset Requests (Prevents spam reset emails)</span>
                                         </label>
-                                        <label style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #E2E8F0; cursor: pointer;">
+                                        <label style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #0F172A; cursor: pointer;">
                                             <input type="checkbox" id="captchaEnableContact" checked style="accent-color: #2DD4BF; width: 16px; height: 16px;">
                                             <span>Contact Support Form (Blocks contact spam)</span>
                                         </label>
-                                        <label style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #E2E8F0; cursor: pointer;">
+                                        <label style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #0F172A; cursor: pointer;">
                                             <input type="checkbox" id="captchaEnableLogin" style="accent-color: #2DD4BF; width: 16px; height: 16px;">
                                             <span>User Login Form (Brute force protection)</span>
                                         </label>
@@ -7109,25 +7422,25 @@ if (!headers_sent()) {
                             </div>
 
                             <!-- Right: Setup Guidance & Comparison -->
-                            <div class="admin-card-box" style="background: #11131C;">
-                                <h4 style="color: #818CF8; font-size: 16px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;">
+                            <div class="admin-card-box" style="background: #F8FAFC;">
+                                <h4 style="color: #4F46E5; font-size: 16px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;">
                                     <span>📖</span> Which Provider Should You Use?
                                 </h4>
                                 
                                 <div style="display: flex; flex-direction: column; gap: 16px; font-size: 13px; line-height: 1.6; color: var(--text-muted);">
                                     <div style="background: var(--bg-card); padding: 16px; border-radius: 12px; border: 1px solid var(--border);">
-                                        <h5 style="color: #38BDF8; margin: 0 0 6px 0; font-size: 14px;">Cloudflare Turnstile (Recommended)</h5>
+                                        <h5 style="color: #0284C7; margin: 0 0 6px 0; font-size: 14px;">Cloudflare Turnstile (Recommended)</h5>
                                         <p style="margin: 0 0 8px 0;">Turnstile is a smart CAPTCHA alternative that never forces users to solve visual puzzles. It works seamlessly on all devices and respects user privacy without tracking cookies.</p>
-                                        <a href="https://dash.cloudflare.com/?to=/:account/turnstile" target="_blank" style="color: #2DD4BF; font-weight: 700; text-decoration: underline; font-size: 12px;">Get Cloudflare Turnstile Keys &rarr;</a>
+                                        <a href="https://dash.cloudflare.com/?to=/:account/turnstile" target="_blank" style="color: #0D9488; font-weight: 700; text-decoration: underline; font-size: 12px;">Get Cloudflare Turnstile Keys &rarr;</a>
                                     </div>
 
                                     <div style="background: var(--bg-card); padding: 16px; border-radius: 12px; border: 1px solid var(--border);">
-                                        <h5 style="color: #818CF8; margin: 0 0 6px 0; font-size: 14px;">Google reCAPTCHA v3</h5>
+                                        <h5 style="color: #4F46E5; margin: 0 0 6px 0; font-size: 14px;">Google reCAPTCHA v3</h5>
                                         <p style="margin: 0 0 8px 0;">reCAPTCHA v3 runs 100% invisibly in the background, analyzing user interactions and assigning a risk score from 0.0 to 1.0 without interrupting the user experience.</p>
-                                        <a href="https://www.google.com/recaptcha/admin/create" target="_blank" style="color: #2DD4BF; font-weight: 700; text-decoration: underline; font-size: 12px;">Get Google reCAPTCHA v3 Keys &rarr;</a>
+                                        <a href="https://www.google.com/recaptcha/admin/create" target="_blank" style="color: #0D9488; font-weight: 700; text-decoration: underline; font-size: 12px;">Get Google reCAPTCHA v3 Keys &rarr;</a>
                                     </div>
 
-                                    <div style="background: rgba(45,212,191,0.08); border: 1px solid rgba(45,212,191,0.25); border-radius: 12px; padding: 14px; font-size: 12px; color: #CBD5E1;">
+                                    <div style="background: rgba(45,212,191,0.08); border: 1px solid rgba(45,212,191,0.25); border-radius: 12px; padding: 14px; font-size: 12px; color: #334155;">
                                         🛡️ <strong>Real-time Protection:</strong> Once enabled, tokens are generated in milliseconds on the client side and validated directly on the backend before processing registrations or messages.
                                     </div>
                                 </div>
@@ -7139,7 +7452,7 @@ if (!headers_sent()) {
                     <div id="tab-smtp" class="admin-tab-content" style="display: none;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
                             <div>
-                                <h3 style="font-size: 20px; color: #FFF; margin-bottom: 4px;">SMTP & System Email Configuration</h3>
+                                <h3 style="font-size: 20px; color: #0F172A; margin-bottom: 4px;">SMTP & System Email Configuration</h3>
                                 <p style="font-size: 13px; color: var(--text-muted);">Configure outgoing transactional email server for Account Verification, Password Resets, Support Notifications, and Broadcasts.</p>
                             </div>
                             <button class="btn btn-outline" onclick="loadSmtpConfig()" style="font-size: 12px; padding: 6px 14px;">🔄 Refresh Config</button>
@@ -7150,12 +7463,12 @@ if (!headers_sent()) {
                         <div class="admin-grid-2col">
                             <!-- Left: SMTP Form -->
                             <div class="admin-card-box">
-                                <h4 style="font-size: 16px; color: #FFF; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                                <h4 style="font-size: 16px; color: #0F172A; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
                                     <span>📧</span> Outgoing Mail Server (SMTP) Configuration
                                 </h4>
                                 <div style="margin-bottom: 16px; padding: 14px; background: rgba(45,212,191,0.06); border: 1px solid rgba(45,212,191,0.22); border-radius: 10px;">
-                                    <label style="font-size: 12px; color: #2DD4BF; font-weight: 700; display: block; margin-bottom: 6px;">Registration Email Verification</label>
-                                    <select id="smtpRequireEmailVerification" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13px;">
+                                    <label style="font-size: 12px; color: #0D9488; font-weight: 700; display: block; margin-bottom: 6px;">Registration Email Verification</label>
+                                    <select id="smtpRequireEmailVerification" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13px;">
                                         <option value="true">✅ Required (Send verification email before login)</option>
                                         <option value="false">⚡ Disabled (Instant registration & auto-login without email verification)</option>
                                     </select>
@@ -7165,14 +7478,14 @@ if (!headers_sent()) {
                                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 14px;">
                                     <div>
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">SMTP Delivery Mode</label>
-                                        <select id="smtpEnabled" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13px;">
+                                        <select id="smtpEnabled" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13px;">
                                             <option value="true">✅ Enabled (Send via SMTP)</option>
                                             <option value="false">❌ Disabled (Fallback to PHP mail)</option>
                                         </select>
                                     </div>
                                     <div>
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">Security / Encryption</label>
-                                        <select id="smtpSecure" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13px;">
+                                        <select id="smtpSecure" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13px;">
                                             <option value="false">TLS / STARTTLS (Port 587 / 25)</option>
                                             <option value="true">SSL (Port 465)</option>
                                         </select>
@@ -7182,33 +7495,33 @@ if (!headers_sent()) {
                                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
                                     <div>
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">From Name</label>
-                                        <input type="text" id="smtpFromName" placeholder="e.g. AntiProfiles Security" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13px;">
+                                        <input type="text" id="smtpFromName" placeholder="e.g. AntiProfiles Security" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13px;">
                                     </div>
                                     <div>
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">From Email Address</label>
-                                        <input type="email" id="smtpFromEmail" placeholder="e.g. noreply@antiprofiles.com" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13px;">
+                                        <input type="email" id="smtpFromEmail" placeholder="e.g. noreply@antiprofiles.com" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13px;">
                                     </div>
                                 </div>
 
                                 <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-bottom: 14px;">
                                     <div>
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">SMTP Host</label>
-                                        <input type="text" id="smtpHost" placeholder="e.g. smtp.gmail.com or mail.antiprofiles.com" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13px;">
+                                        <input type="text" id="smtpHost" placeholder="e.g. smtp.gmail.com or mail.antiprofiles.com" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13px;">
                                     </div>
                                     <div>
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">SMTP Port</label>
-                                        <input type="number" id="smtpPort" placeholder="587" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13px;">
+                                        <input type="number" id="smtpPort" placeholder="587" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13px;">
                                     </div>
                                 </div>
 
                                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px;">
                                     <div>
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">SMTP Username / Account</label>
-                                        <input type="text" id="smtpUser" placeholder="e.g. noreply@antiprofiles.com" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13px;">
+                                        <input type="text" id="smtpUser" placeholder="e.g. noreply@antiprofiles.com" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13px;">
                                     </div>
                                     <div>
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">SMTP Password</label>
-                                        <input type="password" id="smtpPass" placeholder="••••••••••••" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13px;">
+                                        <input type="password" id="smtpPass" placeholder="••••••••••••" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13px;">
                                     </div>
                                 </div>
 
@@ -7218,20 +7531,20 @@ if (!headers_sent()) {
                             </div>
 
                             <!-- Right: Diagnostics & Live Test -->
-                            <div class="admin-card-box" style="background: #11131C;">
-                                <h4 style="color: #2DD4BF; font-size: 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                            <div class="admin-card-box" style="background: #F8FAFC;">
+                                <h4 style="color: #0D9488; font-size: 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
                                     <span>🧪</span> SMTP Diagnostic Suite & Test Delivery
                                 </h4>
                                 <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5;">Test your SMTP connection handshake and send a live verification test email.</p>
 
                                 <div style="display: flex; gap: 10px; margin-bottom: 16px;">
-                                    <button class="btn btn-outline" id="btnTestSmtp" onclick="testSmtpConnection()" style="flex: 1; padding: 11px 16px; font-weight: 700; border-color: #2DD4BF; color: #2DD4BF;">🔌 Test Connection Only</button>
+                                    <button class="btn btn-outline" id="btnTestSmtp" onclick="testSmtpConnection()" style="flex: 1; padding: 11px 16px; font-weight: 700; border-color: #2DD4BF; color: #0D9488;">🔌 Test Connection Only</button>
                                 </div>
 
                                 <div style="border-top: 1px solid var(--border); padding-top: 14px; margin-bottom: 14px;">
                                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">Recipient for Live Test Email</label>
                                     <div style="display: flex; gap: 8px;">
-                                        <input type="email" id="smtpTestRecipient" placeholder="recipient@example.com" style="flex: 1; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-size: 13px;">
+                                        <input type="email" id="smtpTestRecipient" placeholder="recipient@example.com" style="flex: 1; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-size: 13px;">
                                         <button class="btn btn-primary" id="btnSendTestEmail" onclick="sendTestEmailDirect()" style="padding: 10px 18px; font-weight: 700; white-space: nowrap;">📨 Send Email</button>
                                     </div>
                                 </div>
@@ -7244,12 +7557,12 @@ if (!headers_sent()) {
                         <div style="background: var(--bg-card); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 14px; padding: 22px; margin-top: 24px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
                                 <div>
-                                    <h4 style="color: #38BDF8; font-size: 16px; margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px;">
+                                    <h4 style="color: #0284C7; font-size: 16px; margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px;">
                                         <span>📲</span> Telegram Bot Real-Time Admin Alerts
                                     </h4>
                                     <p style="color: var(--text-muted); font-size: 12.5px; margin: 0;">Receive instant Telegram messages on every confirmed payment, HD Crypto Auto-Sweep to Trust Wallet, new signup, and support inquiry.</p>
                                 </div>
-                                <label style="display: inline-flex; align-items: center; gap: 8px; color: #FFF; font-size: 13px; font-weight: 700; cursor: pointer;">
+                                <label style="display: inline-flex; align-items: center; gap: 8px; color: #0F172A; font-size: 13px; font-weight: 700; cursor: pointer;">
                                     <input type="checkbox" id="tgAlertsEnabled"> Enable Telegram Alerts
                                 </label>
                             </div>
@@ -7259,15 +7572,15 @@ if (!headers_sent()) {
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 14px;">
                                 <div>
                                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">Telegram Bot Token (from @BotFather)</label>
-                                    <input type="password" id="tgBotToken" placeholder="123456789:AAH... (leave blank to keep saved)" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-size: 12.5px; font-family: monospace;">
+                                    <input type="password" id="tgBotToken" placeholder="123456789:AAH... (leave blank to keep saved)" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-size: 12.5px; font-family: monospace;">
                                 </div>
                                 <div>
                                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">Admin Chat ID / Channel ID</label>
-                                    <input type="text" id="tgChatId" placeholder="e.g. 512345678 or -1001234567890" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-size: 12.5px; font-family: monospace;">
+                                    <input type="text" id="tgChatId" placeholder="e.g. 512345678 or -1001234567890" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-size: 12.5px; font-family: monospace;">
                                 </div>
                             </div>
 
-                            <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; font-size: 12.5px; color: #E2E8F0;">
+                            <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; font-size: 12.5px; color: #0F172A;">
                                 <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" id="tgNotifyPayments" checked> 💳 Confirmed Payments</label>
                                 <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" id="tgNotifySweeps" checked> 🔐 HD Crypto Sweeps</label>
                                 <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" id="tgNotifySignups" checked> 👤 New Signups</label>
@@ -7276,7 +7589,7 @@ if (!headers_sent()) {
 
                             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                                 <button type="button" class="btn btn-primary" onclick="saveTelegramConfig()" style="padding: 10px 18px; font-weight: 700; font-size: 13px;">💾 Save Telegram Alerts</button>
-                                <button type="button" class="btn btn-outline" onclick="testTelegramAlert()" style="padding: 10px 18px; font-weight: 700; font-size: 13px; border-color: rgba(56,189,248,0.5); color: #38BDF8;">📨 Send Test Telegram Alert</button>
+                                <button type="button" class="btn btn-outline" onclick="testTelegramAlert()" style="padding: 10px 18px; font-weight: 700; font-size: 13px; border-color: rgba(56,189,248,0.5); color: #0284C7;">📨 Send Test Telegram Alert</button>
                             </div>
                         </div>
 
@@ -7284,7 +7597,7 @@ if (!headers_sent()) {
                         <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-top: 24px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
                                 <div>
-                                    <h4 style="color: #FFF; font-size: 16px; margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px;">
+                                    <h4 style="color: #0F172A; font-size: 16px; margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px;">
                                         <span>🛒</span> Proxy Marketplace Reseller Gateway &amp; Wallet Credit
                                     </h4>
                                     <p style="color: var(--text-muted); font-size: 13px; margin: 0;">Connect your upstream Residential / ISP / 4G Mobile proxy reseller (IPRoyal, Webshare, Smartproxy, Oxylabs) or credit a user&apos;s Proxy Wallet.</p>
@@ -7295,35 +7608,35 @@ if (!headers_sent()) {
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 14px;">
                                 <div>
                                     <label style="font-size: 11.5px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 5px;">Upstream Gateway Host</label>
-                                    <input type="text" id="pxGwHost" placeholder="geo.iproyal.com" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF; font-size: 12.5px; font-family: monospace;">
+                                    <input type="text" id="pxGwHost" placeholder="geo.iproyal.com" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #0F172A; font-size: 12.5px; font-family: monospace;">
                                 </div>
                                 <div>
                                     <label style="font-size: 11.5px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 5px;">HTTP Port</label>
-                                    <input type="number" id="pxGwHttpPort" value="12321" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF; font-size: 12.5px; font-family: monospace;">
+                                    <input type="number" id="pxGwHttpPort" value="12321" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #0F172A; font-size: 12.5px; font-family: monospace;">
                                 </div>
                                 <div>
                                     <label style="font-size: 11.5px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 5px;">SOCKS5 Port</label>
-                                    <input type="number" id="pxGwSocksPort" value="12324" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF; font-size: 12.5px; font-family: monospace;">
+                                    <input type="number" id="pxGwSocksPort" value="12324" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #0F172A; font-size: 12.5px; font-family: monospace;">
                                 </div>
                                 <div>
                                     <label style="font-size: 11.5px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 5px;">Username Template</label>
-                                    <input type="text" id="pxGwUserTpl" placeholder="ap_{user}_country-{country}_session-{session}" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF; font-size: 12.5px; font-family: monospace;">
+                                    <input type="text" id="pxGwUserTpl" placeholder="ap_{user}_country-{country}_session-{session}" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #0F172A; font-size: 12.5px; font-family: monospace;">
                                 </div>
                                 <div>
                                     <label style="font-size: 11.5px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 5px;">Master Password (optional)</label>
-                                    <input type="password" id="pxGwMasterPass" placeholder="Reseller password (optional)" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF; font-size: 12.5px; font-family: monospace;">
+                                    <input type="password" id="pxGwMasterPass" placeholder="Reseller password (optional)" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #0F172A; font-size: 12.5px; font-family: monospace;">
                                 </div>
                                 <div>
                                     <label style="font-size: 11.5px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 5px;">Mobile Rotation URL Template</label>
-                                    <input type="text" id="pxGwRotateTpl" placeholder="https://.../rotate?order={order_id}&token={session}" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF; font-size: 12.5px; font-family: monospace;">
+                                    <input type="text" id="pxGwRotateTpl" placeholder="https://.../rotate?order={order_id}&token={session}" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #0F172A; font-size: 12.5px; font-family: monospace;">
                                 </div>
                             </div>
                             <button type="button" class="btn btn-primary" onclick="saveProxyStoreAdminConfig()" style="padding: 9px 18px; font-weight: 700; font-size: 13px; margin-bottom: 18px;">💾 Save Reseller Gateway</button>
 
                             <div style="border-top: 1px solid var(--border); padding-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
-                                <input type="email" id="pxCreditEmail" placeholder="User Email (e.g. client@gmail.com)" style="flex: 1; min-width: 210px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF; font-size: 12.5px;">
-                                <input type="number" id="pxCreditUsd" placeholder="Amount USD (e.g. 25)" min="1" step="0.01" style="width: 160px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF; font-size: 12.5px;">
-                                <button type="button" class="btn btn-outline" onclick="creditUserProxyWalletAdmin()" style="padding: 9px 16px; font-weight: 700; font-size: 12.5px; border-color: rgba(16,185,129,0.5); color: #34D399;">💵 Credit User Proxy Wallet</button>
+                                <input type="email" id="pxCreditEmail" placeholder="User Email (e.g. client@gmail.com)" style="flex: 1; min-width: 210px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #0F172A; font-size: 12.5px;">
+                                <input type="number" id="pxCreditUsd" placeholder="Amount USD (e.g. 25)" min="1" step="0.01" style="width: 160px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #0F172A; font-size: 12.5px;">
+                                <button type="button" class="btn btn-outline" onclick="creditUserProxyWalletAdmin()" style="padding: 9px 16px; font-weight: 700; font-size: 12.5px; border-color: rgba(16,185,129,0.5); color: #059669;">💵 Credit User Proxy Wallet</button>
                             </div>
                         </div>
 
@@ -7331,18 +7644,18 @@ if (!headers_sent()) {
                         <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-top: 24px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
                                 <div>
-                                    <h4 style="color: #FFF; font-size: 16px; margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px;">
+                                    <h4 style="color: #0F172A; font-size: 16px; margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px;">
                                         <span>📜</span> Transactional Email Audit Logs
                                     </h4>
                                     <p style="color: var(--text-muted); font-size: 13px; margin: 0;">Real-time history of all dispatched emails, verification links, password resets, receipts, and errors.</p>
                                 </div>
                                 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                                    <select id="emailLogStatusFilter" onchange="loadEmailLogs(1)" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; color: #FFF; font-size: 12px;">
+                                    <select id="emailLogStatusFilter" onchange="loadEmailLogs(1)" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; color: #0F172A; font-size: 12px;">
                                         <option value="all">All Statuses</option>
                                         <option value="sent">✓ Sent (Delivered)</option>
                                         <option value="failed">⚠️ Failed Delivery</option>
                                     </select>
-                                    <input type="text" id="emailLogSearch" onkeyup="if(event.key==='Enter') loadEmailLogs(1)" placeholder="Search recipient, type..." style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; color: #FFF; font-size: 12px; width: 180px;">
+                                    <input type="text" id="emailLogSearch" onkeyup="if(event.key==='Enter') loadEmailLogs(1)" placeholder="Search recipient, type..." style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; color: #0F172A; font-size: 12px; width: 180px;">
                                     <button class="btn btn-outline" onclick="loadEmailLogs(1)" style="padding: 8px 14px; font-size: 12px;">🔄 Refresh Logs</button>
                                 </div>
                             </div>
@@ -7376,7 +7689,7 @@ if (!headers_sent()) {
                     <div id="tab-seo" class="admin-tab-content" style="display: none;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
                             <div>
-                                <h3 style="font-size: 18px; color: #FFF; margin-bottom: 4px;">SEO, Meta Tags & Canonical Manager</h3>
+                                <h3 style="font-size: 18px; color: #0F172A; margin-bottom: 4px;">SEO, Meta Tags & Canonical Manager</h3>
                                 <p style="font-size: 13px; color: var(--text-muted);">Manage dynamic indexing, search meta tags, OpenGraph previews, Sitemap, and Robots directives.</p>
                             </div>
                             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -7395,33 +7708,33 @@ if (!headers_sent()) {
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 14px;">
                                 <div>
                                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Global Site Title</label>
-                                    <input type="text" id="seoGlobalTitle" value="AntiProfiles — Anti-Detect Browser & Profile Isolation" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 4px;">
+                                    <input type="text" id="seoGlobalTitle" value="AntiProfiles — Anti-Detect Browser & Profile Isolation" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 4px;">
                                 </div>
                                 <div>
                                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Default Canonical Domain</label>
-                                    <input type="text" id="seoGlobalCanonical" value="https://antiprofiles.com" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 4px;">
+                                    <input type="text" id="seoGlobalCanonical" value="https://antiprofiles.com" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 4px;">
                                 </div>
                                 <div>
                                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Default OpenGraph Image URL</label>
-                                    <input type="text" id="seoGlobalOgImage" value="https://antiprofiles.com/og-cover.png" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 4px;">
+                                    <input type="text" id="seoGlobalOgImage" value="https://antiprofiles.com/og-cover.png" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 4px;">
                                 </div>
                             </div>
                             <div style="margin-bottom: 14px;">
                                 <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Global Meta Description</label>
-                                <textarea id="seoGlobalDesc" rows="2" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 4px;">Manage isolated browser profiles, configure proxies, and automate workflows securely with AntiProfiles Software.</textarea>
+                                <textarea id="seoGlobalDesc" rows="2" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 4px;">Manage isolated browser profiles, configure proxies, and automate workflows securely with AntiProfiles Software.</textarea>
                             </div>
                             <button class="btn btn-primary" id="btnSaveGlobalSeo" onclick="saveGlobalSeoSettings()">Save Global SEO Settings</button>
                         </div>
 
                         <!-- Page-by-Page SEO Manager -->
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                            <h4 style="color: #FFF;">Page-by-Page Meta Tags & Structured Content</h4>
+                            <h4 style="color: #0F172A;">Page-by-Page Meta Tags & Structured Content</h4>
                             <span style="font-size: 12px; color: var(--text-muted);">Database Single Source of Truth</span>
                         </div>
                         <div style="overflow-x: auto; background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px;">
                             <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 13px;">
                                 <thead>
-                                    <tr style="border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02);">
+                                    <tr style="border-bottom: 1px solid var(--border); background: rgba(15, 23, 42, 0.04);">
                                         <th style="padding: 12px 16px; color: var(--text-muted);">Path</th>
                                         <th style="padding: 12px 16px; color: var(--text-muted);">Meta Title</th>
                                         <th style="padding: 12px 16px; color: var(--text-muted);">Primary Keyword</th>
@@ -7438,27 +7751,27 @@ if (!headers_sent()) {
 
                     <!-- SEO Page Modal -->
                     <div id="modalSeoPage" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 9999; justify-content: center; align-items: center; padding: 20px;">
-                        <div style="background: #1C1C28; border: 1px solid var(--border); border-radius: 14px; max-width: 540px; width: 100%; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.5);">
+                        <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: 14px; max-width: 540px; width: 100%; padding: 24px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.04);">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                                <h3 id="seoModalTitle" style="font-size: 17px; color: #FFF;">Edit SEO Page Metadata</h3>
+                                <h3 id="seoModalTitle" style="font-size: 17px; color: #0F172A;">Edit SEO Page Metadata</h3>
                                 <button onclick="closeSeoPageModal()" style="background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer;">✕</button>
                             </div>
                             <div style="display: flex; flex-direction: column; gap: 12px;">
                                 <div>
                                     <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Page Path</label>
-                                    <input type="text" id="modalSeoPath" placeholder="/pricing or /download" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF; margin-top: 4px; font-family: monospace;">
+                                    <input type="text" id="modalSeoPath" placeholder="/pricing or /download" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #0F172A; margin-top: 4px; font-family: monospace;">
                                 </div>
                                 <div>
                                     <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Meta Title</label>
-                                    <input type="text" id="modalSeoTitle" placeholder="Page Meta Title" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF; margin-top: 4px;">
+                                    <input type="text" id="modalSeoTitle" placeholder="Page Meta Title" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #0F172A; margin-top: 4px;">
                                 </div>
                                 <div>
                                     <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Primary Keyword</label>
-                                    <input type="text" id="modalSeoKeyword" placeholder="e.g. antidetect browser" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF; margin-top: 4px;">
+                                    <input type="text" id="modalSeoKeyword" placeholder="e.g. antidetect browser" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #0F172A; margin-top: 4px;">
                                 </div>
                                 <div>
                                     <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Robots Directives</label>
-                                    <select id="modalSeoRobots" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF; margin-top: 4px;">
+                                    <select id="modalSeoRobots" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #0F172A; margin-top: 4px;">
                                         <option value="index, follow">index, follow (Default / Searchable)</option>
                                         <option value="noindex, follow">noindex, follow (Hide from SERP, follow links)</option>
                                         <option value="noindex, nofollow">noindex, nofollow (Private / No indexing)</option>
@@ -7466,7 +7779,7 @@ if (!headers_sent()) {
                                 </div>
                                 <div>
                                     <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Meta Description</label>
-                                    <textarea id="modalSeoDesc" rows="3" placeholder="Description for search snippets" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF; margin-top: 4px;"></textarea>
+                                    <textarea id="modalSeoDesc" rows="3" placeholder="Description for search snippets" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #0F172A; margin-top: 4px;"></textarea>
                                 </div>
                             </div>
                             <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
@@ -7478,7 +7791,7 @@ if (!headers_sent()) {
 
                     <!-- TAB 11: LANDING CMS -->
                     <div id="tab-landing" class="admin-tab-content" style="display: none;">
-                        <h3 style="font-size: 18px; color: #FFF; margin-bottom: 16px;">Landing Page Content, Branding & SaaS Pricing Manager</h3>
+                        <h3 style="font-size: 18px; color: #0F172A; margin-bottom: 16px;">Landing Page Content, Branding & SaaS Pricing Manager</h3>
 
                         <!-- 1. Brand Logo & Favicon Customizer -->
                         <div style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px;">
@@ -7486,7 +7799,7 @@ if (!headers_sent()) {
                                 <h4 style="color: var(--accent); margin: 0; font-size: 16px; display: flex; align-items: center; gap: 8px;">
                                     <span>🎨</span> Website Logo & Browser Tab Favicon
                                 </h4>
-                                <span style="font-size: 11px; background: rgba(45,212,191,0.1); color: #2DD4BF; padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(45,212,191,0.2);">REAL-TIME SYNC</span>
+                                <span style="font-size: 11px; background: rgba(45,212,191,0.1); color: #0D9488; padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(45,212,191,0.2);">REAL-TIME SYNC</span>
                             </div>
                             <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">Upload your company brand logo and favicon icon file, or enter direct CDN/image URLs. Updates apply immediately across your entire landing page, modals, and browser tabs without rebuilding.</p>
 
@@ -7496,12 +7809,12 @@ if (!headers_sent()) {
                                 <!-- Logo Column -->
                                 <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
                                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                                        <label style="font-size: 13px; color: #FFF; font-weight: 700;">🏷️ Main Brand Logo</label>
+                                        <label style="font-size: 13px; color: #0F172A; font-weight: 700;">🏷️ Main Brand Logo</label>
                                         <span style="font-size: 11px; color: var(--text-muted);">PNG, SVG, WEBP</span>
                                     </div>
                                     
                                     <!-- Current Logo Preview Box -->
-                                    <div style="background: #0B0D13; border: 1px dashed var(--border); border-radius: 8px; padding: 12px; display: flex; align-items: center; justify-content: center; min-height: 64px;">
+                                    <div style="background: #F8FAFC; border: 1px dashed var(--border); border-radius: 8px; padding: 12px; display: flex; align-items: center; justify-content: center; min-height: 64px;">
                                         <img id="adminLogoPreview" src="<?php echo $landingLogoUrl; ?>" alt="Logo Preview" style="max-height: 48px; max-width: 100%; object-fit: contain;">
                                     </div>
 
@@ -7512,19 +7825,19 @@ if (!headers_sent()) {
 
                                     <div>
                                         <label style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 4px;">OR Image Direct URL</label>
-                                        <input type="text" id="adminLogoUrlInput" value="<?php echo $landingLogoUrl; ?>" placeholder="https://yourdomain.com/logo.png" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px; color: #FFF; font-size: 12px;">
+                                        <input type="text" id="adminLogoUrlInput" value="<?php echo $landingLogoUrl; ?>" placeholder="https://yourdomain.com/logo.png" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px; color: #0F172A; font-size: 12px;">
                                     </div>
                                 </div>
 
                                 <!-- Favicon Column -->
                                 <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
                                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                                        <label style="font-size: 13px; color: #FFF; font-weight: 700;">🌐 Browser Tab Favicon</label>
+                                        <label style="font-size: 13px; color: #0F172A; font-weight: 700;">🌐 Browser Tab Favicon</label>
                                         <span style="font-size: 11px; color: var(--text-muted);">ICO, PNG (32x32)</span>
                                     </div>
 
                                     <!-- Current Favicon Preview Box -->
-                                    <div style="background: #0B0D13; border: 1px dashed var(--border); border-radius: 8px; padding: 12px; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 64px;">
+                                    <div style="background: #F8FAFC; border: 1px dashed var(--border); border-radius: 8px; padding: 12px; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 64px;">
                                         <img id="adminFaviconPreview" src="<?php echo $landingFaviconUrl; ?>" alt="Favicon Preview" style="width: 32px; height: 32px; object-fit: contain;">
                                         <span style="font-size: 12px; color: var(--text-muted); font-family: monospace;">Browser Tab Icon</span>
                                     </div>
@@ -7536,14 +7849,14 @@ if (!headers_sent()) {
 
                                     <div>
                                         <label style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 4px;">OR Favicon Direct URL</label>
-                                        <input type="text" id="adminFaviconUrlInput" value="<?php echo $landingFaviconUrl; ?>" placeholder="https://yourdomain.com/favicon.ico" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px; color: #FFF; font-size: 12px;">
+                                        <input type="text" id="adminFaviconUrlInput" value="<?php echo $landingFaviconUrl; ?>" placeholder="https://yourdomain.com/favicon.ico" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px; color: #0F172A; font-size: 12px;">
                                     </div>
                                 </div>
                             </div>
 
                             <div style="display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap;">
                                 <button class="btn btn-primary" id="btnSaveBranding" onclick="saveBrandingSettings()" style="padding: 10px 20px; font-weight: 700; font-size: 13px;">💾 Save & Update Logo & Favicon</button>
-                                <button class="btn btn-outline" onclick="const i=document.getElementById('adminLogoUrlInput'); const f=document.getElementById('adminLogoFileInput'); const p=document.getElementById('adminLogoPreview'); if(f)f.value=''; if(i)i.value='/brand-logo.png'; if(p)p.src='/brand-logo.png?t='+Date.now(); saveBrandingSettings();" style="padding: 10px 16px; font-size: 13px; border-color: rgba(45,212,191,0.45); color: #2DD4BF;">✨ Use Dark-Mode White Logo</button>
+                                <button class="btn btn-outline" onclick="const i=document.getElementById('adminLogoUrlInput'); const f=document.getElementById('adminLogoFileInput'); const p=document.getElementById('adminLogoPreview'); if(f)f.value=''; if(i)i.value='/brand-logo.png'; if(p)p.src='/brand-logo.png?t='+Date.now(); saveBrandingSettings();" style="padding: 10px 16px; font-size: 13px; border-color: rgba(45,212,191,0.45); color: #0D9488;">✨ Use Dark-Mode White Logo</button>
                                 <button class="btn btn-outline" onclick="loadBrandingSettings()" style="padding: 10px 16px; font-size: 13px;">🔄 Reload Current Assets</button>
                             </div>
                         </div>
@@ -7553,16 +7866,16 @@ if (!headers_sent()) {
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;">
                                 <div>
                                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Hero Headline</label>
-                                    <input type="text" id="cmsHeadline" value="Browse Privately. Isolate Profiles. Scale Without Limits." style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 4px;">
+                                    <input type="text" id="cmsHeadline" value="Browse Privately. Isolate Profiles. Scale Without Limits." style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 4px;">
                                 </div>
                                 <div>
                                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Trust Badge Text</label>
-                                    <input type="text" id="cmsTrustText" value="⚡ No credit card required • Free trial available • Cancel anytime" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 4px;">
+                                    <input type="text" id="cmsTrustText" value="⚡ No credit card required • Free trial available • Cancel anytime" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 4px;">
                                 </div>
                             </div>
                             <div>
                                 <label style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Hero Subheadline</label>
-                                <textarea id="cmsSubheadline" rows="2" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; margin-top: 4px;">Create isolated browser profiles with configurable Canvas, WebGL, User-Agent fingerprints, proxy bridges, and centralized aaPanel administration.</textarea>
+                                <textarea id="cmsSubheadline" rows="2" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; margin-top: 4px;">Create isolated browser profiles with configurable Canvas, WebGL, User-Agent fingerprints, proxy bridges, and centralized aaPanel administration.</textarea>
                             </div>
                             <button class="btn btn-primary" style="align-self: flex-start;" onclick="saveLandingCmsHero()">Save Hero CMS Text</button>
                         </div>
@@ -7571,7 +7884,7 @@ if (!headers_sent()) {
                         <div id="adminPackageBuilderSection" style="background: var(--bg-input); border: 1px solid rgba(45, 212, 191, 0.28); border-radius: 16px; padding: 22px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
                                 <div>
-                                    <h4 style="color: #2DD4BF; margin: 0 0 4px 0; font-size: 17px; display: flex; align-items: center; gap: 8px;">
+                                    <h4 style="color: #0D9488; margin: 0 0 4px 0; font-size: 17px; display: flex; align-items: center; gap: 8px;">
                                         <svg class="lp-ico" width="18" height="18" aria-hidden="true"><use href="#lp-ico-layers"></use></svg>
                                         <span>Subscription Packages Builder (Create / Edit / Delete)</span>
                                     </h4>
@@ -7593,7 +7906,7 @@ if (!headers_sent()) {
                             <form id="adminPlanEditorForm" onsubmit="return submitAdminPricingPlan(event)" style="background: var(--bg-card); border: 1px solid rgba(148,163,184,0.2); border-radius: 14px; padding: 18px; margin-bottom: 20px;">
                                 <input type="hidden" id="planEditId" value="">
                                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
-                                    <strong id="planEditFormTitle" style="color: #FFF; font-size: 14.5px;">Create New Subscription Package</strong>
+                                    <strong id="planEditFormTitle" style="color: #0F172A; font-size: 14.5px;">Create New Subscription Package</strong>
                                     <button type="button" class="btn btn-outline" style="padding: 4px 10px; font-size: 11px;" onclick="openNewPlanForm()">Reset Form</button>
                                 </div>
 
@@ -7640,11 +7953,11 @@ if (!headers_sent()) {
 
                                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 10px; border-top: 1px solid rgba(148,163,184,0.12);">
                                     <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-                                        <label style="display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: #E2E8F0; cursor: pointer;">
+                                        <label style="display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: #0F172A; cursor: pointer;">
                                             <input type="checkbox" id="planEditPopular" style="accent-color: #2DD4BF; width: 16px; height: 16px;">
                                             <span>Highlight as Popular</span>
                                         </label>
-                                        <label style="display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: #E2E8F0; cursor: pointer;">
+                                        <label style="display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: #0F172A; cursor: pointer;">
                                             <input type="checkbox" id="planEditActive" checked style="accent-color: #2DD4BF; width: 16px; height: 16px;">
                                             <span>Active (Visible on Website)</span>
                                         </label>
@@ -7667,7 +7980,7 @@ if (!headers_sent()) {
                     <div id="tab-software-features" class="admin-tab-content" style="display: none;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
                             <div>
-                                <h3 style="font-size: 20px; color: #FFF; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
+                                <h3 style="font-size: 20px; color: #0F172A; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
                                     <span>✨</span> Software Features CMS & Showcase Controller
                                 </h3>
                                 <p style="font-size: 13px; color: var(--text-muted);">Manage all desktop application capabilities displayed on the public landing page and SEO schemas. Enable, disable, edit, reorder, or add new tools.</p>
@@ -7686,15 +7999,15 @@ if (!headers_sent()) {
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px;">
                             <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;">
                                 <div style="font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">TOTAL AUDITED FEATURES</div>
-                                <div id="adminStatTotalFeats" style="font-size: 24px; font-weight: 800; color: #FFF; margin-top: 4px;">52</div>
+                                <div id="adminStatTotalFeats" style="font-size: 24px; font-weight: 800; color: #0F172A; margin-top: 4px;">52</div>
                             </div>
                             <div style="background: var(--bg-card); border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 12px; padding: 16px;">
-                                <div style="font-size: 11px; color: #2DD4BF; font-weight: 700; text-transform: uppercase;">LIVE ON LANDING PAGE</div>
-                                <div id="adminStatEnabledFeats" style="font-size: 24px; font-weight: 800; color: #2DD4BF; margin-top: 4px;">52</div>
+                                <div style="font-size: 11px; color: #0D9488; font-weight: 700; text-transform: uppercase;">LIVE ON LANDING PAGE</div>
+                                <div id="adminStatEnabledFeats" style="font-size: 24px; font-weight: 800; color: #0D9488; margin-top: 4px;">52</div>
                             </div>
                             <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;">
                                 <div style="font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">FEATURE CATEGORIES</div>
-                                <div id="adminStatCategoriesCount" style="font-size: 24px; font-weight: 800; color: #818CF8; margin-top: 4px;">12</div>
+                                <div id="adminStatCategoriesCount" style="font-size: 24px; font-weight: 800; color: #4F46E5; margin-top: 4px;">12</div>
                             </div>
                             <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;">
                                 <div style="font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">SUPPORTED ARCHITECTURES</div>
@@ -7710,9 +8023,9 @@ if (!headers_sent()) {
                                     id="adminFeatureSearchInput" 
                                     placeholder="🔍 Search features by name, keyword or description..." 
                                     oninput="filterAdminFeaturesTable()" 
-                                    style="min-width: 240px; flex: 1; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; color: #FFF; font-size: 13px;"
+                                    style="min-width: 240px; flex: 1; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; color: #0F172A; font-size: 13px;"
                                 />
-                                <select id="adminFeatureCategorySelect" onchange="filterAdminFeaturesTable()" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; color: #FFF; font-size: 13px;">
+                                <select id="adminFeatureCategorySelect" onchange="filterAdminFeaturesTable()" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; color: #0F172A; font-size: 13px;">
                                     <option value="all">All 12 Categories</option>
                                     <option value="browser_profiles">🌐 Browser Profiles & Lifecycle</option>
                                     <option value="fingerprint">🛡️ Fingerprint Protection</option>
@@ -7727,14 +8040,14 @@ if (!headers_sent()) {
                                     <option value="system_performance">⚡ Performance & Branding</option>
                                     <option value="desktop_client">💻 Desktop Application</option>
                                 </select>
-                                <select id="adminFeatureStatusSelect" onchange="filterAdminFeaturesTable()" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; color: #FFF; font-size: 13px;">
+                                <select id="adminFeatureStatusSelect" onchange="filterAdminFeaturesTable()" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; color: #0F172A; font-size: 13px;">
                                     <option value="all">All Statuses</option>
                                     <option value="enabled">Active / Enabled Only</option>
                                     <option value="disabled">Hidden / Disabled Only</option>
                                 </select>
                             </div>
                             <div style="font-size: 12px; color: var(--text-muted);">
-                                Showing <strong id="adminFeatureTableCount" style="color: #2DD4BF;">0</strong> features
+                                Showing <strong id="adminFeatureTableCount" style="color: #0D9488;">0</strong> features
                             </div>
                         </div>
 
@@ -7763,10 +8076,10 @@ if (!headers_sent()) {
 
                     <!-- Add / Edit Feature Modal -->
                     <div id="featureEditModal" style="display: none; position: fixed; inset: 0; z-index: 99999; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 20px;">
-                        <div style="background: #0F172A; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 18px; max-width: 680px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 28px; box-shadow: 0 24px 64px rgba(0,0,0,0.6); position: relative;">
-                            <button onclick="closeFeatureEditModal()" style="position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.08); border: none; color: #FFF; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 14px;">✕</button>
+                        <div style="background: #F8FAFC; border: 1px solid rgba(15, 23, 42, 0.10); border-radius: 18px; max-width: 680px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 28px; box-shadow: 0 24px 64px rgba(15, 23, 42, 0.04); position: relative;">
+                            <button onclick="closeFeatureEditModal()" style="position: absolute; top: 20px; right: 20px; background: rgba(15, 23, 42, 0.04); border: none; color: #0F172A; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 14px;">✕</button>
                             
-                            <h3 id="featureModalTitle" style="font-size: 18px; color: #FFF; margin-bottom: 6px; display: flex; align-items: center; gap: 8px;">
+                            <h3 id="featureModalTitle" style="font-size: 18px; color: #0F172A; margin-bottom: 6px; display: flex; align-items: center; gap: 8px;">
                                 <span>✨</span> Edit Software Feature
                             </h3>
                             <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 20px;">Configure feature title, description, category, and display badge.</p>
@@ -7777,18 +8090,18 @@ if (!headers_sent()) {
                                 <div style="display: grid; grid-template-columns: 80px 1fr; gap: 14px; margin-bottom: 14px;">
                                     <div>
                                         <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Icon</label>
-                                        <input type="text" id="editFeatureIcon" value="⚡" required style="width: 100%; text-align: center; font-size: 20px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #FFF;">
+                                        <input type="text" id="editFeatureIcon" value="⚡" required style="width: 100%; text-align: center; font-size: 20px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px; color: #0F172A;">
                                     </div>
                                     <div>
                                         <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Feature Name</label>
-                                        <input type="text" id="editFeatureName" placeholder="e.g., Canvas 2D Rendering Noise Injection" required style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-size: 13px;">
+                                        <input type="text" id="editFeatureName" placeholder="e.g., Canvas 2D Rendering Noise Injection" required style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-size: 13px;">
                                     </div>
                                 </div>
 
                                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
                                     <div>
                                         <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Category</label>
-                                        <select id="editFeatureCategory" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-size: 13px;">
+                                        <select id="editFeatureCategory" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-size: 13px;">
                                             <option value="browser_profiles">🌐 Browser Profiles & Lifecycle</option>
                                             <option value="fingerprint">🛡️ Fingerprint Protection</option>
                                             <option value="proxy_network">🔌 Proxy & Network</option>
@@ -7805,41 +8118,41 @@ if (!headers_sent()) {
                                     </div>
                                     <div>
                                         <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Highlight Badge (Optional)</label>
-                                        <input type="text" id="editFeatureBadge" placeholder="e.g., Core Stealth, AI-Powered, Zero-Leak" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-size: 13px;">
+                                        <input type="text" id="editFeatureBadge" placeholder="e.g., Core Stealth, AI-Powered, Zero-Leak" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-size: 13px;">
                                     </div>
                                 </div>
 
                                 <div style="margin-bottom: 14px;">
                                     <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Short Description (1-2 lines for landing card)</label>
-                                    <textarea id="editFeatureShortDesc" rows="2" placeholder="Brief 1-2 sentence description..." required style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-size: 13px;"></textarea>
+                                    <textarea id="editFeatureShortDesc" rows="2" placeholder="Brief 1-2 sentence description..." required style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-size: 13px;"></textarea>
                                 </div>
 
                                 <div style="margin-bottom: 14px;">
                                     <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Full Technical Description (Optional / Extended)</label>
-                                    <textarea id="editFeatureFullDesc" rows="3" placeholder="In-depth technical explanation of how this feature functions..." style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-size: 13px;"></textarea>
+                                    <textarea id="editFeatureFullDesc" rows="3" placeholder="In-depth technical explanation of how this feature functions..." style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-size: 13px;"></textarea>
                                 </div>
 
                                 <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 20px;">
                                     <div>
                                         <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Sort Order</label>
-                                        <input type="number" id="editFeatureSort" value="100" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-size: 13px;">
+                                        <input type="number" id="editFeatureSort" value="100" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-size: 13px;">
                                     </div>
                                     <div>
                                         <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Display Status</label>
-                                        <select id="editFeatureEnabled" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-size: 13px;">
+                                        <select id="editFeatureEnabled" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-size: 13px;">
                                             <option value="1">✅ Enabled / Active</option>
                                             <option value="0">❌ Disabled / Hidden</option>
                                         </select>
                                     </div>
                                     <div>
                                         <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Docs Link</label>
-                                        <input type="text" id="editFeatureDocUrl" value="/#features" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-size: 13px;">
+                                        <input type="text" id="editFeatureDocUrl" value="/#features" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-size: 13px;">
                                     </div>
                                 </div>
 
                                 <div style="margin-bottom: 20px;">
                                     <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Search Keywords (Comma separated)</label>
-                                    <input type="text" id="editFeatureKeywords" placeholder="e.g. canvas, fingerprinting, antidetect, 2d noise" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-size: 13px;">
+                                    <input type="text" id="editFeatureKeywords" placeholder="e.g. canvas, fingerprinting, antidetect, 2d noise" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-size: 13px;">
                                 </div>
 
                                 <div style="display: flex; justify-content: flex-end; gap: 10px;">
@@ -7853,7 +8166,7 @@ if (!headers_sent()) {
                     <!-- TAB 12: ROLES & PERMISSIONS -->
                     <div id="tab-roles" class="admin-tab-content" style="display: none;">
                         <div style="margin-bottom: 20px;">
-                            <h3 style="font-size: 20px; color: #FFF; margin-bottom: 4px;">Roles & Permission Matrix</h3>
+                            <h3 style="font-size: 20px; color: #0F172A; margin-bottom: 4px;">Roles & Permission Matrix</h3>
                             <p style="font-size: 13px; color: var(--text-muted);">View role-based access control (RBAC) levels across all management modules and sub-systems.</p>
                         </div>
 
@@ -7871,28 +8184,28 @@ if (!headers_sent()) {
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td style="font-weight: 700; color: #818CF8; font-size: 14px;">👑 Super Admin</td>
-                                        <td><span style="background: rgba(45,212,191,0.15); color: #2DD4BF; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✓ Full Access</span></td>
-                                        <td><span style="background: rgba(45,212,191,0.15); color: #2DD4BF; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✓ Full Access</span></td>
-                                        <td><span style="background: rgba(45,212,191,0.15); color: #2DD4BF; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✓ Full Access</span></td>
-                                        <td><span style="background: rgba(45,212,191,0.15); color: #2DD4BF; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✓ Full Access</span></td>
-                                        <td><span style="background: rgba(45,212,191,0.15); color: #2DD4BF; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✓ Full Access</span></td>
+                                        <td style="font-weight: 700; color: #4F46E5; font-size: 14px;">👑 Super Admin</td>
+                                        <td><span style="background: rgba(45,212,191,0.15); color: #0D9488; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✓ Full Access</span></td>
+                                        <td><span style="background: rgba(45,212,191,0.15); color: #0D9488; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✓ Full Access</span></td>
+                                        <td><span style="background: rgba(45,212,191,0.15); color: #0D9488; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✓ Full Access</span></td>
+                                        <td><span style="background: rgba(45,212,191,0.15); color: #0D9488; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✓ Full Access</span></td>
+                                        <td><span style="background: rgba(45,212,191,0.15); color: #0D9488; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✓ Full Access</span></td>
                                     </tr>
                                     <tr>
-                                        <td style="font-weight: 700; color: #FFF; font-size: 14px;">🔑 System Admin</td>
-                                        <td><span style="background: rgba(45,212,191,0.15); color: #2DD4BF; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✓ Full Access</span></td>
-                                        <td><span style="background: rgba(45,212,191,0.15); color: #2DD4BF; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✓ Full Access</span></td>
-                                        <td><span style="background: rgba(45,212,191,0.15); color: #2DD4BF; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✓ Full Access</span></td>
-                                        <td><span style="background: rgba(45,212,191,0.15); color: #2DD4BF; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✓ Full Access</span></td>
-                                        <td><span style="background: rgba(255,255,255,0.06); color: var(--text-muted); padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 12px;">Read Only</span></td>
+                                        <td style="font-weight: 700; color: #0F172A; font-size: 14px;">🔑 System Admin</td>
+                                        <td><span style="background: rgba(45,212,191,0.15); color: #0D9488; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✓ Full Access</span></td>
+                                        <td><span style="background: rgba(45,212,191,0.15); color: #0D9488; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✓ Full Access</span></td>
+                                        <td><span style="background: rgba(45,212,191,0.15); color: #0D9488; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✓ Full Access</span></td>
+                                        <td><span style="background: rgba(45,212,191,0.15); color: #0D9488; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✓ Full Access</span></td>
+                                        <td><span style="background: rgba(15, 23, 42, 0.04); color: var(--text-muted); padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 12px;">Read Only</span></td>
                                     </tr>
                                     <tr>
-                                        <td style="font-weight: 700; color: #FFF; font-size: 14px;">💬 Support Agent</td>
-                                        <td><span style="background: rgba(255,255,255,0.06); color: var(--text-muted); padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 12px;">Read Only</span></td>
-                                        <td><span style="background: rgba(255,255,255,0.06); color: var(--text-muted); padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 12px;">Read Only</span></td>
-                                        <td><span style="background: rgba(239,68,68,0.15); color: #F87171; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✕ No Access</span></td>
-                                        <td><span style="background: rgba(45,212,191,0.15); color: #2DD4BF; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✓ Full Access</span></td>
-                                        <td><span style="background: rgba(239,68,68,0.15); color: #F87171; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✕ No Access</span></td>
+                                        <td style="font-weight: 700; color: #0F172A; font-size: 14px;">💬 Support Agent</td>
+                                        <td><span style="background: rgba(15, 23, 42, 0.04); color: var(--text-muted); padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 12px;">Read Only</span></td>
+                                        <td><span style="background: rgba(15, 23, 42, 0.04); color: var(--text-muted); padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 12px;">Read Only</span></td>
+                                        <td><span style="background: rgba(239,68,68,0.15); color: #DC2626; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✕ No Access</span></td>
+                                        <td><span style="background: rgba(45,212,191,0.15); color: #0D9488; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✓ Full Access</span></td>
+                                        <td><span style="background: rgba(239,68,68,0.15); color: #DC2626; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 12px;">✕ No Access</span></td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -7902,7 +8215,7 @@ if (!headers_sent()) {
                     <!-- TAB 13: SECURITY -->
                     <div id="tab-security" class="admin-tab-content" style="display: none;">
                         <div style="margin-bottom: 20px;">
-                            <h3 style="font-size: 20px; color: #FFF; margin-bottom: 4px;">Security Dashboard & 2FA Logs</h3>
+                            <h3 style="font-size: 20px; color: #0F172A; margin-bottom: 4px;">Security Dashboard & 2FA Logs</h3>
                             <p style="font-size: 13px; color: var(--text-muted);">Real-time audit stream of security logins, email verification attempts, and brute-force defenses.</p>
                         </div>
                         <div class="admin-table-container">
@@ -7926,7 +8239,7 @@ if (!headers_sent()) {
                     <!-- TAB 14: AUDIT LOGS -->
                     <div id="tab-audit" class="admin-tab-content" style="display: none;">
                         <div style="margin-bottom: 20px;">
-                            <h3 style="font-size: 20px; color: #FFF; margin-bottom: 4px;">System Audit Logs</h3>
+                            <h3 style="font-size: 20px; color: #0F172A; margin-bottom: 4px;">System Audit Logs</h3>
                             <p style="font-size: 13px; color: var(--text-muted);">Comprehensive tracking of administrative changes, user quota modifications, and payment status updates.</p>
                         </div>
                         <div class="admin-table-container">
@@ -7951,26 +8264,26 @@ if (!headers_sent()) {
                     <!-- TAB 15: SYSTEM HEALTH -->
                     <div id="tab-health" class="admin-tab-content" style="display: none;">
                         <div style="margin-bottom: 20px;">
-                            <h3 style="font-size: 20px; color: #FFF; margin-bottom: 4px;">Server Diagnostic Health Checks</h3>
+                            <h3 style="font-size: 20px; color: #0F172A; margin-bottom: 4px;">Server Diagnostic Health Checks</h3>
                             <p style="font-size: 13px; color: var(--text-muted);">Real-time microservices connectivity and operational status report.</p>
                         </div>
                         <div class="admin-card-box">
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
                                 <div style="background: var(--bg-input); padding: 16px; border-radius: 12px; border: 1px solid var(--border);">
                                     <span style="font-size: 12px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">MySQL Database</span>
-                                    <h4 style="color: #2DD4BF; font-size: 18px; margin-top: 6px;">✓ Operational (Connected)</h4>
+                                    <h4 style="color: #0D9488; font-size: 18px; margin-top: 6px;">✓ Operational (Connected)</h4>
                                 </div>
                                 <div style="background: var(--bg-input); padding: 16px; border-radius: 12px; border: 1px solid var(--border);">
                                     <span style="font-size: 12px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">License Auth Engine</span>
-                                    <h4 style="color: #2DD4BF; font-size: 18px; margin-top: 6px;">✓ Operational (Online)</h4>
+                                    <h4 style="color: #0D9488; font-size: 18px; margin-top: 6px;">✓ Operational (Online)</h4>
                                 </div>
                                 <div style="background: var(--bg-input); padding: 16px; border-radius: 12px; border: 1px solid var(--border);">
                                     <span style="font-size: 12px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Nginx Web Gateway</span>
-                                    <h4 style="color: #2DD4BF; font-size: 18px; margin-top: 6px;">✓ Operational (Active)</h4>
+                                    <h4 style="color: #0D9488; font-size: 18px; margin-top: 6px;">✓ Operational (Active)</h4>
                                 </div>
                                 <div style="background: var(--bg-input); padding: 16px; border-radius: 12px; border: 1px solid var(--border);">
                                     <span style="font-size: 12px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">PHP Runtime Engine</span>
-                                    <h4 style="color: #2DD4BF; font-size: 18px; margin-top: 6px;">✓ PHP 8.1 FPM Active</h4>
+                                    <h4 style="color: #0D9488; font-size: 18px; margin-top: 6px;">✓ PHP 8.1 FPM Active</h4>
                                 </div>
                             </div>
                         </div>
@@ -7979,14 +8292,14 @@ if (!headers_sent()) {
                     <!-- TAB 16: SYSTEM SETTINGS -->
                     <div id="tab-settings" class="admin-tab-content" style="display: none;">
                         <div style="margin-bottom: 20px;">
-                            <h3 style="font-size: 20px; color: #FFF; margin-bottom: 4px;">aaPanel Server & Database Configuration</h3>
+                            <h3 style="font-size: 20px; color: #0F172A; margin-bottom: 4px;">aaPanel Server & Database Configuration</h3>
                             <p style="font-size: 13px; color: var(--text-muted);">Central host and environment parameters verified across all connected software nodes.</p>
                         </div>
                         <div class="admin-card-box">
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
                                 <div style="background: var(--bg-input); padding: 16px; border-radius: 12px; border: 1px solid var(--border);">
                                     <span style="font-size: 12px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Web Server</span>
-                                    <h4 style="color: #FFF; font-size: 17px; margin-top: 6px;">Nginx (aaPanel Direct)</h4>
+                                    <h4 style="color: #0F172A; font-size: 17px; margin-top: 6px;">Nginx (aaPanel Direct)</h4>
                                 </div>
                                 <div style="background: var(--bg-input); padding: 16px; border-radius: 12px; border: 1px solid var(--border);">
                                     <span style="font-size: 12px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">PHP Engine</span>
@@ -7994,7 +8307,7 @@ if (!headers_sent()) {
                                 </div>
                                 <div style="background: var(--bg-input); padding: 16px; border-radius: 12px; border: 1px solid var(--border);">
                                     <span style="font-size: 12px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">MySQL Database</span>
-                                    <h4 style="color: #818CF8; font-size: 17px; margin-top: 6px;">antidetactor (UTF8MB4)</h4>
+                                    <h4 style="color: #4F46E5; font-size: 17px; margin-top: 6px;">antidetactor (UTF8MB4)</h4>
                                 </div>
                                 <div style="background: var(--bg-input); padding: 16px; border-radius: 12px; border: 1px solid var(--border);">
                                     <span style="font-size: 12px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">License Auth API</span>
@@ -8011,23 +8324,23 @@ if (!headers_sent()) {
 
     <!-- MODAL: USER WITHDRAWAL REQUEST -->
     <div id="modalUserWithdrawal" class="modal-overlay" style="display: none; align-items: center; justify-content: center; z-index: 100000;">
-        <div class="modal-card" style="max-width: 500px; width: 90%; background: #12141F; border: 1px solid var(--border); border-radius: 16px; padding: 28px;">
+        <div class="modal-card" style="max-width: 500px; width: 90%; background: #F8FAFC; border: 1px solid var(--border); border-radius: 16px; padding: 28px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <h3 style="font-size: 18px; color: #FFF;">💳 Request Affiliate Payout</h3>
+                <h3 style="font-size: 18px; color: #0F172A;">💳 Request Affiliate Payout</h3>
                 <button onclick="closeUserWithdrawalModal()" style="background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer;">✕</button>
             </div>
             <form onsubmit="return submitUserWithdrawal(event)">
                 <div style="margin-bottom: 14px;">
                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Available Balance ($ USD)</label>
-                    <input type="text" id="userWithAvailBal" readonly value="$0.00" style="width: 100%; background: #0A0B10; border: 1px solid #10B981; border-radius: 8px; padding: 10px; color: #10B981; font-weight: 800;">
+                    <input type="text" id="userWithAvailBal" readonly value="$0.00" style="width: 100%; background: #F8FAFC; border: 1px solid #10B981; border-radius: 8px; padding: 10px; color: #10B981; font-weight: 800;">
                 </div>
                 <div style="margin-bottom: 14px;">
                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Withdrawal Amount ($ USD)</label>
-                    <input type="number" step="0.01" min="10" id="userWithAmount" required placeholder="50.00" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF;">
+                    <input type="number" step="0.01" min="10" id="userWithAmount" required placeholder="50.00" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A;">
                 </div>
                 <div style="margin-bottom: 14px;">
                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Payout Method</label>
-                    <select id="userWithMethod" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF;" onchange="updateWithdrawalFields()">
+                    <select id="userWithMethod" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A;" onchange="updateWithdrawalFields()">
                         <option value="crypto_usdt_trc20">USDT (TRC-20) - Instant / Lowest Fee</option>
                         <option value="crypto_usdt_erc20">USDT (ERC-20)</option>
                         <option value="crypto_btc">Bitcoin (BTC)</option>
@@ -8038,7 +8351,7 @@ if (!headers_sent()) {
                 </div>
                 <div style="margin-bottom: 18px;">
                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;" id="userWithAddressLabel">Wallet Address / Account Details</label>
-                    <input type="text" id="userWithAddress" required placeholder="Enter USDT TRC-20 Address (starts with T...)" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-family: monospace;">
+                    <input type="text" id="userWithAddress" required placeholder="Enter USDT TRC-20 Address (starts with T...)" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-family: monospace;">
                 </div>
                 <div style="display: flex; justify-content: flex-end; gap: 10px;">
                     <button type="button" class="btn btn-outline" onclick="closeUserWithdrawalModal()">Cancel</button>
@@ -8050,9 +8363,9 @@ if (!headers_sent()) {
 
     <!-- MODAL: ADMIN CREATE/EDIT CPA OFFER -->
     <div id="modalAdminCpaOffer" class="modal-overlay" style="display: none; align-items: center; justify-content: center; z-index: 100000;">
-        <div class="modal-card" style="max-width: 620px; width: 95%; max-height: 90vh; overflow-y: auto; background: #12141F; border: 1px solid var(--border); border-radius: 16px; padding: 28px;">
+        <div class="modal-card" style="max-width: 620px; width: 95%; max-height: 90vh; overflow-y: auto; background: #F8FAFC; border: 1px solid var(--border); border-radius: 16px; padding: 28px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <h3 style="font-size: 18px; color: #FFF; margin: 0;" id="adminOfferModalTitle">Create CPA Offer & Landing Page</h3>
+                <h3 style="font-size: 18px; color: #0F172A; margin: 0;" id="adminOfferModalTitle">Create CPA Offer & Landing Page</h3>
                 <button onclick="closeAdminCpaOfferModal()" style="background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer;">✕</button>
             </div>
             <form onsubmit="return saveAdminCpaOffer(event)">
@@ -8060,11 +8373,11 @@ if (!headers_sent()) {
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
                     <div>
                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Offer Title</label>
-                        <input type="text" id="adminOfferTitle" required placeholder="e.g. AntiProfiles Starter Subscription" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF;">
+                        <input type="text" id="adminOfferTitle" required placeholder="e.g. AntiProfiles Starter Subscription" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A;">
                     </div>
                     <div>
                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Package Tier</label>
-                        <select id="adminOfferPackageId" onchange="onAdminOfferPackageChange()" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF;">
+                        <select id="adminOfferPackageId" onchange="onAdminOfferPackageChange()" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A;">
                             <option value="plan_starter">Starter (25 Profiles, $19/mo)</option>
                             <option value="plan_pro">Professional (100 Profiles, $39/mo)</option>
                             <option value="plan_business">Business (500 Profiles, $69/mo)</option>
@@ -8077,24 +8390,24 @@ if (!headers_sent()) {
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
                     <div>
                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Landing Page Slug (URL)</label>
-                        <input type="text" id="adminOfferSlug" required placeholder="starter or pro-deal" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #38BDF8; font-family: monospace;">
+                        <input type="text" id="adminOfferSlug" required placeholder="starter or pro-deal" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0284C7; font-family: monospace;">
                     </div>
                     <div>
                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Target Landing URL</label>
-                        <input type="text" id="adminOfferTargetUrl" required placeholder="/offer/starter" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-family: monospace;">
+                        <input type="text" id="adminOfferTargetUrl" required placeholder="/offer/starter" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-family: monospace;">
                     </div>
                 </div>
 
                 <!-- Dynamic Pricing -->
-                <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px;">
+                <div style="background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px;">
                     <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; align-items: center;">
                         <div>
                             <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Original Price (Old)</label>
-                            <input type="number" step="0.01" id="adminOfferOrigPrice" placeholder="39.00" oninput="calcAdminOfferDiscount()" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 8px; color: #FFF;">
+                            <input type="number" step="0.01" id="adminOfferOrigPrice" placeholder="39.00" oninput="calcAdminOfferDiscount()" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 8px; color: #0F172A;">
                         </div>
                         <div>
-                            <label style="font-size: 11px; color: #2DD4BF; font-weight: 700; display: block; margin-bottom: 4px;">Selling Price (New)</label>
-                            <input type="number" step="0.01" id="adminOfferPrice" placeholder="19.00" oninput="calcAdminOfferDiscount()" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 8px; color: #2DD4BF; font-weight: 800;">
+                            <label style="font-size: 11px; color: #0D9488; font-weight: 700; display: block; margin-bottom: 4px;">Selling Price (New)</label>
+                            <input type="number" step="0.01" id="adminOfferPrice" placeholder="19.00" oninput="calcAdminOfferDiscount()" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 8px; color: #0D9488; font-weight: 800;">
                         </div>
                         <div>
                             <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Discount Badge</label>
@@ -8106,38 +8419,38 @@ if (!headers_sent()) {
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
                     <div>
                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">CTA Button Text</label>
-                        <input type="text" id="adminOfferCtaText" placeholder="Subscribe Starter" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF;">
+                        <input type="text" id="adminOfferCtaText" placeholder="Subscribe Starter" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A;">
                     </div>
                     <div>
                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Package Badge Text</label>
-                        <input type="text" id="adminOfferBadgeText" placeholder="LIMITED DEAL / STARTER" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF;">
+                        <input type="text" id="adminOfferBadgeText" placeholder="LIMITED DEAL / STARTER" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A;">
                     </div>
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
                     <div>
                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Payout Model</label>
-                        <select id="adminOfferPayoutType" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF;">
+                        <select id="adminOfferPayoutType" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A;">
                             <option value="revshare">RevShare (% of order)</option>
                             <option value="fixed">Fixed Bounty ($ USD)</option>
                         </select>
                     </div>
                     <div>
                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Commission Rate / Amount</label>
-                        <input type="number" step="0.01" id="adminOfferRate" required placeholder="15.00" value="15.00" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF;">
+                        <input type="number" step="0.01" id="adminOfferRate" required placeholder="15.00" value="15.00" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A;">
                     </div>
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; align-items: center;">
-                    <div style="display: flex; align-items: center; gap: 8px; padding: 10px; background: rgba(255,255,255,0.02); border-radius: 8px; border: 1px solid var(--border);">
+                    <div style="display: flex; align-items: center; gap: 8px; padding: 10px; background: rgba(15, 23, 42, 0.04); border-radius: 8px; border: 1px solid var(--border);">
                         <input type="checkbox" id="adminOfferTrialEnabled" style="width: 18px; height: 18px; cursor: pointer;">
-                        <label for="adminOfferTrialEnabled" style="font-size: 12px; color: #FFF; font-weight: 700; cursor: pointer; margin: 0;">
+                        <label for="adminOfferTrialEnabled" style="font-size: 12px; color: #0F172A; font-weight: 700; cursor: pointer; margin: 0;">
                             Enable 7-Day Free Trial
                         </label>
                     </div>
                     <div>
                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Offer Status</label>
-                        <select id="adminOfferStatus" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF;">
+                        <select id="adminOfferStatus" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A;">
                             <option value="active">Active (Visible & Live)</option>
                             <option value="paused">Paused</option>
                             <option value="archived">Archived</option>
@@ -8147,12 +8460,12 @@ if (!headers_sent()) {
 
                 <div style="margin-bottom: 18px;">
                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Offer Description (Optional)</label>
-                    <textarea id="adminOfferDesc" rows="2" placeholder="Explain the offer details and features..." style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF;"></textarea>
+                    <textarea id="adminOfferDesc" rows="2" placeholder="Explain the offer details and features..." style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A;"></textarea>
                 </div>
 
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <div id="adminOfferDeleteBtnWrap" style="display: none;">
-                        <button type="button" class="btn btn-outline" style="color: #F87171; border-color: rgba(239,68,68,0.4);" onclick="deleteAdminCpaOfferFromModal()">🗑️ Delete Offer & Page</button>
+                        <button type="button" class="btn btn-outline" style="color: #DC2626; border-color: rgba(239,68,68,0.4);" onclick="deleteAdminCpaOfferFromModal()">🗑️ Delete Offer & Page</button>
                     </div>
                     <div style="display: flex; gap: 10px; margin-left: auto;">
                         <button type="button" class="btn btn-outline" onclick="closeAdminCpaOfferModal()">Cancel</button>
@@ -8165,16 +8478,16 @@ if (!headers_sent()) {
 
     <!-- MODAL: ADMIN WITHDRAWAL SETTLEMENT ACTION -->
     <div id="modalAdminWithdrawalAction" class="modal-overlay" style="display: none; align-items: center; justify-content: center; z-index: 100000;">
-        <div class="modal-card" style="max-width: 500px; width: 90%; background: #12141F; border: 1px solid var(--border); border-radius: 16px; padding: 28px;">
+        <div class="modal-card" style="max-width: 500px; width: 90%; background: #F8FAFC; border: 1px solid var(--border); border-radius: 16px; padding: 28px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <h3 style="font-size: 18px; color: #FFF;">⚙️ Update Withdrawal Settlement</h3>
+                <h3 style="font-size: 18px; color: #0F172A;">⚙️ Update Withdrawal Settlement</h3>
                 <button onclick="closeAdminWithdrawalModal()" style="background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer;">✕</button>
             </div>
             <form onsubmit="return submitAdminWithdrawalUpdate(event)">
                 <input type="hidden" id="adminWithActId">
                 <div style="margin-bottom: 14px;">
                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Set Settlement Status</label>
-                    <select id="adminWithActStatus" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF;">
+                    <select id="adminWithActStatus" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A;">
                         <option value="approved">Approved (KYC & balance verified)</option>
                         <option value="processing">Processing (Funds being transferred)</option>
                         <option value="paid">Paid (Settled on blockchain/bank)</option>
@@ -8183,11 +8496,11 @@ if (!headers_sent()) {
                 </div>
                 <div style="margin-bottom: 14px;">
                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Payout Transaction Reference / Hash</label>
-                    <input type="text" id="adminWithActRef" placeholder="0x... or TRX hash or Bank wire ref" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-family: monospace;">
+                    <input type="text" id="adminWithActRef" placeholder="0x... or TRX hash or Bank wire ref" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-family: monospace;">
                 </div>
                 <div style="margin-bottom: 18px;">
                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Admin Note (Internal or visible to affiliate)</label>
-                    <textarea id="adminWithActNote" rows="2" placeholder="Notes regarding payment execution..." style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF;"></textarea>
+                    <textarea id="adminWithActNote" rows="2" placeholder="Notes regarding payment execution..." style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A;"></textarea>
                 </div>
                 <div style="display: flex; justify-content: flex-end; gap: 10px;">
                     <button type="button" class="btn btn-outline" onclick="closeAdminWithdrawalModal()">Cancel</button>
@@ -8199,28 +8512,28 @@ if (!headers_sent()) {
 
     <!-- MODAL: ADMIN GLOBAL AFFILIATE SETTINGS -->
     <div id="modalAdminAffiliateSettings" class="modal-overlay" style="display: none; align-items: center; justify-content: center; z-index: 100000;">
-        <div class="modal-card" style="max-width: 500px; width: 90%; background: #12141F; border: 1px solid var(--border); border-radius: 16px; padding: 28px;">
+        <div class="modal-card" style="max-width: 500px; width: 90%; background: #F8FAFC; border: 1px solid var(--border); border-radius: 16px; padding: 28px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <h3 style="font-size: 18px; color: #FFF;">⚙️ Global CPA Affiliate System Settings</h3>
+                <h3 style="font-size: 18px; color: #0F172A;">⚙️ Global CPA Affiliate System Settings</h3>
                 <button onclick="closeAdminAffiliateSettingsModal()" style="background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer;">✕</button>
             </div>
             <form onsubmit="return saveAdminAffiliateSettings(event)">
                 <div style="margin-bottom: 16px;">
-                    <label style="display: flex; align-items: center; gap: 10px; color: #FFF; font-size: 14px; font-weight: 700; cursor: pointer;">
+                    <label style="display: flex; align-items: center; gap: 10px; color: #0F172A; font-size: 14px; font-weight: 700; cursor: pointer;">
                         <input type="checkbox" id="adminAffSetEnabled" style="transform: scale(1.3);"> Enable Global CPA Affiliate System
                     </label>
                 </div>
                 <div style="margin-bottom: 14px;">
                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Default RevShare Commission (%)</label>
-                    <input type="number" step="0.5" id="adminAffSetRate" required value="15" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF;">
+                    <input type="number" step="0.5" id="adminAffSetRate" required value="15" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A;">
                 </div>
                 <div style="margin-bottom: 14px;">
                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Minimum Payout Threshold ($ USD)</label>
-                    <input type="number" step="5" id="adminAffSetMinPayout" required value="50" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF;">
+                    <input type="number" step="5" id="adminAffSetMinPayout" required value="50" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A;">
                 </div>
                 <div style="margin-bottom: 18px;">
                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Cookie Tracking Lifetime (Days)</label>
-                    <input type="number" id="adminAffSetCookieDays" required value="30" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF;">
+                    <input type="number" id="adminAffSetCookieDays" required value="30" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A;">
                 </div>
                 <div style="display: flex; justify-content: flex-end; gap: 10px;">
                     <button type="button" class="btn btn-outline" onclick="closeAdminAffiliateSettingsModal()">Cancel</button>
@@ -8232,19 +8545,19 @@ if (!headers_sent()) {
 
     <!-- MODAL: ADMIN EDIT USER S2S POSTBACK -->
     <div id="modalAdminEditPostback" class="modal-overlay" style="display: none; align-items: center; justify-content: center; z-index: 100000;">
-        <div class="modal-card" style="max-width: 580px; width: 90%; background: #12141F; border: 1px solid var(--border); border-radius: 16px; padding: 28px;">
+        <div class="modal-card" style="max-width: 580px; width: 90%; background: #F8FAFC; border: 1px solid var(--border); border-radius: 16px; padding: 28px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                <h3 style="font-size: 18px; color: #FFF;">✏️ Edit S2S Postback Configuration</h3>
+                <h3 style="font-size: 18px; color: #0F172A;">✏️ Edit S2S Postback Configuration</h3>
                 <button onclick="closeAdminEditPostbackModal()" style="background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer;">✕</button>
             </div>
             <p style="font-size: 13px; color: var(--text-muted); margin: 0 0 16px 0;">
-                Affiliate User: <strong id="adminEditPbUser" style="color: #38BDF8;">—</strong>
+                Affiliate User: <strong id="adminEditPbUser" style="color: #0284C7;">—</strong>
             </p>
             <form onsubmit="return saveAdminEditPostback(event)">
                 <input type="hidden" id="adminEditPbUserId">
                 <div style="margin-bottom: 14px;">
                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">POSTBACK ENDPOINT URL</label>
-                    <input type="url" id="adminEditPbUrl" required placeholder="https://tracker.domain.com/postback?click_id={CLICK_ID}&payout={PAYOUT}" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #38BDF8; font-family: monospace; font-size: 12px;">
+                    <input type="url" id="adminEditPbUrl" required placeholder="https://tracker.domain.com/postback?click_id={CLICK_ID}&payout={PAYOUT}" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0284C7; font-family: monospace; font-size: 12px;">
                 </div>
                 <div style="margin-bottom: 14px;">
                     <span style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 6px;">Insert Macro Tags:</span>
@@ -8260,20 +8573,20 @@ if (!headers_sent()) {
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px;">
                     <div>
                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">HTTP METHOD</label>
-                        <select id="adminEditPbMethod" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-size: 13px;">
+                        <select id="adminEditPbMethod" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-size: 13px;">
                             <option value="GET">GET (Query String)</option>
                             <option value="POST">POST (Webhook Payload)</option>
                         </select>
                     </div>
                     <div style="display: flex; align-items: center; gap: 8px; padding-top: 18px;">
                         <input type="checkbox" id="adminEditPbActive" style="transform: scale(1.2);">
-                        <label for="adminEditPbActive" style="color: #FFF; font-size: 13px; font-weight: 600; cursor: pointer;">Active & Receiving Webhooks</label>
+                        <label for="adminEditPbActive" style="color: #0F172A; font-size: 13px; font-weight: 600; cursor: pointer;">Active & Receiving Webhooks</label>
                     </div>
                 </div>
 
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
                     <div>
-                        <div style="font-size: 12px; font-weight: 600; color: #FFF;">Verify Postback Endpoint</div>
+                        <div style="font-size: 12px; font-weight: 600; color: #0F172A;">Verify Postback Endpoint</div>
                         <div style="font-size: 11px; color: var(--text-muted);">Send a live test conversion ping to check HTTP response code.</div>
                     </div>
                     <button type="button" id="btnAdminTestPb" class="btn btn-outline" style="padding: 6px 12px; font-size: 11px; font-weight: 700;" onclick="testAdminPostbackPing()">🚀 Test Ping</button>
@@ -8290,9 +8603,9 @@ if (!headers_sent()) {
 
     <!-- MODAL: PAYMENT GATEWAY CONFIGURATION (ADMIN) -->
     <div id="modalGatewayConfig" class="modal-overlay" style="display: none; align-items: center; justify-content: center; z-index: 100000;">
-        <div class="modal-card" style="max-width: 600px; width: 90%; background: #12141F; border: 1px solid var(--border); border-radius: 16px; padding: 28px; max-height: 90vh; overflow-y: auto;">
+        <div class="modal-card" style="max-width: 600px; width: 90%; background: #F8FAFC; border: 1px solid var(--border); border-radius: 16px; padding: 28px; max-height: 90vh; overflow-y: auto;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <h3 style="font-size: 18px; color: #FFF;" id="modalGwTitle">Configure Payment Gateway</h3>
+                <h3 style="font-size: 18px; color: #0F172A;" id="modalGwTitle">Configure Payment Gateway</h3>
                 <button onclick="closeGatewayConfigModal()" style="background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer;">✕</button>
             </div>
             
@@ -8300,7 +8613,7 @@ if (!headers_sent()) {
                 <input type="hidden" id="gwEditKey">
                 
                 <div style="display: flex; gap: 16px; margin-bottom: 16px; align-items: center;">
-                    <label style="display: flex; align-items: center; gap: 8px; color: #FFF; font-size: 14px; font-weight: 600; cursor: pointer;">
+                    <label style="display: flex; align-items: center; gap: 8px; color: #0F172A; font-size: 14px; font-weight: 600; cursor: pointer;">
                         <input type="checkbox" id="gwEditEnabled" style="transform: scale(1.2);"> Enable Gateway
                     </label>
                     <label style="display: flex; align-items: center; gap: 8px; color: #F59E0B; font-size: 14px; font-weight: 600; cursor: pointer;">
@@ -8310,7 +8623,7 @@ if (!headers_sent()) {
 
                 <div style="margin-bottom: 14px;">
                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Billing Currency</label>
-                    <select id="gwEditCurrency" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF;">
+                    <select id="gwEditCurrency" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A;">
                         <option value="USD">USD ($)</option>
                         <option value="EUR">EUR (€)</option>
                         <option value="GBP">GBP (£)</option>
@@ -8320,24 +8633,24 @@ if (!headers_sent()) {
 
                 <div style="margin-bottom: 14px;" id="gwFieldPublicKeyGroup">
                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;" id="gwLabelPublicKey">Publishable / Public API Key</label>
-                    <input type="text" id="gwEditPublicKey" placeholder="pk_live_..." style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-family: monospace;">
+                    <input type="text" id="gwEditPublicKey" placeholder="pk_live_..." style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-family: monospace;">
                 </div>
 
                 <div style="margin-bottom: 14px;" id="gwFieldSecretKeyGroup">
                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;" id="gwLabelSecretKey">Secret Key / Merchant API Key</label>
-                    <input type="password" id="gwEditSecretKey" placeholder="sk_live_... (Enter new key or leave as-is)" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-family: monospace;">
+                    <input type="password" id="gwEditSecretKey" placeholder="sk_live_... (Enter new key or leave as-is)" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-family: monospace;">
                     <span style="font-size: 11px; color: var(--text-muted);">Stored securely on server. Masked for security.</span>
                 </div>
 
                 <div style="margin-bottom: 16px;" id="gwFieldWebhookSecretGroup">
                     <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;" id="gwLabelWebhookSecret">Webhook Signing Secret / IPN Secret</label>
-                    <input type="password" id="gwEditWebhookSecret" placeholder="whsec_... (Enter new secret or leave as-is)" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-family: monospace;">
-                    <div style="margin-top: 6px; background: rgba(255,255,255,0.03); border: 1px dashed var(--border); border-radius: 6px; padding: 8px; font-size: 11px; color: var(--text-muted); display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                    <input type="password" id="gwEditWebhookSecret" placeholder="whsec_... (Enter new secret or leave as-is)" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-family: monospace;">
+                    <div style="margin-top: 6px; background: rgba(15, 23, 42, 0.04); border: 1px dashed var(--border); border-radius: 6px; padding: 8px; font-size: 11px; color: var(--text-muted); display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
                         <div>
                             <span>Webhook URL: </span>
-                            <strong id="gwWebhookUrlDisplay" style="color: #2DD4BF; font-family: monospace; word-break: break-all;">https://antiprofiles.com/api/payments/stripe/webhook</strong>
+                            <strong id="gwWebhookUrlDisplay" style="color: #0D9488; font-family: monospace; word-break: break-all;">https://antiprofiles.com/api/payments/stripe/webhook</strong>
                         </div>
-                        <button type="button" onclick="copyWebhookUrlField()" style="background: rgba(45,212,191,0.16); border: 1px solid rgba(45,212,191,0.35); color: #2DD4BF; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;">📋 Copy</button>
+                        <button type="button" onclick="copyWebhookUrlField()" style="background: rgba(45,212,191,0.16); border: 1px solid rgba(45,212,191,0.35); color: #0D9488; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;">📋 Copy</button>
                     </div>
                 </div>
 
@@ -8347,10 +8660,10 @@ if (!headers_sent()) {
                         <label style="font-size: 12px; color: #60A5FA; font-weight: 700; display: block; margin-bottom: 8px;">🏦 Bachs.io Gateway Endpoint (api.bachs.io)</label>
                         <div style="margin-bottom: 10px;">
                             <label style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 4px;">API Base URL (Live: https://api.bachs.io)</label>
-                            <input type="text" id="gwBachsApiUrl" value="https://api.bachs.io" placeholder="https://api.bachs.io" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: #FFF; font-size: 12px; font-family: monospace;">
+                            <input type="text" id="gwBachsApiUrl" value="https://api.bachs.io" placeholder="https://api.bachs.io" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: #0F172A; font-size: 12px; font-family: monospace;">
                         </div>
                         <p style="font-size: 11px; color: var(--text-muted); margin: 0; line-height: 1.5;">
-                            Enter your Bachs.io Merchant / Public ID in <strong style="color:#FFF;">Public Key</strong>, API Secret Key in <strong style="color:#FFF;">Secret Key</strong>, and set the Webhook URL above in your <a href="https://app.bachs.io/" target="_blank" rel="noopener noreferrer" style="color:#2DD4BF;">app.bachs.io</a> dashboard.
+                            Enter your Bachs.io Merchant / Public ID in <strong style="color: #0F172A;">Public Key</strong>, API Secret Key in <strong style="color: #0F172A;">Secret Key</strong>, and set the Webhook URL above in your <a href="https://app.bachs.io/" target="_blank" rel="noopener noreferrer" style="color: #0D9488;">app.bachs.io</a> dashboard.
                         </p>
                     </div>
                 </div>
@@ -8358,8 +8671,8 @@ if (!headers_sent()) {
                 <!-- Dynamic In-House Crypto Gateway & HD Auto-Sweep Config (Shown when editing Crypto Gateway) -->
                 <div id="gwCryptoSpecificSection" style="display: none; margin-bottom: 16px;">
                     <div style="background: rgba(45, 212, 191, 0.06); border: 1px solid rgba(45, 212, 191, 0.28); border-radius: 10px; padding: 14px; margin-bottom: 14px;">
-                        <label style="font-size: 12px; color: #2DD4BF; font-weight: 700; display: block; margin-bottom: 6px;">⚙️ Payment Architecture Mode</label>
-                        <select id="gwCryptoMode" onchange="toggleCryptoModeFields()" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #FFF; font-size: 13px; font-weight: 600;">
+                        <label style="font-size: 12px; color: #0D9488; font-weight: 700; display: block; margin-bottom: 6px;">⚙️ Payment Architecture Mode</label>
+                        <select id="gwCryptoMode" onchange="toggleCryptoModeFields()" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: #0F172A; font-size: 13px; font-weight: 600;">
                             <option value="hd_sweep">🔐 HD Wallet (Unique Address Per Order) + Auto-Sweep to Trust Wallet</option>
                             <option value="direct">⚡ Direct-to-TrustWallet (Zero Sweep Gas / Micro-Amount Match)</option>
                             <option value="nowpayments">🌐 Legacy Third-Party (NOWPayments API)</option>
@@ -8371,26 +8684,26 @@ if (!headers_sent()) {
 
                     <!-- Trust Wallet Treasury Addresses -->
                     <div id="gwCryptoTrustWalletsBox" style="background: rgba(129, 140, 248, 0.06); border: 1px solid rgba(129, 140, 248, 0.25); border-radius: 10px; padding: 14px; margin-bottom: 14px;">
-                        <label style="font-size: 12px; color: #818CF8; font-weight: 700; display: block; margin-bottom: 10px;">🏦 Your Trust Wallet Treasury Addresses (Destination for Auto-Sweep / Direct Pay)</label>
+                        <label style="font-size: 12px; color: #4F46E5; font-weight: 700; display: block; margin-bottom: 10px;">🏦 Your Trust Wallet Treasury Addresses (Destination for Auto-Sweep / Direct Pay)</label>
 
                         <div style="margin-bottom: 10px;">
                             <label style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 3px;">TRON Trust Wallet (USDT-TRC20 & TRX)</label>
-                            <input type="text" id="gwTrustWalletTron" placeholder="T... (Your TRON Trust Wallet address)" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: #FFF; font-size: 12px; font-family: monospace;">
+                            <input type="text" id="gwTrustWalletTron" placeholder="T... (Your TRON Trust Wallet address)" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: #0F172A; font-size: 12px; font-family: monospace;">
                         </div>
 
                         <div style="margin-bottom: 10px;">
                             <label style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 3px;">EVM Trust Wallet (USDT-BEP20, BNB, USDT-ERC20, ETH, POL)</label>
-                            <input type="text" id="gwTrustWalletEvm" placeholder="0x... (Your BSC / Ethereum / Polygon Trust Wallet address)" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: #FFF; font-size: 12px; font-family: monospace;">
+                            <input type="text" id="gwTrustWalletEvm" placeholder="0x... (Your BSC / Ethereum / Polygon Trust Wallet address)" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: #0F172A; font-size: 12px; font-family: monospace;">
                         </div>
 
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                             <div>
                                 <label style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 3px;">Bitcoin Trust Wallet (BTC)</label>
-                                <input type="text" id="gwTrustWalletBtc" placeholder="bc1q... / 1... / 3..." style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: #FFF; font-size: 12px; font-family: monospace;">
+                                <input type="text" id="gwTrustWalletBtc" placeholder="bc1q... / 1... / 3..." style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: #0F172A; font-size: 12px; font-family: monospace;">
                             </div>
                             <div>
                                 <label style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 3px;">Solana Trust Wallet (SOL)</label>
-                                <input type="text" id="gwTrustWalletSol" placeholder="Base58 SOL address..." style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: #FFF; font-size: 12px; font-family: monospace;">
+                                <input type="text" id="gwTrustWalletSol" placeholder="Base58 SOL address..." style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: #0F172A; font-size: 12px; font-family: monospace;">
                             </div>
                         </div>
                     </div>
@@ -8399,31 +8712,31 @@ if (!headers_sent()) {
                     <div id="gwCryptoSignerBox" style="background: rgba(245, 158, 11, 0.06); border: 1px solid rgba(245, 158, 11, 0.28); border-radius: 10px; padding: 14px; margin-bottom: 14px;">
                         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
                             <label style="font-size: 12px; color: #F59E0B; font-weight: 700; margin: 0;">🔐 Trust Wallet Secret Recovery Phrase & HD Auto-Sweep</label>
-                            <span id="gwTrustPhraseStatusBadge" style="font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(148,163,184,0.16); color: #94A3B8;">Not configured</span>
+                            <span id="gwTrustPhraseStatusBadge" style="font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(148,163,184,0.16); color: #475569;">Not configured</span>
                         </div>
 
                         <div style="margin-bottom: 12px; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(245, 158, 11, 0.22); border-radius: 8px; padding: 11px;">
                             <label style="font-size: 11px; color: #FDE68A; font-weight: 600; display: block; margin-bottom: 4px;">Trust Wallet 12 / 24-Word Secret Phrase (Stored AES-256-GCM Encrypted)</label>
                             <div style="display: flex; gap: 6px; margin-bottom: 8px;">
-                                <input type="password" id="gwTrustSecretPhrase" autocomplete="off" spellcheck="false" placeholder="word1 word2 word3 ... word12 (leave blank to keep saved encrypted phrase)" style="flex: 1; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: #FFF; font-size: 12px; font-family: monospace;">
+                                <input type="password" id="gwTrustSecretPhrase" autocomplete="off" spellcheck="false" placeholder="word1 word2 word3 ... word12 (leave blank to keep saved encrypted phrase)" style="flex: 1; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: #0F172A; font-size: 12px; font-family: monospace;">
                                 <button type="button" id="btnToggleTrustPhrase" class="btn btn-outline" style="padding: 6px 10px; font-size: 11px; white-space: nowrap;" onclick="toggleTrustPhraseVisibility()">👁️ Show</button>
                             </div>
                             <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
                                 <span style="font-size: 10.5px; color: var(--text-muted); line-height: 1.4;">Generates a unique HD address per order (#1, #2, #3...) &amp; auto-sweeps confirmed funds to your Trust Wallet (#0 or address above).</span>
-                                <button type="button" id="btnDeriveTrustWallets" class="btn btn-outline" style="padding: 5px 10px; font-size: 11px; border-color: rgba(45,212,191,0.45); color: #2DD4BF; white-space: nowrap;" onclick="deriveTrustWalletsFromPhrase()">⚡ Auto-Fill Trust Wallets</button>
+                                <button type="button" id="btnDeriveTrustWallets" class="btn btn-outline" style="padding: 5px 10px; font-size: 11px; border-color: rgba(45,212,191,0.45); color: #0D9488; white-space: nowrap;" onclick="deriveTrustWalletsFromPhrase()">⚡ Auto-Fill Trust Wallets</button>
                             </div>
                             <div id="gwTrustDeriveMsg" style="display: none; margin-top: 8px; font-size: 11px; padding: 7px 10px; border-radius: 6px; font-family: monospace;"></div>
                         </div>
 
                         <div style="margin-bottom: 10px;">
                             <label style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 3px;">Signer Local URL (127.0.0.1 only)</label>
-                            <input type="text" id="gwSignerUrl" value="http://127.0.0.1:3105" placeholder="http://127.0.0.1:3105" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: #FFF; font-size: 12px; font-family: monospace;">
+                            <input type="text" id="gwSignerUrl" value="http://127.0.0.1:3105" placeholder="http://127.0.0.1:3105" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: #0F172A; font-size: 12px; font-family: monospace;">
                         </div>
 
                         <div>
                             <label style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 3px;">Signer API Key (must match SIGNER_API_KEY in signer-service/.env)</label>
                             <div style="display: flex; gap: 6px;">
-                                <input type="text" id="gwSignerApiKey" placeholder="Enter or click Generate Key (leave blank to keep existing)" style="flex: 1; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: #FFF; font-size: 12px; font-family: monospace;">
+                                <input type="text" id="gwSignerApiKey" placeholder="Enter or click Generate Key (leave blank to keep existing)" style="flex: 1; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: #0F172A; font-size: 12px; font-family: monospace;">
                                 <button type="button" class="btn btn-outline" style="padding: 6px 10px; font-size: 11px; white-space: nowrap;" onclick="generateRandomSignerKey()">🎲 Generate</button>
                                 <button type="button" class="btn btn-outline" style="padding: 6px 10px; font-size: 11px; white-space: nowrap;" onclick="copySignerKeyField()">📋 Copy</button>
                             </div>
@@ -8431,31 +8744,31 @@ if (!headers_sent()) {
                     </div>
 
                     <!-- Supported Cryptocurrencies -->
-                    <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px;">
-                        <label style="font-size: 12px; color: #FFF; font-weight: 700; display: block; margin-bottom: 8px;">🪙 Enabled Networks & Assets</label>
+                    <div style="background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px;">
+                        <label style="font-size: 12px; color: #0F172A; font-weight: 700; display: block; margin-bottom: 8px;">🪙 Enabled Networks & Assets</label>
                         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
-                            <label style="color: #E2E8F0; font-size: 12px;"><input type="checkbox" class="crypto-coin-cb" value="USDT-TRC20" checked> USDT (TRC20)</label>
-                            <label style="color: #E2E8F0; font-size: 12px;"><input type="checkbox" class="crypto-coin-cb" value="TRX" checked> TRX</label>
-                            <label style="color: #E2E8F0; font-size: 12px;"><input type="checkbox" class="crypto-coin-cb" value="USDT-BEP20" checked> USDT (BEP20)</label>
-                            <label style="color: #E2E8F0; font-size: 12px;"><input type="checkbox" class="crypto-coin-cb" value="BNB" checked> BNB</label>
-                            <label style="color: #E2E8F0; font-size: 12px;"><input type="checkbox" class="crypto-coin-cb" value="USDT-ERC20" checked> USDT (ERC20)</label>
-                            <label style="color: #E2E8F0; font-size: 12px;"><input type="checkbox" class="crypto-coin-cb" value="ETH" checked> ETH</label>
-                            <label style="color: #E2E8F0; font-size: 12px;"><input type="checkbox" class="crypto-coin-cb" value="BTC" checked> BTC</label>
-                            <label style="color: #E2E8F0; font-size: 12px;"><input type="checkbox" class="crypto-coin-cb" value="POL" checked> POL/MATIC</label>
-                            <label style="color: #E2E8F0; font-size: 12px;"><input type="checkbox" class="crypto-coin-cb" value="SOL" checked> SOL</label>
+                            <label style="color: #0F172A; font-size: 12px;"><input type="checkbox" class="crypto-coin-cb" value="USDT-TRC20" checked> USDT (TRC20)</label>
+                            <label style="color: #0F172A; font-size: 12px;"><input type="checkbox" class="crypto-coin-cb" value="TRX" checked> TRX</label>
+                            <label style="color: #0F172A; font-size: 12px;"><input type="checkbox" class="crypto-coin-cb" value="USDT-BEP20" checked> USDT (BEP20)</label>
+                            <label style="color: #0F172A; font-size: 12px;"><input type="checkbox" class="crypto-coin-cb" value="BNB" checked> BNB</label>
+                            <label style="color: #0F172A; font-size: 12px;"><input type="checkbox" class="crypto-coin-cb" value="USDT-ERC20" checked> USDT (ERC20)</label>
+                            <label style="color: #0F172A; font-size: 12px;"><input type="checkbox" class="crypto-coin-cb" value="ETH" checked> ETH</label>
+                            <label style="color: #0F172A; font-size: 12px;"><input type="checkbox" class="crypto-coin-cb" value="BTC" checked> BTC</label>
+                            <label style="color: #0F172A; font-size: 12px;"><input type="checkbox" class="crypto-coin-cb" value="POL" checked> POL/MATIC</label>
+                            <label style="color: #0F172A; font-size: 12px;"><input type="checkbox" class="crypto-coin-cb" value="SOL" checked> SOL</label>
                         </div>
                     </div>
 
                     <!-- Collapsible Optional Custom RPC URLs -->
-                    <details style="background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;">
+                    <details style="background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;">
                         <summary style="cursor: pointer; font-size: 12px; color: var(--text-muted); font-weight: 700;">🌐 Optional Custom Blockchain RPC Endpoints (Leave blank for defaults)</summary>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px;">
-                            <input type="text" id="gwRpcTron" placeholder="TRON: https://api.trongrid.io" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 7px; color: #FFF; font-size: 11px; font-family: monospace;">
-                            <input type="text" id="gwRpcBsc" placeholder="BSC: https://bsc-dataseed.binance.org" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 7px; color: #FFF; font-size: 11px; font-family: monospace;">
-                            <input type="text" id="gwRpcEth" placeholder="ETH: https://ethereum-rpc.publicnode.com" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 7px; color: #FFF; font-size: 11px; font-family: monospace;">
-                            <input type="text" id="gwRpcPolygon" placeholder="POL: https://polygon-bor-rpc.publicnode.com" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 7px; color: #FFF; font-size: 11px; font-family: monospace;">
-                            <input type="text" id="gwRpcBtc" placeholder="BTC: https://mempool.space/api" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 7px; color: #FFF; font-size: 11px; font-family: monospace;">
-                            <input type="text" id="gwRpcSol" placeholder="SOL: https://api.mainnet-beta.solana.com" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 7px; color: #FFF; font-size: 11px; font-family: monospace;">
+                            <input type="text" id="gwRpcTron" placeholder="TRON: https://api.trongrid.io" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 7px; color: #0F172A; font-size: 11px; font-family: monospace;">
+                            <input type="text" id="gwRpcBsc" placeholder="BSC: https://bsc-dataseed.binance.org" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 7px; color: #0F172A; font-size: 11px; font-family: monospace;">
+                            <input type="text" id="gwRpcEth" placeholder="ETH: https://ethereum-rpc.publicnode.com" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 7px; color: #0F172A; font-size: 11px; font-family: monospace;">
+                            <input type="text" id="gwRpcPolygon" placeholder="POL: https://polygon-bor-rpc.publicnode.com" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 7px; color: #0F172A; font-size: 11px; font-family: monospace;">
+                            <input type="text" id="gwRpcBtc" placeholder="BTC: https://mempool.space/api" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 7px; color: #0F172A; font-size: 11px; font-family: monospace;">
+                            <input type="text" id="gwRpcSol" placeholder="SOL: https://api.mainnet-beta.solana.com" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 7px; color: #0F172A; font-size: 11px; font-family: monospace;">
                         </div>
                     </details>
                 </div>
@@ -8474,28 +8787,28 @@ if (!headers_sent()) {
             <!-- Header -->
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; gap: 12px;">
                 <div>
-                    <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #2DD4BF; background: rgba(45, 212, 191, 0.1); border: 1px solid rgba(45, 212, 191, 0.28); padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;">
+                    <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #0D9488; background: rgba(45, 212, 191, 0.1); border: 1px solid rgba(45, 212, 191, 0.28); padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;">
                         <svg class="lp-ico" width="12" height="12" aria-hidden="true"><use href="#lp-ico-lock"></use></svg>
                         <span>256-Bit Encrypted Checkout</span>
                     </div>
-                    <h3 style="font-size: 20px; font-weight: 800; color: #FFF; margin: 0;" id="checkoutModalTitle">Complete Subscription Upgrade</h3>
+                    <h3 style="font-size: 20px; font-weight: 800; color: #0F172A; margin: 0;" id="checkoutModalTitle">Complete Subscription Upgrade</h3>
                 </div>
-                <button type="button" onclick="closeCheckoutModal()" aria-label="Close checkout" style="width: 34px; height: 34px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(148, 163, 184, 0.18); color: #94A3B8; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;">&times;</button>
+                <button type="button" onclick="closeCheckoutModal()" aria-label="Close checkout" style="width: 34px; height: 34px; border-radius: 10px; background: rgba(15, 23, 42, 0.04); border: 1px solid rgba(148, 163, 184, 0.18); color: #475569; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;">&times;</button>
             </div>
 
             <!-- Order Summary Card -->
             <div class="checkout-summary-box">
                 <div>
-                    <span style="font-size: 11px; color: #94A3B8; font-weight: 700; letter-spacing: 0.06em;">SELECTED PLAN</span>
-                    <h4 style="font-size: 18px; font-weight: 800; color: #FFF; margin: 3px 0 4px 0;" id="checkoutPlanNameDisplay">Professional Plan</h4>
-                    <span style="font-size: 11.5px; color: #94A3B8; display: inline-flex; align-items: center; gap: 5px;">
-                        <svg class="lp-ico" width="12" height="12" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg>
+                    <span style="font-size: 11px; color: #475569; font-weight: 700; letter-spacing: 0.06em;">SELECTED PLAN</span>
+                    <h4 style="font-size: 18px; font-weight: 800; color: #0F172A; margin: 3px 0 4px 0;" id="checkoutPlanNameDisplay">Professional Plan</h4>
+                    <span style="font-size: 11.5px; color: #475569; display: inline-flex; align-items: center; gap: 5px;">
+                        <svg class="lp-ico" width="12" height="12" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg>
                         <span>Instant activation • 30-day access</span>
                     </span>
                 </div>
                 <div style="text-align: right;">
-                    <span style="font-size: 11px; color: #94A3B8; font-weight: 700; letter-spacing: 0.06em;">TOTAL DUE</span>
-                    <h3 style="font-size: 28px; color: #2DD4BF; font-weight: 800; margin: 2px 0 0 0; line-height: 1.1;" id="checkoutAmountDisplay">$49.00</h3>
+                    <span style="font-size: 11px; color: #475569; font-weight: 700; letter-spacing: 0.06em;">TOTAL DUE</span>
+                    <h3 style="font-size: 28px; color: #0D9488; font-weight: 800; margin: 2px 0 0 0; line-height: 1.1;" id="checkoutAmountDisplay">$49.00</h3>
                     <span style="font-size: 11px; color: #64748B;">USD / month</span>
                 </div>
             </div>
@@ -8506,18 +8819,18 @@ if (!headers_sent()) {
             <!-- Gateway Selection State -->
             <div id="checkoutGatewaySelectSection">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                    <label style="font-size: 11.5px; color: #94A3B8; font-weight: 700; letter-spacing: 0.06em;">CHOOSE PAYMENT METHOD</label>
+                    <label style="font-size: 11.5px; color: #475569; font-weight: 700; letter-spacing: 0.06em;">CHOOSE PAYMENT METHOD</label>
                     <span style="font-size: 11px; color: #64748B;">Instant Auto-Unlock</span>
                 </div>
                 <div id="checkoutGatewaysList" style="display: flex; flex-direction: column; gap: 11px; margin-bottom: 16px;">
                     <!-- Injected dynamically -->
                 </div>
                 <div id="checkoutCryptoNetworkWrap" style="display: none; margin-bottom: 16px; background: rgba(45, 212, 191, 0.06); border: 1px solid rgba(45, 212, 191, 0.28); border-radius: 12px; padding: 14px;">
-                    <label style="font-size: 11px; color: #2DD4BF; font-weight: 700; display: flex; align-items: center; gap: 6px; margin-bottom: 8px; letter-spacing: 0.04em;">
+                    <label style="font-size: 11px; color: #0D9488; font-weight: 700; display: flex; align-items: center; gap: 6px; margin-bottom: 8px; letter-spacing: 0.04em;">
                         <svg class="lp-ico" width="14" height="14" aria-hidden="true"><use href="#lp-ico-coins"></use></svg>
                         <span>SELECT CRYPTO NETWORK (9 SUPPORTED)</span>
                     </label>
-                    <select id="checkoutCryptoNetworkSelect" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; color: #FFF; font-size: 13px; font-weight: 600;">
+                    <select id="checkoutCryptoNetworkSelect" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; color: #0F172A; font-size: 13px; font-weight: 600;">
                         <option value="usdt-tron">USDT — TRON (TRC20) • Lowest Fee</option>
                         <option value="usdt-bsc">USDT — BNB Smart Chain (BEP20)</option>
                         <option value="usdt-ethereum">USDT — Ethereum (ERC20)</option>
@@ -8534,18 +8847,18 @@ if (!headers_sent()) {
                     <span>Proceed to Secure Payment</span>
                 </button>
                 <div class="checkout-trust-row">
-                    <span class="checkout-trust-item"><svg class="lp-ico" width="13" height="13" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-shield"></use></svg> PCI-DSS Protected</span>
-                    <span class="checkout-trust-item"><svg class="lp-ico" width="13" height="13" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg> Instant Activation</span>
-                    <span class="checkout-trust-item"><svg class="lp-ico" width="13" height="13" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> No Hidden Fees</span>
+                    <span class="checkout-trust-item"><svg class="lp-ico" width="13" height="13" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-shield"></use></svg> PCI-DSS Protected</span>
+                    <span class="checkout-trust-item"><svg class="lp-ico" width="13" height="13" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg> Instant Activation</span>
+                    <span class="checkout-trust-item"><svg class="lp-ico" width="13" height="13" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> No Hidden Fees</span>
                 </div>
             </div>
 
             <!-- Crypto Invoice Display State -->
             <div id="checkoutCryptoInvoiceSection" style="display: none; text-align: center;">
-                <div style="background: rgba(45, 212, 191, 0.1); border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 12px; padding: 12px; margin-bottom: 14px; font-size: 13px; color: #2DD4BF;">
-                    <div id="cryptoNetworkBadge" style="font-size: 11px; color: #94A3B8; margin-bottom: 4px;">USDT — TRON (TRC20)</div>
+                <div style="background: rgba(45, 212, 191, 0.1); border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 12px; padding: 12px; margin-bottom: 14px; font-size: 13px; color: #0D9488;">
+                    <div id="cryptoNetworkBadge" style="font-size: 11px; color: #475569; margin-bottom: 4px;">USDT — TRON (TRC20)</div>
                     Send exact <strong id="cryptoPayAmountDisplay">49.00 USDT</strong>
-                    <button type="button" onclick="copyCheckoutText('cryptoPayAmountRaw')" style="margin-left: 6px; background: rgba(45,212,191,0.2); border: none; color: #2DD4BF; border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer;">Copy</button>
+                    <button type="button" onclick="copyCheckoutText('cryptoPayAmountRaw')" style="margin-left: 6px; background: rgba(45,212,191,0.2); border: none; color: #0D9488; border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer;">Copy</button>
                     <input type="hidden" id="cryptoPayAmountRaw">
                     <input type="hidden" id="cryptoActiveInvoiceNumber">
                 </div>
@@ -8555,12 +8868,12 @@ if (!headers_sent()) {
                 <div style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px;">
                     <span style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 6px;">Dedicated Deposit Address</span>
                     <div style="display: flex; gap: 6px; align-items: center;">
-                        <input type="text" id="cryptoAddressInput" readonly style="flex: 1; background: transparent; border: none; color: #FFF; font-family: monospace; font-size: 12px; text-align: center;" onclick="this.select()">
-                        <button type="button" onclick="copyCheckoutText('cryptoAddressInput')" style="background: rgba(129,140,248,0.2); border: none; color: #A5B4FC; border-radius: 6px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;">Copy</button>
+                        <input type="text" id="cryptoAddressInput" readonly style="flex: 1; background: transparent; border: none; color: #0F172A; font-family: monospace; font-size: 12px; text-align: center;" onclick="this.select()">
+                        <button type="button" onclick="copyCheckoutText('cryptoAddressInput')" style="background: rgba(129,140,248,0.2); border: none; color: #4F46E5; border-radius: 6px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;">Copy</button>
                     </div>
                 </div>
                 <div style="display: flex; gap: 8px; margin-bottom: 14px;">
-                    <input type="text" id="cryptoManualTxHash" placeholder="Optional: Paste TxHash for instant verification..." style="flex: 1; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; color: #FFF; font-family: monospace; font-size: 11.5px;">
+                    <input type="text" id="cryptoManualTxHash" placeholder="Optional: Paste TxHash for instant verification..." style="flex: 1; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; color: #0F172A; font-family: monospace; font-size: 11.5px;">
                     <button type="button" class="btn btn-primary" style="padding: 9px 14px; font-size: 12px;" onclick="verifyCryptoInvoiceNow()">Verify Now</button>
                 </div>
                 <div id="cryptoLiveStatusRow" style="display: flex; justify-content: center; align-items: center; gap: 8px; color: #F59E0B; font-size: 12.5px;">
@@ -8596,7 +8909,7 @@ if (!headers_sent()) {
             word-break: break-word;
         }
         .chat-bubble-agent {
-            background: #181B26;
+            background: #F8FAFC;
             color: #FFF;
             border: 1px solid #272A3B;
             border-radius: 16px 16px 16px 4px;
@@ -8623,15 +8936,15 @@ if (!headers_sent()) {
     <!-- FLOATING LIVE CHAT POPUP WINDOW -->
     <div id="liveChatWidgetWindow" style="display: none; position: fixed; bottom: 85px; right: 24px; width: 380px; max-width: calc(100vw - 32px); height: 530px; max-height: calc(100vh - 120px); background: rgba(15, 17, 26, 0.96); backdrop-filter: blur(20px); border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 20px; z-index: 99999; flex-direction: column; overflow: hidden; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7); animation: slideUpChat 0.25s cubic-bezier(0.16, 1, 0.3, 1);">
         <!-- Chat Header -->
-        <div style="background: linear-gradient(135deg, #181B26, #0F111A); border-bottom: 1px solid rgba(255,255,255,0.08); padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;">
+        <div style="background: linear-gradient(135deg, #F8FAFC, #FFFFFF); border-bottom: 1px solid rgba(15, 23, 42, 0.04); padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;">
             <div style="display: flex; align-items: center; gap: 12px;">
                 <div style="position: relative; width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #2DD4BF, #06B6D4); display: flex; align-items: center; justify-content: center; font-size: 18px;">
                     🛡️
-                    <span style="position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; border-radius: 50%; background: #10B981; border: 2px solid #181B26;"></span>
+                    <span style="position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; border-radius: 50%; background: #10B981; border: 2px solid #F8FAFC;"></span>
                 </div>
                 <div>
-                    <h4 style="font-size: 15px; color: #FFF; margin: 0; font-weight: 700;">AntiProfiles Support</h4>
-                    <span style="font-size: 11px; color: #2DD4BF; display: flex; align-items: center; gap: 4px;">⚡ Active • Instant 24/7 Replies</span>
+                    <h4 style="font-size: 15px; color: #0F172A; margin: 0; font-weight: 700;">AntiProfiles Support</h4>
+                    <span style="font-size: 11px; color: #0D9488; display: flex; align-items: center; gap: 4px;">⚡ Active • Instant 24/7 Replies</span>
                 </div>
             </div>
             <button onclick="toggleLiveChatWidget()" style="background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; padding: 4px; line-height: 1;">✕</button>
@@ -8641,23 +8954,23 @@ if (!headers_sent()) {
         <div id="liveChatMessagesStream" style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; background: rgba(10, 11, 16, 0.6);">
             <!-- Welcome default bot message -->
             <div class="chat-bubble-agent">
-                <span style="font-size: 11px; color: #2DD4BF; font-weight: 700; display: block;">AntiProfiles Support Team</span>
+                <span style="font-size: 11px; color: #0D9488; font-weight: 700; display: block;">AntiProfiles Support Team</span>
                 <p style="font-size: 13px; margin-top: 4px; line-height: 1.4;">Hello! 👋 Welcome to AntiProfiles. How can we help you with browser profiles, proxies, or subscriptions today?</p>
                 <span style="font-size: 10px; color: var(--text-muted); display: block; margin-top: 4px;">Just now</span>
             </div>
         </div>
 
         <!-- Guest Identity Form Bar (Shown for non-logged in visitors) -->
-        <div id="liveChatGuestBar" style="display: none; padding: 10px 14px; background: #181B26; border-top: 1px solid var(--border); font-size: 12px;">
+        <div id="liveChatGuestBar" style="display: none; padding: 10px 14px; background: #F8FAFC; border-top: 1px solid var(--border); font-size: 12px;">
             <div style="display: flex; gap: 8px;">
-                <input type="text" id="liveChatGuestName" placeholder="Your Name" style="flex: 1; background: #0A0B10; border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; color: #FFF; font-size: 12px;">
-                <input type="email" id="liveChatGuestEmail" placeholder="Your Email" style="flex: 1; background: #0A0B10; border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; color: #FFF; font-size: 12px;">
+                <input type="text" id="liveChatGuestName" placeholder="Your Name" style="flex: 1; background: #F8FAFC; border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; color: #0F172A; font-size: 12px;">
+                <input type="email" id="liveChatGuestEmail" placeholder="Your Email" style="flex: 1; background: #F8FAFC; border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; color: #0F172A; font-size: 12px;">
             </div>
         </div>
 
         <!-- Chat Input Bar -->
-        <form onsubmit="handleSendLiveChatMessage(event)" style="display: flex; gap: 8px; padding: 12px 14px; background: #12141F; border-top: 1px solid rgba(255,255,255,0.06); align-items: center;">
-            <input type="text" id="liveChatInput" placeholder="Type your message here..." required autocomplete="off" style="flex: 1; background: #0A0B10; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; color: #FFF; font-size: 13px;">
+        <form onsubmit="handleSendLiveChatMessage(event)" style="display: flex; gap: 8px; padding: 12px 14px; background: #F8FAFC; border-top: 1px solid rgba(15, 23, 42, 0.04); align-items: center;">
+            <input type="text" id="liveChatInput" placeholder="Type your message here..." required autocomplete="off" style="flex: 1; background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; color: #0F172A; font-size: 13px;">
             <button type="submit" id="btnLiveChatSend" style="background: linear-gradient(135deg, #2DD4BF, #06B6D4); border: none; border-radius: 10px; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #000; font-size: 15px; font-weight: 800;">➤</button>
         </form>
     </div>
@@ -8703,7 +9016,7 @@ if (!headers_sent()) {
                 if (statusBox) {
                     statusBox.style.display = 'block';
                     statusBox.style.background = 'rgba(239,68,68,0.15)';
-                    statusBox.style.color = '#F87171';
+                    statusBox.style.color = '#DC2626';
                     statusBox.innerText = '❌ Please fill in your name, email, and message.';
                 }
                 return false;
@@ -8717,7 +9030,7 @@ if (!headers_sent()) {
             if (statusBox) {
                 statusBox.style.display = 'block';
                 statusBox.style.background = 'rgba(99,102,241,0.15)';
-                statusBox.style.color = '#818CF8';
+                statusBox.style.color = '#4F46E5';
                 statusBox.innerText = '⏳ Delivering your message to info@antiprofiles.com...';
             }
 
@@ -8745,7 +9058,7 @@ if (!headers_sent()) {
                     if (statusBox) {
                         statusBox.style.display = 'block';
                         statusBox.style.background = 'rgba(45,212,191,0.15)';
-                        statusBox.style.color = '#2DD4BF';
+                        statusBox.style.color = '#0D9488';
                         statusBox.innerText = '✅ ' + (data.message || 'Thank you for your message! Our team has received it at info@antiprofiles.com and will reply shortly.');
                     }
                     document.getElementById('publicContactForm').reset();
@@ -8754,7 +9067,7 @@ if (!headers_sent()) {
                     if (statusBox) {
                         statusBox.style.display = 'block';
                         statusBox.style.background = 'rgba(239,68,68,0.15)';
-                        statusBox.style.color = '#F87171';
+                        statusBox.style.color = '#DC2626';
                         statusBox.innerText = '❌ ' + (data.error || 'Failed to send message. Please try again.');
                     }
                 }
@@ -8762,7 +9075,7 @@ if (!headers_sent()) {
                 if (statusBox) {
                     statusBox.style.display = 'block';
                     statusBox.style.background = 'rgba(239,68,68,0.15)';
-                    statusBox.style.color = '#F87171';
+                    statusBox.style.color = '#DC2626';
                     statusBox.innerText = '❌ Network connection error. Please try again.';
                 }
             } finally {
@@ -8799,7 +9112,7 @@ if (!headers_sent()) {
             if (!name || name.length < 2) {
                 msg.style.display = 'block';
                 msg.style.background = 'rgba(239,68,68,0.2)';
-                msg.style.color = '#F87171';
+                msg.style.color = '#DC2626';
                 msg.style.border = 'none';
                 msg.innerText = 'Please enter your full name (at least 2 characters).';
                 return false;
@@ -8808,7 +9121,7 @@ if (!headers_sent()) {
             if (!email || !email.includes('@')) {
                 msg.style.display = 'block';
                 msg.style.background = 'rgba(239,68,68,0.2)';
-                msg.style.color = '#F87171';
+                msg.style.color = '#DC2626';
                 msg.style.border = 'none';
                 msg.innerText = 'Please enter a valid email address.';
                 return false;
@@ -8817,7 +9130,7 @@ if (!headers_sent()) {
             if (!password || password.length < 6) {
                 msg.style.display = 'block';
                 msg.style.background = 'rgba(239,68,68,0.2)';
-                msg.style.color = '#F87171';
+                msg.style.color = '#DC2626';
                 msg.style.border = 'none';
                 msg.innerText = 'Password must be at least 6 characters long.';
                 return false;
@@ -8826,7 +9139,7 @@ if (!headers_sent()) {
             if (password !== confirmPassword) {
                 msg.style.display = 'block';
                 msg.style.background = 'rgba(239,68,68,0.2)';
-                msg.style.color = '#F87171';
+                msg.style.color = '#DC2626';
                 msg.style.border = 'none';
                 msg.innerText = 'Passwords do not match. Please check and try again.';
                 return false;
@@ -8848,7 +9161,7 @@ if (!headers_sent()) {
 
             msg.style.display = 'block';
             msg.style.background = 'rgba(99,102,241,0.2)';
-            msg.style.color = '#818CF8';
+            msg.style.color = '#4F46E5';
             msg.style.border = 'none';
             msg.innerText = 'Creating account & dispatching verification email...';
 
@@ -8876,7 +9189,7 @@ if (!headers_sent()) {
                         const safeEmail = (typeof window.escapeHtml === 'function') ? window.escapeHtml(email) : String(email).replace(/[<>&'"]/g, '');
                         msg.style.display = 'block';
                         msg.style.background = 'rgba(45,212,191,0.12)';
-                        msg.style.color = '#2DD4BF';
+                        msg.style.color = '#0D9488';
                         msg.style.border = '1px solid rgba(45,212,191,0.3)';
                         msg.style.borderRadius = '12px';
                         msg.style.padding = '16px';
@@ -8884,11 +9197,11 @@ if (!headers_sent()) {
                             <div style="font-size: 15px; font-weight: 800; margin-bottom: 6px; display:flex; align-items:center; gap:8px;">
                                 <span>✉️</span> <span>Verification Email Sent!</span>
                             </div>
-                            <div style="font-size: 13px; color: #CBD5E1; line-height: 1.5; margin-bottom: 14px;">
-                                We've sent a verification link to <strong style="color:#FFF;">${safeEmail}</strong>. Please check your inbox and click the link to activate your account.
+                            <div style="font-size: 13px; color: #334155; line-height: 1.5; margin-bottom: 14px;">
+                                We've sent a verification link to <strong style="color: #0F172A;">${safeEmail}</strong>. Please check your inbox and click the link to activate your account.
                             </div>
                             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                                <button type="button" class="btn btn-outline" style="padding: 7px 14px; font-size: 12px; border-color: #2DD4BF; color: #2DD4BF;" onclick="resendVerificationEmail('${safeEmail}', this)">🔄 Resend Verification Email</button>
+                                <button type="button" class="btn btn-outline" style="padding: 7px 14px; font-size: 12px; border-color: #2DD4BF; color: #0D9488;" onclick="resendVerificationEmail('${safeEmail}', this)">🔄 Resend Verification Email</button>
                                 <button type="button" class="btn btn-outline" style="padding: 7px 14px; font-size: 12px;" onclick="openModal('login')">Go to Sign In</button>
                             </div>
                         `;
@@ -8897,7 +9210,7 @@ if (!headers_sent()) {
                         }
                     } else {
                         msg.style.background = 'rgba(45,212,191,0.2)';
-                        msg.style.color = '#2DD4BF';
+                        msg.style.color = '#0D9488';
                         msg.innerText = data.message || 'Account created successfully! Opening dashboard...';
 
                         if (data.sessionToken) {
@@ -8920,7 +9233,7 @@ if (!headers_sent()) {
                     }
                 } else {
                     msg.style.background = 'rgba(239,68,68,0.2)';
-                    msg.style.color = '#F87171';
+                    msg.style.color = '#DC2626';
                     msg.style.border = 'none';
                     msg.innerText = data.error || 'Registration failed. Please try again.';
                     if (submitBtn) {
@@ -8932,7 +9245,7 @@ if (!headers_sent()) {
                 }
             } catch(err) {
                 msg.style.background = 'rgba(239,68,68,0.2)';
-                msg.style.color = '#F87171';
+                msg.style.color = '#DC2626';
                 msg.style.border = 'none';
                 msg.innerText = err.message || 'Unable to connect to authentication server. Please check your connection and try again.';
                 if (submitBtn) {
@@ -9105,7 +9418,7 @@ if (!headers_sent()) {
                 if (msg) {
                     msg.style.display = 'block';
                     msg.style.background = 'rgba(239,68,68,0.2)';
-                    msg.style.color = '#F87171';
+                    msg.style.color = '#DC2626';
                     msg.innerText = 'Please enter a valid Google Account email address.';
                 }
                 return false;
@@ -9135,7 +9448,7 @@ if (!headers_sent()) {
             if (msg) {
                 msg.style.display = 'block';
                 msg.style.background = 'rgba(99,102,241,0.2)';
-                msg.style.color = '#818CF8';
+                msg.style.color = '#4F46E5';
                 msg.innerText = 'Authenticating with Google Account...';
             }
 
@@ -9159,7 +9472,7 @@ if (!headers_sent()) {
                 if (data.success && data.sessionToken && data.user) {
                     if (msg) {
                         msg.style.background = 'rgba(45,212,191,0.2)';
-                        msg.style.color = '#2DD4BF';
+                        msg.style.color = '#0D9488';
                         msg.innerText = 'Google Sign-In successful! Opening dashboard...';
                     }
 
@@ -9181,7 +9494,7 @@ if (!headers_sent()) {
                 } else {
                     if (msg) {
                         msg.style.background = 'rgba(239,68,68,0.2)';
-                        msg.style.color = '#F87171';
+                        msg.style.color = '#DC2626';
                         msg.innerText = data.error || 'Google Sign-In failed. Please try again.';
                     }
                     // Re-enable buttons on failure
@@ -9192,7 +9505,7 @@ if (!headers_sent()) {
             } catch(err) {
                 if (msg) {
                     msg.style.background = 'rgba(239,68,68,0.2)';
-                    msg.style.color = '#F87171';
+                    msg.style.color = '#DC2626';
                     msg.innerText = err.message || 'Unable to connect to authentication server. Please try again.';
                 }
                 // Re-enable buttons on error
@@ -9371,11 +9684,11 @@ if (!headers_sent()) {
                         if (isExpired) {
                             subStatusElem.innerText = 'EXPIRED (LOCKED)';
                             subStatusElem.style.background = 'rgba(239, 68, 68, 0.2)';
-                            subStatusElem.style.color = '#F87171';
+                            subStatusElem.style.color = '#DC2626';
                         } else if (isTrial) {
                             subStatusElem.innerText = 'FREE TRIAL';
                             subStatusElem.style.background = 'rgba(45, 212, 191, 0.2)';
-                            subStatusElem.style.color = '#2DD4BF';
+                            subStatusElem.style.color = '#0D9488';
                         } else {
                             subStatusElem.innerText = (lic.subscription_status || 'ACTIVE').toUpperCase();
                             subStatusElem.style.background = 'rgba(16, 185, 129, 0.15)';
@@ -9553,14 +9866,14 @@ if (!headers_sent()) {
             if (newPassword && newPassword !== confirmPassword) {
                 msg.style.display = 'block';
                 msg.style.background = 'rgba(239,68,68,0.2)';
-                msg.style.color = '#F87171';
+                msg.style.color = '#DC2626';
                 msg.innerText = 'New passwords do not match.';
                 return;
             }
 
             msg.style.display = 'block';
             msg.style.background = 'rgba(99,102,241,0.2)';
-            msg.style.color = '#818CF8';
+            msg.style.color = '#4F46E5';
             msg.innerText = 'Saving profile changes...';
 
             try {
@@ -9575,7 +9888,7 @@ if (!headers_sent()) {
                 const data = await res.json();
                 if (data.success) {
                     msg.style.background = 'rgba(45,212,191,0.2)';
-                    msg.style.color = '#2DD4BF';
+                    msg.style.color = '#0D9488';
                     msg.innerText = 'Profile updated successfully!';
 
                     localStorage.setItem('user', JSON.stringify(data.user));
@@ -9586,12 +9899,12 @@ if (!headers_sent()) {
                     document.getElementById('uConfirmNewPassword').value = '';
                 } else {
                     msg.style.background = 'rgba(239,68,68,0.2)';
-                    msg.style.color = '#F87171';
+                    msg.style.color = '#DC2626';
                     msg.innerText = data.error || 'Failed to update profile.';
                 }
             } catch(e) {
                 msg.style.background = 'rgba(239,68,68,0.2)';
-                msg.style.color = '#F87171';
+                msg.style.color = '#DC2626';
                 msg.innerText = 'Network error while updating profile.';
             }
         }
@@ -9779,7 +10092,7 @@ if (!headers_sent()) {
                     thread.innerHTML = data.messages.map(m => {
                         const isAgent = m.sender_type === 'agent';
                         return `
-                            <div class="${isAgent ? 'chat-bubble-agent' : 'chat-bubble-user'}" style="${isAgent ? 'align-self:flex-start; background:#181B26; color:#FFF; border:1px solid #272A3B;' : 'align-self:flex-end; background:#2DD4BF; color:#000;'}">
+                            <div class="${isAgent ? 'chat-bubble-agent' : 'chat-bubble-user'}" style="${isAgent ? 'align-self:flex-start; background:#F8FAFC; color: #0F172A; border:1px solid #E2E8F0;' : 'align-self:flex-end; background:#2DD4BF; color:#000;'}">
                                 <span style="font-size: 11px; font-weight: 700; color: ${isAgent ? '#2DD4BF' : '#000'}; display: block; margin-bottom: 2px;">${isAgent ? (m.sender_name || 'AntiProfiles Support') : 'You'}</span>
                                 <p style="font-size: 13px; margin: 0; line-height: 1.4;">${m.message.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
                                 <span style="font-size: 10px; opacity: 0.7; display: block; margin-top: 4px;">${m.created_at || 'Just now'}</span>
@@ -10170,7 +10483,7 @@ if (!headers_sent()) {
                 } else if (msg) {
                     msg.style.display = 'block';
                     msg.style.background = 'rgba(239,68,68,0.16)';
-                    msg.style.color = '#F87171';
+                    msg.style.color = '#DC2626';
                     msg.innerText = data.error || 'Could not initialize 2FA setup.';
                 }
             } catch(e) {}
@@ -10258,7 +10571,7 @@ if (!headers_sent()) {
                 });
                 const data = await res.json();
                 if (!data.success) {
-                    box.innerHTML = '<p style="color:#F87171;font-size:12.5px;margin:0;">' + (data.error || 'Could not load workspaces') + '</p>';
+                    box.innerHTML = '<p style="color: #DC2626;font-size:12.5px;margin:0;">' + (data.error || 'Could not load workspaces') + '</p>';
                     return;
                 }
                 const list = data.workspaces || [];
@@ -10270,8 +10583,8 @@ if (!headers_sent()) {
                     const safeName = String(w.name || '').replace(/[<>&"]/g, (c) => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
                     const safeRole = String(w.role || 'operator').toUpperCase();
                     return '<div style="padding:12px 14px;border-radius:10px;background:rgba(15,23,42,0.65);border:1px solid rgba(148,163,184,0.18);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">'
-                        + '<div><div style="color:#FFF;font-weight:700;font-size:13.5px;">' + safeName + ' <span style="margin-left:6px;font-size:10px;padding:2px 8px;border-radius:999px;background:rgba(99,102,241,0.2);color:#A5B4FC;">' + safeRole + '</span></div>'
-                        + '<div style="color:#94A3B8;font-size:11.5px;margin-top:3px;">Members: ' + (w.member_count || 1) + ' • Shared Profiles: ' + (w.shared_profile_count || 0) + '</div></div>'
+                        + '<div><div style="color: #0F172A;font-weight:700;font-size:13.5px;">' + safeName + ' <span style="margin-left:6px;font-size:10px;padding:2px 8px;border-radius:999px;background:rgba(99,102,241,0.2);color: #4F46E5;">' + safeRole + '</span></div>'
+                        + '<div style="color: #475569;font-size:11.5px;margin-top:3px;">Members: ' + (w.member_count || 1) + ' • Shared Profiles: ' + (w.shared_profile_count || 0) + '</div></div>'
                         + '<div style="display:flex;gap:8px;flex-wrap:wrap;">'
                         + '<button type="button" onclick="inviteMyCloudTeam(\'' + w.id + '\')" class="btn btn-outline" style="padding:6px 12px;font-size:11.5px;border-radius:8px;">Invite Member</button>'
                         + '</div></div>';
@@ -10376,9 +10689,9 @@ if (!headers_sent()) {
                     const safeName = String(p.name || '').replace(/[<>&"]/g, (c) => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
                     const safeDesc = String(p.description || '').replace(/[<>&"]/g, (c) => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
                     return '<div style="padding:14px;border-radius:10px;background:rgba(15,23,42,0.65);border:1px solid rgba(148,163,184,0.18);display:flex;flex-direction:column;justify-content:space-between;gap:10px;">'
-                        + '<div><div style="color:#FFF;font-weight:700;font-size:13px;">' + safeName + '</div>'
-                        + '<div style="color:#2DD4BF;font-weight:800;font-size:18px;margin:4px 0;">' + (price <= 0 ? 'FREE' : ('$' + price.toFixed(2))) + '</div>'
-                        + '<div style="color:#94A3B8;font-size:11.5px;line-height:1.4;">' + safeDesc + '</div></div>'
+                        + '<div><div style="color: #0F172A;font-weight:700;font-size:13px;">' + safeName + '</div>'
+                        + '<div style="color: #0D9488;font-weight:800;font-size:18px;margin:4px 0;">' + (price <= 0 ? 'FREE' : ('$' + price.toFixed(2))) + '</div>'
+                        + '<div style="color: #475569;font-size:11.5px;line-height:1.4;">' + safeDesc + '</div></div>'
                         + '<button type="button" onclick="buyMyProxyPackage(\'' + p.id + '\')" class="btn btn-primary" style="padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700;">' + (price <= 0 ? 'Claim Free Trial' : 'Buy Proxy') + '</button></div>';
                 }).join('');
 
@@ -10387,8 +10700,8 @@ if (!headers_sent()) {
                     const oData = await oRes.json();
                     const orders = oData.orders || [];
                     if (orders.length > 0) {
-                        ordBox.innerHTML = '<div style="color:#E2E8F0;font-weight:700;font-size:12.5px;margin-top:4px;">Active Purchased Proxies (' + orders.length + ')</div>'
-                            + orders.slice(0, 6).map((o) => '<div style="padding:10px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.15);font-size:12px;color:#CBD5E1;font-family:monospace;">'
+                        ordBox.innerHTML = '<div style="color: #0F172A;font-weight:700;font-size:12.5px;margin-top:4px;">Active Purchased Proxies (' + orders.length + ')</div>'
+                            + orders.slice(0, 6).map((o) => '<div style="padding:10px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.15);font-size:12px;color: #334155;font-family:monospace;">'
                                 + o.package_name + ' [' + o.country + '] — ' + o.protocol + '://' + o.username + ':' + o.password + '@' + o.host + ':' + o.port
                                 + '</div>').join('');
                     }
@@ -10440,7 +10753,7 @@ if (!headers_sent()) {
                 if (msg) {
                     msg.style.display = 'block';
                     msg.style.background = 'rgba(239,68,68,0.2)';
-                    msg.style.color = '#F87171';
+                    msg.style.color = '#DC2626';
                     msg.innerText = '❌ SMTP Host is required when SMTP Delivery is enabled.';
                 }
                 return;
@@ -10454,7 +10767,7 @@ if (!headers_sent()) {
             if (msg) {
                 msg.style.display = 'block';
                 msg.style.background = 'rgba(99,102,241,0.2)';
-                msg.style.color = '#818CF8';
+                msg.style.color = '#4F46E5';
                 msg.innerText = 'Saving SMTP configuration...';
             }
 
@@ -10487,7 +10800,7 @@ if (!headers_sent()) {
                 if (data.success) {
                     if (msg) {
                         msg.style.background = 'rgba(45,212,191,0.2)';
-                        msg.style.color = '#2DD4BF';
+                        msg.style.color = '#0D9488';
                         msg.innerText = '✅ ' + (data.message || 'SMTP settings saved and active for both Website and Applications!');
                     }
                     const passInput = document.getElementById('smtpPass');
@@ -10496,14 +10809,14 @@ if (!headers_sent()) {
                 } else {
                     if (msg) {
                         msg.style.background = 'rgba(239,68,68,0.2)';
-                        msg.style.color = '#F87171';
+                        msg.style.color = '#DC2626';
                         msg.innerText = '❌ Failed to save: ' + (data.error || 'Unknown error');
                     }
                 }
             } catch(e) {
                 if (msg) {
                     msg.style.background = 'rgba(239,68,68,0.2)';
-                    msg.style.color = '#F87171';
+                    msg.style.color = '#DC2626';
                     msg.innerText = '❌ Network error saving SMTP configuration.';
                 }
             } finally {
@@ -10539,7 +10852,7 @@ if (!headers_sent()) {
 
             if (resultsBox) {
                 resultsBox.style.display = 'block';
-                resultsBox.innerHTML = '<div style="color:#818CF8;">⏳ Connecting to ' + host + ':' + port + ' and testing SMTP handshake...</div>';
+                resultsBox.innerHTML = '<div style="color: #4F46E5;">⏳ Connecting to ' + host + ':' + port + ' and testing SMTP handshake...</div>';
             }
 
             try {
@@ -10565,8 +10878,8 @@ if (!headers_sent()) {
                     html += '<div style="display:flex; flex-direction:column; gap:6px;">';
                     for (const [step, info] of Object.entries(d)) {
                         const isPass = info.status === 'PASS';
-                        html += '<div style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.3); padding:6px 10px; border-radius:6px;">';
-                        html += '<span style="text-transform:uppercase; font-weight:600; color:#94A3B8;">' + step + '</span>';
+                        html += '<div style="display:flex; justify-content:space-between; align-items:center; background:rgba(15, 23, 42, 0.04); padding:6px 10px; border-radius:6px;">';
+                        html += '<span style="text-transform:uppercase; font-weight:600; color: #475569;">' + step + '</span>';
                         html += '<span style="color:' + (isPass ? '#2DD4BF' : '#F87171') + '; font-weight:700;">' + (isPass ? '✓ PASS' : '✗ FAIL') + ' (' + (info.detail || '') + ')</span>';
                         html += '</div>';
                     }
@@ -10574,12 +10887,12 @@ if (!headers_sent()) {
                 }
 
                 if (data.error) {
-                    html += '<div style="margin-top:8px; color:#F87171;"><strong>Error:</strong> ' + data.error + '</div>';
+                    html += '<div style="margin-top:8px; color: #DC2626;"><strong>Error:</strong> ' + data.error + '</div>';
                 }
 
                 if (resultsBox) resultsBox.innerHTML = html;
             } catch(e) {
-                if (resultsBox) resultsBox.innerHTML = '<div style="color:#F87171;">❌ Network error testing SMTP server.</div>';
+                if (resultsBox) resultsBox.innerHTML = '<div style="color: #DC2626;">❌ Network error testing SMTP server.</div>';
             } finally {
                 if (testBtn) {
                     testBtn.disabled = false;
@@ -10616,7 +10929,7 @@ if (!headers_sent()) {
 
             if (resultsBox) {
                 resultsBox.style.display = 'block';
-                resultsBox.innerHTML = '<div style="color:#818CF8;">⏳ Dispatching live test email to ' + recipient + '...</div>';
+                resultsBox.innerHTML = '<div style="color: #4F46E5;">⏳ Dispatching live test email to ' + recipient + '...</div>';
             }
 
             try {
@@ -10637,15 +10950,15 @@ if (!headers_sent()) {
                 if (data.success) {
                     if (resultsBox) {
                         const srvReplyHtml = data.serverReply ? '<div style="color:#64748B; font-size:11px; margin-top:4px; font-family:monospace;">SMTP Server: ' + String(data.serverReply).replace(/</g, '&lt;') + '</div>' : '';
-                        resultsBox.innerHTML = '<div style="color:#2DD4BF; font-weight:700;">✓ ' + (data.message || 'Test email accepted by SMTP server!') + '</div>' + srvReplyHtml + '<div style="color:#94A3B8; font-size:11px; margin-top:4px;">Check inbox/spam folder for ' + recipient + '</div>';
+                        resultsBox.innerHTML = '<div style="color: #0D9488; font-weight:700;">✓ ' + (data.message || 'Test email accepted by SMTP server!') + '</div>' + srvReplyHtml + '<div style="color: #475569; font-size:11px; margin-top:4px;">Check inbox/spam folder for ' + recipient + '</div>';
                     }
                 } else {
                     if (resultsBox) {
-                        resultsBox.innerHTML = '<div style="color:#F87171; font-weight:700;">✗ ' + (data.error || 'Failed to dispatch test email.') + '</div>';
+                        resultsBox.innerHTML = '<div style="color: #DC2626; font-weight:700;">✗ ' + (data.error || 'Failed to dispatch test email.') + '</div>';
                     }
                 }
             } catch(e) {
-                if (resultsBox) resultsBox.innerHTML = '<div style="color:#F87171;">❌ Network error delivering test email.</div>';
+                if (resultsBox) resultsBox.innerHTML = '<div style="color: #DC2626;">❌ Network error delivering test email.</div>';
             } finally {
                 if (sendBtn) {
                     sendBtn.disabled = false;
@@ -10689,12 +11002,12 @@ if (!headers_sent()) {
                     renderEmailLogsTable(data.data, data.total, page, data.limit);
                 } else {
                     if (tbody) {
-                        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:20px; color:#F87171;">Failed to load email logs.</td></tr>';
+                        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:20px; color: #DC2626;">Failed to load email logs.</td></tr>';
                     }
                 }
             } catch(e) {
                 if (tbody) {
-                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:20px; color:#F87171;">Network error loading email logs.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:20px; color: #DC2626;">Network error loading email logs.</td></tr>';
                 }
             }
         }
@@ -10714,23 +11027,23 @@ if (!headers_sent()) {
             logs.forEach((log, index) => {
                 const isSent = log.status === 'sent';
                 const statusBadge = isSent
-                    ? '<span style="background:rgba(45,212,191,0.15); border:1px solid rgba(45,212,191,0.3); color:#2DD4BF; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:700;">✓ Delivered</span>'
-                    : '<span style="background:rgba(239,68,68,0.15); border:1px solid rgba(239,68,68,0.3); color:#F87171; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:700;">⚠️ Failed</span>';
+                    ? '<span style="background:rgba(45,212,191,0.15); border:1px solid rgba(45,212,191,0.3); color: #0D9488; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:700;">✓ Delivered</span>'
+                    : '<span style="background:rgba(239,68,68,0.15); border:1px solid rgba(239,68,68,0.3); color: #DC2626; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:700;">⚠️ Failed</span>';
 
-                const typeBadge = '<span style="background:rgba(99,102,241,0.15); color:#818CF8; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:600; text-transform:uppercase;">' + escapeHtml(log.email_type || 'system') + '</span>';
+                const typeBadge = '<span style="background:rgba(99,102,241,0.15); color: #4F46E5; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:600; text-transform:uppercase;">' + escapeHtml(log.email_type || 'system') + '</span>';
 
-                html += '<tr style="border-bottom:1px solid #1E2333;">';
-                html += '<td style="padding:10px 12px; font-weight:600; color:#FFF;">' + escapeHtml(log.recipient) + '</td>';
+                html += '<tr style="border-bottom:1px solid #E2E8F0;">';
+                html += '<td style="padding:10px 12px; font-weight:600; color: #0F172A;">' + escapeHtml(log.recipient) + '</td>';
                 html += '<td style="padding:10px 12px;">' + typeBadge + '</td>';
-                html += '<td style="padding:10px 12px; color:#CBD5E1; max-width:200px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(log.subject) + '</td>';
-                html += '<td style="padding:10px 12px; color:#94A3B8; text-transform:uppercase; font-size:11px;">' + escapeHtml(log.delivery_method || 'smtp') + '</td>';
+                html += '<td style="padding:10px 12px; color: #334155; max-width:200px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(log.subject) + '</td>';
+                html += '<td style="padding:10px 12px; color: #475569; text-transform:uppercase; font-size:11px;">' + escapeHtml(log.delivery_method || 'smtp') + '</td>';
                 html += '<td style="padding:10px 12px;">' + statusBadge + '</td>';
-                html += '<td style="padding:10px 12px; color:#94A3B8; font-size:12px;">' + new Date(log.created_at).toLocaleString() + '</td>';
+                html += '<td style="padding:10px 12px; color: #475569; font-size:12px;">' + new Date(log.created_at).toLocaleString() + '</td>';
                 html += '<td style="padding:10px 12px;">';
                 if (log.error_message) {
-                    html += '<button onclick="showEmailDiagModal(' + index + ')" class="btn btn-outline" style="padding:3px 8px; font-size:11px; color:#F87171; border-color:rgba(239,68,68,0.4);">View Error</button>';
+                    html += '<button onclick="showEmailDiagModal(' + index + ')" class="btn btn-outline" style="padding:3px 8px; font-size:11px; color: #DC2626; border-color:rgba(239,68,68,0.4);">View Error</button>';
                 } else {
-                    html += '<span style="color:#2DD4BF; font-size:12px;">250 OK</span>';
+                    html += '<span style="color: #0D9488; font-size:12px;">250 OK</span>';
                 }
                 html += '</td>';
                 html += '</tr>';
@@ -10799,10 +11112,10 @@ if (!headers_sent()) {
                         openAdminSupportThread(_activeSupportConvId, true);
                     }
                 } else {
-                    container.innerHTML = `<div style="text-align:center; color:#F87171; padding:20px;">${data.error || 'Failed to load conversations.'}</div>`;
+                    container.innerHTML = `<div style="text-align:center; color: #DC2626; padding:20px;">${data.error || 'Failed to load conversations.'}</div>`;
                 }
             } catch(e) {
-                container.innerHTML = '<div style="text-align:center; color:#F87171; padding:20px;">Network error connecting to support service.</div>';
+                container.innerHTML = '<div style="text-align:center; color: #DC2626; padding:20px;">Network error connecting to support service.</div>';
             }
         }
 
@@ -10856,8 +11169,8 @@ if (!headers_sent()) {
                     <div onclick="openAdminSupportThread('${c.id}')" style="background: ${isSelected ? 'rgba(45,212,191,0.12)' : 'var(--bg-input)'}; border: 1px solid ${isSelected ? '#2DD4BF' : 'var(--border)'}; border-radius: 10px; padding: 12px 14px; cursor: pointer; transition: all 0.15s ease;">
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
                             <div style="display: flex; align-items: center; gap: 8px;">
-                                <strong style="color: #FFF; font-size: 14px;">${c.display_name || 'Visitor'}</strong>
-                                <span style="background: rgba(129,140,248,0.15); color: #818CF8; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; text-transform: capitalize;">${c.plan_name || 'Guest'}</span>
+                                <strong style="color: #0F172A; font-size: 14px;">${c.display_name || 'Visitor'}</strong>
+                                <span style="background: rgba(129,140,248,0.15); color: #4F46E5; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; text-transform: capitalize;">${c.plan_name || 'Guest'}</span>
                             </div>
                             <span style="font-size: 10px; color: ${statusColor}; background: ${statusBg}; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase;">
                                 ${c.status || 'open'}
@@ -10867,7 +11180,7 @@ if (!headers_sent()) {
                             ${c.display_email || 'No email provided'}
                         </div>
                         <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <p style="font-size: 12px; color: #CBD5E1; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px;">
+                            <p style="font-size: 12px; color: #334155; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px;">
                                 ${c.last_message_preview || 'No messages yet'}
                             </p>
                             ${unread > 0 ? `<span style="background:#EF4444; color:#FFF; font-size:10px; font-weight:800; padding:1px 6px; border-radius:10px;">${unread}</span>` : ''}
@@ -10889,7 +11202,7 @@ if (!headers_sent()) {
             const safeMsg = (messageText || '').replace(/</g, "&lt;").replace(/>/g, "&gt;");
             const bubbleDiv = document.createElement('div');
             bubbleDiv.className = isAgent ? 'chat-bubble-agent' : 'chat-bubble-user';
-            bubbleDiv.style.cssText = isAgent ? 'align-self:flex-end; background:#181B26; color:#FFF; border:1px solid #2DD4BF;' : 'align-self:flex-start; background:var(--bg-input); color:#FFF; border:1px solid var(--border);';
+            bubbleDiv.style.cssText = isAgent ? 'align-self:flex-end; background: #F8FAFC; color:#FFF; border:1px solid #2DD4BF;' : 'align-self:flex-start; background:var(--bg-input); color:#FFF; border:1px solid var(--border);';
             bubbleDiv.innerHTML = `
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; gap:12px;">
                     <span style="font-size: 11px; font-weight: 700; color: ${isAgent ? '#2DD4BF' : '#818CF8'};">${senderName || (isAgent ? 'Staff Agent' : 'Customer')}</span>
@@ -10931,7 +11244,7 @@ if (!headers_sent()) {
                         existingStream.innerHTML = msgs.length === 0 ? '<div style="text-align:center; color:var(--text-muted); padding:30px;">No messages in this conversation yet.</div>' : msgs.map(m => {
                             const isAgent = m.sender_type === 'agent';
                             return `
-                                <div class="${isAgent ? 'chat-bubble-agent' : 'chat-bubble-user'}" style="${isAgent ? 'align-self:flex-end; background:#181B26; color:#FFF; border:1px solid #2DD4BF;' : 'align-self:flex-start; background:var(--bg-input); color:#FFF; border:1px solid var(--border);'}">
+                                <div class="${isAgent ? 'chat-bubble-agent' : 'chat-bubble-user'}" style="${isAgent ? 'align-self:flex-end; background:#F8FAFC; color: #0F172A; border:1px solid #2DD4BF;' : 'align-self:flex-start; background:var(--bg-input); color: #0F172A; border:1px solid var(--border);'}">
                                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; gap:12px;">
                                         <span style="font-size: 11px; font-weight: 700; color: ${isAgent ? '#2DD4BF' : '#818CF8'};">${isAgent ? (m.sender_name || 'Staff Agent') : (m.sender_name || 'Customer')}</span>
                                         <span style="font-size: 10px; color: var(--text-muted);">${m.created_at || 'Just now'}</span>
@@ -10946,19 +11259,19 @@ if (!headers_sent()) {
 
                     panel.innerHTML = `
                         <!-- Thread Header -->
-                        <div style="padding: 16px 20px; border-bottom: 1px solid var(--border); background: #12141F; display: flex; justify-content: space-between; align-items: center;">
+                        <div style="padding: 16px 20px; border-bottom: 1px solid var(--border); background: #F8FAFC; display: flex; justify-content: space-between; align-items: center;">
                             <div>
                                 <div style="display: flex; align-items: center; gap: 10px;">
-                                    <h4 style="color: #FFF; font-size: 16px; margin: 0;">${c.display_name || 'Visitor'}</h4>
-                                    <span style="background: rgba(45,212,191,0.15); color: #2DD4BF; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px;">${c.plan_name || 'Guest'}</span>
+                                    <h4 style="color: #0F172A; font-size: 16px; margin: 0;">${c.display_name || 'Visitor'}</h4>
+                                    <span style="background: rgba(45,212,191,0.15); color: #0D9488; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px;">${c.plan_name || 'Guest'}</span>
                                     <span style="font-size: 11px; color: var(--text-muted); font-family: monospace;">ID: ${c.id}</span>
                                 </div>
                                 <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">
-                                    <span>${c.display_email || 'No email'}</span> • Channel: <strong>${c.channel || 'web'}</strong> • Status: <strong style="color:#2DD4BF;">${(c.status || 'open').toUpperCase()}</strong>
+                                    <span>${c.display_email || 'No email'}</span> • Channel: <strong>${c.channel || 'web'}</strong> • Status: <strong style="color: #0D9488;">${(c.status || 'open').toUpperCase()}</strong>
                                 </div>
                             </div>
                             <div style="display: flex; gap: 8px;">
-                                <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px; color: #F87171;" onclick="closeAdminSupportConv('${c.id}')">🔒 Close Ticket</button>
+                                <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px; color: #DC2626;" onclick="closeAdminSupportConv('${c.id}')">🔒 Close Ticket</button>
                             </div>
                         </div>
 
@@ -10967,7 +11280,7 @@ if (!headers_sent()) {
                             ${msgs.length === 0 ? '<div style="text-align:center; color:var(--text-muted); padding:30px;">No messages in this conversation yet.</div>' : msgs.map(m => {
                                 const isAgent = m.sender_type === 'agent';
                                 return `
-                                    <div class="${isAgent ? 'chat-bubble-agent' : 'chat-bubble-user'}" style="${isAgent ? 'align-self:flex-end; background:#181B26; color:#FFF; border:1px solid #2DD4BF;' : 'align-self:flex-start; background:var(--bg-input); color:#FFF; border:1px solid var(--border);'}">
+                                    <div class="${isAgent ? 'chat-bubble-agent' : 'chat-bubble-user'}" style="${isAgent ? 'align-self:flex-end; background:#F8FAFC; color: #0F172A; border:1px solid #2DD4BF;' : 'align-self:flex-start; background:var(--bg-input); color: #0F172A; border:1px solid var(--border);'}">
                                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; gap:12px;">
                                             <span style="font-size: 11px; font-weight: 700; color: ${isAgent ? '#2DD4BF' : '#818CF8'};">${isAgent ? (m.sender_name || 'Staff Agent') : (m.sender_name || 'Customer')}</span>
                                             <span style="font-size: 10px; color: var(--text-muted);">${m.created_at || 'Just now'}</span>
@@ -10979,9 +11292,9 @@ if (!headers_sent()) {
                         </div>
 
                         <!-- Reply Composer -->
-                        <div style="padding: 16px 20px; border-top: 1px solid var(--border); background: #12141F;">
+                        <div style="padding: 16px 20px; border-top: 1px solid var(--border); background: #F8FAFC;">
                             <form onsubmit="sendAdminSupportReply(event, '${c.id}')" style="display: flex; gap: 10px; align-items: center;">
-                                <input type="text" id="adminReplyInput_${c.id}" placeholder="Type your support reply (Press Enter to send)..." required autocomplete="off" style="flex: 1; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; color: #FFF; font-size: 13px;">
+                                <input type="text" id="adminReplyInput_${c.id}" placeholder="Type your support reply (Press Enter to send)..." required autocomplete="off" style="flex: 1; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; color: #0F172A; font-size: 13px;">
                                 <button type="submit" class="btn btn-primary" style="padding: 12px 24px; font-weight: 800; background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000;">✉️ Send Reply</button>
                             </form>
                         </div>
@@ -10990,12 +11303,12 @@ if (!headers_sent()) {
                     const stream = document.getElementById('adminMsgStream');
                     if (stream) stream.scrollTop = stream.scrollHeight;
                 } else {
-                    panel.innerHTML = `<div style="padding:40px; color:#F87171; text-align:center; font-size:14px;">⚠️ ${data?.error || 'Failed to load conversation.'}</div>`;
+                    panel.innerHTML = `<div style="padding:40px; color: #DC2626; text-align:center; font-size:14px;">⚠️ ${data?.error || 'Failed to load conversation.'}</div>`;
                 }
             } catch(e) {
                 console.warn('Thread load warning:', e);
                 if (!keepScroll) {
-                    panel.innerHTML = `<div style="padding:40px; color:#F87171; text-align:center; font-size:14px;">⚠️ Error loading conversation thread: ${e.message || 'Network issue'}</div>`;
+                    panel.innerHTML = `<div style="padding:40px; color: #DC2626; text-align:center; font-size:14px;">⚠️ Error loading conversation thread: ${e.message || 'Network issue'}</div>`;
                 }
             }
         }
@@ -11109,7 +11422,7 @@ if (!headers_sent()) {
             if (msg) {
                 msg.style.display = 'block';
                 msg.style.background = 'rgba(99,102,241,0.2)';
-                msg.style.color = '#818CF8';
+                msg.style.color = '#4F46E5';
                 msg.innerText = 'Saving Google OAuth 2.0 settings to database...';
             }
 
@@ -11136,7 +11449,7 @@ if (!headers_sent()) {
                 if (data.success) {
                     if (msg) {
                         msg.style.background = 'rgba(45,212,191,0.2)';
-                        msg.style.color = '#2DD4BF';
+                        msg.style.color = '#0D9488';
                         msg.innerText = '✅ ' + (data.message || 'Google OAuth settings saved and applied successfully!');
                     }
                     if (clientId) {
@@ -11145,14 +11458,14 @@ if (!headers_sent()) {
                 } else {
                     if (msg) {
                         msg.style.background = 'rgba(239,68,68,0.2)';
-                        msg.style.color = '#F87171';
+                        msg.style.color = '#DC2626';
                         msg.innerText = '❌ Failed to save: ' + (data.error || 'Unknown error');
                     }
                 }
             } catch(e) {
                 if (msg) {
                     msg.style.background = 'rgba(239,68,68,0.2)';
-                    msg.style.color = '#F87171';
+                    msg.style.color = '#DC2626';
                     msg.innerText = '❌ Network error saving Google OAuth settings.';
                 }
             } finally {
@@ -11380,7 +11693,7 @@ if (!headers_sent()) {
             if (msg) {
                 msg.style.display = 'block';
                 msg.style.background = 'rgba(99,102,241,0.2)';
-                msg.style.color = '#818CF8';
+                msg.style.color = '#4F46E5';
                 msg.innerText = 'Saving Bot Protection & Captcha settings to database...';
             }
 
@@ -11410,21 +11723,21 @@ if (!headers_sent()) {
                 if (data.success) {
                     if (msg) {
                         msg.style.background = 'rgba(45,212,191,0.2)';
-                        msg.style.color = '#2DD4BF';
+                        msg.style.color = '#0D9488';
                         msg.innerText = '✅ ' + (data.message || 'Captcha & Bot Protection settings saved successfully!');
                     }
                     initCaptchaSystem();
                 } else {
                     if (msg) {
                         msg.style.background = 'rgba(239,68,68,0.2)';
-                        msg.style.color = '#F87171';
+                        msg.style.color = '#DC2626';
                         msg.innerText = '❌ Failed to save: ' + (data.error || 'Unknown error');
                     }
                 }
             } catch(e) {
                 if (msg) {
                     msg.style.background = 'rgba(239,68,68,0.2)';
-                    msg.style.color = '#F87171';
+                    msg.style.color = '#DC2626';
                     msg.innerText = '❌ Network error saving Captcha settings.';
                 }
             } finally {
@@ -11443,7 +11756,7 @@ if (!headers_sent()) {
             if (msg) {
                 msg.style.display = 'block';
                 msg.style.background = 'rgba(99,102,241,0.2)';
-                msg.style.color = '#818CF8';
+                msg.style.color = '#4F46E5';
                 msg.innerText = 'Testing connection to ' + (provider === 'recaptcha_v3' ? 'Google reCAPTCHA' : 'Cloudflare Turnstile') + ' server...';
             }
 
@@ -11461,20 +11774,20 @@ if (!headers_sent()) {
                 if (data.success) {
                     if (msg) {
                         msg.style.background = 'rgba(45,212,191,0.2)';
-                        msg.style.color = '#2DD4BF';
+                        msg.style.color = '#0D9488';
                         msg.innerText = '✅ ' + data.message;
                     }
                 } else {
                     if (msg) {
                         msg.style.background = 'rgba(239,68,68,0.2)';
-                        msg.style.color = '#F87171';
+                        msg.style.color = '#DC2626';
                         msg.innerText = '❌ Test failed: ' + (data.error || 'Unknown error');
                     }
                 }
             } catch (e) {
                 if (msg) {
                     msg.style.background = 'rgba(239,68,68,0.2)';
-                    msg.style.color = '#F87171';
+                    msg.style.color = '#DC2626';
                     msg.innerText = '❌ Network connection error during Captcha test.';
                 }
             }
@@ -11561,11 +11874,11 @@ if (!headers_sent()) {
                     badge.innerText = 'APP UPDATE';
                 } else if (type === 'alert') {
                     badge.style.background = 'rgba(239,68,68,0.2)';
-                    badge.style.color = '#F87171';
+                    badge.style.color = '#DC2626';
                     badge.innerText = 'SECURITY ALERT';
                 } else {
                     badge.style.background = 'rgba(99,102,241,0.2)';
-                    badge.style.color = '#818CF8';
+                    badge.style.color = '#4F46E5';
                     badge.innerText = 'ANNOUNCEMENT';
                 }
             }
@@ -11731,7 +12044,7 @@ if (!headers_sent()) {
                         msgBox.style.display = 'block';
                         msgBox.style.background = 'rgba(239, 68, 68, 0.15)';
                         msgBox.style.border = '1px solid #EF4444';
-                        msgBox.style.color = '#F87171';
+                        msgBox.style.color = '#DC2626';
                         msgBox.innerText = '❌ Error: ' + (result.error || 'Failed to update branding.');
                     }
                 }
@@ -11740,7 +12053,7 @@ if (!headers_sent()) {
                     msgBox.style.display = 'block';
                     msgBox.style.background = 'rgba(239, 68, 68, 0.15)';
                     msgBox.style.border = '1px solid #EF4444';
-                    msgBox.style.color = '#F87171';
+                    msgBox.style.color = '#DC2626';
                     msgBox.innerText = '❌ Network error saving branding assets.';
                 }
             } finally {
@@ -11806,10 +12119,10 @@ if (!headers_sent()) {
 
                     filterAdminFeaturesTable();
                 } else {
-                    tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 30px; color: #F87171;">Failed to load features: ' + (data.error || 'Unknown error') + '</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 30px; color: #DC2626;">Failed to load features: ' + (data.error || 'Unknown error') + '</td></tr>';
                 }
             } catch(e) {
-                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 30px; color: #F87171;">Network error loading features catalog.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 30px; color: #DC2626;">Network error loading features catalog.</td></tr>';
             }
         }
 
@@ -11842,27 +12155,27 @@ if (!headers_sent()) {
             tbody.innerHTML = filtered.map(f => {
                 const isChecked = f.is_enabled ? 'checked' : '';
                 const statusBadge = f.is_enabled 
-                    ? '<span style="background: rgba(45,212,191,0.15); color: #2DD4BF; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 11px;">Active</span>'
-                    : '<span style="background: rgba(239,68,68,0.15); color: #F87171; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 11px;">Hidden</span>';
+                    ? '<span style="background: rgba(45,212,191,0.15); color: #0D9488; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 11px;">Active</span>'
+                    : '<span style="background: rgba(239,68,68,0.15); color: #DC2626; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 11px;">Hidden</span>';
                 
                 const highlightBadge = f.badge 
-                    ? '<span style="background: rgba(129,140,248,0.15); color: #818CF8; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 11px;">' + escapeHtml(f.badge) + '</span>'
+                    ? '<span style="background: rgba(129,140,248,0.15); color: #4F46E5; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 11px;">' + escapeHtml(f.badge) + '</span>'
                     : '<span style="color: var(--text-muted); font-size: 11px;">—</span>';
 
                 return `
-                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05); transition: background 0.15s;">
+                    <tr style="border-bottom: 1px solid rgba(15, 23, 42, 0.04); transition: background 0.15s;">
                         <td style="padding: 12px; font-weight: 700; color: var(--text-muted);">${f.sort_order}</td>
                         <td style="padding: 12px;">
                             <div style="display: flex; align-items: center; gap: 10px;">
-                                <span style="font-size: 18px; width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center;">${f.icon || '⚡'}</span>
+                                <span style="font-size: 18px; width: 32px; height: 32px; border-radius: 8px; background: rgba(15, 23, 42, 0.04); display: flex; align-items: center; justify-content: center;">${f.icon || '⚡'}</span>
                                 <div>
-                                    <strong style="color: #FFF; font-size: 13.5px;">${escapeHtml(f.name)}</strong>
+                                    <strong style="color: #0F172A; font-size: 13.5px;">${escapeHtml(f.name)}</strong>
                                     <div style="font-size: 11px; color: var(--text-muted); font-family: monospace;">${escapeHtml(f.id)}</div>
                                 </div>
                             </div>
                         </td>
                         <td style="padding: 12px;">
-                            <span style="font-size: 12px; color: #CBD5E1; background: rgba(255,255,255,0.04); padding: 4px 8px; border-radius: 6px;">
+                            <span style="font-size: 12px; color: #334155; background: rgba(15, 23, 42, 0.04); padding: 4px 8px; border-radius: 6px;">
                                 ${escapeHtml(f.category_name || f.category)}
                             </span>
                         </td>
@@ -11883,7 +12196,7 @@ if (!headers_sent()) {
                         <td style="padding: 12px; text-align: right;">
                             <div style="display: inline-flex; gap: 6px;">
                                 <button class="btn btn-outline" onclick="openEditFeatureModal('${f.id}')" style="padding: 4px 10px; font-size: 11px;">✏️ Edit</button>
-                                <button class="btn btn-outline" onclick="deleteFeatureAdmin('${f.id}')" style="padding: 4px 10px; font-size: 11px; border-color: rgba(239,68,68,0.3); color: #F87171;">🗑️ Delete</button>
+                                <button class="btn btn-outline" onclick="deleteFeatureAdmin('${f.id}')" style="padding: 4px 10px; font-size: 11px; border-color: rgba(239,68,68,0.3); color: #DC2626;">🗑️ Delete</button>
                             </div>
                         </td>
                     </tr>
@@ -12089,11 +12402,11 @@ if (!headers_sent()) {
             if (type === 'success') {
                 box.style.background = 'rgba(45,212,191,0.15)';
                 box.style.border = '1px solid rgba(45,212,191,0.4)';
-                box.style.color = '#2DD4BF';
+                box.style.color = '#0D9488';
             } else {
                 box.style.background = 'rgba(239,68,68,0.15)';
                 box.style.border = '1px solid rgba(239,68,68,0.4)';
-                box.style.color = '#F87171';
+                box.style.color = '#DC2626';
             }
             box.textContent = text;
             setTimeout(() => { box.style.display = 'none'; }, 4000);
@@ -12142,13 +12455,13 @@ if (!headers_sent()) {
                     seoPagesCache = data.data;
                     tbody.innerHTML = data.data.map(p => `
                         <tr style="border-bottom: 1px solid var(--border);">
-                            <td style="padding: 12px 16px; font-weight:600; color:#FFF; font-family:monospace;">${p.page_path}</td>
+                            <td style="padding: 12px 16px; font-weight:600; color: #0F172A; font-family:monospace;">${p.page_path}</td>
                             <td style="padding: 12px 16px; color:var(--text-main); font-weight:600;">${p.title}</td>
                             <td style="padding: 12px 16px; color:var(--accent);">${p.primary_keyword || 'antidetect browser'}</td>
-                            <td style="padding: 12px 16px;"><span style="background:rgba(45,212,191,0.2); color:#2DD4BF; padding:2px 8px; border-radius:6px; font-size:12px; font-weight:700;">${p.robots || 'index, follow'}</span></td>
+                            <td style="padding: 12px 16px;"><span style="background:rgba(45,212,191,0.2); color: #0D9488; padding:2px 8px; border-radius:6px; font-size:12px; font-weight:700;">${p.robots || 'index, follow'}</span></td>
                             <td style="padding: 12px 16px; text-align: right; white-space: nowrap;">
                                 <button class="btn btn-outline" style="padding:4px 10px; font-size:12px; margin-right: 6px;" onclick="openEditSeoPageModal('${p.page_path}')">✏️ Edit</button>
-                                ${p.page_path !== '/' ? `<button class="btn btn-outline" style="padding:4px 10px; font-size:12px; color: #F87171; border-color: rgba(239,68,68,0.3);" onclick="deleteSeoPage('${p.page_path}')">🗑️</button>` : ''}
+                                ${p.page_path !== '/' ? `<button class="btn btn-outline" style="padding:4px 10px; font-size:12px; color: #DC2626; border-color: rgba(239,68,68,0.3);" onclick="deleteSeoPage('${p.page_path}')">🗑️</button>` : ''}
                             </td>
                         </tr>
                     `).join('');
@@ -12156,7 +12469,7 @@ if (!headers_sent()) {
                     tbody.innerHTML = '<tr><td colspan="5" style="padding:20px; text-align:center; color:var(--text-muted);">No custom SEO pages found in database.</td></tr>';
                 }
             } catch(e) {
-                tbody.innerHTML = '<tr><td colspan="5" style="padding:20px; text-align:center; color:#F87171;">Error fetching SEO pages. Please refresh or verify server status.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="5" style="padding:20px; text-align:center; color: #DC2626;">Error fetching SEO pages. Please refresh or verify server status.</td></tr>';
             }
         }
 
@@ -12179,7 +12492,7 @@ if (!headers_sent()) {
             if (msg) {
                 msg.style.display = 'block';
                 msg.style.background = 'rgba(99,102,241,0.2)';
-                msg.style.color = '#818CF8';
+                msg.style.color = '#4F46E5';
                 msg.innerText = 'Saving global SEO settings to database...';
             }
 
@@ -12201,20 +12514,20 @@ if (!headers_sent()) {
                 if (data.success) {
                     if (msg) {
                         msg.style.background = 'rgba(45,212,191,0.2)';
-                        msg.style.color = '#2DD4BF';
+                        msg.style.color = '#0D9488';
                         msg.innerText = '✅ Global SEO & OpenGraph settings updated successfully in central database!';
                     }
                 } else {
                     if (msg) {
                         msg.style.background = 'rgba(239,68,68,0.2)';
-                        msg.style.color = '#F87171';
+                        msg.style.color = '#DC2626';
                         msg.innerText = '❌ Failed to save SEO settings: ' + (data.error || 'Unknown error');
                     }
                 }
             } catch(e) {
                 if (msg) {
                     msg.style.background = 'rgba(239,68,68,0.2)';
-                    msg.style.color = '#F87171';
+                    msg.style.color = '#DC2626';
                     msg.innerText = '❌ Network error saving SEO settings.';
                 }
             } finally {
@@ -12360,10 +12673,10 @@ if (!headers_sent()) {
                     renderGatewayCards(list);
                     loadHdSweepStatusTable();
                 } else {
-                    container.innerHTML = `<div style="grid-column:1/-1; color:#F87171; text-align:center; padding:30px;">${data.error || 'Failed to load payment gateways.'}</div>`;
+                    container.innerHTML = `<div style="grid-column:1/-1; color: #DC2626; text-align:center; padding:30px;">${data.error || 'Failed to load payment gateways.'}</div>`;
                 }
             } catch(e) {
-                container.innerHTML = '<div style="grid-column:1/-1; color:#F87171; text-align:center; padding:30px;">Network error connecting to payment gateway service.</div>';
+                container.innerHTML = '<div style="grid-column:1/-1; color: #DC2626; text-align:center; padding:30px;">Network error connecting to payment gateway service.</div>';
             }
         }
 
@@ -12385,11 +12698,11 @@ if (!headers_sent()) {
                 const infoRows = isCrypto ? `
                     <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
                         <span style="color: var(--text-muted);">Mode:</span>
-                        <strong style="color: #2DD4BF;">${cryptoMode}</strong>
+                        <strong style="color: #0D9488;">${cryptoMode}</strong>
                     </div>
                     <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
                         <span style="color: var(--text-muted);">Trust Wallets:</span>
-                        <span style="color: #818CF8; font-family: monospace;">${configuredChains.length ? configuredChains.join(', ') : (cfg.hd_mnemonic_configured ? 'Auto (From Phrase)' : 'Not configured')}</span>
+                        <span style="color: #4F46E5; font-family: monospace;">${configuredChains.length ? configuredChains.join(', ') : (cfg.hd_mnemonic_configured ? 'Auto (From Phrase)' : 'Not configured')}</span>
                     </div>
                     <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
                         <span style="color: var(--text-muted);">Secret Phrase:</span>
@@ -12402,15 +12715,15 @@ if (!headers_sent()) {
                 ` : `
                     <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
                         <span style="color: var(--text-muted);">Currency:</span>
-                        <strong style="color: #FFF;">${gw.currency || 'USD'}</strong>
+                        <strong style="color: #0F172A;">${gw.currency || 'USD'}</strong>
                     </div>
                     <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
                         <span style="color: var(--text-muted);">Public Key:</span>
-                        <span style="color: #818CF8; font-family: monospace;">${gw.public_key ? gw.public_key.substring(0, 16) + '...' : 'Not configured'}</span>
+                        <span style="color: #4F46E5; font-family: monospace;">${gw.public_key ? gw.public_key.substring(0, 16) + '...' : 'Not configured'}</span>
                     </div>
                     <div style="display: flex; justify-content: space-between;">
                         <span style="color: var(--text-muted);">Secret Key:</span>
-                        <span style="color: #2DD4BF; font-family: monospace;">${gw.secret_key_masked ? gw.secret_key_masked : 'Not configured'}</span>
+                        <span style="color: #0D9488; font-family: monospace;">${gw.secret_key_masked ? gw.secret_key_masked : 'Not configured'}</span>
                     </div>
                 `;
 
@@ -12421,7 +12734,7 @@ if (!headers_sent()) {
                                 <div style="display: flex; align-items: center; gap: 12px;">
                                     <span style="font-size: 28px;">${isStripe ? '💳' : (isBachs ? '🏦' : '🪙')}</span>
                                     <div>
-                                        <h4 style="font-size: 18px; color: #FFF; margin: 0;">${isCrypto ? 'In-House Multi-Crypto' : (isBachs ? 'Bachs.io' : gw.name)}</h4>
+                                        <h4 style="font-size: 18px; color: #0F172A; margin: 0;">${isCrypto ? 'In-House Multi-Crypto' : (isBachs ? 'Bachs.io' : gw.name)}</h4>
                                         <span style="font-size: 11px; color: var(--text-muted); font-family: monospace;">Provider ID: ${gw.gateway_key}</span>
                                     </div>
                                 </div>
@@ -12443,7 +12756,7 @@ if (!headers_sent()) {
                         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                             <button class="btn btn-primary" style="flex: 1; padding: 8px 12px; font-size: 12px;" onclick="openGatewayConfigModal('${gw.gateway_key}')">⚙️ Configure</button>
                             <button class="btn btn-outline" style="flex: 1; padding: 8px 12px; font-size: 12px;" onclick="toggleGateway('${gw.gateway_key}', ${!isEnabled})">${isEnabled ? '🔴 Disable' : '🟢 Enable'}</button>
-                            <button class="btn btn-outline" style="padding: 8px 12px; font-size: 12px; color: #2DD4BF;" onclick="testGatewayConnection('${gw.gateway_key}')">🩺 Test Connection</button>
+                            <button class="btn btn-outline" style="padding: 8px 12px; font-size: 12px; color: #0D9488;" onclick="testGatewayConnection('${gw.gateway_key}')">🩺 Test Connection</button>
                         </div>
                     </div>
                 `;
@@ -12536,14 +12849,14 @@ if (!headers_sent()) {
                 } else {
                     if (msgEl) {
                         msgEl.style.background = 'rgba(239,68,68,0.14)';
-                        msgEl.style.color = '#F87171';
+                        msgEl.style.color = '#DC2626';
                         msgEl.innerText = '✗ ' + (data.error || 'Could not derive addresses. Make sure HD Signer service is running.');
                     }
                 }
             } catch (err) {
                 if (msgEl) {
                     msgEl.style.background = 'rgba(239,68,68,0.14)';
-                    msgEl.style.color = '#F87171';
+                    msgEl.style.color = '#DC2626';
                     msgEl.innerText = '✗ Network error connecting to signer API.';
                 }
             } finally {
@@ -12773,17 +13086,17 @@ if (!headers_sent()) {
                 };
                 tbody.innerHTML = data.deposits.map(d => `
                     <tr style="border-bottom: 1px solid var(--border);">
-                        <td style="padding: 10px 12px; color: #FFF; font-family: monospace;">${d.invoice_number}</td>
-                        <td style="padding: 10px 12px; color: #818CF8; font-weight: 600;">${(d.symbol || '').toUpperCase()} (${(d.network || '').toUpperCase()})</td>
-                        <td style="padding: 10px 12px; color: #E2E8F0; font-family: monospace;" title="${d.deposit_address}">${shortAddr(d.deposit_address)} <span style="color:#64748B;">#${d.derivation_index}</span></td>
-                        <td style="padding: 10px 12px; color: #2DD4BF; font-family: monospace;" title="${d.treasury_wallet}">${shortAddr(d.treasury_wallet)}</td>
-                        <td style="padding: 10px 12px; color: #FFF;">${d.received_amount > 0 ? d.received_amount : d.expected_amount} ${d.symbol}</td>
+                        <td style="padding: 10px 12px; color: #0F172A; font-family: monospace;">${d.invoice_number}</td>
+                        <td style="padding: 10px 12px; color: #4F46E5; font-weight: 600;">${(d.symbol || '').toUpperCase()} (${(d.network || '').toUpperCase()})</td>
+                        <td style="padding: 10px 12px; color: #0F172A; font-family: monospace;" title="${d.deposit_address}">${shortAddr(d.deposit_address)} <span style="color:#64748B;">#${d.derivation_index}</span></td>
+                        <td style="padding: 10px 12px; color: #0D9488; font-family: monospace;" title="${d.treasury_wallet}">${shortAddr(d.treasury_wallet)}</td>
+                        <td style="padding: 10px 12px; color: #0F172A;">${d.received_amount > 0 ? d.received_amount : d.expected_amount} ${d.symbol}</td>
                         <td style="padding: 10px 12px;">${statusBadge(d.status)}</td>
-                        <td style="padding: 10px 12px; color: #94A3B8; font-family: monospace;" title="${d.sweep_error || d.sweep_tx_hash || ''}">${d.sweep_tx_hash ? shortAddr(d.sweep_tx_hash) : (d.sweep_error ? '<span style="color:#F87171;">' + d.sweep_error.slice(0, 32) + '</span>' : '—')}</td>
+                        <td style="padding: 10px 12px; color: #475569; font-family: monospace;" title="${d.sweep_error || d.sweep_tx_hash || ''}">${d.sweep_tx_hash ? shortAddr(d.sweep_tx_hash) : (d.sweep_error ? '<span style="color: #DC2626;">' + d.sweep_error.slice(0, 32) + '</span>' : '—')}</td>
                     </tr>
                 `).join('');
             } catch (e) {
-                tbody.innerHTML = '<tr><td colspan="7" style="padding: 18px; text-align: center; color: #F87171;">Failed to load HD sweep status.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="7" style="padding: 18px; text-align: center; color: #DC2626;">Failed to load HD sweep status.</td></tr>';
             }
         }
 
@@ -12793,7 +13106,7 @@ if (!headers_sent()) {
             if (box) {
                 box.style.display = 'block';
                 box.style.background = 'rgba(129, 140, 248, 0.12)';
-                box.style.color = '#818CF8';
+                box.style.color = '#4F46E5';
                 box.innerText = '⏳ Scanning pending crypto invoices & running HD auto-sweep to Trust Wallet...';
             }
             try {
@@ -12813,13 +13126,13 @@ if (!headers_sent()) {
                     loadHdSweepStatusTable();
                 } else if (box) {
                     box.style.background = 'rgba(248, 113, 113, 0.12)';
-                    box.style.color = '#F87171';
+                    box.style.color = '#DC2626';
                     box.innerText = '⚠️ ' + (data.error || 'Auto-sweep run failed');
                 }
             } catch (err) {
                 if (box) {
                     box.style.background = 'rgba(248, 113, 113, 0.12)';
-                    box.style.color = '#F87171';
+                    box.style.color = '#DC2626';
                     box.innerText = '⚠️ Network error: ' + err.message;
                 }
             }
@@ -12885,10 +13198,10 @@ if (!headers_sent()) {
             const tbody = document.getElementById('userInvoicesTableBody');
             if (!tbody) return;
             if (!token) {
-                tbody.innerHTML = '<tr><td colspan="6" style="padding:18px; text-align:center; color:#94A3B8;">Please sign in to view your invoices.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="6" style="padding:18px; text-align:center; color: #475569;">Please sign in to view your invoices.</td></tr>';
                 return;
             }
-            tbody.innerHTML = '<tr><td colspan="6" style="padding:18px; text-align:center; color:#94A3B8;">Loading your invoices &amp; delivery details...</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="6" style="padding:18px; text-align:center; color: #475569;">Loading your invoices &amp; delivery details...</td></tr>';
             try {
                 const res = await fetch('/api/payments.php?action=my-invoices&token=' + encodeURIComponent(token), {
                     headers: { 'Authorization': 'Bearer ' + token, 'X-Auth-Token': token }
@@ -12910,38 +13223,38 @@ if (!headers_sent()) {
                         return `
                             <tr style="border-bottom: 1px solid rgba(148,163,184,0.12);">
                                 <td style="padding: 12px 14px;">
-                                    <div style="font-weight:700; color:#818CF8; font-family:monospace;">${esc(inv.invoice_number)}</div>
-                                    ${inv.transaction_id ? `<div style="font-size:11px; color:#94A3B8; font-family:monospace; margin-top:3px;">TX: ${esc(inv.transaction_id)}</div>` : ''}
+                                    <div style="font-weight:700; color: #4F46E5; font-family:monospace;">${esc(inv.invoice_number)}</div>
+                                    ${inv.transaction_id ? `<div style="font-size:11px; color: #475569; font-family:monospace; margin-top:3px;">TX: ${esc(inv.transaction_id)}</div>` : ''}
                                     ${inv.receipt_number ? `<div style="font-size:10.5px; color:#64748B;">Receipt ${esc(inv.receipt_number)}</div>` : ''}
                                 </td>
                                 <td style="padding: 12px 14px; max-width: 250px;">
-                                    <div style="color:#2DD4BF; font-weight:700;">${esc(inv.plan_name)} Plan</div>
-                                    <div style="font-size:11.5px; color:#CBD5E1; margin-top:2px;">${esc(inv.profile_limit)} Profiles • ${esc(inv.device_limit)} Devices</div>
+                                    <div style="color: #0D9488; font-weight:700;">${esc(inv.plan_name)} Plan</div>
+                                    <div style="font-size:11.5px; color: #334155; margin-top:2px;">${esc(inv.profile_limit)} Profiles • ${esc(inv.device_limit)} Devices</div>
                                     <div style="font-size:11px; color:#64748B; margin-top:2px; line-height:1.35;">${esc(inv.description)}</div>
                                 </td>
                                 <td style="padding: 12px 14px;">
                                     <div style="color:${delBadgeColor}; font-weight:700; font-size:12px;">${delIcon} ${esc(del.status_label || (isPaid ? 'Delivered & Activated' : 'Pending'))}</div>
-                                    <div style="font-size:11px; color:#94A3B8; margin-top:2px;">Delivered: ${esc(delAtText)}</div>
-                                    <div style="font-size:11px; color:#CBD5E1; margin-top:2px;">Expires: <strong>${esc(expText)}</strong></div>
+                                    <div style="font-size:11px; color: #475569; margin-top:2px;">Delivered: ${esc(delAtText)}</div>
+                                    <div style="font-size:11px; color: #334155; margin-top:2px;">Expires: <strong>${esc(expText)}</strong></div>
                                 </td>
                                 <td style="padding: 12px 14px;">
-                                    <div style="color:#FFF; font-weight:800; font-size:14px;">$${parseFloat(inv.amount || 0).toFixed(2)} ${esc(inv.currency || 'USD')}</div>
-                                    <div style="font-size:11px; color:#94A3B8; text-transform:uppercase; margin-top:2px;">${esc(inv.gateway)} • ${esc(inv.payment_method)}</div>
+                                    <div style="color: #0F172A; font-weight:800; font-size:14px;">$${parseFloat(inv.amount || 0).toFixed(2)} ${esc(inv.currency || 'USD')}</div>
+                                    <div style="font-size:11px; color: #475569; text-transform:uppercase; margin-top:2px;">${esc(inv.gateway)} • ${esc(inv.payment_method)}</div>
                                 </td>
                                 <td style="padding: 12px 14px;">
                                     <span style="background:${stBg}; color:${stColor}; padding:3px 10px; border-radius:999px; font-size:10.5px; font-weight:800; text-transform:uppercase;">${esc(inv.status)}</span>
                                 </td>
                                 <td style="padding: 12px 14px; white-space:nowrap;">
-                                    <button type="button" class="btn btn-outline" style="padding:5px 11px; font-size:11.5px; color:#2DD4BF; border-color:rgba(45,212,191,0.4);" onclick="openUserInvoiceReceiptModal(${idx})">🧾 View Receipt</button>
+                                    <button type="button" class="btn btn-outline" style="padding:5px 11px; font-size:11.5px; color: #0D9488; border-color:rgba(45,212,191,0.4);" onclick="openUserInvoiceReceiptModal(${idx})">🧾 View Receipt</button>
                                 </td>
                             </tr>
                         `;
                     }).join('');
                 } else {
-                    tbody.innerHTML = '<tr><td colspan="6" style="padding:20px; text-align:center; color:#94A3B8;">No subscription invoices found for your account yet.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="6" style="padding:20px; text-align:center; color: #475569;">No subscription invoices found for your account yet.</td></tr>';
                 }
             } catch (err) {
-                tbody.innerHTML = '<tr><td colspan="6" style="padding:20px; text-align:center; color:#F87171;">Could not load invoices. Please click Refresh.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="6" style="padding:20px; text-align:center; color: #DC2626;">Could not load invoices. Please click Refresh.</td></tr>';
             }
         }
 
@@ -12960,62 +13273,62 @@ if (!headers_sent()) {
             }
             const isPaid = inv.status === 'paid';
             modal.innerHTML = `
-                <div id="printableUserReceiptBox" style="background:#0F111A;border:1px solid rgba(45,212,191,0.4);border-radius:16px;max-width:660px;width:100%;max-height:90vh;overflow-y:auto;padding:26px;color:#F1F5F9;box-shadow:0 24px 60px rgba(0,0,0,0.75);">
+                <div id="printableUserReceiptBox" style="background:#FFFFFF;border:1px solid rgba(45,212,191,0.4);border-radius:16px;max-width:660px;width:100%;max-height:90vh;overflow-y:auto;padding:26px;color: #0F172A;box-shadow:0 24px 60px rgba(0,0,0,0.75);">
                     <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:14px;margin-bottom:16px;">
                         <div>
-                            <div style="font-size:11px;color:#2DD4BF;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;">AntiProfiles • Official Digital Invoice &amp; Delivery Confirmation</div>
-                            <h3 style="margin:4px 0 0;font-size:20px;color:#FFF;">Invoice ${esc(inv.invoice_number)}</h3>
-                            ${inv.receipt_number ? `<div style="font-size:12px;color:#94A3B8;margin-top:2px;">Gateway Receipt ${esc(inv.receipt_number)}</div>` : ''}
+                            <div style="font-size:11px;color: #0D9488;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;">AntiProfiles • Official Digital Invoice &amp; Delivery Confirmation</div>
+                            <h3 style="margin:4px 0 0;font-size:20px;color: #0F172A;">Invoice ${esc(inv.invoice_number)}</h3>
+                            ${inv.receipt_number ? `<div style="font-size:12px;color: #475569;margin-top:2px;">Gateway Receipt ${esc(inv.receipt_number)}</div>` : ''}
                         </div>
                         <div style="display:flex;gap:8px;align-items:center;">
                             <button type="button" onclick="printUserInvoiceReceipt()" style="padding:7px 14px;border-radius:8px;background:linear-gradient(135deg,#2DD4BF,#06B6D4);color:#04131A;font-weight:800;font-size:12px;border:none;cursor:pointer;">🖨️ Print / Save PDF</button>
-                            <button type="button" onclick="document.getElementById('userInvoiceReceiptOverlay')?.remove()" style="background:none;border:none;color:#94A3B8;font-size:22px;cursor:pointer;">✕</button>
+                            <button type="button" onclick="document.getElementById('userInvoiceReceiptOverlay')?.remove()" style="background:none;border:none;color: #475569;font-size:22px;cursor:pointer;">✕</button>
                         </div>
                     </div>
 
                     <div style="background:${isPaid ? 'rgba(16,185,129,0.12)' : 'rgba(251,191,36,0.12)'};border:1px solid ${isPaid ? 'rgba(16,185,129,0.35)' : 'rgba(251,191,36,0.35)'};border-radius:10px;padding:12px 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
                         <div>
-                            <div style="font-size:11px;color:#94A3B8;text-transform:uppercase;font-weight:700;">Digital Service Delivery Status</div>
+                            <div style="font-size:11px;color: #475569;text-transform:uppercase;font-weight:700;">Digital Service Delivery Status</div>
                             <div style="font-size:14px;font-weight:800;color:${isPaid ? '#34D399' : '#FBBF24'};">${isPaid ? '✅ Delivered &amp; Activated Instantly' : '⏳ ' + esc(del.status_label || 'Pending Payment')}</div>
-                            <div style="font-size:11.5px;color:#CBD5E1;margin-top:2px;">${esc(del.method || 'Instant Digital License Provisioning')}</div>
+                            <div style="font-size:11.5px;color: #334155;margin-top:2px;">${esc(del.method || 'Instant Digital License Provisioning')}</div>
                         </div>
                         <span style="background:${isPaid ? '#10B981' : '#F59E0B'};color:#04131A;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:900;text-transform:uppercase;">${esc(inv.status)}</span>
                     </div>
 
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12.5px;margin-bottom:16px;">
-                        <div style="background:rgba(255,255,255,0.03);padding:11px 13px;border-radius:9px;">
-                            <div style="color:#94A3B8;font-size:11px;">Billed &amp; Delivered To</div>
-                            <div style="color:#FFF;font-weight:700;margin-top:2px;">${esc(del.recipient_name || 'Customer')}</div>
-                            <div style="color:#CBD5E1;font-size:11.5px;">${esc(del.recipient_email || '')}</div>
+                        <div style="background:rgba(15, 23, 42, 0.04);padding:11px 13px;border-radius:9px;">
+                            <div style="color: #475569;font-size:11px;">Billed &amp; Delivered To</div>
+                            <div style="color: #0F172A;font-weight:700;margin-top:2px;">${esc(del.recipient_name || 'Customer')}</div>
+                            <div style="color: #334155;font-size:11.5px;">${esc(del.recipient_email || '')}</div>
                         </div>
-                        <div style="background:rgba(255,255,255,0.03);padding:11px 13px;border-radius:9px;">
-                            <div style="color:#94A3B8;font-size:11px;">Transaction &amp; Payment Info</div>
-                            <div style="color:#FFF;font-weight:700;text-transform:uppercase;margin-top:2px;">${esc(inv.gateway)} • ${esc(inv.payment_method)}</div>
-                            <div style="color:#818CF8;font-family:monospace;font-size:11px;word-break:break-all;margin-top:2px;">TX: ${esc(inv.transaction_id || 'N/A')}</div>
+                        <div style="background:rgba(15, 23, 42, 0.04);padding:11px 13px;border-radius:9px;">
+                            <div style="color: #475569;font-size:11px;">Transaction &amp; Payment Info</div>
+                            <div style="color: #0F172A;font-weight:700;text-transform:uppercase;margin-top:2px;">${esc(inv.gateway)} • ${esc(inv.payment_method)}</div>
+                            <div style="color: #4F46E5;font-family:monospace;font-size:11px;word-break:break-all;margin-top:2px;">TX: ${esc(inv.transaction_id || 'N/A')}</div>
                         </div>
-                        <div style="background:rgba(255,255,255,0.03);padding:11px 13px;border-radius:9px;">
-                            <div style="color:#94A3B8;font-size:11px;">Service Activation / Delivered At</div>
-                            <div style="color:#FFF;font-weight:700;margin-top:2px;">${esc(del.delivered_at || inv.paid_at || inv.created_at || 'N/A')}</div>
-                            <div style="color:#94A3B8;font-size:11px;">Starts: ${esc(del.service_starts_at || del.delivered_at || 'N/A')}</div>
+                        <div style="background:rgba(15, 23, 42, 0.04);padding:11px 13px;border-radius:9px;">
+                            <div style="color: #475569;font-size:11px;">Service Activation / Delivered At</div>
+                            <div style="color: #0F172A;font-weight:700;margin-top:2px;">${esc(del.delivered_at || inv.paid_at || inv.created_at || 'N/A')}</div>
+                            <div style="color: #475569;font-size:11px;">Starts: ${esc(del.service_starts_at || del.delivered_at || 'N/A')}</div>
                         </div>
-                        <div style="background:rgba(255,255,255,0.03);padding:11px 13px;border-radius:9px;">
-                            <div style="color:#94A3B8;font-size:11px;">Subscription Expiration Date</div>
-                            <div style="color:#2DD4BF;font-weight:800;margin-top:2px;">${esc(del.service_expires_at || 'N/A')}</div>
-                            <div style="color:#94A3B8;font-size:11px;">Grace Period: ${esc(del.grace_period_days || 3)} Days</div>
+                        <div style="background:rgba(15, 23, 42, 0.04);padding:11px 13px;border-radius:9px;">
+                            <div style="color: #475569;font-size:11px;">Subscription Expiration Date</div>
+                            <div style="color: #0D9488;font-weight:800;margin-top:2px;">${esc(del.service_expires_at || 'N/A')}</div>
+                            <div style="color: #475569;font-size:11px;">Grace Period: ${esc(del.grace_period_days || 3)} Days</div>
                         </div>
                     </div>
 
-                    <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:14px;margin-bottom:14px;">
-                        <div style="font-size:11px;color:#94A3B8;text-transform:uppercase;font-weight:700;margin-bottom:8px;">Service Entitlements &amp; Line Item</div>
+                    <div style="background:rgba(15, 23, 42, 0.04);border:1px solid rgba(15, 23, 42, 0.04);border-radius:10px;padding:14px;margin-bottom:14px;">
+                        <div style="font-size:11px;color: #475569;text-transform:uppercase;font-weight:700;margin-bottom:8px;">Service Entitlements &amp; Line Item</div>
                         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
                             <div>
-                                <div style="color:#FFF;font-weight:700;font-size:14px;">AntiProfiles ${esc(inv.plan_name)} Plan</div>
-                                <div style="color:#CBD5E1;font-size:12px;margin-top:3px;">${esc(inv.description)}</div>
-                                <div style="color:#2DD4BF;font-size:11.5px;margin-top:6px;">✓ Up to ${esc(inv.profile_limit)} Isolated Browser Profiles &nbsp;•&nbsp; ✓ Up to ${esc(inv.device_limit)} Active Devices &nbsp;•&nbsp; ✓ ${esc(inv.api_limit)}</div>
+                                <div style="color: #0F172A;font-weight:700;font-size:14px;">AntiProfiles ${esc(inv.plan_name)} Plan</div>
+                                <div style="color: #334155;font-size:12px;margin-top:3px;">${esc(inv.description)}</div>
+                                <div style="color: #0D9488;font-size:11.5px;margin-top:6px;">✓ Up to ${esc(inv.profile_limit)} Isolated Browser Profiles &nbsp;•&nbsp; ✓ Up to ${esc(inv.device_limit)} Active Devices &nbsp;•&nbsp; ✓ ${esc(inv.api_limit)}</div>
                             </div>
                             <div style="text-align:right;white-space:nowrap;">
-                                <div style="color:#FFF;font-weight:900;font-size:18px;">$${parseFloat(inv.amount || 0).toFixed(2)}</div>
-                                <div style="color:#94A3B8;font-size:11px;">${esc(inv.currency || 'USD')}</div>
+                                <div style="color: #0F172A;font-weight:900;font-size:18px;">$${parseFloat(inv.amount || 0).toFixed(2)}</div>
+                                <div style="color: #475569;font-size:11px;">${esc(inv.currency || 'USD')}</div>
                             </div>
                         </div>
                     </div>
@@ -13028,7 +13341,7 @@ if (!headers_sent()) {
             if (!box) return;
             const win = window.open('', '_blank', 'width=800,height=900');
             if (!win) { window.print(); return; }
-            win.document.write('<html><head><title>AntiProfiles Invoice & Delivery Receipt</title><style>body{font-family:system-ui,-apple-system,sans-serif;background:#0B0E17;color:#F1F5F9;padding:24px;margin:0;}button{display:none!important;}</style></head><body>' + box.outerHTML + '</body></html>');
+            win.document.write('<html><head><title>AntiProfiles Invoice & Delivery Receipt</title><style>body{font-family:system-ui,-apple-system,sans-serif;background: #F8FAFC;color:#F1F5F9;padding:24px;margin:0;}button{display:none!important;}</style></head><body>' + box.outerHTML + '</body></html>');
             win.document.close();
             win.focus();
             setTimeout(() => { win.print(); }, 250);
@@ -13057,58 +13370,58 @@ if (!headers_sent()) {
             const rawMeta = JSON.stringify({ payment: p.parsed_metadata || {}, invoice: p.parsed_invoice_metadata || {} }, null, 2);
 
             modal.innerHTML = `
-                <div style="background:#0F111A;border:1px solid rgba(45,212,191,0.35);border-radius:16px;max-width:660px;width:100%;max-height:88vh;overflow-y:auto;padding:24px;color:#F1F5F9;box-shadow:0 24px 60px rgba(0,0,0,0.7);">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:12px;">
+                <div style="background:#FFFFFF;border:1px solid rgba(45,212,191,0.35);border-radius:16px;max-width:660px;width:100%;max-height:88vh;overflow-y:auto;padding:24px;color: #0F172A;box-shadow:0 24px 60px rgba(0,0,0,0.7);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:1px solid rgba(15, 23, 42, 0.04);padding-bottom:12px;">
                         <div>
-                            <h3 style="margin:0;font-size:18px;color:#FFF;">🧾 Payment &amp; Subscription Full Details</h3>
-                            <div style="font-size:12px;color:#818CF8;font-family:monospace;margin-top:4px;">${esc(p.invoice_number || ('INV-' + p.id))}</div>
+                            <h3 style="margin:0;font-size:18px;color: #0F172A;">🧾 Payment &amp; Subscription Full Details</h3>
+                            <div style="font-size:12px;color: #4F46E5;font-family:monospace;margin-top:4px;">${esc(p.invoice_number || ('INV-' + p.id))}</div>
                         </div>
-                        <button onclick="document.getElementById('paymentDetailsOverlay')?.remove()" style="background:none;border:none;color:#94A3B8;font-size:22px;cursor:pointer;">✕</button>
+                        <button onclick="document.getElementById('paymentDetailsOverlay')?.remove()" style="background:none;border:none;color: #475569;font-size:22px;cursor:pointer;">✕</button>
                     </div>
                     <div style="background:rgba(45,212,191,0.08);border:1px solid rgba(45,212,191,0.25);border-radius:10px;padding:12px 14px;margin-bottom:16px;">
-                        <div style="font-size:11px;color:#2DD4BF;font-weight:700;text-transform:uppercase;margin-bottom:4px;">Subscription Description</div>
-                        <div style="font-size:13.5px;color:#FFF;font-weight:600;">${esc(desc)}</div>
+                        <div style="font-size:11px;color: #0D9488;font-weight:700;text-transform:uppercase;margin-bottom:4px;">Subscription Description</div>
+                        <div style="font-size:13.5px;color: #0F172A;font-weight:600;">${esc(desc)}</div>
                     </div>
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12.5px;margin-bottom:16px;">
-                        <div style="background:rgba(255,255,255,0.03);padding:10px 12px;border-radius:8px;">
-                            <div style="color:#94A3B8;font-size:11px;">Customer</div>
-                            <div style="color:#FFF;font-weight:700;">${esc(p.user_name || 'Customer')}</div>
-                            <div style="color:#94A3B8;font-size:11.5px;">${esc(p.user_email || '')}</div>
+                        <div style="background:rgba(15, 23, 42, 0.04);padding:10px 12px;border-radius:8px;">
+                            <div style="color: #475569;font-size:11px;">Customer</div>
+                            <div style="color: #0F172A;font-weight:700;">${esc(p.user_name || 'Customer')}</div>
+                            <div style="color: #475569;font-size:11.5px;">${esc(p.user_email || '')}</div>
                         </div>
-                        <div style="background:rgba(255,255,255,0.03);padding:10px 12px;border-radius:8px;">
-                            <div style="color:#94A3B8;font-size:11px;">Plan &amp; Amount</div>
-                            <div style="color:#2DD4BF;font-weight:700;">${esc(planLabel)} (${esc(p.plan_id || p.package_id || '')})</div>
-                            <div style="color:#FFF;font-weight:800;font-size:15px;">$${parseFloat(p.amount || 0).toFixed(2)} ${esc(p.currency || 'USD')}</div>
+                        <div style="background:rgba(15, 23, 42, 0.04);padding:10px 12px;border-radius:8px;">
+                            <div style="color: #475569;font-size:11px;">Plan &amp; Amount</div>
+                            <div style="color: #0D9488;font-weight:700;">${esc(planLabel)} (${esc(p.plan_id || p.package_id || '')})</div>
+                            <div style="color: #0F172A;font-weight:800;font-size:15px;">$${parseFloat(p.amount || 0).toFixed(2)} ${esc(p.currency || 'USD')}</div>
                         </div>
-                        <div style="background:rgba(255,255,255,0.03);padding:10px 12px;border-radius:8px;">
-                            <div style="color:#94A3B8;font-size:11px;">Transaction ID</div>
-                            <div style="color:#E2E8F0;font-family:monospace;font-size:11.5px;word-break:break-all;">${esc(txId)}</div>
+                        <div style="background:rgba(15, 23, 42, 0.04);padding:10px 12px;border-radius:8px;">
+                            <div style="color: #475569;font-size:11px;">Transaction ID</div>
+                            <div style="color: #0F172A;font-family:monospace;font-size:11.5px;word-break:break-all;">${esc(txId)}</div>
                         </div>
-                        <div style="background:rgba(255,255,255,0.03);padding:10px 12px;border-radius:8px;">
-                            <div style="color:#94A3B8;font-size:11px;">Provider Payment / Session ID</div>
-                            <div style="color:#E2E8F0;font-family:monospace;font-size:11.5px;word-break:break-all;">${esc(provId)}</div>
+                        <div style="background:rgba(15, 23, 42, 0.04);padding:10px 12px;border-radius:8px;">
+                            <div style="color: #475569;font-size:11px;">Provider Payment / Session ID</div>
+                            <div style="color: #0F172A;font-family:monospace;font-size:11.5px;word-break:break-all;">${esc(provId)}</div>
                         </div>
-                        <div style="background:rgba(255,255,255,0.03);padding:10px 12px;border-radius:8px;">
-                            <div style="color:#94A3B8;font-size:11px;">Gateway &amp; Payment Method</div>
-                            <div style="color:#FFF;font-weight:700;text-transform:uppercase;">${esc(p.gateway || 'N/A')} • ${esc(p.payment_method || 'card')}</div>
+                        <div style="background:rgba(15, 23, 42, 0.04);padding:10px 12px;border-radius:8px;">
+                            <div style="color: #475569;font-size:11px;">Gateway &amp; Payment Method</div>
+                            <div style="color: #0F172A;font-weight:700;text-transform:uppercase;">${esc(p.gateway || 'N/A')} • ${esc(p.payment_method || 'card')}</div>
                         </div>
-                        <div style="background:rgba(255,255,255,0.03);padding:10px 12px;border-radius:8px;">
-                            <div style="color:#94A3B8;font-size:11px;">Subscription Status &amp; Expiry</div>
+                        <div style="background:rgba(15, 23, 42, 0.04);padding:10px 12px;border-radius:8px;">
+                            <div style="color: #475569;font-size:11px;">Subscription Status &amp; Expiry</div>
                             <div style="color:#10B981;font-weight:700;">${esc(subStatus)}</div>
-                            <div style="color:#94A3B8;font-size:11.5px;">Expires: ${esc(subExp)}</div>
+                            <div style="color: #475569;font-size:11.5px;">Expires: ${esc(subExp)}</div>
                         </div>
-                        <div style="background:rgba(255,255,255,0.03);padding:10px 12px;border-radius:8px;">
-                            <div style="color:#94A3B8;font-size:11px;">Payment Status</div>
+                        <div style="background:rgba(15, 23, 42, 0.04);padding:10px 12px;border-radius:8px;">
+                            <div style="color: #475569;font-size:11px;">Payment Status</div>
                             <div style="color:#10B981;font-weight:800;text-transform:uppercase;">${esc(p.status || 'paid')}</div>
                         </div>
-                        <div style="background:rgba(255,255,255,0.03);padding:10px 12px;border-radius:8px;">
-                            <div style="color:#94A3B8;font-size:11px;">Paid / Created At</div>
-                            <div style="color:#E2E8F0;">${esc(p.paid_at || p.created_at || '')}</div>
+                        <div style="background:rgba(15, 23, 42, 0.04);padding:10px 12px;border-radius:8px;">
+                            <div style="color: #475569;font-size:11px;">Paid / Created At</div>
+                            <div style="color: #0F172A;">${esc(p.paid_at || p.created_at || '')}</div>
                         </div>
                     </div>
-                    <details style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 12px;">
-                        <summary style="cursor:pointer;font-size:12px;color:#94A3B8;font-weight:600;">Gateway &amp; Invoice Metadata (JSON)</summary>
-                        <pre style="margin:8px 0 0;font-size:11px;color:#94A3B8;white-space:pre-wrap;word-break:break-all;">${esc(rawMeta)}</pre>
+                    <details style="background:rgba(15, 23, 42, 0.04);border:1px solid rgba(15, 23, 42, 0.04);border-radius:8px;padding:10px 12px;">
+                        <summary style="cursor:pointer;font-size:12px;color: #475569;font-weight:600;">Gateway &amp; Invoice Metadata (JSON)</summary>
+                        <pre style="margin:8px 0 0;font-size:11px;color: #475569;white-space:pre-wrap;word-break:break-all;">${esc(rawMeta)}</pre>
                     </details>
                 </div>
             `;
@@ -13132,7 +13445,7 @@ if (!headers_sent()) {
                 });
                 const data = await res.json();
                 if (!data.success) {
-                    tbody.innerHTML = '<tr><td colspan="8" style="padding:20px; text-align:center; color:#F87171;">' + esc(data.error || 'Error loading payments.') + '</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="8" style="padding:20px; text-align:center; color: #DC2626;">' + esc(data.error || 'Error loading payments.') + '</td></tr>';
                     return;
                 }
                 if (Array.isArray(data.data) && data.data.length > 0) {
@@ -13165,27 +13478,27 @@ if (!headers_sent()) {
                         return `
                             <tr style="border-bottom: 1px solid var(--border);">
                                 <td style="padding: 12px 16px;">
-                                    <div style="font-weight:700; color:#818CF8; font-family:monospace;">${p.invoice_number || ('INV-' + p.id)}</div>
-                                    ${txId ? `<div style="font-size:11px; color:#94A3B8; font-family:monospace; margin-top:3px;" title="Transaction ID">TX: ${txId}</div>` : ''}
+                                    <div style="font-weight:700; color: #4F46E5; font-family:monospace;">${p.invoice_number || ('INV-' + p.id)}</div>
+                                    ${txId ? `<div style="font-size:11px; color: #475569; font-family:monospace; margin-top:3px;" title="Transaction ID">TX: ${txId}</div>` : ''}
                                     ${(provId && provId !== txId) ? `<div style="font-size:10.5px; color:#64748B; font-family:monospace;" title="Provider Payment ID">ID: ${provId}</div>` : ''}
                                 </td>
-                                <td style="padding: 12px 16px; font-weight:600; color:#FFF;">${p.user_name || 'Customer'} <br><span style="font-size:12px; color:var(--text-muted);">${p.user_email || ''}</span></td>
+                                <td style="padding: 12px 16px; font-weight:600; color: #0F172A;">${p.user_name || 'Customer'} <br><span style="font-size:12px; color:var(--text-muted);">${p.user_email || ''}</span></td>
                                 <td style="padding: 12px 16px; max-width: 260px;">
-                                    <div style="color:#2DD4BF; font-weight:700; text-transform:capitalize;">${planLabel}</div>
-                                    <div style="font-size:11.5px; color:#94A3B8; margin-top:2px; line-height:1.4;">${descText}</div>
+                                    <div style="color: #0D9488; font-weight:700; text-transform:capitalize;">${planLabel}</div>
+                                    <div style="font-size:11.5px; color: #475569; margin-top:2px; line-height:1.4;">${descText}</div>
                                     ${p.subscription_expires_at ? `<div style="font-size:10.5px; color:#64748B; margin-top:2px;">Expires: ${p.subscription_expires_at}</div>` : ''}
                                 </td>
                                 <td style="padding: 12px 16px;">
-                                    <div style="color:#FFF; font-weight:700; text-transform:uppercase;">${p.gateway || 'N/A'}</div>
+                                    <div style="color: #0F172A; font-weight:700; text-transform:uppercase;">${p.gateway || 'N/A'}</div>
                                     <div style="font-size:11px; color:var(--text-muted); text-transform:capitalize;">${p.payment_method || 'card'}</div>
                                 </td>
-                                <td style="padding: 12px 16px; color:#FFF; font-weight:800; font-size:15px;">$${parseFloat(p.amount || 0).toFixed(2)}</td>
+                                <td style="padding: 12px 16px; color: #0F172A; font-weight:800; font-size:15px;">$${parseFloat(p.amount || 0).toFixed(2)}</td>
                                 <td style="padding: 12px 16px;"><span style="background:${statusBg}; color:${statusColor}; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:800; text-transform:uppercase;">${esc(p.status)}</span></td>
                                 <td style="padding: 12px 16px; color:var(--text-muted); font-size:12px;">${esc(p.paid_at || p.created_at || 'Recently')}</td>
                                 <td style="padding: 12px 16px; white-space:nowrap;">
-                                    <button class="btn btn-outline" style="padding:4px 10px; font-size:11px; color:#2DD4BF; border-color:rgba(45,212,191,0.4); margin-right:6px;" onclick="openPaymentDetailsModal(${idx})">👁️ Details</button>
-                                    ${(isPaid && p.gateway === 'stripe') ? `<button class="btn btn-outline" style="padding:4px 8px; font-size:11px; color:#F87171; margin-right:6px;" onclick="refundPayment('${esc(p.id)}')">Refund</button>` : ''}
-                                    ${(p.invoice_id || p.invoice_number) ? `<button class="btn btn-outline" style="padding:4px 8px; font-size:11px; color:#F87171; border-color:rgba(248,113,113,0.4);" onclick="deleteInvoice('${esc(p.invoice_id || p.invoice_number)}', '${esc(p.invoice_number || ('INV-' + p.id))}')">🗑️ Delete</button>` : ''}
+                                    <button class="btn btn-outline" style="padding:4px 10px; font-size:11px; color: #0D9488; border-color:rgba(45,212,191,0.4); margin-right:6px;" onclick="openPaymentDetailsModal(${idx})">👁️ Details</button>
+                                    ${(isPaid && p.gateway === 'stripe') ? `<button class="btn btn-outline" style="padding:4px 8px; font-size:11px; color: #DC2626; margin-right:6px;" onclick="refundPayment('${esc(p.id)}')">Refund</button>` : ''}
+                                    ${(p.invoice_id || p.invoice_number) ? `<button class="btn btn-outline" style="padding:4px 8px; font-size:11px; color: #DC2626; border-color:rgba(248,113,113,0.4);" onclick="deleteInvoice('${esc(p.invoice_id || p.invoice_number)}', '${esc(p.invoice_number || ('INV-' + p.id))}')">🗑️ Delete</button>` : ''}
                                 </td>
                             </tr>
                         `;
@@ -13195,7 +13508,7 @@ if (!headers_sent()) {
                 }
             } catch(e) {
                 console.error('loadPaymentsTable error:', e);
-                tbody.innerHTML = '<tr><td colspan="8" style="padding:20px; text-align:center; color:#F87171;">Error loading payments.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="8" style="padding:20px; text-align:center; color: #DC2626;">Error loading payments.</td></tr>';
             }
         }
 
@@ -13214,9 +13527,9 @@ if (!headers_sent()) {
                 if (data.success && Array.isArray(data.data) && data.data.length > 0) {
                     tbody.innerHTML = data.data.map(ev => `
                         <tr style="border-bottom: 1px solid var(--border);">
-                            <td style="padding: 8px 12px; font-weight:700; color:#FFF; text-transform:uppercase;">${ev.provider}</td>
-                            <td style="padding: 8px 12px; font-family:monospace; color:#818CF8; font-size:12px;">${ev.event_id}</td>
-                            <td style="padding: 8px 12px; color:#2DD4BF; font-weight:600;">${ev.event_type}</td>
+                            <td style="padding: 8px 12px; font-weight:700; color: #0F172A; text-transform:uppercase;">${ev.provider}</td>
+                            <td style="padding: 8px 12px; font-family:monospace; color: #4F46E5; font-size:12px;">${ev.event_id}</td>
+                            <td style="padding: 8px 12px; color: #0D9488; font-weight:600;">${ev.event_type}</td>
                             <td style="padding: 8px 12px;"><span style="background:rgba(16,185,129,0.15); color:#10B981; padding:2px 6px; border-radius:4px; font-size:10px; font-weight:700;">${ev.status}</span></td>
                             <td style="padding: 8px 12px; color:var(--text-muted); font-size:11px;">${ev.received_at || ev.created_at || ''}</td>
                         </tr>
@@ -13225,7 +13538,7 @@ if (!headers_sent()) {
                     tbody.innerHTML = '<tr><td colspan="5" style="padding:14px; text-align:center; color:var(--text-muted);">No webhook events logged yet.</td></tr>';
                 }
             } catch(e) {
-                tbody.innerHTML = '<tr><td colspan="5" style="padding:14px; text-align:center; color:#F87171;">Error loading webhook logs.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="5" style="padding:14px; text-align:center; color: #DC2626;">Error loading webhook logs.</td></tr>';
             }
         }
 
@@ -13274,7 +13587,7 @@ if (!headers_sent()) {
                 });
                 const data = await res.json();
                 if (!data.success) {
-                    tbody.innerHTML = '<tr><td colspan="8" style="padding:14px; text-align:center; color:#F87171;">' + esc(data.error || 'Error loading invoices.') + '</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="8" style="padding:14px; text-align:center; color: #DC2626;">' + esc(data.error || 'Error loading invoices.') + '</td></tr>';
                     return;
                 }
                 if (Array.isArray(data.data) && data.data.length > 0) {
@@ -13285,15 +13598,15 @@ if (!headers_sent()) {
                         const invLabel = inv.invoice_number || inv.id;
                         return `
                             <tr style="border-bottom: 1px solid var(--border);">
-                                <td style="padding: 8px 12px; font-family: monospace; font-weight: 700; color: #818CF8;">${esc(invLabel)}</td>
-                                <td style="padding: 8px 12px; color: #FFF;">${esc(inv.user_name || 'User')}<br><span style="font-size:11px; color:var(--text-muted);">${esc(inv.user_email || inv.user_id || '')}</span></td>
-                                <td style="padding: 8px 12px; color: #2DD4BF; font-weight: 600;">${esc(inv.plan_name || inv.plan_id || '—')}</td>
-                                <td style="padding: 8px 12px; text-transform: uppercase; color: #E2E8F0;">${esc(inv.gateway || '—')}</td>
-                                <td style="padding: 8px 12px; font-weight: 700; color: #FFF;">$${parseFloat(inv.amount || 0).toFixed(2)}</td>
+                                <td style="padding: 8px 12px; font-family: monospace; font-weight: 700; color: #4F46E5;">${esc(invLabel)}</td>
+                                <td style="padding: 8px 12px; color: #0F172A;">${esc(inv.user_name || 'User')}<br><span style="font-size:11px; color:var(--text-muted);">${esc(inv.user_email || inv.user_id || '')}</span></td>
+                                <td style="padding: 8px 12px; color: #0D9488; font-weight: 600;">${esc(inv.plan_name || inv.plan_id || '—')}</td>
+                                <td style="padding: 8px 12px; text-transform: uppercase; color: #0F172A;">${esc(inv.gateway || '—')}</td>
+                                <td style="padding: 8px 12px; font-weight: 700; color: #0F172A;">$${parseFloat(inv.amount || 0).toFixed(2)}</td>
                                 <td style="padding: 8px 12px;"><span style="background:${stBg}; color:${stColor}; padding:2px 8px; border-radius:10px; font-size:10px; font-weight:800; text-transform:uppercase;">${esc(st)}</span></td>
                                 <td style="padding: 8px 12px; color: var(--text-muted); font-size: 11px;">${esc(inv.created_at || '')}</td>
                                 <td style="padding: 8px 12px; white-space: nowrap;">
-                                    <button class="btn btn-outline" style="padding: 4px 10px; font-size: 11px; color: #F87171; border-color: rgba(248,113,113,0.4);" onclick="deleteInvoice('${esc(inv.id)}', '${esc(invLabel)}')">🗑️ Delete</button>
+                                    <button class="btn btn-outline" style="padding: 4px 10px; font-size: 11px; color: #DC2626; border-color: rgba(248,113,113,0.4);" onclick="deleteInvoice('${esc(inv.id)}', '${esc(invLabel)}')">🗑️ Delete</button>
                                 </td>
                             </tr>
                         `;
@@ -13303,7 +13616,7 @@ if (!headers_sent()) {
                 }
             } catch (e) {
                 console.error('loadAdminInvoicesTable error:', e);
-                tbody.innerHTML = '<tr><td colspan="8" style="padding:14px; text-align:center; color:#F87171;">Error loading invoices.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="8" style="padding:14px; text-align:center; color: #DC2626;">Error loading invoices.</td></tr>';
             }
         }
 
@@ -13509,7 +13822,7 @@ if (!headers_sent()) {
                             desc = 'Zero-border instant on-chain verification';
                             iconId = '#lp-ico-coins';
                             pills = ['USDT', 'BTC', 'ETH', 'SOL'];
-                            badgeHtml = '<span class="checkout-rec-tag" style="background:rgba(129,140,248,0.16);color:#A5B4FC;border-color:rgba(129,140,248,0.35);">Zero Chargeback</span>';
+                            badgeHtml = '<span class="checkout-rec-tag" style="background:rgba(129,140,248,0.16);color: #4F46E5;border-color:rgba(129,140,248,0.35);">Zero Chargeback</span>';
                         } else if (isBachs) {
                             gwName = 'Pay with Card';
                             desc = cardCount > 1
@@ -13533,10 +13846,10 @@ if (!headers_sent()) {
                                 <span class="checkout-radio-dot" style="margin-top:2px;"></span>
                                 <div style="min-width:0; flex:1;">
                                     <div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
-                                        <strong style="color:#FFF; font-size:14.5px; font-weight:700;">${gwName}</strong>
+                                        <strong style="color: #0F172A; font-size:14.5px; font-weight:700;">${gwName}</strong>
                                         ${badgeHtml}
                                     </div>
-                                    <span style="display:block; font-size:12px; color:#94A3B8; margin-top:3px;">${desc}</span>
+                                    <span style="display:block; font-size:12px; color: #475569; margin-top:3px;">${desc}</span>
                                     <div class="checkout-brand-pills">${pillsHtml}</div>
                                 </div>
                             </div>
@@ -13548,10 +13861,10 @@ if (!headers_sent()) {
                     }).join('');
                     syncCheckoutGatewaySelection();
                 } else {
-                    list.innerHTML = '<div style="color:#F87171; font-size:13px; padding:14px; text-align:center; background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.25); border-radius:10px;">No payment methods currently active. Please contact support.</div>';
+                    list.innerHTML = '<div style="color: #DC2626; font-size:13px; padding:14px; text-align:center; background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.25); border-radius:10px;">No payment methods currently active. Please contact support.</div>';
                 }
             } catch(e) {
-                list.innerHTML = '<div style="color:#F87171; font-size:13px; padding:14px; text-align:center; background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.25); border-radius:10px;">Unable to load payment options. Please refresh and try again.</div>';
+                list.innerHTML = '<div style="color: #DC2626; font-size:13px; padding:14px; text-align:center; background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.25); border-radius:10px;">Unable to load payment options. Please refresh and try again.</div>';
             }
         }
 
@@ -13770,8 +14083,8 @@ if (!headers_sent()) {
                 if (data.success && Array.isArray(data.data) && data.data.length > 0) {
                     tbody.innerHTML = data.data.map(l => `
                         <tr style="border-bottom: 1px solid var(--border);">
-                            <td style="padding: 12px 16px; font-weight:600; color:#FFF;">${l.admin_email}</td>
-                            <td style="padding: 12px 16px;"><span style="background:rgba(99,102,241,0.2); color:#818CF8; padding:2px 8px; border-radius:6px; font-size:12px; font-weight:700;">${l.action}</span></td>
+                            <td style="padding: 12px 16px; font-weight:600; color: #0F172A;">${l.admin_email}</td>
+                            <td style="padding: 12px 16px;"><span style="background:rgba(99,102,241,0.2); color: #4F46E5; padding:2px 8px; border-radius:6px; font-size:12px; font-weight:700;">${l.action}</span></td>
                             <td style="padding: 12px 16px; color:var(--text-muted);">${l.target_user_id || 'N/A'}</td>
                             <td style="padding: 12px 16px; color:var(--text-muted); font-family:monospace;">${l.ip_address || '127.0.0.1'}</td>
                             <td style="padding: 12px 16px; color:var(--text-muted); font-size:12px;">${l.details || ''}</td>
@@ -13782,7 +14095,7 @@ if (!headers_sent()) {
                     tbody.innerHTML = '<tr><td colspan="6" style="padding:20px; text-align:center; color:var(--text-muted);">No audit log entries recorded.</td></tr>';
                 }
             } catch(e) {
-                tbody.innerHTML = '<tr><td colspan="6" style="padding:20px; text-align:center; color:#F87171;">Error loading audit logs.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="6" style="padding:20px; text-align:center; color: #DC2626;">Error loading audit logs.</td></tr>';
             }
         }
 
@@ -13797,8 +14110,8 @@ if (!headers_sent()) {
                 if (data.success && Array.isArray(data.data) && data.data.length > 0) {
                     tbody.innerHTML = data.data.map(s => `
                         <tr style="border-bottom: 1px solid var(--border);">
-                            <td style="padding: 12px 16px; font-weight:600; color:#FFF;">${s.event_type}</td>
-                            <td style="padding: 12px 16px;"><span style="background:rgba(239,68,68,0.2); color:#F87171; padding:2px 8px; border-radius:6px; font-size:12px; font-weight:700;">${s.severity}</span></td>
+                            <td style="padding: 12px 16px; font-weight:600; color: #0F172A;">${s.event_type}</td>
+                            <td style="padding: 12px 16px;"><span style="background:rgba(239,68,68,0.2); color: #DC2626; padding:2px 8px; border-radius:6px; font-size:12px; font-weight:700;">${s.severity}</span></td>
                             <td style="padding: 12px 16px; color:var(--text-muted); font-family:monospace;">${s.ip_address}</td>
                             <td style="padding: 12px 16px; color:var(--text-muted); font-size:12px;">${s.details || ''}</td>
                             <td style="padding: 12px 16px; color:var(--text-muted); font-size:12px;">${s.created_at}</td>
@@ -13808,7 +14121,7 @@ if (!headers_sent()) {
                     tbody.innerHTML = '<tr><td colspan="5" style="padding:20px; text-align:center; color:var(--text-muted);">No security warnings or threats detected.</td></tr>';
                 }
             } catch(e) {
-                tbody.innerHTML = '<tr><td colspan="5" style="padding:20px; text-align:center; color:#F87171;">Error loading security events.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="5" style="padding:20px; text-align:center; color: #DC2626;">Error loading security events.</td></tr>';
             }
         }
 
@@ -13823,18 +14136,18 @@ if (!headers_sent()) {
                 if (data.success && Array.isArray(data.data)) {
                     tbody.innerHTML = data.data.map(item => `
                         <tr style="border-bottom: 1px solid var(--border);">
-                            <td style="padding: 12px 16px; font-weight:600; color:#FFF; font-family:monospace;">${item.setting_key}</td>
-                            <td style="padding: 12px 16px; color:#2DD4BF; font-weight:700;">✓ Working</td>
-                            <td style="padding: 12px 16px; color:#2DD4BF; font-weight:700;">✓ Working</td>
-                            <td style="padding: 12px 16px; color:#2DD4BF; font-weight:700;">✓ Working</td>
-                            <td style="padding: 12px 16px; color:#2DD4BF; font-weight:700;">✓ Working</td>
-                            <td style="padding: 12px 16px; color:#2DD4BF; font-weight:700;">✓ Working</td>
-                            <td style="padding: 12px 16px; color:#2DD4BF; font-weight:700;">✓ Working</td>
+                            <td style="padding: 12px 16px; font-weight:600; color: #0F172A; font-family:monospace;">${item.setting_key}</td>
+                            <td style="padding: 12px 16px; color: #0D9488; font-weight:700;">✓ Working</td>
+                            <td style="padding: 12px 16px; color: #0D9488; font-weight:700;">✓ Working</td>
+                            <td style="padding: 12px 16px; color: #0D9488; font-weight:700;">✓ Working</td>
+                            <td style="padding: 12px 16px; color: #0D9488; font-weight:700;">✓ Working</td>
+                            <td style="padding: 12px 16px; color: #0D9488; font-weight:700;">✓ Working</td>
+                            <td style="padding: 12px 16px; color: #0D9488; font-weight:700;">✓ Working</td>
                         </tr>
                     `).join('');
                 }
             } catch(e) {
-                tbody.innerHTML = '<tr><td colspan="7" style="padding:20px; text-align:center; color:#F87171;">Error auditing settings.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="7" style="padding:20px; text-align:center; color: #DC2626;">Error auditing settings.</td></tr>';
             }
         }
 
@@ -14033,34 +14346,34 @@ if (!headers_sent()) {
                         const isSuspended = (u.accountStatus === 'suspended');
                         const isExpired = (u.accountStatus === 'expired');
                         
-                        let statusBadge = '<span style="background: rgba(45,212,191,0.2); color: #2DD4BF; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700;">Active</span>';
+                        let statusBadge = '<span style="background: rgba(45,212,191,0.2); color: #0D9488; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700;">Active</span>';
                         if (isSuspended) {
-                            statusBadge = '<span style="background: rgba(239,68,68,0.2); color: #F87171; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700;">Suspended</span>';
+                            statusBadge = '<span style="background: rgba(239,68,68,0.2); color: #DC2626; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700;">Suspended</span>';
                         } else if (isExpired) {
-                            statusBadge = '<span style="background: rgba(245,158,11,0.2); color: #FBBF24; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700;">Expired</span>';
+                            statusBadge = '<span style="background: rgba(245,158,11,0.2); color: #B45309; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700;">Expired</span>';
                         }
 
                         return `
                         <tr style="border-bottom: 1px solid var(--border);">
-                            <td style="padding: 12px 16px; font-weight: 600; color: #FFF;">${window.escapeHtml ? window.escapeHtml(u.name || '') : (u.name || '')}</td>
+                            <td style="padding: 12px 16px; font-weight: 600; color: #0F172A;">${window.escapeHtml ? window.escapeHtml(u.name || '') : (u.name || '')}</td>
                             <td style="padding: 12px 16px; color: var(--text-muted);">${window.escapeHtml ? window.escapeHtml(u.email || '') : (u.email || '')}</td>
-                            <td style="padding: 12px 16px;"><span style="background: rgba(99,102,241,0.2); color: #818CF8; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700;">${u.role}</span></td>
+                            <td style="padding: 12px 16px;"><span style="background: rgba(99,102,241,0.2); color: #4F46E5; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700;">${u.role}</span></td>
                             <td style="padding: 12px 16px;"><span style="background: ${isVerified ? 'rgba(16,185,129,0.2)' : 'rgba(245,158,11,0.2)'}; color: ${isVerified ? '#34D399' : '#FBBF24'}; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700;">${isVerified ? '✓ Verified' : '⚠ Unverified'}</span></td>
                             <td style="padding: 12px 16px;">${statusBadge}</td>
                             <td style="padding: 12px 16px; display: flex; gap: 6px; flex-wrap: wrap;">
-                                ${!isVerified ? `<button class="btn btn-outline" style="padding: 4px 10px; font-size: 12px; border-color: #FBBF24; color: #FBBF24;" onclick="resendUserVerification('${u.id}', '${window.escapeHtml ? window.escapeHtml(u.email || '') : (u.email || '')}')">✉️ Resend Verification</button>` : ''}
-                                <button class="btn btn-outline" style="padding: 4px 10px; font-size: 12px; ${isSuspended ? 'border-color: #34D399; color: #34D399;' : 'border-color: #F97316; color: #FB923C;'}" onclick="toggleUserStatus('${u.id}', '${u.accountStatus || 'active'}', '${window.escapeHtml ? window.escapeHtml(u.email || '') : (u.email || '')}')">${isSuspended ? '✓ Reactivate' : '⚠️ Suspend'}</button>
+                                ${!isVerified ? `<button class="btn btn-outline" style="padding: 4px 10px; font-size: 12px; border-color: #FBBF24; color: #B45309;" onclick="resendUserVerification('${u.id}', '${window.escapeHtml ? window.escapeHtml(u.email || '') : (u.email || '')}')">✉️ Resend Verification</button>` : ''}
+                                <button class="btn btn-outline" style="padding: 4px 10px; font-size: 12px; ${isSuspended ? 'border-color: #34D399; color: #059669;' : 'border-color: #F97316; color: #FB923C;'}" onclick="toggleUserStatus('${u.id}', '${u.accountStatus || 'active'}', '${window.escapeHtml ? window.escapeHtml(u.email || '') : (u.email || '')}')">${isSuspended ? '✓ Reactivate' : '⚠️ Suspend'}</button>
                                 <button class="btn btn-outline" style="padding: 4px 10px; font-size: 12px; border-color: #EF4444; color: #EF4444;" onclick="deleteUserPrompt('${u.id}', '${window.escapeHtml ? window.escapeHtml(u.email || '') : (u.email || '')}')">🗑️ Delete</button>
-                                <button class="btn btn-outline" style="padding: 4px 10px; font-size: 12px; border-color: #818CF8; color: #818CF8;" onclick="loginAsUser('${u.id}')">🔑 Login as User</button>
+                                <button class="btn btn-outline" style="padding: 4px 10px; font-size: 12px; border-color: #818CF8; color: #4F46E5;" onclick="loginAsUser('${u.id}')">🔑 Login as User</button>
                             </td>
                         </tr>
                         `;
                     }).join('');
                 } else {
-                    tbody.innerHTML = '<tr><td colspan="6" style="padding:20px; text-align:center; color:#F87171;">Failed to load users: ' + (data.error || 'Unauthorized') + '</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="6" style="padding:20px; text-align:center; color: #DC2626;">Failed to load users: ' + (data.error || 'Unauthorized') + '</td></tr>';
                 }
             } catch(err) {
-                tbody.innerHTML = '<tr><td colspan="6" style="padding:20px; text-align:center; color:#F87171;">Network error fetching user data.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="6" style="padding:20px; text-align:center; color: #DC2626;">Network error fetching user data.</td></tr>';
             }
         }
 
@@ -14262,14 +14575,14 @@ if (!headers_sent()) {
                         const isExpired = item.subscription.status === 'expired';
                         return `
                         <tr style="border-bottom: 1px solid var(--border);">
-                            <td style="padding: 12px 16px; font-weight: 600; color: #FFF;">
+                            <td style="padding: 12px 16px; font-weight: 600; color: #0F172A;">
                                 ${item.user.name} <br>
                                 <span style="font-size:12px; color:var(--text-muted);">${item.user.email}</span>
-                                ${isTrial ? '<br><span style="background: rgba(45, 212, 191, 0.15); color: #2DD4BF; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 800;">🎁 TRIAL ACTIVE</span>' : ''}
-                                ${isExpired ? '<br><span style="background: rgba(239, 68, 68, 0.15); color: #F87171; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 800;">🔒 LOCKED (EXPIRED)</span>' : ''}
+                                ${isTrial ? '<br><span style="background: rgba(45, 212, 191, 0.15); color: #0D9488; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 800;">🎁 TRIAL ACTIVE</span>' : ''}
+                                ${isExpired ? '<br><span style="background: rgba(239, 68, 68, 0.15); color: #DC2626; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 800;">🔒 LOCKED (EXPIRED)</span>' : ''}
                             </td>
                             <td style="padding: 12px 16px;">
-                                <select id="subPlan_${item.user.id}" onchange="const def = {'plan_free':3,'plan_starter':25,'plan_pro':100,'plan_business':500}[this.value]||3; const inp = document.getElementById('subProfileLimit_${item.user.id}'); if (inp) inp.value = def;" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 6px; color: #FFF; font-size: 13px;">
+                                <select id="subPlan_${item.user.id}" onchange="const def = {'plan_free':3,'plan_starter':25,'plan_pro':100,'plan_business':500}[this.value]||3; const inp = document.getElementById('subProfileLimit_${item.user.id}'); if (inp) inp.value = def;" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 6px; color: #0F172A; font-size: 13px;">
                                     <option value="plan_free" ${planId === 'plan_free' ? 'selected' : ''}>Free (3 Profiles)</option>
                                     <option value="plan_starter" ${planId === 'plan_starter' ? 'selected' : ''}>Starter (25 Profiles)</option>
                                     <option value="plan_pro" ${planId === 'plan_pro' ? 'selected' : ''}>Professional (100 Profiles)</option>
@@ -14278,18 +14591,18 @@ if (!headers_sent()) {
                             </td>
                             <td style="padding: 12px 16px;">
                                 <div style="display: flex; align-items: center; gap: 6px;">
-                                    <input type="number" id="subProfileLimit_${item.user.id}" value="${profileLimit}" min="1" max="10000" style="width: 65px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; color: #2DD4BF; font-weight: 700; font-size: 13px; text-align: center;">
-                                    <span style="font-size: 11px; color: #94A3B8; white-space: nowrap;">profiles</span>
+                                    <input type="number" id="subProfileLimit_${item.user.id}" value="${profileLimit}" min="1" max="10000" style="width: 65px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; color: #0D9488; font-weight: 700; font-size: 13px; text-align: center;">
+                                    <span style="font-size: 11px; color: #475569; white-space: nowrap;">profiles</span>
                                 </div>
                             </td>
                             <td style="padding: 12px 16px;">
                                 <div style="display: flex; align-items: center; gap: 8px;">
-                                    <input type="number" id="subDeviceLimit_${item.user.id}" value="${deviceLimit}" min="1" max="100" style="width: 60px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; color: #38BDF8; font-weight: 700; font-size: 13px; text-align: center;">
-                                    <span style="font-size: 11px; color: #94A3B8; white-space: nowrap;">(${activeDevices} active)</span>
+                                    <input type="number" id="subDeviceLimit_${item.user.id}" value="${deviceLimit}" min="1" max="100" style="width: 60px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; color: #0284C7; font-weight: 700; font-size: 13px; text-align: center;">
+                                    <span style="font-size: 11px; color: #475569; white-space: nowrap;">(${activeDevices} active)</span>
                                 </div>
                             </td>
                             <td style="padding: 12px 16px;">
-                                <select id="subStatus_${item.user.id}" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 6px; color: #FFF; font-size: 13px;">
+                                <select id="subStatus_${item.user.id}" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 6px; color: #0F172A; font-size: 13px;">
                                     <option value="active" ${item.subscription.status === 'active' ? 'selected' : ''}>Active</option>
                                     <option value="trial" ${item.subscription.status === 'trial' ? 'selected' : ''}>Trial</option>
                                     <option value="suspended" ${item.subscription.status === 'suspended' ? 'selected' : ''}>Suspended</option>
@@ -14297,22 +14610,22 @@ if (!headers_sent()) {
                                 </select>
                             </td>
                             <td style="padding: 12px 16px;">
-                                <input type="date" id="subExp_${item.user.id}" value="${expDate}" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 6px; color: #FFF; font-size: 13px;">
+                                <input type="date" id="subExp_${item.user.id}" value="${expDate}" style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 6px; color: #0F172A; font-size: 13px;">
                             </td>
                             <td style="padding: 12px 16px;">
                                 <div style="display: flex; gap: 6px; align-items: center;">
                                     <button class="btn btn-primary" style="padding: 4px 10px; font-size: 12px;" onclick="updateUserSubscriptionDateAndPlan('${item.user.id}')">💾 Save</button>
-                                    <button class="btn btn-outline" style="padding: 4px 8px; font-size: 11px; color: #2DD4BF; border-color: rgba(45,212,191,0.4);" onclick="grantSpecificUserTrial('${item.user.id}', '${item.user.email}')">🎁 Trial</button>
+                                    <button class="btn btn-outline" style="padding: 4px 8px; font-size: 11px; color: #0D9488; border-color: rgba(45,212,191,0.4);" onclick="grantSpecificUserTrial('${item.user.id}', '${item.user.email}')">🎁 Trial</button>
                                 </div>
                             </td>
                         </tr>
                         `;
                     }).join('');
                 } else {
-                    tbody.innerHTML = '<tr><td colspan="7" style="padding:20px; text-align:center; color:#F87171;">No subscription records found.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="7" style="padding:20px; text-align:center; color: #DC2626;">No subscription records found.</td></tr>';
                 }
             } catch(err) {
-                tbody.innerHTML = '<tr><td colspan="7" style="padding:20px; text-align:center; color:#F87171;">Error loading subscriptions.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="7" style="padding:20px; text-align:center; color: #DC2626;">Error loading subscriptions.</td></tr>';
             }
         }
 
@@ -14413,7 +14726,7 @@ if (!headers_sent()) {
                         } else if (hasTrial) {
                             badgeTop = `<span style="position: absolute; top: -12px; right: 20px; background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; font-size: 10px; font-weight: 800; padding: 3px 12px; border-radius: 20px;"><svg class="lp-ico" width="13" height="13" style="margin-right:4px;" aria-hidden="true"><use href="#lp-ico-sparkles"></use></svg>${trialDays}-DAY FREE TRIAL</span>`;
                         } else if (pBadge) {
-                            badgeTop = `<span style="position: absolute; top: -12px; right: 20px; background: ${pPopular ? 'linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000;' : 'rgba(99, 102, 241, 0.2); color: #818CF8; border: 1px solid rgba(99, 102, 241, 0.4);'} font-size: 10px; font-weight: 800; padding: 3px 12px; border-radius: 20px;">${escapeHtml(pBadge)}</span>`;
+                            badgeTop = `<span style="position: absolute; top: -12px; right: 20px; background: ${pPopular ? 'linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000;' : 'rgba(99, 102, 241, 0.2); color: #4F46E5; border: 1px solid rgba(99, 102, 241, 0.4);'} font-size: 10px; font-weight: 800; padding: 3px 12px; border-radius: 20px;">${escapeHtml(pBadge)}</span>`;
                         }
 
                         let ctaHtml = '';
@@ -14422,7 +14735,7 @@ if (!headers_sent()) {
                         } else if (hasTrial && !isLoggedIn) {
                             ctaHtml = `
                                 <button class="btn btn-primary lp-plan-cta-btn" data-plan-id="${escapeHtml(pId)}" data-plan-name="${pNameEsc}" data-plan-amount="${mPrice}" style="width: 100%; justify-content: center; margin-bottom: 10px;" onclick="handlePlanAction(${JSON.stringify(pId).replace(/"/g, '&quot;')}, ${JSON.stringify(pName).replace(/"/g, '&quot;')}, ${mPrice}, true)"><svg class="lp-ico" width="13" height="13" style="margin-right:4px;" aria-hidden="true"><use href="#lp-ico-sparkles"></use></svg>Start ${trialDays}-Day Free Trial</button>
-                                <button class="btn btn-outline lp-plan-direct-pay-btn" style="width: 100%; justify-content: center; margin-bottom: 24px; font-size: 13px; padding: 9px 14px; ${pPopular ? 'border-color: rgba(45, 212, 191, 0.4); color: #2DD4BF;' : ''}" onclick="handlePlanAction(${JSON.stringify(pId).replace(/"/g, '&quot;')}, ${JSON.stringify(pName).replace(/"/g, '&quot;')}, ${mPrice}, false)">Pay &amp; Upgrade (${mFmt})</button>`;
+                                <button class="btn btn-outline lp-plan-direct-pay-btn" style="width: 100%; justify-content: center; margin-bottom: 24px; font-size: 13px; padding: 9px 14px; ${pPopular ? 'border-color: rgba(45, 212, 191, 0.4); color: #0D9488;' : ''}" onclick="handlePlanAction(${JSON.stringify(pId).replace(/"/g, '&quot;')}, ${JSON.stringify(pName).replace(/"/g, '&quot;')}, ${mPrice}, false)">Pay &amp; Upgrade (${mFmt})</button>`;
                         } else {
                             ctaHtml = `<button class="btn ${pPopular ? 'btn-primary' : 'btn-outline'} lp-plan-cta-btn" data-plan-id="${escapeHtml(pId)}" data-plan-name="${pNameEsc}" data-plan-amount="${mPrice}" style="width: 100%; justify-content: center; margin-bottom: 24px;" onclick="handlePlanAction(${JSON.stringify(pId).replace(/"/g, '&quot;')}, ${JSON.stringify(pName).replace(/"/g, '&quot;')}, ${mPrice}, false)">Pay &amp; Upgrade (${mFmt})</button>`;
                         }
@@ -14431,18 +14744,18 @@ if (!headers_sent()) {
                         <div id="plan-card-${pSlug}" class="plan-card ${pPopular ? 'popular' : ''}" style="${cardBorder}">
                             ${badgeTop}
                             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-                                <h3 style="font-size: 19px; color: #FFF; margin: 0;">${pNameEsc}</h3>
-                                ${hasTrial ? '<span style="background: rgba(45, 212, 191, 0.15); color: #2DD4BF; border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 12px; padding: 2px 8px; font-size: 11px; font-weight: 700;">Trial Available</span>' : ''}
+                                <h3 style="font-size: 19px; color: #0F172A; margin: 0;">${pNameEsc}</h3>
+                                ${hasTrial ? '<span style="background: rgba(45, 212, 191, 0.15); color: #0D9488; border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 12px; padding: 2px 8px; font-size: 11px; font-weight: 700;">Trial Available</span>' : ''}
                             </div>
-                            <div style="font-size: 38px; font-weight: 800; color: #FFF; margin: 16px 0;"><span class="lp-price-num" data-monthly="${mFmt}" data-yearly="${yFmt}">${isYearly ? yFmt : mFmt}</span> <span style="font-size: 14px; color: var(--text-muted); font-weight: 400;">/month</span></div>
+                            <div style="font-size: 38px; font-weight: 800; color: #0F172A; margin: 16px 0;"><span class="lp-price-num" data-monthly="${mFmt}" data-yearly="${yFmt}">${isYearly ? yFmt : mFmt}</span> <span style="font-size: 14px; color: var(--text-muted); font-weight: 400;">/month</span></div>
                             ${ctaHtml}
                             <ul style="list-style: none; font-size: 13.5px; color: var(--text-muted); display: flex; flex-direction: column; gap: 11px;">
-                                <li><svg class="lp-ico" width="14" height="14" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Browser Profiles: <strong style="color: #E2E8F0;">${pProfiles.toLocaleString()} Profiles</strong></li>
-                                <li><svg class="lp-ico" width="14" height="14" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Proxy Support: <strong style="color: #E2E8F0;">${proxyLabel}</strong></li>
-                                <li><svg class="lp-ico" width="14" height="14" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Fingerprint Controls: <strong style="color: #E2E8F0;">${fpLabel}</strong></li>
-                                <li><svg class="lp-ico" width="14" height="14" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Team Users: <strong style="color: #E2E8F0;">${pUsers} ${pUsers === 1 ? 'User' : 'Users'}</strong></li>
-                                <li>${(isFree && (pApi === '—' || pApi === 'None')) ? '— API Access: <strong style="color: #64748B;">—</strong>' : '<svg class="lp-ico" width="14" height="14" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> API Access: <strong style="color: #E2E8F0;">' + pApi + '</strong>'}</li>
-                                <li><svg class="lp-ico" width="14" height="14" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Support: <strong style="color: #E2E8F0;">${supportLabel}</strong></li>
+                                <li><svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Browser Profiles: <strong style="color: #0F172A;">${pProfiles.toLocaleString()} Profiles</strong></li>
+                                <li><svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Proxy Support: <strong style="color: #0F172A;">${proxyLabel}</strong></li>
+                                <li><svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Fingerprint Controls: <strong style="color: #0F172A;">${fpLabel}</strong></li>
+                                <li><svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Team Users: <strong style="color: #0F172A;">${pUsers} ${pUsers === 1 ? 'User' : 'Users'}</strong></li>
+                                <li>${(isFree && (pApi === '—' || pApi === 'None')) ? '— API Access: <strong style="color: #64748B;">—</strong>' : '<svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> API Access: <strong style="color: #0F172A;">' + pApi + '</strong>'}</li>
+                                <li><svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Support: <strong style="color: #0F172A;">${supportLabel}</strong></li>
                             </ul>
                         </div>`;
                     }).join('');
@@ -14467,15 +14780,15 @@ if (!headers_sent()) {
                         <div style="background: ${upPop ? 'linear-gradient(180deg, rgba(45, 212, 191, 0.1), rgba(8, 11, 19, 0.9))' : 'rgba(8, 11, 19, 0.85)'}; border: ${upPop ? '1.5px solid #2DD4BF; box-shadow: 0 12px 30px rgba(45, 212, 191, 0.12);' : '1px solid rgba(148,163,184,0.18);'} border-radius: 16px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between;">
                             <div>
                                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-                                    <span style="font-size: 15px; font-weight: 700; color: #FFF;">${upNameEsc}</span>
-                                    ${upBadge ? `<span style="background: ${upPop ? '#2DD4BF; color: #04131A;' : 'rgba(129, 140, 248, 0.2); color: #A5B4FC;'} font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px;">${escapeHtml(upBadge)}</span>` : ''}
+                                    <span style="font-size: 15px; font-weight: 700; color: #0F172A;">${upNameEsc}</span>
+                                    ${upBadge ? `<span style="background: ${upPop ? '#2DD4BF; color: #04131A;' : 'rgba(129, 140, 248, 0.2); color: #4F46E5;'} font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px;">${escapeHtml(upBadge)}</span>` : ''}
                                 </div>
-                                <div style="font-size: 30px; font-weight: 800; color: #2DD4BF; margin: 10px 0 14px 0;">${upFmt} <span style="font-size: 12px; color: #64748B; font-weight: 500;">/month</span></div>
+                                <div style="font-size: 30px; font-weight: 800; color: #0D9488; margin: 10px 0 14px 0;">${upFmt} <span style="font-size: 12px; color: #64748B; font-weight: 500;">/month</span></div>
                                 <ul style="list-style: none; padding: 0; margin: 0 0 20px 0; font-size: 12.5px; color: ${upPop ? '#CBD5E1' : '#94A3B8'}; display: flex; flex-direction: column; gap: 8px;">
-                                    <li style="display:flex;align-items:center;gap:7px;"><svg class="lp-ico" width="13" height="13" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><span>${upProfiles.toLocaleString()} Browser Profiles</span></li>
-                                    <li style="display:flex;align-items:center;gap:7px;"><svg class="lp-ico" width="13" height="13" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><span>${upUsers} Team Users &amp; Devices</span></li>
-                                    <li style="display:flex;align-items:center;gap:7px;"><svg class="lp-ico" width="13" height="13" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><span>HTTP/HTTPS/SOCKS5 Proxies</span></li>
-                                    <li style="display:flex;align-items:center;gap:7px;"><svg class="lp-ico" width="13" height="13" style="color:#2DD4BF;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><span>${upApi}</span></li>
+                                    <li style="display:flex;align-items:center;gap:7px;"><svg class="lp-ico" width="13" height="13" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><span>${upProfiles.toLocaleString()} Browser Profiles</span></li>
+                                    <li style="display:flex;align-items:center;gap:7px;"><svg class="lp-ico" width="13" height="13" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><span>${upUsers} Team Users &amp; Devices</span></li>
+                                    <li style="display:flex;align-items:center;gap:7px;"><svg class="lp-ico" width="13" height="13" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><span>HTTP/HTTPS/SOCKS5 Proxies</span></li>
+                                    <li style="display:flex;align-items:center;gap:7px;"><svg class="lp-ico" width="13" height="13" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><span>${upApi}</span></li>
                                 </ul>
                             </div>
                             <button type="button" class="btn ${upPop ? 'btn-primary' : 'btn-outline'}" style="width: 100%; justify-content: center; border-radius: 11px; padding: 11px; ${upPop ? 'background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #04131A; font-weight: 800;' : 'font-weight: 700;'} display: inline-flex; align-items: center; gap: 7px;" onclick="initiatePackagePayment(${JSON.stringify(upId).replace(/"/g, '&quot;')}, ${JSON.stringify(upName).replace(/"/g, '&quot;')}, ${upPrice})"><svg class="lp-ico" width="14" height="14" aria-hidden="true"><use href="#lp-ico-credit-card"></use></svg><span>Pay &amp; Upgrade (${upFmt})</span></button>
@@ -14526,18 +14839,18 @@ if (!headers_sent()) {
                         <div>
                             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
                                 <div>
-                                    <h5 style="color:#FFF; font-size:16px; margin:0;">${escapeHtml(p.name)}</h5>
+                                    <h5 style="color: #0F172A; font-size:16px; margin:0;">${escapeHtml(p.name)}</h5>
                                     <span style="font-size:10.5px; color:var(--text-muted); font-family:monospace;">ID: ${escapeHtml(p.id)}</span>
                                 </div>
                                 <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
-                                    ${p.badge ? `<span style="background:rgba(45,212,191,0.16); color:#2DD4BF; padding:2px 7px; border-radius:999px; font-size:10px; font-weight:800;">${escapeHtml(p.badge)}</span>` : ''}
+                                    ${p.badge ? `<span style="background:rgba(45,212,191,0.16); color: #0D9488; padding:2px 7px; border-radius:999px; font-size:10px; font-weight:800;">${escapeHtml(p.badge)}</span>` : ''}
                                     <span style="background:${isActive ? 'rgba(16,185,129,0.16)' : 'rgba(239,68,68,0.16)'}; color:${isActive ? '#34D399' : '#F87171'}; padding:2px 7px; border-radius:999px; font-size:10px; font-weight:800;">${isActive ? 'ACTIVE' : 'HIDDEN'}</span>
                                 </div>
                             </div>
-                            <div style="font-size:24px; font-weight:800; color:#2DD4BF; margin:8px 0;">
+                            <div style="font-size:24px; font-weight:800; color: #0D9488; margin:8px 0;">
                                 $${Number(p.monthly_price || 0).toFixed(2)} <span style="font-size:12px; color:var(--text-muted); font-weight:500;">/mo</span>
                             </div>
-                            <div style="font-size:12px; color:#CBD5E1; display:flex; flex-direction:column; gap:4px;">
+                            <div style="font-size:12px; color: #334155; display:flex; flex-direction:column; gap:4px;">
                                 <div>Profiles: <strong>${p.profile_limit}</strong> • Team/Devices: <strong>${p.team_limit}</strong></div>
                                 <div>API: <strong>${escapeHtml(p.api_limit || 'Basic')}</strong> • Order: <strong>#${p.sort_order ?? 0}</strong></div>
                                 ${p.description ? `<div style="color:var(--text-muted);">${escapeHtml(p.description)}</div>` : ''}
@@ -14545,12 +14858,12 @@ if (!headers_sent()) {
                         </div>
                         <div style="display:flex; gap:8px; margin-top:4px;">
                             <button type="button" class="btn btn-primary" style="flex:1; padding:7px 10px; font-size:12px; justify-content:center;" onclick="editAdminPricingPlan('${escapeHtml(p.id)}')">Edit</button>
-                            <button type="button" class="btn btn-outline" style="padding:7px 12px; font-size:12px; border-color:rgba(239,68,68,0.4); color:#F87171;" onclick="deleteAdminPricingPlan('${escapeHtml(p.id)}', '${escapeHtml(p.name)}')">Delete</button>
+                            <button type="button" class="btn btn-outline" style="padding:7px 12px; font-size:12px; border-color:rgba(239,68,68,0.4); color: #DC2626;" onclick="deleteAdminPricingPlan('${escapeHtml(p.id)}', '${escapeHtml(p.name)}')">Delete</button>
                         </div>
                     </div>`;
                 }).join('');
             } catch(e) {
-                if (grid) grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:16px; color:#F87171;">Failed to load packages.</div>';
+                if (grid) grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:16px; color: #DC2626;">Failed to load packages.</div>';
             }
         }
 
@@ -14729,23 +15042,23 @@ if (!headers_sent()) {
                             ? '<span style="background:rgba(16,185,129,0.2); color:#10B981; padding:3px 10px; border-radius:12px; font-weight:800; font-size:11px;">ACTIVE</span>'
                             : (r.status === 'draft'
                                 ? '<span style="background:rgba(245,158,11,0.2); color:#F59E0B; padding:3px 10px; border-radius:12px; font-weight:800; font-size:11px;">DRAFT</span>'
-                                : '<span style="background:rgba(148,163,184,0.15); color:#94A3B8; padding:3px 10px; border-radius:12px; font-size:11px;">ARCHIVED</span>');
+                                : '<span style="background:rgba(148,163,184,0.15); color: #475569; padding:3px 10px; border-radius:12px; font-size:11px;">ARCHIVED</span>');
 
                         const sizeMb = r.file_size > 0 ? (r.file_size / (1024 * 1024)).toFixed(2) + ' MB' : 'External Link';
-                        const dlLink = r.download_url ? `<a href="${r.download_url}" target="_blank" style="color:#2DD4BF; text-decoration:none; font-weight:600;">Download (${r.original_filename || 'File'})</a>` : 'N/A';
+                        const dlLink = r.download_url ? `<a href="${r.download_url}" target="_blank" style="color: #0D9488; text-decoration:none; font-weight:600;">Download (${r.original_filename || 'File'})</a>` : 'N/A';
 
                         return `
                             <tr style="border-bottom: 1px solid var(--border);">
-                                <td style="padding: 12px 16px; font-weight:700; color:#FFF;">${platLabel}</td>
-                                <td style="padding: 12px 16px;"><span style="background:rgba(45,212,191,0.15); color:#2DD4BF; padding:2px 8px; border-radius:6px; font-weight:800;">v${r.version}</span></td>
-                                <td style="padding: 12px 16px; color:#FFF; font-weight:600;">${r.release_name || 'Release v' + r.version}</td>
+                                <td style="padding: 12px 16px; font-weight:700; color: #0F172A;">${platLabel}</td>
+                                <td style="padding: 12px 16px;"><span style="background:rgba(45,212,191,0.15); color: #0D9488; padding:2px 8px; border-radius:6px; font-weight:800;">v${r.version}</span></td>
+                                <td style="padding: 12px 16px; color: #0F172A; font-weight:600;">${r.release_name || 'Release v' + r.version}</td>
                                 <td style="padding: 12px 16px;">${dlLink} <span style="color:var(--text-muted); font-size:11px;">(${sizeMb})</span></td>
                                 <td style="padding: 12px 16px; color:var(--text-muted); font-size:12px;">${r.published_at || r.created_at}</td>
                                 <td style="padding: 12px 16px;">${statusBadge}</td>
                                 <td style="padding: 12px 16px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-                                    <button class="btn btn-outline" style="padding:3px 8px; font-size:11px; border-color:#2DD4BF; color:#2DD4BF; font-weight:700;" onclick="openEditReleaseModal('${r.id}')">✏️ Edit</button>
+                                    <button class="btn btn-outline" style="padding:3px 8px; font-size:11px; border-color:#2DD4BF; color: #0D9488; font-weight:700;" onclick="openEditReleaseModal('${r.id}')">✏️ Edit</button>
                                     ${!isAct ? `<button class="btn btn-primary" style="padding:3px 8px; font-size:11px; background:#2DD4BF; color:#000; font-weight:800;" onclick="activateAppRelease('${r.id}')">✅ Make Active</button>` : ''}
-                                    <button class="btn btn-outline" style="padding:3px 8px; font-size:11px; border-color:#EF4444; color:#F87171;" onclick="deleteAppRelease('${r.id}')">🗑️ Delete</button>
+                                    <button class="btn btn-outline" style="padding:3px 8px; font-size:11px; border-color:#EF4444; color: #DC2626;" onclick="deleteAppRelease('${r.id}')">🗑️ Delete</button>
                                 </td>
                             </tr>
                         `;
@@ -14755,7 +15068,7 @@ if (!headers_sent()) {
                     tbody.innerHTML = '<tr><td colspan="7" style="padding:20px; text-align:center; color:var(--text-muted);">No releases found in release history. Use the form above to publish your first release.</td></tr>';
                 }
             } catch(e) {
-                tbody.innerHTML = '<tr><td colspan="7" style="padding:20px; text-align:center; color:#F87171;">Error loading release history records.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="7" style="padding:20px; text-align:center; color: #DC2626;">Error loading release history records.</td></tr>';
             }
         }
 
@@ -14785,16 +15098,16 @@ if (!headers_sent()) {
             const badgeEl = document.getElementById('editRelFileBadge');
             if (r.file_path || r.original_filename) {
                 const sizeStr = r.file_size > 0 ? (r.file_size / (1024 * 1024)).toFixed(2) + ' MB' : '';
-                infoEl.innerHTML = `<span style="font-weight:700;">${r.original_filename || 'binary-installer'}</span> ${sizeStr ? `<span style="color:var(--text-muted);">(${sizeStr})</span>` : ''} <br><code style="color:#2DD4BF; font-size:11px;">${r.file_path || r.download_url}</code>`;
+                infoEl.innerHTML = `<span style="font-weight:700;">${r.original_filename || 'binary-installer'}</span> ${sizeStr ? `<span style="color:var(--text-muted);">(${sizeStr})</span>` : ''} <br><code style="color: #0D9488; font-size:11px;">${r.file_path || r.download_url}</code>`;
                 if (badgeEl) {
                     badgeEl.innerText = r.file_path ? 'Server Storage' : 'External Link';
-                    badgeEl.style.color = '#2DD4BF';
+                    badgeEl.style.color = '#0D9488';
                 }
             } else if (r.download_url) {
-                infoEl.innerHTML = `<span style="color:#818CF8; font-weight:700;">External URL:</span> <code style="color:#FFF; font-size:11px;">${r.download_url}</code>`;
+                infoEl.innerHTML = `<span style="color: #4F46E5; font-weight:700;">External URL:</span> <code style="color: #0F172A; font-size:11px;">${r.download_url}</code>`;
                 if (badgeEl) {
                     badgeEl.innerText = 'External Link';
-                    badgeEl.style.color = '#818CF8';
+                    badgeEl.style.color = '#4F46E5';
                 }
             } else {
                 infoEl.innerHTML = '<span style="color:var(--text-muted);">No binary file or URL attached</span>';
@@ -14878,7 +15191,7 @@ if (!headers_sent()) {
             if (modalMsg) {
                 modalMsg.style.display = 'block';
                 modalMsg.style.background = 'rgba(99,102,241,0.2)';
-                modalMsg.style.color = '#818CF8';
+                modalMsg.style.color = '#4F46E5';
                 modalMsg.innerText = hasNewFile ? '⏳ Slicing and uploading replacement binary...' : 'Saving changes...';
             }
 
@@ -14956,7 +15269,7 @@ if (!headers_sent()) {
                         }
                         if (modalMsg) {
                             modalMsg.style.background = 'rgba(239,68,68,0.2)';
-                            modalMsg.style.color = '#F87171';
+                            modalMsg.style.color = '#DC2626';
                             modalMsg.innerText = `⚠️ Upload failed on chunk ${i + 1}/${totalChunks}. Please try again.`;
                         }
                         return;
@@ -15014,7 +15327,7 @@ if (!headers_sent()) {
                     if (topMsg) {
                         topMsg.style.display = 'block';
                         topMsg.style.background = 'rgba(45,212,191,0.2)';
-                        topMsg.style.color = '#2DD4BF';
+                        topMsg.style.color = '#0D9488';
                         topMsg.innerText = '✓ ' + (data.message || 'Application release updated successfully!');
                     }
 
@@ -15024,7 +15337,7 @@ if (!headers_sent()) {
                 } else {
                     if (modalMsg) {
                         modalMsg.style.background = 'rgba(239,68,68,0.2)';
-                        modalMsg.style.color = '#F87171';
+                        modalMsg.style.color = '#DC2626';
                         modalMsg.innerText = '⚠️ ' + (data?.error || 'Failed to update release.');
                     }
                 }
@@ -15036,7 +15349,7 @@ if (!headers_sent()) {
                 }
                 if (modalMsg) {
                     modalMsg.style.background = 'rgba(239,68,68,0.2)';
-                    modalMsg.style.color = '#F87171';
+                    modalMsg.style.color = '#DC2626';
                     modalMsg.innerText = '⚠️ Network error saving release changes.';
                 }
             }
@@ -15078,7 +15391,7 @@ if (!headers_sent()) {
 
             msg.style.display = 'block';
             msg.style.background = 'rgba(99,102,241,0.2)';
-            msg.style.color = '#818CF8';
+            msg.style.color = '#4F46E5';
             msg.innerText = hasFile ? '⏳ Slicing binary for smooth fast upload...' : 'Publishing application release... Please wait...';
 
             if (submitBtn) {
@@ -15154,7 +15467,7 @@ if (!headers_sent()) {
                             submitBtn.innerText = '🚀 Publish Release & Update User Downloads';
                         }
                         msg.style.background = 'rgba(239,68,68,0.2)';
-                        msg.style.color = '#F87171';
+                        msg.style.color = '#DC2626';
                         msg.innerText = `⚠️ Upload failed on chunk ${i + 1}/${totalChunks}. Please check internet connection and try again.`;
                         return;
                     }
@@ -15213,7 +15526,7 @@ if (!headers_sent()) {
                         if (progressLabel) progressLabel.innerText = '✓ Binary Uploaded & Published!';
                     }
                     msg.style.background = 'rgba(45,212,191,0.2)';
-                    msg.style.color = '#2DD4BF';
+                    msg.style.color = '#0D9488';
                     msg.innerText = '✓ ' + (data.message || 'Application release published successfully!');
 
                     document.getElementById('relVersion').value = '';
@@ -15228,7 +15541,7 @@ if (!headers_sent()) {
                 } else {
                     if (progressContainer) progressContainer.style.display = 'none';
                     msg.style.background = 'rgba(239,68,68,0.2)';
-                    msg.style.color = '#F87171';
+                    msg.style.color = '#DC2626';
                     msg.innerText = '⚠️ ' + (data?.error || 'Failed to publish release.');
                 }
             } catch(e) {
@@ -15239,7 +15552,7 @@ if (!headers_sent()) {
                 }
                 if (progressContainer) progressContainer.style.display = 'none';
                 msg.style.background = 'rgba(239,68,68,0.2)';
-                msg.style.color = '#F87171';
+                msg.style.color = '#DC2626';
                 msg.innerText = '⚠️ Network error finalizing release.';
             }
         }
@@ -15343,7 +15656,7 @@ if (!headers_sent()) {
             if (!email || !password) {
                 msg.style.display = 'block';
                 msg.style.background = 'rgba(239,68,68,0.2)';
-                msg.style.color = '#F87171';
+                msg.style.color = '#DC2626';
                 msg.innerText = 'Email Address and Password are required.';
                 return false;
             }
@@ -15351,7 +15664,7 @@ if (!headers_sent()) {
             if (!email.includes('@')) {
                 msg.style.display = 'block';
                 msg.style.background = 'rgba(239,68,68,0.2)';
-                msg.style.color = '#F87171';
+                msg.style.color = '#DC2626';
                 msg.innerText = 'Please enter a valid email address.';
                 return false;
             }
@@ -15372,7 +15685,7 @@ if (!headers_sent()) {
 
             msg.style.display = 'block';
             msg.style.background = 'rgba(99,102,241,0.2)';
-            msg.style.color = '#818CF8';
+            msg.style.color = '#4F46E5';
             msg.innerText = 'Authenticating credentials...';
 
             try {
@@ -15391,7 +15704,7 @@ if (!headers_sent()) {
                 const data = await res.json();
                 if (data.success && data.sessionToken && data.user) {
                     msg.style.background = 'rgba(45,212,191,0.2)';
-                    msg.style.color = '#2DD4BF';
+                    msg.style.color = '#0D9488';
                     msg.innerText = 'Login successful! Opening dashboard...';
                     
                     localStorage.setItem('sessionToken', data.sessionToken);
@@ -15413,14 +15726,14 @@ if (!headers_sent()) {
                     if (data.requiresVerification || data.emailVerified === false) {
                         const safeEmail = (typeof window.escapeHtml === 'function') ? window.escapeHtml(email) : String(email).replace(/[<>&'"]/g, '');
                         msg.style.background = 'rgba(239,68,68,0.15)';
-                        msg.style.color = '#F87171';
+                        msg.style.color = '#DC2626';
                         msg.style.border = '1px solid rgba(239,68,68,0.3)';
                         msg.style.borderRadius = '10px';
                         msg.style.padding = '14px';
                         msg.innerHTML = `
                             <div style="font-weight: 700; font-size: 13.5px; margin-bottom: 4px;">⚠️ Email Verification Required</div>
-                            <div style="font-size: 12.5px; color: #CBD5E1; margin-bottom: 10px;">Please verify your email address before continuing.</div>
-                            <button type="button" class="btn btn-outline" style="font-size: 11.5px; padding: 6px 12px; border-color: #2DD4BF; color: #2DD4BF;" onclick="resendVerificationEmail('${safeEmail}', this)">🔄 Resend Verification Email</button>
+                            <div style="font-size: 12.5px; color: #334155; margin-bottom: 10px;">Please verify your email address before continuing.</div>
+                            <button type="button" class="btn btn-outline" style="font-size: 11.5px; padding: 6px 12px; border-color: #2DD4BF; color: #0D9488;" onclick="resendVerificationEmail('${safeEmail}', this)">🔄 Resend Verification Email</button>
                         `;
                     } else if (data.requires_2fa || data.requires2fa) {
                         const grp2fa = document.getElementById('login2faGroup');
@@ -15428,12 +15741,12 @@ if (!headers_sent()) {
                         if (grp2fa) grp2fa.style.display = 'block';
                         if (inp2fa) inp2fa.focus();
                         msg.style.background = 'rgba(45,212,191,0.16)';
-                        msg.style.color = '#2DD4BF';
+                        msg.style.color = '#0D9488';
                         msg.style.border = '1px solid rgba(45,212,191,0.35)';
                         msg.innerText = data.error || 'Enter your 6-digit Authenticator code and click Sign In.';
                     } else {
                         msg.style.background = 'rgba(239,68,68,0.2)';
-                        msg.style.color = '#F87171';
+                        msg.style.color = '#DC2626';
                         msg.style.border = 'none';
                         if (data.error) {
                             msg.innerText = data.error;
@@ -15454,7 +15767,7 @@ if (!headers_sent()) {
                 }
             } catch (err) {
                 msg.style.background = 'rgba(239,68,68,0.2)';
-                msg.style.color = '#F87171';
+                msg.style.color = '#DC2626';
                 msg.innerText = err.message || 'Unable to connect to authentication server. Please check your connection and try again.';
                 // Re-enable button on error
                 if (submitBtn) {
@@ -15477,7 +15790,7 @@ if (!headers_sent()) {
             if (!email || !email.includes('@')) {
                 msg.style.display = 'block';
                 msg.style.background = 'rgba(239,68,68,0.2)';
-                msg.style.color = '#F87171';
+                msg.style.color = '#DC2626';
                 msg.innerText = 'Please enter a valid email address.';
                 return false;
             }
@@ -15497,7 +15810,7 @@ if (!headers_sent()) {
 
             msg.style.display = 'block';
             msg.style.background = 'rgba(99,102,241,0.2)';
-            msg.style.color = '#818CF8';
+            msg.style.color = '#4F46E5';
             msg.innerText = 'Dispatching secure password reset token...';
 
             try {
@@ -15510,17 +15823,17 @@ if (!headers_sent()) {
                 const data = await res.json();
                 if (data.success) {
                     msg.style.background = 'rgba(45,212,191,0.2)';
-                    msg.style.color = '#2DD4BF';
+                    msg.style.color = '#0D9488';
                     msg.innerText = data.message || 'Password reset link sent! Please check your email inbox.';
                     document.getElementById('forgotEmail').value = '';
                 } else {
                     msg.style.background = 'rgba(239,68,68,0.2)';
-                    msg.style.color = '#F87171';
+                    msg.style.color = '#DC2626';
                     msg.innerText = data.error || 'Failed to send password reset link.';
                 }
             } catch (err) {
                 msg.style.background = 'rgba(239,68,68,0.2)';
-                msg.style.color = '#F87171';
+                msg.style.color = '#DC2626';
                 msg.innerText = 'Network error communicating with authentication server.';
             } finally {
                 if (submitBtn) {
@@ -15742,8 +16055,8 @@ if (!headers_sent()) {
                         clicksTbody.innerHTML = '<tr><td colspan="5" style="padding: 14px; text-align: center; color: var(--text-muted);">No clicks tracked yet. Share your link to start tracking!</td></tr>';
                     } else {
                         clicksTbody.innerHTML = d.recentClicks.map(c => `
-                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.03);">
-                                <td style="padding: 8px; font-family: monospace; color: #818CF8;">${escapeHtml(c.click_id)}</td>
+                            <tr style="border-bottom: 1px solid rgba(15, 23, 42, 0.04);">
+                                <td style="padding: 8px; font-family: monospace; color: #4F46E5;">${escapeHtml(c.click_id)}</td>
                                 <td style="padding: 8px;">${escapeHtml(c.offer_id)}</td>
                                 <td style="padding: 8px; color: var(--text-muted);">${escapeHtml(c.sub_id1 || '—')}</td>
                                 <td style="padding: 8px;">
@@ -15764,8 +16077,8 @@ if (!headers_sent()) {
                         convTbody.innerHTML = '<tr><td colspan="5" style="padding: 14px; text-align: center; color: var(--text-muted);">No conversions recorded yet.</td></tr>';
                     } else {
                         convTbody.innerHTML = d.recentConversions.map(v => `
-                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.03);">
-                                <td style="padding: 8px; font-family: monospace; color: #2DD4BF;">${escapeHtml(v.conversion_id)}</td>
+                            <tr style="border-bottom: 1px solid rgba(15, 23, 42, 0.04);">
+                                <td style="padding: 8px; font-family: monospace; color: #0D9488;">${escapeHtml(v.conversion_id)}</td>
                                 <td style="padding: 8px; font-weight: 600;">$${Number(v.order_amount || 0).toFixed(2)}</td>
                                 <td style="padding: 8px; font-weight: 700; color: #10B981;">+$${Number(v.payout_amount || 0).toFixed(2)}</td>
                                 <td style="padding: 8px;">
@@ -15788,9 +16101,9 @@ if (!headers_sent()) {
                         withTbody.innerHTML = d.withdrawals.map(w => {
                             const statusColor = w.status === 'paid' ? '#10B981' : (w.status === 'rejected' ? '#F87171' : '#F59E0B');
                             return `
-                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.03);">
-                                    <td style="padding: 10px 14px; font-family: monospace; color: #818CF8;">${escapeHtml(w.id)}</td>
-                                    <td style="padding: 10px 14px; font-weight: 700; color: #FFF;">$${Number(w.amount).toFixed(2)}</td>
+                                <tr style="border-bottom: 1px solid rgba(15, 23, 42, 0.04);">
+                                    <td style="padding: 10px 14px; font-family: monospace; color: #4F46E5;">${escapeHtml(w.id)}</td>
+                                    <td style="padding: 10px 14px; font-weight: 700; color: #0F172A;">$${Number(w.amount).toFixed(2)}</td>
                                     <td style="padding: 10px 14px; text-transform: uppercase; font-size: 12px;">${escapeHtml(w.payout_method)}</td>
                                     <td style="padding: 10px 14px;">
                                         <span style="background: ${statusColor}20; color: ${statusColor}; border: 1px solid ${statusColor}40; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 800;">
@@ -15874,16 +16187,16 @@ if (!headers_sent()) {
                         <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #2DD4BF, #818CF8);"></div>
                         <div>
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                                <span style="background: rgba(45,212,191,0.15); color: #2DD4BF; border: 1px solid rgba(45,212,191,0.3); font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 20px;">
+                                <span style="background: rgba(45,212,191,0.15); color: #0D9488; border: 1px solid rgba(45,212,191,0.3); font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 20px;">
                                     ${rateBadge}
                                 </span>
                                 <span style="font-size: 11px; color: #10B981; font-weight: 700;">● Active</span>
                             </div>
-                            <h4 style="font-size: 16px; color: #FFF; margin: 0 0 8px 0; font-weight: 700;">${escapeHtml(o.title)}</h4>
+                            <h4 style="font-size: 16px; color: #0F172A; margin: 0 0 8px 0; font-weight: 700;">${escapeHtml(o.title)}</h4>
                             <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5; margin: 0 0 12px 0;">
                                 ${escapeHtml(o.description || 'Promote this AntiProfiles package and earn commissions for every referred customer.')}
                             </p>
-                            <div style="font-size: 11px; color: #818CF8; font-family: monospace; word-break: break-all;">
+                            <div style="font-size: 11px; color: #4F46E5; font-family: monospace; word-break: break-all;">
                                 Target: ${escapeHtml(o.target_url)}
                             </div>
                         </div>
@@ -16168,20 +16481,20 @@ if (!headers_sent()) {
                         const rawSlug = (o.landing_page_slug || o.id?.replace(/^offer_/, '') || o.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')).replace(/^\/?(offer\/)?/, '');
                         const pageUrl = `/offer/${rawSlug}`;
                         return `
-                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.03);">
+                        <tr style="border-bottom: 1px solid rgba(15, 23, 42, 0.04);">
                             <td style="padding: 12px 16px;">
-                                <strong style="color:#FFF;">${escapeHtml(o.title)}</strong>
-                                <div style="font-size:11px; color:var(--text-muted); font-family:monospace;">ID: ${escapeHtml(o.id)} • <span style="color:#38BDF8;">${escapeHtml(pageUrl)}</span></div>
+                                <strong style="color: #0F172A;">${escapeHtml(o.title)}</strong>
+                                <div style="font-size:11px; color:var(--text-muted); font-family:monospace;">ID: ${escapeHtml(o.id)} • <span style="color: #0284C7;">${escapeHtml(pageUrl)}</span></div>
                             </td>
                             <td style="padding: 12px 16px; text-transform:uppercase; font-size:12px;">${escapeHtml(o.package_name || o.package_id || 'Starter')}</td>
-                            <td style="padding: 12px 16px; font-weight:700; color:#2DD4BF;">
+                            <td style="padding: 12px 16px; font-weight:700; color: #0D9488;">
                                 $${Number(o.price || 19).toFixed(2)}/mo
                                 <div style="font-size:11px; color:var(--text-muted);">
                                     ${o.payout_type === 'revshare' ? ((o.revshare_percent || o.commission_rate || 50) + '% RevShare') : ('$' + Number(o.fixed_payout_usd || 10).toFixed(2) + ' CPA')}
                                 </div>
                             </td>
                             <td style="padding: 12px 16px;">
-                                <a href="${pageUrl}" target="_blank" style="color:#38BDF8; font-size:12px; text-decoration:none; font-family:monospace; background:rgba(56,189,248,0.1); padding:3px 8px; border-radius:6px; border:1px solid rgba(56,189,248,0.2);">🔗 Preview Page</a>
+                                <a href="${pageUrl}" target="_blank" style="color: #0284C7; font-size:12px; text-decoration:none; font-family:monospace; background:rgba(56,189,248,0.1); padding:3px 8px; border-radius:6px; border:1px solid rgba(56,189,248,0.2);">🔗 Preview Page</a>
                             </td>
                             <td style="padding: 12px 16px;">
                                 <span style="background:${o.status === 'active' ? 'rgba(16,185,129,0.15)' : 'rgba(239,68,68,0.15)'}; color:${o.status === 'active' ? '#10B981' : '#F87171'}; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:700;">
@@ -16190,7 +16503,7 @@ if (!headers_sent()) {
                             </td>
                             <td style="padding: 12px 16px; text-align:right; white-space:nowrap;">
                                 <button class="btn btn-outline" style="padding:4px 10px; font-size:11px; margin-right:4px;" onclick='openAdminCpaOfferModal("${escapeHtml(o.id)}", ${JSON.stringify(o)})'>✏️ Edit</button>
-                                <button class="btn btn-outline" style="padding:4px 10px; font-size:11px; color:#F87171; border-color:rgba(239,68,68,0.4);" onclick='deleteAdminCpaOffer("${escapeHtml(o.id)}", "${escapeHtml(o.title)}", "${rawSlug}")'>🗑️ Delete</button>
+                                <button class="btn btn-outline" style="padding:4px 10px; font-size:11px; color: #DC2626; border-color:rgba(239,68,68,0.4);" onclick='deleteAdminCpaOffer("${escapeHtml(o.id)}", "${escapeHtml(o.title)}", "${rawSlug}")'>🗑️ Delete</button>
                             </td>
                         </tr>
                     `}).join('');
@@ -16209,22 +16522,22 @@ if (!headers_sent()) {
                 const d = await res.json();
                 if (d.success && Array.isArray(d.data)) {
                     tbody.innerHTML = d.data.map(a => `
-                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.03);">
+                        <tr style="border-bottom: 1px solid rgba(15, 23, 42, 0.04);">
                             <td style="padding: 12px 16px;">
-                                <strong style="color:#FFF;">${escapeHtml(a.name || 'Affiliate User')}</strong>
+                                <strong style="color: #0F172A;">${escapeHtml(a.name || 'Affiliate User')}</strong>
                                 <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(a.email)}</div>
                             </td>
-                            <td style="padding: 12px 16px; font-family:monospace; color:#818CF8; font-weight:700;">${escapeHtml(a.affiliate_id)}</td>
+                            <td style="padding: 12px 16px; font-family:monospace; color: #4F46E5; font-weight:700;">${escapeHtml(a.affiliate_id)}</td>
                             <td style="padding: 12px 16px;">${a.total_clicks || 0}</td>
                             <td style="padding: 12px 16px; font-weight:600; color:#10B981;">${a.total_conversions || 0}</td>
-                            <td style="padding: 12px 16px; font-weight:700; color:#2DD4BF;">$${Number(a.total_earnings || 0).toFixed(2)}</td>
+                            <td style="padding: 12px 16px; font-weight:700; color: #0D9488;">$${Number(a.total_earnings || 0).toFixed(2)}</td>
                             <td style="padding: 12px 16px;">
                                 <span style="background:${a.affiliate_status === 'active' ? 'rgba(16,185,129,0.15)' : 'rgba(239,68,68,0.15)'}; color:${a.affiliate_status === 'active' ? '#10B981' : '#F87171'}; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:700;">
                                     ${escapeHtml((a.affiliate_status || 'active').toUpperCase())}
                                 </span>
                             </td>
                             <td style="padding: 12px 16px; text-align:right;">
-                                <select onchange="updateAdminAffiliateStatus('${escapeHtml(a.affiliate_id)}', this.value)" style="background:var(--bg-card); border:1px solid var(--border); border-radius:6px; color:#FFF; font-size:11px; padding:3px 6px;">
+                                <select onchange="updateAdminAffiliateStatus('${escapeHtml(a.affiliate_id)}', this.value)" style="background:var(--bg-card); border:1px solid var(--border); border-radius:6px; color: #0F172A; font-size:11px; padding:3px 6px;">
                                     <option value="active" ${a.affiliate_status === 'active' ? 'selected' : ''}>Active</option>
                                     <option value="suspended" ${a.affiliate_status === 'suspended' ? 'selected' : ''}>Suspend</option>
                                     <option value="disabled" ${a.affiliate_status === 'disabled' ? 'selected' : ''}>Disable</option>
@@ -16266,10 +16579,10 @@ if (!headers_sent()) {
                 const d = await res.json();
                 if (d.success && Array.isArray(d.data)) {
                     tbody.innerHTML = d.data.map(c => `
-                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.03);">
-                            <td style="padding: 10px 14px; font-family:monospace; color:#818CF8;">${escapeHtml(c.click_id)}</td>
+                        <tr style="border-bottom: 1px solid rgba(15, 23, 42, 0.04);">
+                            <td style="padding: 10px 14px; font-family:monospace; color: #4F46E5;">${escapeHtml(c.click_id)}</td>
                             <td style="padding: 10px 14px;">${escapeHtml(c.offer_title || c.offer_id)}</td>
-                            <td style="padding: 10px 14px; font-family:monospace; color:#2DD4BF;">${escapeHtml(c.affiliate_id)}</td>
+                            <td style="padding: 10px 14px; font-family:monospace; color: #0D9488;">${escapeHtml(c.affiliate_id)}</td>
                             <td style="padding: 10px 14px; font-family:monospace; color:var(--text-muted);">${escapeHtml(c.ip_address || '—')}</td>
                             <td style="padding: 10px 14px; color:var(--text-muted);">${escapeHtml(c.sub_id1 || '—')}</td>
                             <td style="padding: 10px 14px;">
@@ -16295,9 +16608,9 @@ if (!headers_sent()) {
                 const d = await res.json();
                 if (d.success && Array.isArray(d.data)) {
                     tbody.innerHTML = d.data.map(v => `
-                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.03);">
-                            <td style="padding: 10px 14px; font-family:monospace; color:#2DD4BF;">${escapeHtml(v.conversion_id)}</td>
-                            <td style="padding: 10px 14px; font-family:monospace; color:#818CF8;">${escapeHtml(v.click_id)}</td>
+                        <tr style="border-bottom: 1px solid rgba(15, 23, 42, 0.04);">
+                            <td style="padding: 10px 14px; font-family:monospace; color: #0D9488;">${escapeHtml(v.conversion_id)}</td>
+                            <td style="padding: 10px 14px; font-family:monospace; color: #4F46E5;">${escapeHtml(v.click_id)}</td>
                             <td style="padding: 10px 14px;">${escapeHtml(v.affiliate_email || v.affiliate_id)}</td>
                             <td style="padding: 10px 14px; font-weight:600;">$${Number(v.order_amount || 0).toFixed(2)}</td>
                             <td style="padding: 10px 14px; font-weight:700; color:#10B981;">+$${Number(v.payout_amount || 0).toFixed(2)}</td>
@@ -16329,17 +16642,17 @@ if (!headers_sent()) {
                         tbodyConfigs.innerHTML = '<tr><td colspan="6" style="padding: 20px; text-align: center; color: var(--text-muted);">No user S2S postback webhooks configured yet.</td></tr>';
                     } else {
                         tbodyConfigs.innerHTML = d.configs.map(cfg => `
-                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.03);">
+                            <tr style="border-bottom: 1px solid rgba(15, 23, 42, 0.04);">
                                 <td style="padding: 10px 14px;">
-                                    <div style="font-weight: 600; color: #FFF;">${escapeHtml(cfg.user_name || cfg.user_email || cfg.user_id)}</div>
-                                    <div style="font-family: monospace; font-size: 11px; color: #38BDF8;">${escapeHtml(cfg.affiliate_id)}</div>
+                                    <div style="font-weight: 600; color: #0F172A;">${escapeHtml(cfg.user_name || cfg.user_email || cfg.user_id)}</div>
+                                    <div style="font-family: monospace; font-size: 11px; color: #0284C7;">${escapeHtml(cfg.affiliate_id)}</div>
                                 </td>
                                 <td style="padding: 10px 14px;">
-                                    <span style="background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700;">
+                                    <span style="background: rgba(15, 23, 42, 0.04); padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700;">
                                         ${escapeHtml(cfg.http_method || 'GET')}
                                     </span>
                                 </td>
-                                <td style="padding: 10px 14px; font-family: monospace; font-size: 11px; color: #38BDF8; max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                <td style="padding: 10px 14px; font-family: monospace; font-size: 11px; color: #0284C7; max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
                                     ${escapeHtml(cfg.postback_url)}
                                 </td>
                                 <td style="padding: 10px 14px;">
@@ -16366,8 +16679,8 @@ if (!headers_sent()) {
                         tbodyLogs.innerHTML = d.data.map(p => {
                             const isSuccess = p.http_status >= 200 && p.http_status < 300;
                             return `
-                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.03);">
-                                    <td style="padding: 10px 14px; font-family:monospace; color:#818CF8;">${escapeHtml(p.id)}</td>
+                                <tr style="border-bottom: 1px solid rgba(15, 23, 42, 0.04);">
+                                    <td style="padding: 10px 14px; font-family:monospace; color: #4F46E5;">${escapeHtml(p.id)}</td>
                                     <td style="padding: 10px 14px; font-size:12px;">${escapeHtml(p.affiliate_email || p.affiliate_id)}</td>
                                     <td style="padding: 10px 14px; font-family:monospace; font-size:11px; color:var(--text-muted); max-width:300px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
                                         ${escapeHtml(p.url)}
@@ -16442,13 +16755,13 @@ if (!headers_sent()) {
                         : `⚠️ HTTP ${d.data.statusCode || 'ERR'}: ${d.data.error || 'Connection failed'}`;
                 } else {
                     resBox.style.background = 'rgba(239,68,68,0.15)';
-                    resBox.style.color = '#F87171';
+                    resBox.style.color = '#DC2626';
                     resBox.innerText = '⚠️ ' + (d.error || 'Test failed');
                 }
             } catch(e) {
                 resBox.style.display = 'block';
                 resBox.style.background = 'rgba(239,68,68,0.15)';
-                resBox.style.color = '#F87171';
+                resBox.style.color = '#DC2626';
                 resBox.innerText = '⚠️ Network error during postback test.';
             } finally {
                 btn.disabled = false;
@@ -16527,15 +16840,15 @@ if (!headers_sent()) {
                         } catch(e) { detailsStr = w.payout_details_json || ''; }
 
                         return `
-                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.03);">
-                                <td style="padding: 12px 16px; font-family:monospace; color:#818CF8;">${escapeHtml(w.id)}</td>
+                            <tr style="border-bottom: 1px solid rgba(15, 23, 42, 0.04);">
+                                <td style="padding: 12px 16px; font-family:monospace; color: #4F46E5;">${escapeHtml(w.id)}</td>
                                 <td style="padding: 12px 16px;">
-                                    <strong style="color:#FFF;">${escapeHtml(w.user_name || 'Affiliate')}</strong>
+                                    <strong style="color: #0F172A;">${escapeHtml(w.user_name || 'Affiliate')}</strong>
                                     <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(w.user_email)}</div>
                                 </td>
-                                <td style="padding: 12px 16px; font-weight:800; color:#FFF;">$${Number(w.amount).toFixed(2)}</td>
+                                <td style="padding: 12px 16px; font-weight:800; color: #0F172A;">$${Number(w.amount).toFixed(2)}</td>
                                 <td style="padding: 12px 16px; text-transform:uppercase; font-size:11px;">${escapeHtml(w.payout_method)}</td>
-                                <td style="padding: 12px 16px; font-family:monospace; font-size:11px; color:#2DD4BF; max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                                <td style="padding: 12px 16px; font-family:monospace; font-size:11px; color: #0D9488; max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
                                     ${escapeHtml(detailsStr)}
                                 </td>
                                 <td style="padding: 12px 16px;">
@@ -16872,7 +17185,7 @@ if (!headers_sent()) {
                 if (msg) {
                     msg.style.display = 'block';
                     msg.style.background = 'rgba(99,102,241,0.2)';
-                    msg.style.color = '#818CF8';
+                    msg.style.color = '#4F46E5';
                     msg.style.border = '1px solid rgba(99,102,241,0.4)';
                     msg.style.borderRadius = '10px';
                     msg.style.padding = '14px';
@@ -16889,7 +17202,7 @@ if (!headers_sent()) {
                     if (data.success) {
                         if (msg) {
                             msg.style.background = 'rgba(45,212,191,0.2)';
-                            msg.style.color = '#2DD4BF';
+                            msg.style.color = '#0D9488';
                             msg.style.border = '1px solid rgba(45,212,191,0.4)';
                             msg.innerHTML = '🎉 <strong>Email Verified Successfully!</strong> Your account is fully active. You can sign in now.';
                         }
@@ -16905,7 +17218,7 @@ if (!headers_sent()) {
                     } else {
                         if (msg) {
                             msg.style.background = 'rgba(239,68,68,0.2)';
-                            msg.style.color = '#F87171';
+                            msg.style.color = '#DC2626';
                             msg.style.border = '1px solid rgba(239,68,68,0.4)';
                             msg.innerText = '⚠️ ' + (data.error || 'Verification token is invalid or expired.');
                         }
@@ -16913,7 +17226,7 @@ if (!headers_sent()) {
                 } catch(e) {
                     if (msg) {
                         msg.style.background = 'rgba(239,68,68,0.2)';
-                        msg.style.color = '#F87171';
+                        msg.style.color = '#DC2626';
                         msg.style.border = 'none';
                         msg.innerText = '⚠️ Connection error during email verification.';
                     }
