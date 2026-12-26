@@ -11139,14 +11139,19 @@ if (!headers_sent()) {
         }
 
         async function loadSmtpConfig() {
-            const token = localStorage.getItem('sessionToken');
+            const token = (typeof getAdminSessionToken === 'function' ? getAdminSessionToken() : '') || localStorage.getItem('sessionToken');
             if (!token) return;
             const msg = document.getElementById('smtpAdminMsg');
             if (msg) msg.style.display = 'none';
 
             try {
-                const res = await fetch('/api/admin/get-smtp-config', {
-                    headers: { 'Authorization': 'Bearer ' + token }
+                const res = await fetch('/api/admin/get-smtp-config?token=' + encodeURIComponent(token) + '&_=' + Date.now(), {
+                    cache: 'no-store',
+                    headers: {
+                        'Authorization': 'Bearer ' + token,
+                        'X-Auth-Token': token,
+                        'X-Session-Token': token
+                    }
                 });
                 const data = await res.json();
                 if (data.success && data.data) {
@@ -11164,25 +11169,44 @@ if (!headers_sent()) {
                     if (hostInput) hostInput.value = cfg.host || '';
                     if (portInput) portInput.value = cfg.port || 587;
                     if (userInput) userInput.value = cfg.user || '';
-                    if (passInput) passInput.placeholder = cfg.hasPassword ? '•••••••••••• (Saved)' : 'Enter SMTP password';
+                    if (passInput) {
+                        passInput.value = '';
+                        passInput.placeholder = cfg.hasPassword ? '•••••••••••• (Saved)' : 'Enter SMTP password';
+                    }
                     if (fromEmailInput) fromEmailInput.value = cfg.fromEmail || '';
                     if (fromNameInput) fromNameInput.value = cfg.fromName || 'AntiProfiles';
                     if (secureSelect) secureSelect.value = cfg.secure ? 'true' : 'false';
                     if (enabledSelect) enabledSelect.value = cfg.enabled ? 'true' : 'false';
                     if (reqEmailVerSelect) reqEmailVerSelect.value = cfg.requireEmailVerification !== false ? 'true' : 'false';
+                } else if (msg) {
+                    msg.style.display = 'block';
+                    msg.style.background = 'rgba(239,68,68,0.16)';
+                    msg.style.color = '#DC2626';
+                    msg.innerText = '❌ Could not load saved SMTP config: ' + (data.error || ('HTTP ' + res.status));
                 }
             } catch(e) {
                 console.warn('[SMTP Config] Failed to load:', e);
+                if (msg) {
+                    msg.style.display = 'block';
+                    msg.style.background = 'rgba(239,68,68,0.16)';
+                    msg.style.color = '#DC2626';
+                    msg.innerText = '❌ Error loading saved SMTP config. Please click Refresh Config.';
+                }
             }
             if (typeof loadTelegramConfig === 'function') loadTelegramConfig();
         }
 
         async function loadTelegramConfig() {
-            const token = localStorage.getItem('sessionToken');
+            const token = (typeof getAdminSessionToken === 'function' ? getAdminSessionToken() : '') || localStorage.getItem('sessionToken');
             if (!token) return;
             try {
-                const res = await fetch('/api/admin/get-telegram-config?token=' + encodeURIComponent(token), {
-                    headers: { 'Authorization': 'Bearer ' + token }
+                const res = await fetch('/api/admin/get-telegram-config?token=' + encodeURIComponent(token) + '&_=' + Date.now(), {
+                    cache: 'no-store',
+                    headers: {
+                        'Authorization': 'Bearer ' + token,
+                        'X-Auth-Token': token,
+                        'X-Session-Token': token
+                    }
                 });
                 const data = await res.json();
                 if (data.success && data.config) {
@@ -11622,7 +11646,7 @@ if (!headers_sent()) {
         window.addEventListener('DOMContentLoaded', () => { setTimeout(() => { if (localStorage.getItem('sessionToken')) { loadMy2faStatus(); loadMyCloudTeams(); loadMyProxyStore(); } }, 1200); });
 
         async function saveSmtpConfig() {
-            const token = localStorage.getItem('sessionToken');
+            const token = (typeof getAdminSessionToken === 'function' ? getAdminSessionToken() : '') || localStorage.getItem('sessionToken');
             if (!token) return;
 
             const host = document.getElementById('smtpHost').value.trim();
@@ -11676,9 +11700,11 @@ if (!headers_sent()) {
 
                 const res = await fetch('/api/admin/save-smtp-config?token=' + encodeURIComponent(token), {
                     method: 'POST',
+                    cache: 'no-store',
                     headers: {
                         'Content-Type': 'application/json',
                         'Authorization': 'Bearer ' + token,
+                        'X-Auth-Token': token,
                         'X-Session-Token': token
                     },
                     body: JSON.stringify(payload)

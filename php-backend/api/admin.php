@@ -1508,7 +1508,12 @@ switch ($action) {
     // ── 5. SMTP Configuration & Email Auditing APIs ──
     case 'get-smtp-config':
         try {
-            $stmt = $db->prepare("SELECT `key`, `value` FROM settings WHERE `key` LIKE 'smtp_%'");
+            header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+            try {
+                $db->exec("CREATE TABLE IF NOT EXISTS `settings` (`key` VARCHAR(100) NOT NULL PRIMARY KEY, `value` TEXT NOT NULL)");
+            } catch (Throwable $ignore) {}
+
+            $stmt = $db->prepare("SELECT `key`, `value` FROM settings WHERE `key` LIKE 'smtp_%' OR `key` = 'auth_require_email_verification'");
             $stmt->execute();
             $rows = $stmt->fetchAll();
             $map = [];
@@ -1516,6 +1521,9 @@ switch ($action) {
                 $map[$r['key']] = $r['value'];
             }
             $hasPass = !empty($map['smtp_password']);
+            $reqEmailVer = isset($map['auth_require_email_verification'])
+                ? ($map['auth_require_email_verification'] !== 'false' && $map['auth_require_email_verification'] !== '0')
+                : (function_exists('isEmailVerificationRequiredPhp') ? isEmailVerificationRequiredPhp($db) : true);
             $config = [
                 'host' => $map['smtp_host'] ?? '',
                 'port' => (int)($map['smtp_port'] ?? 587),
@@ -1526,16 +1534,21 @@ switch ($action) {
                 'fromName' => $map['smtp_from_name'] ?? 'AntiProfiles',
                 'secure' => ($map['smtp_secure'] ?? 'false') === 'true',
                 'enabled' => ($map['smtp_enabled'] ?? 'false') === 'true',
-                'requireEmailVerification' => isEmailVerificationRequiredPhp($db)
+                'requireEmailVerification' => $reqEmailVer
             ];
             respondJson(['success' => true, 'data' => $config]);
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             respondJson(['success' => false, 'error' => $e->getMessage()], 500);
         }
         break;
 
     case 'save-smtp-config':
         try {
+            header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+            try {
+                $db->exec("CREATE TABLE IF NOT EXISTS `settings` (`key` VARCHAR(100) NOT NULL PRIMARY KEY, `value` TEXT NOT NULL)");
+            } catch (Throwable $ignore) {}
+
             $input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
             $stmt = $db->prepare("REPLACE INTO settings (`key`, `value`) VALUES (?, ?)");
 
