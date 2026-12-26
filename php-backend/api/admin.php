@@ -1783,6 +1783,52 @@ switch ($action) {
         }
         break;
 
+    case 'verify-user':
+    case 'verify-user-email':
+        $input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
+        $userId = $_GET['id'] ?? $input['userId'] ?? $input['user_id'] ?? $input['id'] ?? null;
+        if (!$userId) {
+            respondJson(['success' => false, 'error' => 'User ID required.'], 400);
+        }
+
+        $userStmt = $db->prepare("SELECT * FROM users WHERE id = ?");
+        $userStmt->execute([$userId]);
+        $targetUser = $userStmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$targetUser) {
+            respondJson(['success' => false, 'error' => 'User not found.'], 404);
+        }
+
+        try {
+            $db->prepare("
+                UPDATE users
+                SET email_verified = 1,
+                    email_verified_at = COALESCE(email_verified_at, CURRENT_TIMESTAMP),
+                    account_status = CASE WHEN account_status = 'pending_verification' THEN 'active' ELSE account_status END,
+                    updated_at = CURRENT_TIMESTAMP
+                WHERE id = ?
+            ")->execute([$userId]);
+            try {
+                $db->prepare("DELETE FROM email_verification_tokens WHERE user_id = ?")->execute([$userId]);
+            } catch (Throwable $ignore) {}
+            try {
+                publishRealtimeEvent($db, $userId, 'user.email_verified', [
+                    'type' => 'user.email_verified',
+                    'userId' => $userId,
+                    'verifiedByAdmin' => true
+                ]);
+            } catch (Throwable $ignore) {}
+        } catch (Throwable $e) {
+            respondJson(['success' => false, 'error' => 'Failed to verify user: ' . $e->getMessage()], 500);
+        }
+
+        logAdminAction($adminUser['id'], $adminUser['email'], 'ADMIN_VERIFIED_USER', $userId, "Manually verified account {$targetUser['email']}");
+        respondJson([
+            'success' => true,
+            'message' => "Account {$targetUser['email']} has been verified and activated."
+        ]);
+        break;
+
     case 'resend-user-verification':
     case 'resend-verification':
         $input = json_decode(file_get_contents('php://input'), true) ?? $_POST;

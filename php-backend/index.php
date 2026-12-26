@@ -15272,12 +15272,13 @@ if (!headers_sent()) {
                             <td style="padding: 12px 16px; font-weight: 600; color: #0F172A;">${window.escapeHtml ? window.escapeHtml(u.name || '') : (u.name || '')}</td>
                             <td style="padding: 12px 16px; color: var(--text-muted);">${window.escapeHtml ? window.escapeHtml(u.email || '') : (u.email || '')}</td>
                             <td style="padding: 12px 16px;"><span style="background: rgba(99,102,241,0.2); color: #4F46E5; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700;">${u.role}</span></td>
-                            <td style="padding: 12px 16px;"><span style="background: ${isVerified ? 'rgba(16,185,129,0.2)' : 'rgba(245,158,11,0.2)'}; color: ${isVerified ? '#34D399' : '#FBBF24'}; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700;">${isVerified ? '✓ Verified' : '⚠ Unverified'}</span></td>
+                            <td style="padding: 12px 16px;"><span style="background: ${isVerified ? 'rgba(16,185,129,0.16)' : 'rgba(245,158,11,0.16)'}; color: ${isVerified ? '#059669' : '#B45309'}; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700;">${isVerified ? '✓ Verified' : '⚠ Unverified'}</span></td>
                             <td style="padding: 12px 16px;">${statusBadge}</td>
                             <td style="padding: 12px 16px; display: flex; gap: 6px; flex-wrap: wrap;">
+                                ${!isVerified ? `<button class="btn btn-outline" style="padding: 4px 10px; font-size: 12px; border-color: #10B981; color: #059669; font-weight: 700;" onclick="verifyUserAccount('${u.id}', '${window.escapeHtml ? window.escapeHtml(u.email || '') : (u.email || '')}')">✓ Verify Now</button>` : ''}
                                 ${!isVerified ? `<button class="btn btn-outline" style="padding: 4px 10px; font-size: 12px; border-color: #FBBF24; color: #B45309;" onclick="resendUserVerification('${u.id}', '${window.escapeHtml ? window.escapeHtml(u.email || '') : (u.email || '')}')">✉️ Resend Verification</button>` : ''}
-                                <button class="btn btn-outline" style="padding: 4px 10px; font-size: 12px; ${isSuspended ? 'border-color: #34D399; color: #059669;' : 'border-color: #F97316; color: #FB923C;'}" onclick="toggleUserStatus('${u.id}', '${u.accountStatus || 'active'}', '${window.escapeHtml ? window.escapeHtml(u.email || '') : (u.email || '')}')">${isSuspended ? '✓ Reactivate' : '⚠️ Suspend'}</button>
-                                <button class="btn btn-outline" style="padding: 4px 10px; font-size: 12px; border-color: #EF4444; color: #EF4444;" onclick="deleteUserPrompt('${u.id}', '${window.escapeHtml ? window.escapeHtml(u.email || '') : (u.email || '')}')">🗑️ Delete</button>
+                                <button class="btn btn-outline" style="padding: 4px 10px; font-size: 12px; ${isSuspended ? 'border-color: #34D399; color: #059669;' : 'border-color: #F97316; color: #EA580C;'}" onclick="toggleUserStatus('${u.id}', '${u.accountStatus || 'active'}', '${window.escapeHtml ? window.escapeHtml(u.email || '') : (u.email || '')}')">${isSuspended ? '✓ Reactivate' : '⚠️ Suspend'}</button>
+                                <button class="btn btn-outline" style="padding: 4px 10px; font-size: 12px; border-color: #EF4444; color: #DC2626;" onclick="deleteUserPrompt('${u.id}', '${window.escapeHtml ? window.escapeHtml(u.email || '') : (u.email || '')}')">🗑️ Delete</button>
                                 <button class="btn btn-outline" style="padding: 4px 10px; font-size: 12px; border-color: #818CF8; color: #4F46E5;" onclick="loginAsUser('${u.id}')">🔑 Login as User</button>
                             </td>
                         </tr>
@@ -15288,6 +15289,33 @@ if (!headers_sent()) {
                 }
             } catch(err) {
                 tbody.innerHTML = '<tr><td colspan="6" style="padding:20px; text-align:center; color: #DC2626;">Network error fetching user data.</td></tr>';
+            }
+        }
+
+        async function verifyUserAccount(userId, userEmail) {
+            const token = typeof getAdminSessionToken === 'function' ? getAdminSessionToken() : (localStorage.getItem('sessionToken') || '');
+            if (!token) return;
+            if (!confirm(`Manually mark ${userEmail} as verified and active?`)) return;
+
+            try {
+                const res = await fetch('/api/admin/verify-user?token=' + encodeURIComponent(token), {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + token,
+                        'X-Auth-Token': token
+                    },
+                    body: JSON.stringify({ userId })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert('✓ ' + (data.message || `Account ${userEmail} verified successfully!`));
+                    loadUsersTable();
+                } else {
+                    alert('Verification failed: ' + (data.error || data.message || 'Unknown error'));
+                }
+            } catch (err) {
+                alert('Network error while verifying account.');
             }
         }
 
