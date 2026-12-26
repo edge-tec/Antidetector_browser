@@ -3693,25 +3693,29 @@ if (!headers_sent()) {
             gap: 9px;
         }
         .ap-hero-trust-ico {
-            width: 32px;
-            height: 32px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
             background: #EFF6FF;
             border: 1px solid #DBEAFE;
-            color: #2563EB;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+            color: #2563EB !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
             flex-shrink: 0;
         }
-        .ap-hero-trust-item strong {
+        .ap-hero-trust-ico svg {
             display: block;
-            font-size: 12px;
+            margin: 0;
+        }
+        .ap-hero-trust-item > div > strong {
+            display: block;
+            font-size: 12.5px;
             font-weight: 700;
             color: #0F172A;
             line-height: 1.25;
         }
-        .ap-hero-trust-item span {
+        .ap-hero-trust-item > div > span {
             display: block;
             font-size: 11px;
             color: #64748B;
