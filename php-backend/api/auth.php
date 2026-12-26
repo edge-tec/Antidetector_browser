@@ -159,7 +159,9 @@ switch ($action) {
     // ── 2. User Registration ──
     case 'register':
         $clientIp = getClientIpPhp();
-        enforceRateLimitPhp($db, "register_ip:{$clientIp}", 6, 900, 'Too many registration attempts from your IP. Please try again later.');
+        $rl = getEmailRateLimitConfigPhp($db);
+        enforceRateLimitPhp($db, "register_ip_hour:{$clientIp}", $rl['signupPerIpHour'], 3600, "Too many accounts created from your IP address. Maximum {$rl['signupPerIpHour']} signups per hour allowed.");
+        enforceRateLimitPhp($db, "register_ip_day:{$clientIp}", $rl['signupPerIpDay'], 86400, "Daily account creation limit reached for your IP address. Maximum {$rl['signupPerIpDay']} signups per 24 hours allowed.");
 
         $input = json_decode(file_get_contents('php://input'), true) ?? $_POST;
         $name = trim($input['name'] ?? '');
@@ -181,6 +183,22 @@ switch ($action) {
             respondJson(['success' => false, 'error' => 'Please enter a valid email address.'], 400);
         }
 
+        if ($rl['blockDisposableEmails'] && isDisposableEmailDomainPhp($email)) {
+            recordSecurityEvent('REGISTER_BLOCKED_DISPOSABLE_EMAIL', 'warning', null, "Blocked disposable email signup: {$email} from IP {$clientIp}");
+            respondJson(['success' => false, 'error' => 'Disposable or temporary email addresses are not allowed. Please use a permanent email address.'], 400);
+        }
+
+        $emailDomain = strtolower(explode('@', $email, 2)[1] ?? '');
+        $canonicalEmail = canonicalizeEmailPhp($email);
+
+        // Prevent bulk signups from custom burner domains across rotating IPs
+        if ($emailDomain !== '' && !isMajorEmailProviderPhp($emailDomain)) {
+            enforceRateLimitPhp($db, "register_domain_hour:{$emailDomain}", $rl['signupPerDomainHour'], 3600, 'Too many registrations from this email domain. Please try again later.');
+        }
+
+        // Per-canonical-email signup limit
+        enforceRateLimitPhp($db, "register_email_day:{$canonicalEmail}", 2, 86400, 'Too many registration attempts for this email address. Please wait before trying again.');
+
         if (strlen($password) < 6) {
             respondJson(['success' => false, 'error' => 'Password must be at least 6 characters.'], 400);
         }
@@ -189,6 +207,22 @@ switch ($action) {
         $checkStmt->execute([$email]);
         if ($checkStmt->fetch()) {
             respondJson(['success' => false, 'error' => 'An account with this email address already exists.'], 400);
+        }
+
+        // Block Gmail dot-trick & +alias duplicate account creation
+        if ($rl['blockEmailAliasTricks']) {
+            $aliasLocal = strtolower(explode('@', $email, 2)[0] ?? '');
+            if ($emailDomain === 'gmail.com' || $emailDomain === 'googlemail.com' || strpos($aliasLocal, '+') !== false) {
+                $domLike = ($emailDomain === 'gmail.com' || $emailDomain === 'googlemail.com') ? '%@gmail.com' : ('%@' . $emailDomain);
+                $candStmt = $db->prepare("SELECT email FROM users WHERE LOWER(email) LIKE ? OR LOWER(email) LIKE ? LIMIT 500");
+                $candStmt->execute([$domLike, ($emailDomain === 'gmail.com' || $emailDomain === 'googlemail.com') ? '%@googlemail.com' : $domLike]);
+                foreach ($candStmt->fetchAll() as $existingRow) {
+                    if (canonicalizeEmailPhp((string)$existingRow['email']) === $canonicalEmail) {
+                        recordSecurityEvent('REGISTER_BLOCKED_EMAIL_ALIAS', 'warning', null, "Blocked alias/dot-trick duplicate signup: {$email} (canonical: {$canonicalEmail}) from IP {$clientIp}");
+                        respondJson(['success' => false, 'error' => 'An account with this email address (or alias) already exists.'], 400);
+                    }
+                }
+            }
         }
 
         $userId = 'usr_' . bin2hex(random_bytes(8));
@@ -202,6 +236,11 @@ switch ($action) {
         $requireEmailVerification = isEmailVerificationRequiredPhp($db);
         $emailVerified = ($isAdmin || !$requireEmailVerification) ? 1 : 0;
         $accountStatus = ($isAdmin || !$requireEmailVerification) ? 'active' : 'pending_verification';
+
+        // Enforce outgoing email rate limits BEFORE creating unverified user so bots cannot flood SMTP or DB
+        if (!$emailVerified) {
+            enforceOutgoingEmailRateLimitPhp($db, $email, 'register_verification');
+        }
         $refAffId = trim($input['aff_id'] ?? $input['ref'] ?? $_COOKIE['aff_id'] ?? $_COOKIE['ref'] ?? '');
         $refClickId = trim($input['click_id'] ?? $_COOKIE['click_id'] ?? '');
         $refOfferId = trim($input['offer_id'] ?? $input['offer'] ?? $_COOKIE['offer_id'] ?? '');
@@ -593,7 +632,11 @@ switch ($action) {
             ]);
         }
 
-        // Rate limiting cooldown (45 seconds between resends)
+        // Rate limiting cooldown (45 seconds between resends) + IP & global outgoing email caps
+        $clientIp = getClientIpPhp();
+        enforceRateLimitPhp($db, "resend_ip:{$clientIp}", 5, 900, 'Too many verification email requests from your IP. Please wait 15 minutes.');
+        enforceOutgoingEmailRateLimitPhp($db, $email, 'resend_verification');
+
         if (!empty($targetUser['verification_created_at'])) {
             $lastSent = strtotime($targetUser['verification_created_at']);
             $elapsed = time() - $lastSent;
@@ -841,6 +884,7 @@ switch ($action) {
         $clientIp = getClientIpPhp();
         enforceRateLimitPhp($db, "forgot_ip:{$clientIp}", 5, 900, 'Too many password reset requests. Please wait 15 minutes.');
         enforceRateLimitPhp($db, "forgot_email:" . strtolower($email), 4, 900, 'Password reset recently requested for this email. Please check your inbox or wait 15 minutes.');
+        enforceOutgoingEmailRateLimitPhp($db, $email, 'password_reset');
 
         $stmt = $db->prepare("SELECT * FROM users WHERE LOWER(email) = LOWER(?)");
         $stmt->execute([$email]);

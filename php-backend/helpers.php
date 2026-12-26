@@ -1808,6 +1808,117 @@ function getClientIpPhp(): string {
     return '0.0.0.0';
 }
 
+function getEmailRateLimitConfigPhp(?PDO $db = null): array {
+    $defaults = [
+        'signupPerIpHour' => 3,
+        'signupPerIpDay' => 5,
+        'signupPerDomainHour' => 3,
+        'emailGlobalPerHour' => 30,
+        'emailPerRecipientHour' => 3,
+        'blockDisposableEmails' => true,
+        'blockEmailAliasTricks' => true
+    ];
+    try {
+        $conn = $db ?: Database::getConnection();
+        $stmt = $conn->prepare("SELECT `key`, `value` FROM `settings` WHERE `key` LIKE 'rate_limit_%'");
+        $stmt->execute();
+        $rows = $stmt->fetchAll();
+        $map = [];
+        foreach ($rows as $r) {
+            $map[$r['key']] = $r['value'];
+        }
+        $clampInt = function ($val, int $default, int $min, int $max): int {
+            if ($val === null || $val === '') return $default;
+            $n = (int)$val;
+            return max($min, min($max, $n));
+        };
+        return [
+            'signupPerIpHour' => $clampInt($map['rate_limit_signup_ip_hour'] ?? null, $defaults['signupPerIpHour'], 1, 100),
+            'signupPerIpDay' => $clampInt($map['rate_limit_signup_ip_day'] ?? null, $defaults['signupPerIpDay'], 1, 200),
+            'signupPerDomainHour' => $clampInt($map['rate_limit_signup_domain_hour'] ?? null, $defaults['signupPerDomainHour'], 1, 100),
+            'emailGlobalPerHour' => $clampInt($map['rate_limit_email_global_hour'] ?? null, $defaults['emailGlobalPerHour'], 5, 5000),
+            'emailPerRecipientHour' => $clampInt($map['rate_limit_email_recipient_hour'] ?? null, $defaults['emailPerRecipientHour'], 1, 50),
+            'blockDisposableEmails' => isset($map['rate_limit_block_disposable']) ? ($map['rate_limit_block_disposable'] !== 'false' && $map['rate_limit_block_disposable'] !== '0') : true,
+            'blockEmailAliasTricks' => isset($map['rate_limit_block_alias_tricks']) ? ($map['rate_limit_block_alias_tricks'] !== 'false' && $map['rate_limit_block_alias_tricks'] !== '0') : true
+        ];
+    } catch (Throwable $e) {
+        return $defaults;
+    }
+}
+
+function canonicalizeEmailPhp(string $email): string {
+    $email = strtolower(trim($email));
+    if (strpos($email, '@') === false) return $email;
+    [$local, $domain] = explode('@', $email, 2);
+    if ($domain === 'googlemail.com') $domain = 'gmail.com';
+
+    // Strip +alias tags (Gmail, Outlook, Yahoo, Proton, iCloud, etc.)
+    if (strpos($local, '+') !== false) {
+        $local = explode('+', $local, 2)[0];
+    }
+    // Strip dot-trick characters for Gmail
+    if ($domain === 'gmail.com') {
+        $local = str_replace('.', '', $local);
+    }
+    return $local . '@' . $domain;
+}
+
+function isMajorEmailProviderPhp(string $domain): bool {
+    static $major = [
+        'gmail.com' => true, 'googlemail.com' => true, 'yahoo.com' => true, 'yahoo.co.uk' => true,
+        'outlook.com' => true, 'hotmail.com' => true, 'live.com' => true, 'msn.com' => true,
+        'icloud.com' => true, 'me.com' => true, 'mac.com' => true, 'proton.me' => true,
+        'protonmail.com' => true, 'aol.com' => true, 'mail.com' => true, 'zoho.com' => true,
+        'yandex.com' => true, 'yandex.ru' => true, 'mail.ru' => true, 'gmx.com' => true,
+        'gmx.de' => true, 'web.de' => true, 'qq.com' => true, '163.com' => true
+    ];
+    return isset($major[strtolower(trim($domain))]);
+}
+
+function isDisposableEmailDomainPhp(string $email): bool {
+    $email = strtolower(trim($email));
+    if (strpos($email, '@') === false) return false;
+    $domain = explode('@', $email, 2)[1];
+    static $disposable = [
+        'mailinator.com', 'guerrillamail.com', 'guerrillamail.net', 'guerrillamail.org', 'guerrillamail.biz',
+        'guerrillamail.de', 'guerrillamailblock.com', 'sharklasers.com', 'grr.la', 'pokemail.net', 'spam4.me',
+        '10minutemail.com', '10minutemail.net', 'tempmail.com', 'temp-mail.org', 'temp-mail.io', 'tempmailo.com',
+        'yopmail.com', 'yopmail.fr', 'yopmail.net', 'trashmail.com', 'trashmail.me', 'trashmail.net',
+        'getnada.com', 'nada.email', 'dispostable.com', 'maildrop.cc', 'mohmal.com', 'fakeinbox.com',
+        'throwawaymail.com', 'minutemail.com', 'emailondeck.com', 'burnermail.io', 'mailnesia.com',
+        'mintemail.com', 'tmpmail.org', 'tmpmail.net', 'dropmail.me', 'harakirimail.com', 'inboxkitten.com',
+        'tempail.com', 'tempr.email', 'discard.email', 'spamgourmet.com', 'getairmail.com', 'crazymailing.com',
+        'mailcatch.com', 'moakt.com', 'tmail.ws', 'emailfake.com', 'generator.email', 'luxusmail.org',
+        'tempinbox.com', 'mail.tm', '1secmail.com', '1secmail.org', '1secmail.net', 'emailtemp.org',
+        'mytemp.email', 'mail7.io', 'inboxbear.com', 'tempmailaddress.com', 'tempmail.plus', 'mailsac.com'
+    ];
+    foreach ($disposable as $d) {
+        if ($domain === $d || substr($domain, -(strlen($d) + 1)) === '.' . $d) {
+            return true;
+        }
+    }
+    return false;
+}
+
+function enforceOutgoingEmailRateLimitPhp(PDO $db, string $recipientEmail, string $context = 'auth'): void {
+    $rl = getEmailRateLimitConfigPhp($db);
+    $canonical = canonicalizeEmailPhp($recipientEmail);
+    enforceRateLimitPhp(
+        $db,
+        "email_rcpt_hour:{$canonical}",
+        $rl['emailPerRecipientHour'],
+        3600,
+        'Too many emails sent to this address recently. Please check your inbox/spam folder or wait 1 hour.'
+    );
+    enforceRateLimitPhp(
+        $db,
+        "email_global_hour",
+        $rl['emailGlobalPerHour'],
+        3600,
+        'System email delivery limit reached temporarily. Please try again in a few minutes.'
+    );
+}
+
 // Set CORS and JSON Headers
 function sendJsonHeader() {
     sendSecurityHeaders();

@@ -8381,7 +8381,7 @@ if (!headers_sent()) {
                                     </div>
                                 </div>
 
-                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px;">
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px;">
                                     <div>
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">SMTP Username / Account</label>
                                         <input type="text" id="smtpUser" placeholder="e.g. noreply@antiprofiles.com" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #0F172A; font-size: 13px;">
@@ -8392,8 +8392,49 @@ if (!headers_sent()) {
                                     </div>
                                 </div>
 
+                                <div style="margin-bottom: 18px; padding: 14px; background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px;">
+                                    <div style="font-size: 13px; font-weight: 800; color: #0F172A; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
+                                        <span>🛡️</span> Anti-Bulk Signup & Email Rate Limits
+                                    </div>
+                                    <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 12px; margin-top: 0;">Prevent bots and abusers from creating bulk accounts or flooding your SMTP server.</p>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                                        <div>
+                                            <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Max Signups / IP / Hour</label>
+                                            <input type="number" id="rlSignupIpHour" min="1" max="100" value="3" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; color: #0F172A; font-size: 13px;">
+                                        </div>
+                                        <div>
+                                            <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Max Signups / IP / 24h</label>
+                                            <input type="number" id="rlSignupIpDay" min="1" max="200" value="5" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; color: #0F172A; font-size: 13px;">
+                                        </div>
+                                        <div>
+                                            <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Max Global Emails / Hour</label>
+                                            <input type="number" id="rlEmailGlobalHour" min="5" max="5000" value="30" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; color: #0F172A; font-size: 13px;">
+                                        </div>
+                                        <div>
+                                            <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Max Emails / User / Hour</label>
+                                            <input type="number" id="rlEmailRcptHour" min="1" max="50" value="3" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; color: #0F172A; font-size: 13px;">
+                                        </div>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                        <div>
+                                            <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Disposable / Temp Emails</label>
+                                            <select id="rlBlockDisposable" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; color: #0F172A; font-size: 12.5px;">
+                                                <option value="true">🚫 Blocked (Recommended)</option>
+                                                <option value="false">✅ Allowed</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">Gmail +Alias / Dot Duplicates</label>
+                                            <select id="rlBlockAliasTricks" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; color: #0F172A; font-size: 12.5px;">
+                                                <option value="true">🚫 Blocked (Recommended)</option>
+                                                <option value="false">✅ Allowed</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                                    <button class="btn btn-primary" id="btnSaveSmtp" onclick="saveSmtpConfig()" style="flex: 1; padding: 11px 20px; font-weight: 700;">💾 Save SMTP Settings</button>
+                                    <button class="btn btn-primary" id="btnSaveSmtp" onclick="saveSmtpConfig()" style="flex: 1; padding: 11px 20px; font-weight: 700;">💾 Save SMTP & Rate Limit Settings</button>
                                 </div>
                             </div>
 
@@ -11178,6 +11219,22 @@ if (!headers_sent()) {
                     if (secureSelect) secureSelect.value = cfg.secure ? 'true' : 'false';
                     if (enabledSelect) enabledSelect.value = cfg.enabled ? 'true' : 'false';
                     if (reqEmailVerSelect) reqEmailVerSelect.value = cfg.requireEmailVerification !== false ? 'true' : 'false';
+
+                    if (cfg.rateLimits) {
+                        const rl = cfg.rateLimits;
+                        const elIpH = document.getElementById('rlSignupIpHour');
+                        const elIpD = document.getElementById('rlSignupIpDay');
+                        const elGlH = document.getElementById('rlEmailGlobalHour');
+                        const elRcH = document.getElementById('rlEmailRcptHour');
+                        const elDisp = document.getElementById('rlBlockDisposable');
+                        const elAlias = document.getElementById('rlBlockAliasTricks');
+                        if (elIpH) elIpH.value = rl.signupPerIpHour ?? 3;
+                        if (elIpD) elIpD.value = rl.signupPerIpDay ?? 5;
+                        if (elGlH) elGlH.value = rl.emailGlobalPerHour ?? 30;
+                        if (elRcH) elRcH.value = rl.emailPerRecipientHour ?? 3;
+                        if (elDisp) elDisp.value = rl.blockDisposableEmails !== false ? 'true' : 'false';
+                        if (elAlias) elAlias.value = rl.blockEmailAliasTricks !== false ? 'true' : 'false';
+                    }
                 } else if (msg) {
                     msg.style.display = 'block';
                     msg.style.background = 'rgba(239,68,68,0.16)';
@@ -11692,7 +11749,15 @@ if (!headers_sent()) {
                     fromName: fromName,
                     secure: secure,
                     enabled: enabled,
-                    requireEmailVerification: requireEmailVerification
+                    requireEmailVerification: requireEmailVerification,
+                    rateLimits: {
+                        signupPerIpHour: parseInt(document.getElementById('rlSignupIpHour')?.value || '3', 10) || 3,
+                        signupPerIpDay: parseInt(document.getElementById('rlSignupIpDay')?.value || '5', 10) || 5,
+                        emailGlobalPerHour: parseInt(document.getElementById('rlEmailGlobalHour')?.value || '30', 10) || 30,
+                        emailPerRecipientHour: parseInt(document.getElementById('rlEmailRcptHour')?.value || '3', 10) || 3,
+                        blockDisposableEmails: (document.getElementById('rlBlockDisposable')?.value ?? 'true') !== 'false',
+                        blockEmailAliasTricks: (document.getElementById('rlBlockAliasTricks')?.value ?? 'true') !== 'false'
+                    }
                 };
                 if (pass && !/^•+$/.test(pass.trim())) {
                     payload.password = pass;
@@ -11736,7 +11801,7 @@ if (!headers_sent()) {
             } finally {
                 if (saveBtn) {
                     saveBtn.disabled = false;
-                    saveBtn.innerText = '💾 Save SMTP Settings';
+                    saveBtn.innerText = '💾 Save SMTP & Rate Limit Settings';
                 }
             }
         }

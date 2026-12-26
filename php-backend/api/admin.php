@@ -1513,7 +1513,7 @@ switch ($action) {
                 $db->exec("CREATE TABLE IF NOT EXISTS `settings` (`key` VARCHAR(100) NOT NULL PRIMARY KEY, `value` TEXT NOT NULL)");
             } catch (Throwable $ignore) {}
 
-            $stmt = $db->prepare("SELECT `key`, `value` FROM settings WHERE `key` LIKE 'smtp_%' OR `key` = 'auth_require_email_verification'");
+            $stmt = $db->prepare("SELECT `key`, `value` FROM settings WHERE `key` LIKE 'smtp_%' OR `key` = 'auth_require_email_verification' OR `key` LIKE 'rate_limit_%'");
             $stmt->execute();
             $rows = $stmt->fetchAll();
             $map = [];
@@ -1524,6 +1524,15 @@ switch ($action) {
             $reqEmailVer = isset($map['auth_require_email_verification'])
                 ? ($map['auth_require_email_verification'] !== 'false' && $map['auth_require_email_verification'] !== '0')
                 : (function_exists('isEmailVerificationRequiredPhp') ? isEmailVerificationRequiredPhp($db) : true);
+            $rl = function_exists('getEmailRateLimitConfigPhp') ? getEmailRateLimitConfigPhp($db) : [
+                'signupPerIpHour' => 3,
+                'signupPerIpDay' => 5,
+                'signupPerDomainHour' => 3,
+                'emailGlobalPerHour' => 30,
+                'emailPerRecipientHour' => 3,
+                'blockDisposableEmails' => true,
+                'blockEmailAliasTricks' => true
+            ];
             $config = [
                 'host' => $map['smtp_host'] ?? '',
                 'port' => (int)($map['smtp_port'] ?? 587),
@@ -1534,7 +1543,8 @@ switch ($action) {
                 'fromName' => $map['smtp_from_name'] ?? 'AntiProfiles',
                 'secure' => ($map['smtp_secure'] ?? 'false') === 'true',
                 'enabled' => ($map['smtp_enabled'] ?? 'false') === 'true',
-                'requireEmailVerification' => $reqEmailVer
+                'requireEmailVerification' => $reqEmailVer,
+                'rateLimits' => $rl
             ];
             respondJson(['success' => true, 'data' => $config]);
         } catch (Throwable $e) {
@@ -1565,6 +1575,22 @@ switch ($action) {
             if (isset($input['requireEmailVerification'])) {
                 $reqVer = ($input['requireEmailVerification'] === true || $input['requireEmailVerification'] === 'true' || $input['requireEmailVerification'] === 1 || $input['requireEmailVerification'] === '1') ? 'true' : 'false';
                 $stmt->execute(['auth_require_email_verification', $reqVer]);
+            }
+            if (isset($input['rateLimits']) && is_array($input['rateLimits'])) {
+                $rlIn = $input['rateLimits'];
+                if (isset($rlIn['signupPerIpHour'])) $stmt->execute(['rate_limit_signup_ip_hour', (string)max(1, min(100, (int)$rlIn['signupPerIpHour']))]);
+                if (isset($rlIn['signupPerIpDay'])) $stmt->execute(['rate_limit_signup_ip_day', (string)max(1, min(200, (int)$rlIn['signupPerIpDay']))]);
+                if (isset($rlIn['signupPerDomainHour'])) $stmt->execute(['rate_limit_signup_domain_hour', (string)max(1, min(100, (int)$rlIn['signupPerDomainHour']))]);
+                if (isset($rlIn['emailGlobalPerHour'])) $stmt->execute(['rate_limit_email_global_hour', (string)max(5, min(5000, (int)$rlIn['emailGlobalPerHour']))]);
+                if (isset($rlIn['emailPerRecipientHour'])) $stmt->execute(['rate_limit_email_recipient_hour', (string)max(1, min(50, (int)$rlIn['emailPerRecipientHour']))]);
+                if (isset($rlIn['blockDisposableEmails'])) {
+                    $bDisp = ($rlIn['blockDisposableEmails'] === true || $rlIn['blockDisposableEmails'] === 'true' || $rlIn['blockDisposableEmails'] === 1 || $rlIn['blockDisposableEmails'] === '1') ? 'true' : 'false';
+                    $stmt->execute(['rate_limit_block_disposable', $bDisp]);
+                }
+                if (isset($rlIn['blockEmailAliasTricks'])) {
+                    $bAlias = ($rlIn['blockEmailAliasTricks'] === true || $rlIn['blockEmailAliasTricks'] === 'true' || $rlIn['blockEmailAliasTricks'] === 1 || $rlIn['blockEmailAliasTricks'] === '1') ? 'true' : 'false';
+                    $stmt->execute(['rate_limit_block_alias_tricks', $bAlias]);
+                }
             }
 
             logAdminAction($adminUser['id'], $adminUser['email'], 'Updated SMTP Configuration', null, 'Host: ' . ($input['host'] ?? ''));
