@@ -107,7 +107,7 @@ $activeCategory = strtolower($_GET['category'] ?? 'all');
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- JSON-LD Structured Data for SEO / AEO -->
     <script type="application/ld+json">
@@ -140,67 +140,77 @@ $activeCategory = strtolower($_GET['category'] ?? 'all');
 
     <style>
         :root {
-            --bg-body: #07090E;
-            --bg-card: rgba(18, 20, 30, 0.85);
-            --bg-input: rgba(10, 12, 18, 0.9);
-            --border: #232738;
-            --border-hover: rgba(45, 212, 191, 0.45);
-            --primary: #2DD4BF;
-            --accent: #818CF8;
-            --text-main: #F1F5F9;
-            --text-muted: #94A3B8;
+            color-scheme: light;
+            --bg-body: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --bg-input: #FFFFFF;
+            --border: #E5E7EB;
+            --border-hover: #93C5FD;
+            --primary: #2563EB;
+            --primary-hover: #1D4ED8;
+            --accent: #4F46E5;
+            --text-main: #0F172A;
+            --text-muted: #475569;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
         body {
-            background-color: var(--bg-body);
+            background-color: #FFFFFF;
             color: var(--text-main);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             line-height: 1.65;
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
         }
 
         .container {
-            max-width: 1240px;
+            max-width: 1220px;
             margin: 0 auto;
             padding: 0 24px;
         }
 
-        /* Navbar */
+        /* Clean White SaaS Navbar */
         .navbar {
             position: sticky;
             top: 0;
             z-index: 1000;
-            padding: 16px 0;
-            background: rgba(7, 9, 14, 0.85);
+            padding: 13px 0;
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid #E5E7EB;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
         }
         .nav-inner {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 16px;
         }
         .nav-links {
             display: flex;
-            gap: 28px;
+            gap: 6px;
             list-style: none;
             align-items: center;
         }
         .nav-links a {
-            color: var(--text-muted);
+            color: #4B5563;
             text-decoration: none;
             font-size: 14px;
-            font-weight: 600;
-            transition: color 0.2s;
+            font-weight: 500;
+            padding: 7px 13px;
+            border-radius: 8px;
+            transition: color 0.16s ease, background-color 0.16s ease;
         }
-        .nav-links a:hover, .nav-links a.active {
-            color: #FFF;
+        .nav-links a:hover {
+            color: #0F172A;
+            background: #F3F4F6;
         }
         .nav-links a.active {
-            color: var(--primary);
+            color: #2563EB;
+            background: #EFF6FF;
+            font-weight: 600;
         }
 
         .btn {
@@ -208,38 +218,50 @@ $activeCategory = strtolower($_GET['category'] ?? 'all');
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 9px 20px;
-            border-radius: 10px;
+            padding: 9px 18px;
+            border-radius: 8px;
             font-size: 13.5px;
-            font-weight: 700;
+            font-weight: 600;
             cursor: pointer;
             text-decoration: none;
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-            border: none;
+            transition: all 0.16s ease;
+            border: 1px solid transparent;
         }
         .btn-primary {
-            background: linear-gradient(135deg, #2DD4BF, #06B6D4);
-            color: #000;
-            box-shadow: 0 4px 14px rgba(45, 212, 191, 0.3);
+            background: #2563EB;
+            border-color: #2563EB;
+            color: #FFFFFF;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
         }
         .btn-primary:hover {
+            background: #1D4ED8;
+            border-color: #1D4ED8;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
             transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(45, 212, 191, 0.45);
         }
         .btn-outline {
-            background: rgba(255, 255, 255, 0.05);
-            color: #FFF;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: #FFFFFF;
+            color: #374151;
+            border: 1px solid #D1D5DB;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
         }
         .btn-outline:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-            background: rgba(45, 212, 191, 0.08);
+            border-color: #9CA3AF;
+            color: #0F172A;
+            background: #F9FAFB;
         }
 
-        /* Hero Header */
+        /* Hero Header — Soft White-to-Blue Wash matching Landing Page */
+        .features-hero-band {
+            background:
+                radial-gradient(ellipse 65% 70% at 80% 25%, rgba(99, 102, 241, 0.10) 0%, transparent 65%),
+                radial-gradient(ellipse 50% 55% at 15% 25%, rgba(14, 165, 233, 0.06) 0%, transparent 60%),
+                linear-gradient(135deg, #FFFFFF 0%, #F7F9FF 55%, #EEF2FF 100%);
+            border-bottom: 1px solid #EEF2F7;
+            padding: 64px 0 48px 0;
+            margin-bottom: 36px;
+        }
         .features-hero {
-            padding: 70px 0 40px 0;
             text-align: center;
             position: relative;
         }
@@ -247,80 +269,84 @@ $activeCategory = strtolower($_GET['category'] ?? 'all');
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 6px 18px;
+            padding: 5px 14px;
             border-radius: 999px;
-            background: rgba(45, 212, 191, 0.12);
-            border: 1px solid rgba(45, 212, 191, 0.35);
-            color: #2DD4BF;
-            font-size: 12.5px;
-            font-weight: 800;
+            background: #EFF6FF;
+            border: 1px solid #DBEAFE;
+            color: #2563EB;
+            font-size: 11.5px;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 20px;
+            letter-spacing: 0.08em;
+            margin-bottom: 16px;
         }
         .features-hero h1 {
             font-family: 'Outfit', sans-serif;
-            font-size: 42px;
+            font-size: clamp(30px, 3.8vw, 44px);
             font-weight: 800;
-            color: #FFF;
-            line-height: 1.25;
-            margin-bottom: 16px;
-            letter-spacing: -0.5px;
+            color: #0F172A;
+            line-height: 1.15;
+            margin-bottom: 14px;
+            letter-spacing: -0.025em;
+        }
+        .features-hero h1 span {
+            color: #2563EB;
         }
         .features-hero p {
-            font-size: 16.5px;
-            color: var(--text-muted);
-            max-width: 720px;
-            margin: 0 auto 30px auto;
-            line-height: 1.6;
+            font-size: 16px;
+            color: #475569;
+            max-width: 680px;
+            margin: 0 auto;
+            line-height: 1.65;
         }
 
         /* Search & Filter Toolbar */
         .filter-toolbar {
-            background: rgba(15, 23, 42, 0.75);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 20px;
-            padding: 24px;
-            margin-bottom: 36px;
-            backdrop-filter: blur(16px);
-            box-shadow: 0 12px 36px rgba(0,0,0,0.3);
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-radius: 16px;
+            padding: 22px 24px;
+            margin-bottom: 32px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
         }
         .search-wrapper {
             position: relative;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
         .search-input {
             width: 100%;
-            padding: 15px 20px 15px 48px;
-            background: rgba(2, 6, 23, 0.85);
-            border: 1px solid rgba(45, 212, 191, 0.3);
-            border-radius: 12px;
-            color: #FFF;
-            font-size: 15px;
+            padding: 13px 44px 13px 44px;
+            background: #F8FAFC;
+            border: 1px solid #D1D5DB;
+            border-radius: 10px;
+            color: #0F172A;
+            font-size: 14.5px;
             outline: none;
-            transition: all 0.2s;
+            transition: all 0.16s ease;
         }
+        .search-input::placeholder { color: #94A3B8; }
         .search-input:focus {
-            border-color: #2DD4BF;
-            box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+            background: #FFFFFF;
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
         }
         .search-icon {
             position: absolute;
-            left: 18px;
+            left: 16px;
             top: 50%;
             transform: translateY(-50%);
-            font-size: 18px;
+            font-size: 16px;
             pointer-events: none;
-            opacity: 0.7;
+            color: #64748B;
         }
         .search-clear {
             position: absolute;
-            right: 16px;
+            right: 14px;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(255,255,255,0.1);
+            background: #E5E7EB;
             border: none;
-            color: #94A3B8;
+            color: #475569;
             border-radius: 50%;
             width: 24px;
             height: 24px;
@@ -330,6 +356,7 @@ $activeCategory = strtolower($_GET['category'] ?? 'all');
             align-items: center;
             justify-content: center;
         }
+        .search-clear:hover { background: #CBD5E1; color: #0F172A; }
 
         .category-pills {
             display: flex;
@@ -337,111 +364,114 @@ $activeCategory = strtolower($_GET['category'] ?? 'all');
             gap: 8px;
         }
         .cat-pill {
-            padding: 8px 16px;
+            padding: 7px 14px;
             border-radius: 999px;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 600;
             cursor: pointer;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            background: rgba(255, 255, 255, 0.03);
-            color: var(--text-muted);
-            transition: all 0.2s ease;
+            border: 1px solid #E5E7EB;
+            background: #F8FAFC;
+            color: #475569;
+            transition: all 0.16s ease;
             text-decoration: none;
         }
         .cat-pill:hover {
-            color: #FFF;
-            border-color: rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.06);
+            color: #0F172A;
+            border-color: #CBD5E1;
+            background: #F1F5F9;
         }
         .cat-pill.active {
-            border-color: rgba(45, 212, 191, 0.45);
-            background: rgba(45, 212, 191, 0.15);
-            color: #2DD4BF;
+            border-color: #2563EB;
+            background: #2563EB;
+            color: #FFFFFF;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
         }
 
         /* Features Grid */
         .features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-            gap: 24px;
-            margin-bottom: 60px;
+            gap: 20px;
+            margin-bottom: 56px;
         }
         .feature-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 26px;
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-radius: 14px;
+            padding: 24px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: relative;
-            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, box-shadow 0.25s;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .feature-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--border-hover);
-            box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.5), 0 0 20px rgba(45, 212, 191, 0.12);
+            transform: translateY(-3px);
+            border-color: #93C5FD;
+            box-shadow: 0 12px 28px rgba(37, 99, 235, 0.08);
         }
         .card-header-meta {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             gap: 8px;
         }
         .card-cat-tag {
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.04em;
             padding: 3px 9px;
             border-radius: 6px;
-            background: rgba(255, 255, 255, 0.05);
-            color: #94A3B8;
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: #F3F4F6;
+            color: #4B5563;
+            border: 1px solid #E5E7EB;
         }
         .card-badge {
             font-size: 11px;
             font-weight: 700;
             padding: 3px 9px;
             border-radius: 6px;
-            background: rgba(45, 212, 191, 0.15);
-            color: #2DD4BF;
-            border: 1px solid rgba(45, 212, 191, 0.3);
+            background: #EFF6FF;
+            color: #2563EB;
+            border: 1px solid #DBEAFE;
         }
         .card-title-box {
             display: flex;
             align-items: center;
-            gap: 14px;
-            margin-bottom: 12px;
+            gap: 13px;
+            margin-bottom: 10px;
         }
         .card-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: rgba(45, 212, 191, 0.1);
-            border: 1px solid rgba(45, 212, 191, 0.25);
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: #EEF2FF;
+            border: 1px solid #DBEAFE;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 22px;
+            font-size: 20px;
             flex-shrink: 0;
         }
         .card-title {
-            font-size: 17px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 16.5px;
             font-weight: 700;
-            color: #FFF;
-            line-height: 1.35;
+            color: #0F172A;
+            line-height: 1.3;
         }
         .card-desc {
-            color: var(--text-muted);
+            color: #475569;
             font-size: 13.5px;
             line-height: 1.6;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
         .card-footer {
-            padding-top: 14px;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 12px;
+            border-top: 1px solid #F1F5F9;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -450,50 +480,54 @@ $activeCategory = strtolower($_GET['category'] ?? 'all');
 
         /* Bottom CTA */
         .bottom-cta {
-            background: linear-gradient(135deg, rgba(21, 28, 38, 0.98), rgba(15, 23, 42, 0.98));
-            border: 1px solid rgba(45, 212, 191, 0.35);
-            border-radius: 24px;
-            padding: 48px 36px;
+            background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%);
+            border: 1px solid #DBEAFE;
+            border-radius: 20px;
+            padding: 44px 32px;
             text-align: center;
-            margin-bottom: 80px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(45, 212, 191, 0.1);
+            margin-bottom: 72px;
+            box-shadow: 0 8px 30px rgba(37, 99, 235, 0.06);
         }
         .bottom-cta h2 {
             font-family: 'Outfit', sans-serif;
-            font-size: 32px;
+            font-size: clamp(24px, 3vw, 32px);
             font-weight: 800;
-            color: #FFF;
-            margin-bottom: 12px;
+            color: #0F172A;
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
         }
         .bottom-cta p {
-            color: var(--text-muted);
-            font-size: 16px;
-            max-width: 600px;
-            margin: 0 auto 28px auto;
+            color: #475569;
+            font-size: 15.5px;
+            max-width: 560px;
+            margin: 0 auto 26px auto;
         }
 
         /* Footer */
         footer {
-            padding: 40px 0;
-            border-top: 1px solid var(--border);
+            background: #F9FAFB;
+            padding: 36px 0;
+            border-top: 1px solid #E5E7EB;
             text-align: center;
-            color: var(--text-muted);
+            color: #6B7280;
             font-size: 13px;
         }
         footer a {
-            color: var(--text-muted);
+            color: #4B5563;
             text-decoration: none;
             margin: 0 10px;
-            transition: color 0.2s;
+            transition: color 0.16s;
         }
         footer a:hover {
-            color: var(--primary);
+            color: #2563EB;
         }
 
         /* Responsive */
-        @media (max-width: 768px) {
-            .features-hero h1 { font-size: 30px; }
+        @media (max-width: 860px) {
             .nav-links { display: none; }
+        }
+        @media (max-width: 768px) {
+            .features-hero-band { padding: 48px 0 36px; }
             .features-grid { grid-template-columns: 1fr; }
             .filter-toolbar { padding: 18px; }
         }
@@ -504,36 +538,38 @@ $activeCategory = strtolower($_GET['category'] ?? 'all');
     <!-- Sticky Navbar -->
     <nav class="navbar">
         <div class="container nav-inner">
-            <a href="/" class="logo" style="display: flex; align-items: center;">
-                <img src="<?php echo $landingLogoUrl; ?>" alt="AntiProfiles Logo" class="brand-logo-img" style="height: 44px; width: auto; max-width: 240px; object-fit: contain;" onerror="this.onerror=null; this.src='/logo.png';">
+            <a href="/" class="logo" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none;">
+                <img src="/favicon.png" alt="AntiProfiles" style="height: 36px; width: 36px; object-fit: contain; flex-shrink: 0;" onerror="this.onerror=null; this.src='/logo.png';">
+                <span style="font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.02em; color: #0F172A; line-height: 1;">ANTI<span style="color: #2563EB;">PROFILES</span></span>
             </a>
             <ul class="nav-links">
                 <li><a href="/">Home</a></li>
-                <li><a href="/features" class="active">Features (52)</a></li>
-                <li><a href="/#ecosystem">Ecosystem</a></li>
+                <li><a href="/features" class="active">Features</a></li>
+                <li><a href="/#pricing">Pricing</a></li>
                 <li><a href="/#how-it-works">How It Works</a></li>
                 <li><a href="/#downloads">Downloads</a></li>
-                <li><a href="/#pricing">Pricing</a></li>
-                <li><a href="/#live-support-showcase">Support</a></li>
                 <li><a href="/#faq">FAQ</a></li>
             </ul>
             <div style="display: flex; gap: 10px; align-items: center;">
-                <a href="/login" class="btn btn-outline" style="padding: 7px 14px; font-size: 12.5px;">Sign In</a>
-                <a href="/register" class="btn btn-primary" style="padding: 7px 16px; font-size: 12.5px;">Get Started</a>
+                <a href="/login" style="padding: 8px 14px; font-size: 13.5px; font-weight: 600; color: #374151; text-decoration: none;">Login</a>
+                <a href="/register" class="btn btn-primary" style="padding: 9px 18px; font-size: 13.5px;">Get Started Free &rarr;</a>
             </div>
         </div>
     </nav>
 
+    <!-- Hero Band -->
+    <section class="features-hero-band">
+        <div class="container features-hero">
+            <div class="hero-badge">
+                <span>COMPLETE CAPABILITY MATRIX</span>
+            </div>
+            <h1>All AntiProfiles Desktop <span>Capabilities &amp; Shields</span></h1>
+            <p>Explore all 52 advanced privacy layers, hardware spoofing engines, proxy managers, automation drivers, and team collaboration tools built into AntiProfiles.</p>
+        </div>
+    </section>
+
     <!-- Main Content -->
     <main class="container">
-        <!-- Hero Section -->
-        <section class="features-hero">
-            <div class="hero-badge">
-                <span>⚡ 100% Comprehensive Capability Matrix</span>
-            </div>
-            <h1>All AntiProfiles Desktop Capabilities, Tools & Shields</h1>
-            <p>Explore all 52 advanced privacy layers, hardware spoofing engines, proxy managers, automation drivers, and team collaboration tools built into AntiProfiles.</p>
-        </section>
 
         <!-- Search & Filter Toolbar -->
         <div class="filter-toolbar">
@@ -568,13 +604,13 @@ $activeCategory = strtolower($_GET['category'] ?? 'all');
             </div>
 
             <!-- Active Filter Counter Status -->
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.05); font-size: 13px; color: var(--text-muted);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px solid #F1F5F9; font-size: 13px; color: #64748B;">
                 <div>
-                    Showing <strong id="featuresCountVisible" style="color: #2DD4BF;"><?php echo count($allFeatures); ?></strong> of <strong id="featuresCountTotal" style="color: #FFF;"><?php echo count($allFeatures); ?></strong> verified software capabilities
+                    Showing <strong id="featuresCountVisible" style="color: #2563EB;"><?php echo count($allFeatures); ?></strong> of <strong id="featuresCountTotal" style="color: #0F172A;"><?php echo count($allFeatures); ?></strong> verified software capabilities
                 </div>
-                <div id="activeFilterBadge" style="display: none;">
-                    <span style="background: rgba(45, 212, 191, 0.1); color: #2DD4BF; padding: 2px 10px; border-radius: 6px; font-weight: 600; font-size: 12px;" id="activeFilterText">All</span>
-                    <button onclick="resetFeatureFilters()" style="background: none; border: none; color: #94A3B8; cursor: pointer; text-decoration: underline; margin-left: 8px; font-size: 12px;">Reset</button>
+                <div id="activeFilterBadge" style="display: none; align-items: center;">
+                    <span style="background: #EFF6FF; color: #2563EB; border: 1px solid #DBEAFE; padding: 2px 10px; border-radius: 6px; font-weight: 600; font-size: 12px;" id="activeFilterText">All</span>
+                    <button onclick="resetFeatureFilters()" style="background: none; border: none; color: #475569; cursor: pointer; text-decoration: underline; margin-left: 8px; font-size: 12px;">Reset</button>
                 </div>
             </div>
         </div>
@@ -632,9 +668,9 @@ $activeCategory = strtolower($_GET['category'] ?? 'all');
                 <div class="card-footer">
                     <div style="color: #64748B; display: flex; align-items: center; gap: 6px;">
                         <span>💻</span>
-                        <span style="font-weight: 600; color: #94A3B8;">Win • Mac • Linux (64/ARM)</span>
+                        <span style="font-weight: 600; color: #64748B;">Win • Mac • Linux (64/ARM)</span>
                     </div>
-                    <a href="/#downloads" style="color: #2DD4BF; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                    <a href="/#downloads" style="color: #2563EB; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
                         <span>Get App</span>
                         <span>→</span>
                     </a>
@@ -644,10 +680,10 @@ $activeCategory = strtolower($_GET['category'] ?? 'all');
         </div>
 
         <!-- No Features Found Empty State -->
-        <div id="noFeaturesFoundMessage" style="display: none; background: rgba(15, 23, 42, 0.6); border: 1px dashed rgba(255, 255, 255, 0.15); border-radius: 18px; padding: 48px 24px; text-align: center; margin-bottom: 60px;">
+        <div id="noFeaturesFoundMessage" style="display: none; background: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: 16px; padding: 48px 24px; text-align: center; margin-bottom: 56px;">
             <div style="font-size: 44px; margin-bottom: 14px;">🔍</div>
-            <h3 style="font-size: 20px; color: #FFF; margin-bottom: 8px;">No matching features found</h3>
-            <p style="color: var(--text-muted); font-size: 14px; max-width: 480px; margin: 0 auto 20px;">
+            <h3 style="font-size: 20px; color: #0F172A; margin-bottom: 8px;">No matching features found</h3>
+            <p style="color: #475569; font-size: 14px; max-width: 480px; margin: 0 auto 20px;">
                 We couldn't find any software feature matching your search term. Try another keyword or reset your filter.
             </p>
             <button onclick="resetFeatureFilters()" class="btn btn-primary" style="padding: 10px 24px; font-size: 14px;">
