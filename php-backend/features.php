@@ -52,19 +52,55 @@ if (empty($allFeatures)) {
 }
 
 $catMeta = [
-    'browser_profiles' => ['icon' => '🌐', 'name' => 'Browser Profiles & Lifecycle'],
-    'fingerprint' => ['icon' => '🛡️', 'name' => 'Fingerprint Protection'],
-    'proxy_network' => ['icon' => '🔌', 'name' => 'Proxy & Network'],
-    'automation' => ['icon' => '🤖', 'name' => 'Automation & API'],
-    'cookies_session' => ['icon' => '🍪', 'name' => 'Cookies & Sessions'],
-    'team_collab' => ['icon' => '👥', 'name' => 'Team Collaboration'],
-    'security_privacy' => ['icon' => '🔒', 'name' => 'Security & Privacy'],
-    'sync_cloud' => ['icon' => '☁️', 'name' => 'Sync & Cloud'],
-    'ai_tools' => ['icon' => '🧠', 'name' => 'AI & Smart Tools'],
-    'extensions' => ['icon' => '🧩', 'name' => 'Extensions & Add-ons'],
-    'system_performance' => ['icon' => '⚡', 'name' => 'Performance & Branding'],
-    'desktop_client' => ['icon' => '💻', 'name' => 'Desktop Application']
+    'browser_profiles' => ['icon' => 'ico-layers', 'name' => 'Browser Profiles & Lifecycle', 'bg' => '#EFF6FF', 'fg' => '#2563EB'],
+    'fingerprint' => ['icon' => 'ico-fingerprint', 'name' => 'Fingerprint Protection', 'bg' => '#EEF2FF', 'fg' => '#4F46E5'],
+    'proxy_network' => ['icon' => 'ico-network', 'name' => 'Proxy & Network', 'bg' => '#F0F9FF', 'fg' => '#0284C7'],
+    'automation' => ['icon' => 'ico-code', 'name' => 'Automation & API', 'bg' => '#F5F3FF', 'fg' => '#7C3AED'],
+    'cookies_session' => ['icon' => 'ico-key', 'name' => 'Cookies & Sessions', 'bg' => '#FFFBEB', 'fg' => '#D97706'],
+    'team_collab' => ['icon' => 'ico-users', 'name' => 'Team Collaboration', 'bg' => '#ECFDF5', 'fg' => '#059669'],
+    'security_privacy' => ['icon' => 'ico-lock', 'name' => 'Security & Privacy', 'bg' => '#FEF2F2', 'fg' => '#DC2626'],
+    'sync_cloud' => ['icon' => 'ico-cloud', 'name' => 'Sync & Cloud', 'bg' => '#F0FDFA', 'fg' => '#0D9488'],
+    'ai_tools' => ['icon' => 'ico-sparkles', 'name' => 'AI & Smart Tools', 'bg' => '#FAF5FF', 'fg' => '#9333EA'],
+    'extensions' => ['icon' => 'ico-puzzle', 'name' => 'Extensions & Add-ons', 'bg' => '#EFF6FF', 'fg' => '#2563EB'],
+    'system_performance' => ['icon' => 'ico-zap', 'name' => 'Performance & Branding', 'bg' => '#FFFBEB', 'fg' => '#D97706'],
+    'desktop_client' => ['icon' => 'ico-laptop', 'name' => 'Desktop Application', 'bg' => '#F1F5F9', 'fg' => '#334155']
 ];
+
+function resolveFeatureSvgIcon(array $feat, array $catMeta): array {
+    $cat = $feat['category'] ?? 'browser_profiles';
+    $meta = $catMeta[$cat] ?? ['icon' => 'ico-zap', 'bg' => '#EFF6FF', 'fg' => '#2563EB'];
+    $hay = strtolower(($feat['name'] ?? '') . ' ' . ($feat['keywords'] ?? '') . ' ' . ($feat['short_desc'] ?? ''));
+
+    $icon = $meta['icon'];
+    if (preg_match('/fingerprint|canvas|webgl|audio|font|clientrect|hardware|gpu|spoof/', $hay)) {
+        $icon = 'ico-fingerprint';
+    } elseif (preg_match('/webrtc|leak|shield|stealth|anti-detect|mask/', $hay)) {
+        $icon = 'ico-shield';
+    } elseif (preg_match('/proxy|socks|http|geo|dns|timezone|ip\b/', $hay)) {
+        $icon = 'ico-network';
+    } elseif (preg_match('/puppeteer|playwright|selenium|cdp|api|webhook|script|automat/', $hay)) {
+        $icon = 'ico-code';
+    } elseif (preg_match('/cookie|session|token|import|export|warm/', $hay)) {
+        $icon = 'ico-key';
+    } elseif (preg_match('/team|rbac|role|member|share|collab|workspace/', $hay)) {
+        $icon = 'ico-users';
+    } elseif (preg_match('/encrypt|2fa|vault|password|security|audit|privacy|lock/', $hay)) {
+        $icon = 'ico-lock';
+    } elseif (preg_match('/cloud|sync|backup|storage/', $hay)) {
+        $icon = 'ico-cloud';
+    } elseif (preg_match('/ai\b|smart|assistant|intelligen/', $hay)) {
+        $icon = 'ico-sparkles';
+    } elseif (preg_match('/extension|addon|add-on|plugin|chrome store/', $hay)) {
+        $icon = 'ico-puzzle';
+    } elseif (preg_match('/folder|tag|group|bulk|trash|organize|clone|template/', $hay)) {
+        $icon = 'ico-folder';
+    } elseif (preg_match('/windows|macos|linux|desktop|updater|shortcut|native|kernel/', $hay)) {
+        $icon = 'ico-laptop';
+    } elseif (preg_match('/fast|speed|performance|memory|ram|cpu|accelerat/', $hay)) {
+        $icon = 'ico-zap';
+    }
+    return ['icon' => $icon, 'bg' => $meta['bg'], 'fg' => $meta['fg']];
+}
 
 // Count per category
 $catCounts = [];
@@ -364,6 +400,9 @@ $activeCategory = strtolower($_GET['category'] ?? 'all');
             gap: 8px;
         }
         .cat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             padding: 7px 14px;
             border-radius: 999px;
             font-size: 12.5px;
@@ -374,6 +413,16 @@ $activeCategory = strtolower($_GET['category'] ?? 'all');
             color: #475569;
             transition: all 0.16s ease;
             text-decoration: none;
+        }
+        .ft-ico {
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
         .cat-pill:hover {
             color: #0F172A;
@@ -535,6 +584,29 @@ $activeCategory = strtolower($_GET['category'] ?? 'all');
 </head>
 <body>
 
+    <!-- Modern Lucide-Style Vector SVG Icon Sprite -->
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+        <defs>
+            <symbol id="ico-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 3v3"/><path d="M20.5 4.5h-3"/></symbol>
+            <symbol id="ico-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+            <symbol id="ico-fingerprint" viewBox="0 0 24 24"><path d="M2 12C2 6.5 6.5 2 12 2a10 10 0 0 1 8 4"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/><path d="M15 12v4a6 6 0 0 1-1.5 4"/><path d="M12 10v4a10 10 0 0 1-1.5 5.2"/><path d="M22 12a10 10 0 0 1-.5 3.2"/></symbol>
+            <symbol id="ico-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+            <symbol id="ico-network" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></symbol>
+            <symbol id="ico-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+            <symbol id="ico-key" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></symbol>
+            <symbol id="ico-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+            <symbol id="ico-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+            <symbol id="ico-cloud" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></symbol>
+            <symbol id="ico-puzzle" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></symbol>
+            <symbol id="ico-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+            <symbol id="ico-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+            <symbol id="ico-laptop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></symbol>
+            <symbol id="ico-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+            <symbol id="ico-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+            <symbol id="ico-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
+        </defs>
+    </svg>
+
     <!-- Sticky Navbar -->
     <nav class="navbar">
         <div class="container nav-inner">
@@ -579,10 +651,10 @@ $activeCategory = strtolower($_GET['category'] ?? 'all');
                     type="text" 
                     id="featureSearchInput" 
                     class="search-input"
-                    placeholder="🔍 Search all 52 features (e.g. WebRTC, Canvas, WebGL, Puppeteer, SOCKS5, Cookie Robot, Cloud Sync...)"
+                    placeholder="Search all 52 features (e.g. WebRTC, Canvas, WebGL, Puppeteer, SOCKS5, Cookie Robot, Cloud Sync...)"
                     oninput="filterSoftwareFeaturesLive()"
                 />
-                <span class="search-icon">🔎</span>
+                <span class="search-icon"><svg class="ft-ico" width="16" height="16" aria-hidden="true"><use href="#ico-search"></use></svg></span>
                 <button id="featureSearchClearBtn" class="search-clear" onclick="clearFeatureSearch()">✕</button>
             </div>
 
@@ -591,14 +663,15 @@ $activeCategory = strtolower($_GET['category'] ?? 'all');
                 <button 
                     class="cat-pill <?php echo ($activeCategory === 'all') ? 'active' : ''; ?>" 
                     onclick="setFeatureCategoryFilter('all', this)">
-                    ✨ All Features (<span id="totalPillCount"><?php echo count($allFeatures); ?></span>)
+                    <svg class="ft-ico" width="14" height="14" aria-hidden="true"><use href="#ico-sparkles"></use></svg>
+                    <span>All Features (<span id="totalPillCount"><?php echo count($allFeatures); ?></span>)</span>
                 </button>
                 <?php
                 foreach ($catMeta as $cKey => $cData) {
                     $cnt = $catCounts[$cKey] ?? 0;
                     if ($cnt === 0) continue;
                     $isActive = ($activeCategory === $cKey) ? 'active' : '';
-                    echo '<button class="cat-pill ' . $isActive . '" data-category="' . htmlspecialchars($cKey) . '" onclick="setFeatureCategoryFilter(\'' . htmlspecialchars($cKey) . '\', this)">' . $cData['icon'] . ' ' . htmlspecialchars($cData['name']) . ' (' . $cnt . ')</button>';
+                    echo '<button class="cat-pill ' . $isActive . '" data-category="' . htmlspecialchars($cKey) . '" onclick="setFeatureCategoryFilter(\'' . htmlspecialchars($cKey) . '\', this)"><svg class="ft-ico" width="14" height="14" aria-hidden="true"><use href="#' . htmlspecialchars($cData['icon']) . '"></use></svg><span>' . htmlspecialchars($cData['name']) . ' (' . $cnt . ')</span></button>';
                 }
                 ?>
             </div>
@@ -627,6 +700,7 @@ $activeCategory = strtolower($_GET['category'] ?? 'all');
                 $fBadge = $feat['badge'] ?? '';
                 $fKeywords = $feat['keywords'] ?? '';
                 $fDocUrl = $feat['doc_url'] ?? '/#downloads';
+                $svgMeta = resolveFeatureSvgIcon($feat, $catMeta);
             ?>
             <div class="feature-card software-feature-card" 
                  data-id="<?php echo htmlspecialchars($feat['id']); ?>"
@@ -650,8 +724,8 @@ $activeCategory = strtolower($_GET['category'] ?? 'all');
 
                     <!-- Icon & Title -->
                     <div class="card-title-box">
-                        <div class="card-icon">
-                            <?php echo $fIcon; ?>
+                        <div class="card-icon" style="background: <?php echo htmlspecialchars($svgMeta['bg']); ?>; color: <?php echo htmlspecialchars($svgMeta['fg']); ?>; border-color: transparent;">
+                            <svg class="ft-ico" width="20" height="20" aria-hidden="true"><use href="#<?php echo htmlspecialchars($svgMeta['icon']); ?>"></use></svg>
                         </div>
                         <h3 class="card-title">
                             <?php echo htmlspecialchars($fName); ?>
@@ -667,7 +741,7 @@ $activeCategory = strtolower($_GET['category'] ?? 'all');
                 <!-- Footer Platforms & Learn More -->
                 <div class="card-footer">
                     <div style="color: #64748B; display: flex; align-items: center; gap: 6px;">
-                        <span>💻</span>
+                        <svg class="ft-ico" width="14" height="14" aria-hidden="true"><use href="#ico-laptop"></use></svg>
                         <span style="font-weight: 600; color: #64748B;">Win • Mac • Linux (64/ARM)</span>
                     </div>
                     <a href="/#downloads" style="color: #2563EB; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
@@ -681,23 +755,29 @@ $activeCategory = strtolower($_GET['category'] ?? 'all');
 
         <!-- No Features Found Empty State -->
         <div id="noFeaturesFoundMessage" style="display: none; background: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: 16px; padding: 48px 24px; text-align: center; margin-bottom: 56px;">
-            <div style="font-size: 44px; margin-bottom: 14px;">🔍</div>
+            <div style="width: 52px; height: 52px; border-radius: 14px; background: #EFF6FF; color: #2563EB; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px;">
+                <svg class="ft-ico" width="24" height="24" aria-hidden="true"><use href="#ico-search"></use></svg>
+            </div>
             <h3 style="font-size: 20px; color: #0F172A; margin-bottom: 8px;">No matching features found</h3>
             <p style="color: #475569; font-size: 14px; max-width: 480px; margin: 0 auto 20px;">
                 We couldn't find any software feature matching your search term. Try another keyword or reset your filter.
             </p>
             <button onclick="resetFeatureFilters()" class="btn btn-primary" style="padding: 10px 24px; font-size: 14px;">
-                🔄 Reset Search & Show All 52 Features
+                <svg class="ft-ico" width="15" height="15" aria-hidden="true"><use href="#ico-refresh"></use></svg>
+                <span>Reset Search &amp; Show All 52 Features</span>
             </button>
         </div>
 
         <!-- Bottom CTA -->
         <section class="bottom-cta">
             <h2>Ready to Supercharge Your Multi-Accounting?</h2>
-            <p>Download the AntiProfiles desktop application for Windows, macOS (Intel & Apple Silicon), and Linux.</p>
+            <p>Download the AntiProfiles desktop application for Windows, macOS (Intel &amp; Apple Silicon), and Linux.</p>
             <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
-                <a href="/#downloads" class="btn btn-primary" style="padding: 14px 32px; font-size: 15px;">⬇️ Download AntiProfiles Desktop</a>
-                <a href="/register" class="btn btn-outline" style="padding: 14px 28px; font-size: 15px;">Start Free Trial</a>
+                <a href="/#downloads" class="btn btn-primary" style="padding: 13px 28px; font-size: 14.5px;">
+                    <svg class="ft-ico" width="16" height="16" aria-hidden="true"><use href="#ico-download"></use></svg>
+                    <span>Download AntiProfiles Desktop</span>
+                </a>
+                <a href="/register" class="btn btn-outline" style="padding: 13px 26px; font-size: 14.5px;">Start Free Trial</a>
             </div>
         </section>
     </main>
