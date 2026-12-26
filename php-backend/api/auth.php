@@ -59,8 +59,8 @@ switch ($action) {
             respondJson(['success' => false, 'error' => 'Your account has been suspended by an administrator. Please contact support.'], 403);
         }
 
-        // Enforce Email Verification Requirement (except default system admin)
-        if ((int)$user['email_verified'] !== 1 && $user['id'] !== 'admin-default') {
+        // Enforce Email Verification Requirement when enabled (except default system admin)
+        if (isEmailVerificationRequiredPhp($db) && (int)$user['email_verified'] !== 1 && $user['id'] !== 'admin-default') {
             recordSecurityEvent('SESSION_BLOCKED_UNVERIFIED_USER', 'warning', $user['id'], "Login attempt blocked for unverified user {$email}");
             respondJson([
                 'success' => false,
@@ -199,8 +199,9 @@ switch ($action) {
         // Security: Only the bootstrap first user on an empty DB is automatically promoted to admin.
         $isAdmin = ($userCount === 0);
         $role = $isAdmin ? 'admin' : 'user';
-        $emailVerified = $isAdmin ? 1 : 0;
-        $accountStatus = $isAdmin ? 'active' : 'pending_verification';
+        $requireEmailVerification = isEmailVerificationRequiredPhp($db);
+        $emailVerified = ($isAdmin || !$requireEmailVerification) ? 1 : 0;
+        $accountStatus = ($isAdmin || !$requireEmailVerification) ? 'active' : 'pending_verification';
         $refAffId = trim($input['aff_id'] ?? $input['ref'] ?? $_COOKIE['aff_id'] ?? $_COOKIE['ref'] ?? '');
         $refClickId = trim($input['click_id'] ?? $_COOKIE['click_id'] ?? '');
         $refOfferId = trim($input['offer_id'] ?? $input['offer'] ?? $_COOKIE['offer_id'] ?? '');
@@ -237,13 +238,15 @@ switch ($action) {
         // Automatically provision Free plan subscription for new user
         ensureUserFreeSubscription($db, $userId, $role);
 
-        // Automatically dispatch verification email via SMTP
+        // Automatically dispatch verification email via SMTP only when verification is required
         $emailRes = ['sentViaSmtp' => false];
-        try {
-            $emailRes = sendVerificationEmailPhp($userId, $name, $email);
-        } catch (Throwable $e) {}
+        if (!$emailVerified) {
+            try {
+                $emailRes = sendVerificationEmailPhp($userId, $name, $email);
+            } catch (Throwable $e) {}
+        }
 
-        recordSecurityEvent('USER_REGISTERED', 'info', $userId, "User registered with email {$email}. Mandatory email verification: " . ($emailVerified ? 'Admin Auto-verified' : 'Pending Verification'));
+        recordSecurityEvent('USER_REGISTERED', 'info', $userId, "User registered with email {$email}. Email verification: " . ($emailVerified ? ($isAdmin ? 'Admin Auto-verified' : 'Skipped (Disabled by Admin)') : 'Pending Verification'));
         try {
             sendTelegramAdminAlert('signups', '👤 New User Registered', [
                 'Name' => $name,

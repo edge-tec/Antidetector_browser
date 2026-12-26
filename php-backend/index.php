@@ -7153,6 +7153,15 @@ if (!headers_sent()) {
                                 <h4 style="font-size: 16px; color: #FFF; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
                                     <span>📧</span> Outgoing Mail Server (SMTP) Configuration
                                 </h4>
+                                <div style="margin-bottom: 16px; padding: 14px; background: rgba(45,212,191,0.06); border: 1px solid rgba(45,212,191,0.22); border-radius: 10px;">
+                                    <label style="font-size: 12px; color: #2DD4BF; font-weight: 700; display: block; margin-bottom: 6px;">Registration Email Verification</label>
+                                    <select id="smtpRequireEmailVerification" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 11px; color: #FFF; font-size: 13px;">
+                                        <option value="true">✅ Required (Send verification email before login)</option>
+                                        <option value="false">⚡ Disabled (Instant registration & auto-login without email verification)</option>
+                                    </select>
+                                    <p style="font-size: 11.5px; color: var(--text-muted); margin-top: 6px; margin-bottom: 0;">Turn this off to let new users register and access their dashboard immediately without verifying their email address.</p>
+                                </div>
+
                                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 14px;">
                                     <div>
                                         <label style="font-size: 12px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 6px;">SMTP Delivery Mode</label>
@@ -9949,6 +9958,7 @@ if (!headers_sent()) {
                     const fromNameInput = document.getElementById('smtpFromName');
                     const secureSelect = document.getElementById('smtpSecure');
                     const enabledSelect = document.getElementById('smtpEnabled');
+                    const reqEmailVerSelect = document.getElementById('smtpRequireEmailVerification');
 
                     if (hostInput) hostInput.value = cfg.host || '';
                     if (portInput) portInput.value = cfg.port || 587;
@@ -9958,6 +9968,7 @@ if (!headers_sent()) {
                     if (fromNameInput) fromNameInput.value = cfg.fromName || 'AntiProfiles';
                     if (secureSelect) secureSelect.value = cfg.secure ? 'true' : 'false';
                     if (enabledSelect) enabledSelect.value = cfg.enabled ? 'true' : 'false';
+                    if (reqEmailVerSelect) reqEmailVerSelect.value = cfg.requireEmailVerification !== false ? 'true' : 'false';
                 }
             } catch(e) {
                 console.warn('[SMTP Config] Failed to load:', e);
@@ -10421,15 +10432,16 @@ if (!headers_sent()) {
             const fromName = document.getElementById('smtpFromName').value.trim();
             const secure = document.getElementById('smtpSecure').value === 'true';
             const enabled = document.getElementById('smtpEnabled').value === 'true';
+            const requireEmailVerification = (document.getElementById('smtpRequireEmailVerification')?.value ?? 'true') !== 'false';
             const msg = document.getElementById('smtpAdminMsg');
             const saveBtn = document.getElementById('btnSaveSmtp');
 
-            if (!host) {
+            if (enabled && !host) {
                 if (msg) {
                     msg.style.display = 'block';
                     msg.style.background = 'rgba(239,68,68,0.2)';
                     msg.style.color = '#F87171';
-                    msg.innerText = '❌ SMTP Host is required.';
+                    msg.innerText = '❌ SMTP Host is required when SMTP Delivery is enabled.';
                 }
                 return;
             }
@@ -10454,7 +10466,8 @@ if (!headers_sent()) {
                     fromEmail: fromEmail,
                     fromName: fromName,
                     secure: secure,
-                    enabled: enabled
+                    enabled: enabled,
+                    requireEmailVerification: requireEmailVerification
                 };
                 if (pass && !/^•+$/.test(pass.trim())) {
                     payload.password = pass;

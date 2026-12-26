@@ -1525,7 +1525,8 @@ switch ($action) {
                 'fromEmail' => $map['smtp_from_email'] ?? '',
                 'fromName' => $map['smtp_from_name'] ?? 'AntiProfiles',
                 'secure' => ($map['smtp_secure'] ?? 'false') === 'true',
-                'enabled' => ($map['smtp_enabled'] ?? 'false') === 'true'
+                'enabled' => ($map['smtp_enabled'] ?? 'false') === 'true',
+                'requireEmailVerification' => isEmailVerificationRequiredPhp($db)
             ];
             respondJson(['success' => true, 'data' => $config]);
         } catch (Exception $e) {
@@ -1548,6 +1549,10 @@ switch ($action) {
             if (isset($input['fromName'])) $stmt->execute(['smtp_from_name', trim((string)$input['fromName'])]);
             if (isset($input['secure'])) $stmt->execute(['smtp_secure', ($input['secure'] === true || $input['secure'] === 'true') ? 'true' : 'false']);
             if (isset($input['enabled'])) $stmt->execute(['smtp_enabled', ($input['enabled'] === true || $input['enabled'] === 'true') ? 'true' : 'false']);
+            if (isset($input['requireEmailVerification'])) {
+                $reqVer = ($input['requireEmailVerification'] === true || $input['requireEmailVerification'] === 'true' || $input['requireEmailVerification'] === 1 || $input['requireEmailVerification'] === '1') ? 'true' : 'false';
+                $stmt->execute(['auth_require_email_verification', $reqVer]);
+            }
 
             logAdminAction($adminUser['id'], $adminUser['email'], 'Updated SMTP Configuration', null, 'Host: ' . ($input['host'] ?? ''));
             respondJson(['success' => true, 'message' => 'SMTP configuration saved successfully and activated for Website & Applications!']);

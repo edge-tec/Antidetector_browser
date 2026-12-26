@@ -2306,6 +2306,26 @@ function logEmailDispatch(string $recipient, string $type, string $subject, stri
 }
 
 /**
+ * Check whether email verification is required for user registration and login.
+ * Defaults to true when not explicitly disabled by an admin.
+ */
+function isEmailVerificationRequiredPhp(?PDO $db = null): bool {
+    try {
+        $pdo = $db ?: Database::getConnection();
+        $stmt = $pdo->prepare("SELECT `value` FROM settings WHERE `key` = 'auth_require_email_verification' LIMIT 1");
+        $stmt->execute();
+        $val = $stmt->fetchColumn();
+        if ($val === false || $val === null || $val === '') {
+            return true;
+        }
+        $normalized = strtolower(trim((string)$val));
+        return !in_array($normalized, ['false', '0', 'no', 'off'], true);
+    } catch (Throwable $e) {
+        return true;
+    }
+}
+
+/**
  * Retrieve active SMTP configuration from settings table or environment variables.
  */
 function getSmtpSettingsPhp(): array {
