@@ -3280,16 +3280,33 @@ if (!headers_sent()) {
             box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1) !important;
         }
         .faq-item summary, details.faq-item summary { color: #111827 !important; font-weight: 600 !important; }
-        .billing-switcher, .billing-toggle {
-            background: #F3F4F6 !important;
-            border: 1px solid #E5E7EB !important;
-            border-radius: 10px !important;
+        .billing-switcher, .billing-toggle, .lp-billing-toggle {
+            background: #F1F5F9 !important;
+            border: 1px solid #E2E8F0 !important;
+            border-radius: 999px !important;
+            padding: 4px !important;
         }
-        .billing-switcher button, .billing-toggle button { color: #4B5563 !important; border-radius: 8px !important; }
-        .billing-switcher button.active, .billing-toggle button.active {
-            background: #FFFFFF !important;
-            color: #111827 !important;
-            box-shadow: 0 1px 3px rgba(17, 24, 39, 0.1);
+        .billing-switcher button, .billing-toggle button, .lp-billing-btn {
+            color: #475569 !important;
+            background: transparent !important;
+            border-radius: 999px !important;
+            font-weight: 600 !important;
+        }
+        .billing-switcher button.active, .billing-toggle button.active, .lp-billing-btn.active {
+            background: #2563EB !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25) !important;
+        }
+        .lp-save-pill {
+            background: #ECFDF5 !important;
+            color: #059669 !important;
+            border: 1px solid #A7F3D0 !important;
+            font-weight: 700 !important;
+        }
+        .lp-billing-btn.active .lp-save-pill {
+            background: rgba(255, 255, 255, 0.22) !important;
+            color: #FFFFFF !important;
+            border-color: rgba(255, 255, 255, 0.35) !important;
         }
         footer {
             background: #F9FAFB !important;
@@ -5617,9 +5634,12 @@ if (!headers_sent()) {
                 $pNameJs = json_encode($pNameRaw);
                 $pIdJs = json_encode($pId);
                 $mPrice = (float)($dp['monthly_price'] ?? 0);
-                $yPrice = (float)($dp['yearly_price'] ?? round($mPrice * 0.8, 2));
+                $rawY = isset($dp['yearly_price']) && $dp['yearly_price'] !== '' ? (float)$dp['yearly_price'] : 0;
+                $yPrice = ($mPrice <= 0) ? 0 : (($rawY > 0 && $rawY < $mPrice) ? $rawY : round($mPrice * 0.8, 2));
+                $yTotal = round($yPrice * 12, 2);
                 $mPriceFmt = ($mPrice == (int)$mPrice) ? '$' . (int)$mPrice : '$' . number_format($mPrice, 2);
                 $yPriceFmt = ($yPrice == (int)$yPrice) ? '$' . (int)$yPrice : '$' . number_format($yPrice, 2);
+                $yTotalFmt = ($yTotal == (int)$yTotal) ? '$' . (int)$yTotal : '$' . number_format($yTotal, 2);
                 $pProfiles = (int)($dp['profile_limit'] ?? 25);
                 $pUsers = (int)($dp['team_limit'] ?? 2);
                 $pApi = htmlspecialchars((string)($dp['api_limit'] ?: 'Basic API'), ENT_QUOTES, 'UTF-8');
@@ -5651,15 +5671,21 @@ if (!headers_sent()) {
                     <?php endif; ?>
                 </div>
 
-                <div style="font-size: 38px; font-weight: 800; color: #0F172A; margin: 16px 0;"><span class="lp-price-num" data-monthly="<?= $mPriceFmt ?>" data-yearly="<?= $yPriceFmt ?>"><?= $mPriceFmt ?></span> <span style="font-size: 14px; color: var(--text-muted); font-weight: 400;">/month</span></div>
+                <div style="margin: 16px 0;">
+                    <div style="font-size: 38px; font-weight: 800; color: #0F172A; line-height: 1.1;">
+                        <span class="lp-price-num" data-monthly="<?= $mPriceFmt ?>" data-yearly="<?= $yPriceFmt ?>"><?= $mPriceFmt ?></span>
+                        <span class="lp-price-period" data-monthly="/month" data-yearly="<?= $isFree ? '/month' : '/mo' ?>" style="font-size: 14px; color: var(--text-muted); font-weight: 500;">/month</span>
+                    </div>
+                    <div class="lp-price-subnote" data-monthly="<?= $isFree ? 'Free forever' : 'Billed monthly' ?>" data-yearly="<?= $isFree ? 'Free forever' : ('Billed ' . $yTotalFmt . '/year (Save 20%)') ?>" style="font-size: 11.5px; color: #64748B; margin-top: 4px; font-weight: 600;"><?= $isFree ? 'Free forever' : 'Billed monthly' ?></div>
+                </div>
 
                 <?php if ($isFree): ?>
                     <button class="btn btn-outline" style="width: 100%; justify-content: center; margin-bottom: 24px;" onclick="openModal('register', 'free')">Start Free</button>
                 <?php elseif ($hasTrial): ?>
-                    <button class="btn btn-primary lp-plan-cta-btn" data-plan-id="<?= htmlspecialchars($pId, ENT_QUOTES, 'UTF-8') ?>" data-plan-name="<?= $pNameEsc ?>" data-plan-amount="<?= $mPrice ?>" style="width: 100%; justify-content: center; margin-bottom: 10px;" onclick='handlePlanAction(<?= $pIdJs ?>, <?= $pNameJs ?>, <?= $mPrice ?>, true)'><svg class="lp-ico" width="13" height="13" style="margin-right:4px;" aria-hidden="true"><use href="#lp-ico-sparkles"></use></svg>Start <?= $trialDays ?>-Day Free Trial</button>
-                    <button class="btn btn-outline lp-plan-direct-pay-btn" style="width: 100%; justify-content: center; margin-bottom: 24px; font-size: 13px; padding: 9px 14px; <?= $pPopular ? 'border-color: rgba(45, 212, 191, 0.4); color: #0D9488;' : '' ?>" onclick='handlePlanAction(<?= $pIdJs ?>, <?= $pNameJs ?>, <?= $mPrice ?>, false)'>Pay &amp; Upgrade (<?= $mPriceFmt ?>)</button>
+                    <button class="btn btn-primary lp-plan-cta-btn" data-plan-id="<?= htmlspecialchars($pId, ENT_QUOTES, 'UTF-8') ?>" data-plan-name="<?= $pNameEsc ?>" data-plan-amount="<?= $mPrice ?>" data-monthly-amount="<?= $mPrice ?>" data-yearly-amount="<?= $yTotal ?>" style="width: 100%; justify-content: center; margin-bottom: 10px;" onclick='handlePlanAction(<?= $pIdJs ?>, <?= $pNameJs ?>, Number(this.getAttribute(window._lpBillingCycle === "yearly" ? "data-yearly-amount" : "data-monthly-amount")), true)'><svg class="lp-ico" width="13" height="13" style="margin-right:4px;" aria-hidden="true"><use href="#lp-ico-sparkles"></use></svg>Start <?= $trialDays ?>-Day Free Trial</button>
+                    <button class="btn btn-outline lp-plan-direct-pay-btn" data-monthly-label="Pay &amp; Upgrade (<?= $mPriceFmt ?>)" data-yearly-label="Pay &amp; Upgrade (<?= $yTotalFmt ?>/yr)" data-monthly-amount="<?= $mPrice ?>" data-yearly-amount="<?= $yTotal ?>" style="width: 100%; justify-content: center; margin-bottom: 24px; font-size: 13px; padding: 9px 14px;" onclick='handlePlanAction(<?= $pIdJs ?>, <?= $pNameJs ?>, Number(this.getAttribute(window._lpBillingCycle === "yearly" ? "data-yearly-amount" : "data-monthly-amount")), false)'>Pay &amp; Upgrade (<?= $mPriceFmt ?>)</button>
                 <?php else: ?>
-                    <button class="btn <?= $pPopular ? 'btn-primary' : 'btn-outline' ?> lp-plan-cta-btn" data-plan-id="<?= htmlspecialchars($pId, ENT_QUOTES, 'UTF-8') ?>" data-plan-name="<?= $pNameEsc ?>" data-plan-amount="<?= $mPrice ?>" style="width: 100%; justify-content: center; margin-bottom: 24px;" onclick='handlePlanAction(<?= $pIdJs ?>, <?= $pNameJs ?>, <?= $mPrice ?>, false)'>Pay &amp; Upgrade (<?= $mPriceFmt ?>)</button>
+                    <button class="btn <?= $pPopular ? 'btn-primary' : 'btn-outline' ?> lp-plan-cta-btn lp-plan-direct-pay-btn" data-plan-id="<?= htmlspecialchars($pId, ENT_QUOTES, 'UTF-8') ?>" data-plan-name="<?= $pNameEsc ?>" data-plan-amount="<?= $mPrice ?>" data-monthly-label="Pay &amp; Upgrade (<?= $mPriceFmt ?>)" data-yearly-label="Pay &amp; Upgrade (<?= $yTotalFmt ?>/yr)" data-monthly-amount="<?= $mPrice ?>" data-yearly-amount="<?= $yTotal ?>" style="width: 100%; justify-content: center; margin-bottom: 24px;" onclick='handlePlanAction(<?= $pIdJs ?>, <?= $pNameJs ?>, Number(this.getAttribute(window._lpBillingCycle === "yearly" ? "data-yearly-amount" : "data-monthly-amount")), false)'>Pay &amp; Upgrade (<?= $mPriceFmt ?>)</button>
                 <?php endif; ?>
 
                 <ul style="list-style: none; font-size: 13.5px; color: var(--text-muted); display: flex; flex-direction: column; gap: 11px;">
@@ -5674,15 +5700,33 @@ if (!headers_sent()) {
             <?php endforeach; ?>
         </div>
         <script>
+        window._lpBillingCycle = 'monthly';
         window.setLandingBillingCycle = function(mode) {
+            window._lpBillingCycle = (mode === 'yearly') ? 'yearly' : 'monthly';
+            var isYearly = (window._lpBillingCycle === 'yearly');
             var mBtn = document.getElementById('lpBillingMonthlyBtn');
             var yBtn = document.getElementById('lpBillingYearlyBtn');
-            if (mBtn) mBtn.classList.toggle('active', mode === 'monthly');
-            if (yBtn) yBtn.classList.toggle('active', mode === 'yearly');
+            if (mBtn) mBtn.classList.toggle('active', !isYearly);
+            if (yBtn) yBtn.classList.toggle('active', isYearly);
             var nums = document.querySelectorAll('.lp-price-num');
             for (var i = 0; i < nums.length; i++) {
-                var val = nums[i].getAttribute(mode === 'yearly' ? 'data-yearly' : 'data-monthly');
+                var val = nums[i].getAttribute(isYearly ? 'data-yearly' : 'data-monthly');
                 if (val) nums[i].textContent = val;
+            }
+            var periods = document.querySelectorAll('.lp-price-period');
+            for (var p = 0; p < periods.length; p++) {
+                var pVal = periods[p].getAttribute(isYearly ? 'data-yearly' : 'data-monthly');
+                if (pVal) periods[p].textContent = pVal;
+            }
+            var notes = document.querySelectorAll('.lp-price-subnote');
+            for (var n = 0; n < notes.length; n++) {
+                var nVal = notes[n].getAttribute(isYearly ? 'data-yearly' : 'data-monthly');
+                if (nVal) notes[n].textContent = nVal;
+            }
+            var payBtns = document.querySelectorAll('.lp-plan-direct-pay-btn');
+            for (var b = 0; b < payBtns.length; b++) {
+                var bLbl = payBtns[b].getAttribute(isYearly ? 'data-yearly-label' : 'data-monthly-label');
+                if (bLbl) payBtns[b].textContent = bLbl;
             }
         };
         </script>
@@ -15525,9 +15569,12 @@ if (!headers_sent()) {
                         const pName = String(dp.name || 'Plan');
                         const pNameEsc = escapeHtml(pName);
                         const mPrice = Number(dp.monthly_price || 0);
-                        const yPrice = (dp.yearly_price !== undefined && dp.yearly_price !== null && dp.yearly_price !== '') ? Number(dp.yearly_price) : Math.round(mPrice * 80) / 100;
+                        const rawY = (dp.yearly_price !== undefined && dp.yearly_price !== null && dp.yearly_price !== '') ? Number(dp.yearly_price) : 0;
+                        const yPrice = (mPrice <= 0) ? 0 : ((rawY > 0 && rawY < mPrice) ? rawY : Math.round(mPrice * 80) / 100);
+                        const yTotal = Math.round(yPrice * 12 * 100) / 100;
                         const mFmt = fmtPrice(mPrice);
                         const yFmt = fmtPrice(yPrice);
+                        const yTotalFmt = fmtPrice(yTotal);
                         const pProfiles = Number(dp.profile_limit || 25);
                         const pUsers = Number(dp.team_limit || 2);
                         const pApi = escapeHtml(dp.api_limit || 'Basic API');
@@ -15557,10 +15604,10 @@ if (!headers_sent()) {
                             ctaHtml = `<button class="btn btn-outline" style="width: 100%; justify-content: center; margin-bottom: 24px;" onclick="openModal('register', 'free')">Start Free</button>`;
                         } else if (hasTrial && !isLoggedIn) {
                             ctaHtml = `
-                                <button class="btn btn-primary lp-plan-cta-btn" data-plan-id="${escapeHtml(pId)}" data-plan-name="${pNameEsc}" data-plan-amount="${mPrice}" style="width: 100%; justify-content: center; margin-bottom: 10px;" onclick="handlePlanAction(${JSON.stringify(pId).replace(/"/g, '&quot;')}, ${JSON.stringify(pName).replace(/"/g, '&quot;')}, ${mPrice}, true)"><svg class="lp-ico" width="13" height="13" style="margin-right:4px;" aria-hidden="true"><use href="#lp-ico-sparkles"></use></svg>Start ${trialDays}-Day Free Trial</button>
-                                <button class="btn btn-outline lp-plan-direct-pay-btn" style="width: 100%; justify-content: center; margin-bottom: 24px; font-size: 13px; padding: 9px 14px; ${pPopular ? 'border-color: rgba(45, 212, 191, 0.4); color: #0D9488;' : ''}" onclick="handlePlanAction(${JSON.stringify(pId).replace(/"/g, '&quot;')}, ${JSON.stringify(pName).replace(/"/g, '&quot;')}, ${mPrice}, false)">Pay &amp; Upgrade (${mFmt})</button>`;
+                                <button class="btn btn-primary lp-plan-cta-btn" data-plan-id="${escapeHtml(pId)}" data-plan-name="${pNameEsc}" data-plan-amount="${mPrice}" data-monthly-amount="${mPrice}" data-yearly-amount="${yTotal}" style="width: 100%; justify-content: center; margin-bottom: 10px;" onclick="handlePlanAction(${JSON.stringify(pId).replace(/"/g, '&quot;')}, ${JSON.stringify(pName).replace(/"/g, '&quot;')}, Number(this.getAttribute(window._lpBillingCycle === 'yearly' ? 'data-yearly-amount' : 'data-monthly-amount')), true)"><svg class="lp-ico" width="13" height="13" style="margin-right:4px;" aria-hidden="true"><use href="#lp-ico-sparkles"></use></svg>Start ${trialDays}-Day Free Trial</button>
+                                <button class="btn btn-outline lp-plan-direct-pay-btn" data-monthly-label="Pay &amp; Upgrade (${mFmt})" data-yearly-label="Pay &amp; Upgrade (${yTotalFmt}/yr)" data-monthly-amount="${mPrice}" data-yearly-amount="${yTotal}" style="width: 100%; justify-content: center; margin-bottom: 24px; font-size: 13px; padding: 9px 14px;" onclick="handlePlanAction(${JSON.stringify(pId).replace(/"/g, '&quot;')}, ${JSON.stringify(pName).replace(/"/g, '&quot;')}, Number(this.getAttribute(window._lpBillingCycle === 'yearly' ? 'data-yearly-amount' : 'data-monthly-amount')), false)">${isYearly ? ('Pay &amp; Upgrade (' + yTotalFmt + '/yr)') : ('Pay &amp; Upgrade (' + mFmt + ')')}</button>`;
                         } else {
-                            ctaHtml = `<button class="btn ${pPopular ? 'btn-primary' : 'btn-outline'} lp-plan-cta-btn" data-plan-id="${escapeHtml(pId)}" data-plan-name="${pNameEsc}" data-plan-amount="${mPrice}" style="width: 100%; justify-content: center; margin-bottom: 24px;" onclick="handlePlanAction(${JSON.stringify(pId).replace(/"/g, '&quot;')}, ${JSON.stringify(pName).replace(/"/g, '&quot;')}, ${mPrice}, false)">Pay &amp; Upgrade (${mFmt})</button>`;
+                            ctaHtml = `<button class="btn ${pPopular ? 'btn-primary' : 'btn-outline'} lp-plan-cta-btn lp-plan-direct-pay-btn" data-plan-id="${escapeHtml(pId)}" data-plan-name="${pNameEsc}" data-plan-amount="${mPrice}" data-monthly-label="Pay &amp; Upgrade (${mFmt})" data-yearly-label="Pay &amp; Upgrade (${yTotalFmt}/yr)" data-monthly-amount="${mPrice}" data-yearly-amount="${yTotal}" style="width: 100%; justify-content: center; margin-bottom: 24px;" onclick="handlePlanAction(${JSON.stringify(pId).replace(/"/g, '&quot;')}, ${JSON.stringify(pName).replace(/"/g, '&quot;')}, Number(this.getAttribute(window._lpBillingCycle === 'yearly' ? 'data-yearly-amount' : 'data-monthly-amount')), false)">${isYearly ? ('Pay &amp; Upgrade (' + yTotalFmt + '/yr)') : ('Pay &amp; Upgrade (' + mFmt + ')')}</button>`;
                         }
 
                         return `
@@ -15570,7 +15617,13 @@ if (!headers_sent()) {
                                 <h3 style="font-size: 19px; color: #0F172A; margin: 0;">${pNameEsc}</h3>
                                 ${hasTrial ? '<span style="background: rgba(45, 212, 191, 0.15); color: #0D9488; border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 12px; padding: 2px 8px; font-size: 11px; font-weight: 700;">Trial Available</span>' : ''}
                             </div>
-                            <div style="font-size: 38px; font-weight: 800; color: #0F172A; margin: 16px 0;"><span class="lp-price-num" data-monthly="${mFmt}" data-yearly="${yFmt}">${isYearly ? yFmt : mFmt}</span> <span style="font-size: 14px; color: var(--text-muted); font-weight: 400;">/month</span></div>
+                            <div style="margin: 16px 0;">
+                                <div style="font-size: 38px; font-weight: 800; color: #0F172A; line-height: 1.1;">
+                                    <span class="lp-price-num" data-monthly="${mFmt}" data-yearly="${yFmt}">${isYearly ? yFmt : mFmt}</span>
+                                    <span class="lp-price-period" data-monthly="/month" data-yearly="${isFree ? '/month' : '/mo'}" style="font-size: 14px; color: var(--text-muted); font-weight: 500;">${isYearly && !isFree ? '/mo' : '/month'}</span>
+                                </div>
+                                <div class="lp-price-subnote" data-monthly="${isFree ? 'Free forever' : 'Billed monthly'}" data-yearly="${isFree ? 'Free forever' : ('Billed ' + yTotalFmt + '/year (Save 20%)')}" style="font-size: 11.5px; color: #64748B; margin-top: 4px; font-weight: 600;">${isFree ? 'Free forever' : (isYearly ? ('Billed ' + yTotalFmt + '/year (Save 20%)') : 'Billed monthly')}</div>
+                            </div>
                             ${ctaHtml}
                             <ul style="list-style: none; font-size: 13.5px; color: var(--text-muted); display: flex; flex-direction: column; gap: 11px;">
                                 <li><svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg> Browser Profiles: <strong style="color: #0F172A;">${pProfiles.toLocaleString()} Profiles</strong></li>
