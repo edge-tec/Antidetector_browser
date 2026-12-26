@@ -9895,7 +9895,7 @@ if (!headers_sent()) {
                 loadAdminPricingPlans();
             }
             if (tabName === 'gateways') loadPaymentGatewaysTable();
-            if (tabName === 'payments') { loadPaymentsTable(); loadAdminInvoicesTable(); }
+            if (tabName === 'payments') { loadPaymentsTable(); loadAdminInvoicesTable(); loadWebhookEventsTable(); }
             if (tabName === 'support') loadSupportConversations();
             if (tabName === 'user-support') loadUserPortalSupportThread();
             if (tabName === 'audit') loadAuditLogsTable();
@@ -13102,6 +13102,7 @@ if (!headers_sent()) {
         }
 
         async function loadPaymentsTable() {
+            const esc = (v) => (typeof window.escapeHtml === 'function' ? window.escapeHtml(v ?? '') : String(v ?? ''));
             const token = getAdminSessionToken();
             if (!token) return;
             const tbody = document.getElementById('paymentsTableBody');
@@ -13117,7 +13118,11 @@ if (!headers_sent()) {
                     headers: { 'Authorization': 'Bearer ' + token, 'X-Auth-Token': token }
                 });
                 const data = await res.json();
-                if (data.success && Array.isArray(data.data) && data.data.length > 0) {
+                if (!data.success) {
+                    tbody.innerHTML = '<tr><td colspan="8" style="padding:20px; text-align:center; color:#F87171;">' + esc(data.error || 'Error loading payments.') + '</td></tr>';
+                    return;
+                }
+                if (Array.isArray(data.data) && data.data.length > 0) {
                     let filtered = data.data.filter(p => {
                         if (gatewayFilter && p.gateway !== gatewayFilter) return false;
                         if (statusFilter && p.status !== statusFilter) return false;
@@ -13161,12 +13166,12 @@ if (!headers_sent()) {
                                     <div style="color:#FFF; font-weight:700; text-transform:uppercase;">${p.gateway || 'N/A'}</div>
                                     <div style="font-size:11px; color:var(--text-muted); text-transform:capitalize;">${p.payment_method || 'card'}</div>
                                 </td>
-                                <td style="padding: 12px 16px; color:#FFF; font-weight:800; font-size:15px;">$${parseFloat(p.amount).toFixed(2)}</td>
-                                <td style="padding: 12px 16px;"><span style="background:${statusBg}; color:${statusColor}; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:800; text-transform:uppercase;">${p.status}</span></td>
-                                <td style="padding: 12px 16px; color:var(--text-muted); font-size:12px;">${p.paid_at || p.created_at || 'Recently'}</td>
+                                <td style="padding: 12px 16px; color:#FFF; font-weight:800; font-size:15px;">$${parseFloat(p.amount || 0).toFixed(2)}</td>
+                                <td style="padding: 12px 16px;"><span style="background:${statusBg}; color:${statusColor}; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:800; text-transform:uppercase;">${esc(p.status)}</span></td>
+                                <td style="padding: 12px 16px; color:var(--text-muted); font-size:12px;">${esc(p.paid_at || p.created_at || 'Recently')}</td>
                                 <td style="padding: 12px 16px; white-space:nowrap;">
                                     <button class="btn btn-outline" style="padding:4px 10px; font-size:11px; color:#2DD4BF; border-color:rgba(45,212,191,0.4); margin-right:6px;" onclick="openPaymentDetailsModal(${idx})">👁️ Details</button>
-                                    ${(isPaid && p.gateway === 'stripe') ? `<button class="btn btn-outline" style="padding:4px 8px; font-size:11px; color:#F87171; margin-right:6px;" onclick="refundPayment('${p.id}')">Refund</button>` : ''}
+                                    ${(isPaid && p.gateway === 'stripe') ? `<button class="btn btn-outline" style="padding:4px 8px; font-size:11px; color:#F87171; margin-right:6px;" onclick="refundPayment('${esc(p.id)}')">Refund</button>` : ''}
                                     ${(p.invoice_id || p.invoice_number) ? `<button class="btn btn-outline" style="padding:4px 8px; font-size:11px; color:#F87171; border-color:rgba(248,113,113,0.4);" onclick="deleteInvoice('${esc(p.invoice_id || p.invoice_number)}', '${esc(p.invoice_number || ('INV-' + p.id))}')">🗑️ Delete</button>` : ''}
                                 </td>
                             </tr>
@@ -13176,6 +13181,7 @@ if (!headers_sent()) {
                     tbody.innerHTML = '<tr><td colspan="8" style="padding:20px; text-align:center; color:var(--text-muted);">No payment records found.</td></tr>';
                 }
             } catch(e) {
+                console.error('loadPaymentsTable error:', e);
                 tbody.innerHTML = '<tr><td colspan="8" style="padding:20px; text-align:center; color:#F87171;">Error loading payments.</td></tr>';
             }
         }
@@ -13235,6 +13241,7 @@ if (!headers_sent()) {
         }
 
         async function loadAdminInvoicesTable() {
+            const esc = (v) => (typeof window.escapeHtml === 'function' ? window.escapeHtml(v ?? '') : String(v ?? ''));
             const token = typeof getAdminSessionToken === 'function' ? getAdminSessionToken() : (localStorage.getItem('sessionToken') || '');
             if (!token) return;
             const tbody = document.getElementById('adminInvoicesTableBody');
@@ -13253,7 +13260,11 @@ if (!headers_sent()) {
                     headers: { 'Authorization': 'Bearer ' + token, 'X-Auth-Token': token }
                 });
                 const data = await res.json();
-                if (data.success && Array.isArray(data.data) && data.data.length > 0) {
+                if (!data.success) {
+                    tbody.innerHTML = '<tr><td colspan="8" style="padding:14px; text-align:center; color:#F87171;">' + esc(data.error || 'Error loading invoices.') + '</td></tr>';
+                    return;
+                }
+                if (Array.isArray(data.data) && data.data.length > 0) {
                     tbody.innerHTML = data.data.map(inv => {
                         const st = (inv.status || 'pending').toLowerCase();
                         const stColor = st === 'paid' ? '#10B981' : (st === 'pending' ? '#F59E0B' : '#F87171');
@@ -13278,6 +13289,7 @@ if (!headers_sent()) {
                     tbody.innerHTML = '<tr><td colspan="8" style="padding:14px; text-align:center; color:var(--text-muted);">No invoices found.</td></tr>';
                 }
             } catch (e) {
+                console.error('loadAdminInvoicesTable error:', e);
                 tbody.innerHTML = '<tr><td colspan="8" style="padding:14px; text-align:center; color:#F87171;">Error loading invoices.</td></tr>';
             }
         }
@@ -15554,6 +15566,7 @@ if (!headers_sent()) {
                     loadUserPortalData();
                     loadSubscriptionsTable();
                     loadPaymentsTable();
+                    loadAdminInvoicesTable();
                     loadWebhookEventsTable();
                 });
 
