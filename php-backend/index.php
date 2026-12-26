@@ -3123,9 +3123,32 @@ if (!headers_sent()) {
             border-bottom: 1px solid #E5E7EB !important;
             min-height: auto !important;
         }
-        .hero-3d-canvas { opacity: 0.16 !important; filter: saturate(0.8); }
+        .hero-3d-canvas { opacity: 0.92 !important; filter: none !important; }
         .hero-scrim {
-            background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.1) 50%, #F9FAFB 100%) !important;
+            background: linear-gradient(180deg, rgba(255,255,255,0.14) 0%, transparent 25%, transparent 80%, #F9FAFB 100%) !important;
+        }
+        .hero-lead {
+            color: #374151 !important;
+            opacity: 1 !important;
+            font-weight: 400 !important;
+        }
+        .lp-bench-pill {
+            background: #FFFFFF !important;
+            border: 1px solid #E5E7EB !important;
+            color: #1F2937 !important;
+            box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04) !important;
+        }
+        .lp-bench-pill:hover {
+            border-color: #93C5FD !important;
+            color: #111827 !important;
+        }
+        .lp-bench-dot {
+            background: #10B981 !important;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16) !important;
+        }
+        .lp-benchmark-label {
+            color: #4B5563 !important;
+            font-weight: 700 !important;
         }
         .hero { padding: 112px 0 76px !important; gap: 56px !important; }
         .hero h1, .hero-title {
@@ -3693,8 +3716,9 @@ if (!headers_sent()) {
 
     <!-- Navbar -->
     <nav class="navbar">
-        <a href="/" class="logo" style="display: flex; align-items: center;">
-            <img src="<?php echo $landingLogoUrl; ?>" alt="AntiProfiles Logo" class="brand-logo-img" style="height: 48px; width: auto; object-fit: contain;" onerror="this.onerror=null; this.src='/logo.png';">
+        <a href="/" class="logo" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none;">
+            <img src="/favicon.png" alt="AntiProfiles" style="height: 36px; width: 36px; object-fit: contain; flex-shrink: 0;" onerror="this.onerror=null; this.src='/logo.png';">
+            <span style="font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.03em; color: #111827; line-height: 1;">Anti<span style="color: #2563EB;">Profiles</span></span>
         </a>
         <ul class="nav-links">
             <li><a href="/features">Features (52)</a></li>
@@ -3991,7 +4015,7 @@ if (!headers_sent()) {
             ctx.lineWidth = 1;
             for (var gr = 0; gr < 7; gr++) {
                 var gz = -220 + gr * 75;
-                ctx.strokeStyle = 'rgba(99, 102, 241, ' + Math.max(0.02, 0.08 - gr * 0.008).toFixed(3) + ')';
+                ctx.strokeStyle = 'rgba(37, 99, 235, ' + Math.max(0.05, 0.15 - gr * 0.012).toFixed(3) + ')';
                 ctx.beginPath();
                 for (var gc = -12; gc <= 12; gc++) {
                     var gp = project3D(gc * 85 * rigScale, 250 * rigScale, gz * rigScale, 0.22 + smoothPY * 0.06, smoothPX * 0.12, cx, cy, fov);
@@ -4073,13 +4097,13 @@ if (!headers_sent()) {
                     var dAlpha = Math.max(0.14, Math.min(0.85, (p1.scale - 0.65) * 1.35));
                     if (prox > 0.15) {
                         var boost = prox * prox;
-                        ctx.strokeStyle = 'rgba(45, 212, 191, ' + (0.34 + boost * 0.64).toFixed(3) + ')';
-                        ctx.lineWidth = (1.1 + boost * 1.9) * p1.scale;
+                        ctx.strokeStyle = 'rgba(37, 99, 235, ' + (0.45 + boost * 0.52).toFixed(3) + ')';
+                        ctx.lineWidth = (1.35 + boost * 1.9) * p1.scale;
                     } else {
                         ctx.strokeStyle = (fi > ridgeCount * 0.62)
-                            ? 'rgba(129, 140, 248, ' + (dAlpha * 0.38).toFixed(3) + ')'
-                            : 'rgba(45, 212, 191, ' + (dAlpha * 0.44).toFixed(3) + ')';
-                        ctx.lineWidth = 1.15 * p1.scale;
+                            ? 'rgba(79, 70, 229, ' + (dAlpha * 0.58).toFixed(3) + ')'
+                            : 'rgba(13, 148, 136, ' + (dAlpha * 0.62).toFixed(3) + ')';
+                        ctx.lineWidth = 1.3 * p1.scale;
                     }
                     ctx.beginPath();
                     ctx.moveTo(p1.x, p1.y);
@@ -4087,9 +4111,9 @@ if (!headers_sent()) {
                     ctx.stroke();
 
                     if (prox > 0.72 && (j + fi) % 13 === 0) {
-                        ctx.fillStyle = 'rgba(153, 246, 228, ' + (prox * 0.9).toFixed(3) + ')';
+                        ctx.fillStyle = 'rgba(37, 99, 235, ' + (prox * 0.95).toFixed(3) + ')';
                         ctx.beginPath();
-                        ctx.arc(p1.x, p1.y, 2.2 * p1.scale, 0, Math.PI * 2);
+                        ctx.arc(p1.x, p1.y, 2.5 * p1.scale, 0, Math.PI * 2);
                         ctx.fill();
                     }
                 }
@@ -4099,13 +4123,13 @@ if (!headers_sent()) {
             var sl = project3D(-175 * rigScale, scanY, 26 * rigScale, rotX, rotY, cx, cy, fov);
             var sr = project3D(175 * rigScale, scanY, 26 * rigScale, rotX, rotY, cx, cy, fov);
             var sGrad = ctx.createLinearGradient(sl.x, sl.y, sr.x, sr.y);
-            sGrad.addColorStop(0, 'rgba(45, 212, 191, 0)');
-            sGrad.addColorStop(0.25, 'rgba(45, 212, 191, 0.55)');
-            sGrad.addColorStop(0.5, 'rgba(153, 246, 228, 0.95)');
-            sGrad.addColorStop(0.75, 'rgba(56, 189, 248, 0.55)');
-            sGrad.addColorStop(1, 'rgba(99, 102, 241, 0)');
+            sGrad.addColorStop(0, 'rgba(37, 99, 235, 0)');
+            sGrad.addColorStop(0.25, 'rgba(37, 99, 235, 0.65)');
+            sGrad.addColorStop(0.5, 'rgba(13, 148, 136, 0.95)');
+            sGrad.addColorStop(0.75, 'rgba(2, 132, 199, 0.65)');
+            sGrad.addColorStop(1, 'rgba(79, 70, 229, 0)');
             ctx.strokeStyle = sGrad;
-            ctx.lineWidth = 2;
+            ctx.lineWidth = 2.4;
             ctx.beginPath();
             ctx.moveTo(sl.x, sl.y);
             ctx.lineTo(sr.x, sr.y);
@@ -4129,8 +4153,8 @@ if (!headers_sent()) {
             ctx.save();
             for (var ci = 0; ci < pNodes.length; ci++) {
                 var aNode = pNodes[ci], bNode = pNodes[(ci + 1) % pNodes.length];
-                ctx.strokeStyle = 'rgba(45, 212, 191, 0.13)';
-                ctx.lineWidth = 1;
+                ctx.strokeStyle = 'rgba(37, 99, 235, 0.25)';
+                ctx.lineWidth = 1.2;
                 ctx.beginPath();
                 ctx.moveTo(aNode.p.x, aNode.p.y);
                 ctx.lineTo(bNode.p.x, bNode.p.y);
@@ -4140,25 +4164,25 @@ if (!headers_sent()) {
 
             for (var di = 0; di < pNodes.length; di++) {
                 var item = pNodes[di];
-                var rN = Math.max(2.4, 4.2 * item.p.scale);
+                var rN = Math.max(2.8, 4.6 * item.p.scale);
                 var nGlow = ctx.createRadialGradient(item.p.x, item.p.y, 0, item.p.x, item.p.y, rN * 4.2);
                 nGlow.addColorStop(0, item.color);
-                nGlow.addColorStop(1, 'rgba(6, 8, 15, 0)');
+                nGlow.addColorStop(1, 'rgba(255, 255, 255, 0)');
                 ctx.fillStyle = nGlow;
-                ctx.globalAlpha = 0.55;
+                ctx.globalAlpha = 0.45;
                 ctx.beginPath();
                 ctx.arc(item.p.x, item.p.y, rN * 4.2, 0, Math.PI * 2);
                 ctx.fill();
 
-                ctx.globalAlpha = 0.95;
+                ctx.globalAlpha = 1;
                 ctx.fillStyle = item.color;
                 ctx.beginPath();
                 ctx.arc(item.p.x, item.p.y, rN, 0, Math.PI * 2);
                 ctx.fill();
 
                 if (!isCompact && item.p.scale > 0.85) {
-                    ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
-                    ctx.fillStyle = 'rgba(226, 232, 240, 0.56)';
+                    ctx.font = '700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+                    ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
                     ctx.fillText(item.label, item.p.x + rN + 7, item.p.y + 3);
                 }
                 ctx.globalAlpha = 1;
@@ -5494,7 +5518,8 @@ if (!headers_sent()) {
         <div class="container footer-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--border);">
             <div class="footer-brand">
                 <div class="footer-logo-wrapper" style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
-                    <img src="<?php echo $landingLogoUrl; ?>" alt="AntiProfiles Logo" class="brand-logo-img" style="height: 48px; width: auto; object-fit: contain;" onerror="this.onerror=null; this.src='/logo.png';">
+                    <img src="/favicon.png" alt="AntiProfiles" style="height: 36px; width: 36px; object-fit: contain;" onerror="this.onerror=null; this.src='/logo.png';">
+                    <span style="font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.03em; color: #111827; line-height: 1;">Anti<span style="color: #2563EB;">Profiles</span></span>
                 </div>
                 <p style="color: var(--text-muted); font-size: 13px; line-height: 1.6; max-width: 320px;">Professional browser profile isolation and anti-detect privacy management software.</p>
             </div>
@@ -5537,13 +5562,14 @@ if (!headers_sent()) {
             <button class="close-modal" onclick="closeModal()">✕</button>
 
             <!-- Brand Logo Header in Login Modal -->
-            <div style="text-align: center; margin-bottom: 22px;">
-                <img src="<?php echo $landingLogoUrl; ?>" alt="AntiProfiles Logo" class="brand-logo-img" style="height: 56px; width: auto; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(59,130,246,0.3));" onerror="this.onerror=null; this.src='/logo.png';">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 22px;">
+                <img src="/favicon.png" alt="AntiProfiles" style="height: 40px; width: 40px; object-fit: contain;" onerror="this.onerror=null; this.src='/logo.png';">
+                <span style="font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 23px; letter-spacing: -0.03em; color: #111827; line-height: 1;">Anti<span style="color: #2563EB;">Profiles</span></span>
             </div>
 
             <!-- Mode Switcher Tabs -->
-            <div id="authModeTabs" style="display: flex; background: var(--bg-input); padding: 4px; border-radius: 10px; margin-bottom: 20px; border: 1px solid var(--border);">
-                <button id="modalBtnLogin" class="btn" style="flex: 1; border-radius: 8px; font-weight: 700; padding: 8px; background: var(--primary); color: #0F172A;" onclick="switchAuthTab('login')">Sign In</button>
+            <div id="authModeTabs" style="display: flex; background: #F3F4F6; padding: 4px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #E5E7EB;">
+                <button id="modalBtnLogin" class="btn" style="flex: 1; border-radius: 8px; font-weight: 700; padding: 8px; background: var(--primary); color: #FFFFFF;" onclick="switchAuthTab('login')">Sign In</button>
                 <button id="modalBtnRegister" class="btn" style="flex: 1; border-radius: 8px; font-weight: 700; padding: 8px; background: transparent; color: var(--text-muted);" onclick="switchAuthTab('register')">Create Account</button>
             </div>
             
@@ -5802,7 +5828,10 @@ if (!headers_sent()) {
                         <svg class="lp-ico" width="16" height="16" aria-hidden="true"><use href="#lp-ico-menu"></use></svg>
                         <span class="btn-text-menu" style="font-size: 12px;">Menu</span>
                     </button>
-                    <img src="<?php echo $landingLogoUrl; ?>" alt="AntiProfiles Logo" class="brand-logo-img admin-top-logo" onerror="this.onerror=null; this.src='/logo.png';">
+                    <div style="display: inline-flex; align-items: center; gap: 8px; margin-right: 6px;">
+                        <img src="/favicon.png" alt="AntiProfiles" class="admin-top-logo" style="height: 32px; width: 32px; object-fit: contain;" onerror="this.onerror=null; this.src='/logo.png';">
+                        <span style="font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: -0.025em; color: #111827; line-height: 1;">Anti<span style="color: #2563EB;">Profiles</span></span>
+                    </div>
                     <div class="admin-top-info">
                         <h2>Account Workspace</h2>
                         <p id="adminUserInfo">Logged in as AntiProfiles Member</p>
