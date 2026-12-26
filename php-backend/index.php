@@ -9735,10 +9735,11 @@ if (!headers_sent()) {
                     </div>
                     <div style="flex: 1; min-width: 190px;">
                         <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Send Exact Amount</div>
-                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
                             <strong id="cryptoPayAmountDisplay" style="font-size: 20px; font-weight: 800; color: #0F172A; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">49.00 USDT</strong>
                             <button type="button" onclick="copyCheckoutText('cryptoPayAmountRaw')" style="background: #EFF6FF; border: 1px solid #DBEAFE; color: #2563EB; border-radius: 6px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;">Copy</button>
                         </div>
+                        <div id="cryptoLiveRateNote" style="font-size: 11.5px; font-weight: 600; color: #2563EB; margin-bottom: 6px; display: none;"></div>
                         <p style="font-size: 11.5px; color: #64748B; margin: 0; line-height: 1.5;">Scan the QR code with Trust Wallet, MetaMask, or Binance, or copy the address below.</p>
                         <input type="hidden" id="cryptoPayAmountRaw">
                         <input type="hidden" id="cryptoActiveInvoiceNumber">
@@ -14883,6 +14884,16 @@ if (!headers_sent()) {
                         document.getElementById('checkoutCryptoInvoiceSection').style.display = 'block';
                         document.getElementById('cryptoNetworkBadge').innerText = (data.networkLabel || selectedNetwork) + (data.mode === 'hd_sweep' ? ' • Dedicated Order HD Address' : '');
                         document.getElementById('cryptoPayAmountDisplay').innerText = payAmt + ' ' + payCoin;
+                        const rateEl = document.getElementById('cryptoLiveRateNote');
+                        if (rateEl) {
+                            const rUsd = Number(data.rateUsd || 0);
+                            if (rUsd > 0 && payCoin !== 'USDT' && payCoin !== 'USDC') {
+                                rateEl.style.display = 'block';
+                                rateEl.innerText = 'Live Rate: 1 ' + payCoin + ' = $' + rUsd.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USD';
+                            } else {
+                                rateEl.style.display = 'none';
+                            }
+                        }
                         document.getElementById('cryptoPayAmountRaw').value = payAmt;
                         document.getElementById('cryptoActiveInvoiceNumber').value = invNum;
                         document.getElementById('cryptoAddressInput').value = payAddr;

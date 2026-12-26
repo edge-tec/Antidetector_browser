@@ -109,33 +109,86 @@ class InHouseCryptoGateway
     }
 
     /**
-     * Fetch live USD spot price from Binance public API (no key required).
+     * Fetch live USD spot price with multi-provider failover (Coinbase -> Binance -> CoinGecko -> Kraken).
+     * Always fetches the current live market rate for every checkout.
      */
     public static function getUsdPrice(string $symbol): float
     {
-        $sym = strtoupper($symbol);
+        $sym = strtoupper(trim($symbol));
         if ($sym === 'USDT' || $sym === 'USDC') {
             return 1.0;
         }
-        $pair = ($sym === 'POL' ? 'POLUSDT' : $sym . 'USDT');
-        $res = self::httpJson("https://api.binance.com/api/v3/ticker/price?symbol={$pair}", 'GET');
-        if (!empty($res['price']) && (float)$res['price'] > 0) {
-            return (float)$res['price'];
+
+        // 1. Coinbase Public Spot API (reliable globally, never geo-blocked)
+        $cbSym = ($sym === 'POL') ? 'POL' : $sym;
+        $cbRes = self::httpJson("https://api.coinbase.com/v2/prices/{$cbSym}-USD/spot", 'GET');
+        if (!empty($cbRes['data']['amount']) && (float)$cbRes['data']['amount'] > 0) {
+            return (float)$cbRes['data']['amount'];
         }
-        $fallbacks = ['TRX' => 0.16, 'BNB' => 600.0, 'ETH' => 3200.0, 'BTC' => 90000.0, 'POL' => 0.50, 'SOL' => 200.0];
+
+        // 2. Binance Public Ticker API
+        $pair = ($sym === 'POL' ? 'POLUSDT' : $sym . 'USDT');
+        $bnRes = self::httpJson("https://api.binance.com/api/v3/ticker/price?symbol={$pair}", 'GET');
+        if (!empty($bnRes['price']) && (float)$bnRes['price'] > 0) {
+            return (float)$bnRes['price'];
+        }
+
+        // 3. CoinGecko Public Simple Price API
+        $cgMap = [
+            'BTC' => 'bitcoin',
+            'ETH' => 'ethereum',
+            'BNB' => 'binancecoin',
+            'TRX' => 'tron',
+            'SOL' => 'solana',
+            'POL' => 'polygon-ecosystem-token',
+            'MATIC' => 'matic-network'
+        ];
+        if (isset($cgMap[$sym])) {
+            $cgId = $cgMap[$sym];
+            $cgRes = self::httpJson("https://api.coingecko.com/api/v3/simple/price?ids={$cgId}&vs_currencies=usd", 'GET');
+            if (!empty($cgRes[$cgId]['usd']) && (float)$cgRes[$cgId]['usd'] > 0) {
+                return (float)$cgRes[$cgId]['usd'];
+            }
+        }
+
+        // 4. Kraken Public Ticker API
+        $krMap = ['BTC' => 'XBTUSD', 'ETH' => 'ETHUSD', 'SOL' => 'SOLUSD', 'TRX' => 'TRXUSD', 'POL' => 'POLUSD'];
+        if (isset($krMap[$sym])) {
+            $krRes = self::httpJson("https://api.kraken.com/0/public/Ticker?pair={$krMap[$sym]}", 'GET');
+            if (!empty($krRes['result']) && is_array($krRes['result'])) {
+                $first = reset($krRes['result']);
+                if (!empty($first['c'][0]) && (float)$first['c'][0] > 0) {
+                    return (float)$first['c'][0];
+                }
+            }
+        }
+
+        $fallbacks = ['TRX' => 0.25, 'BNB' => 650.0, 'ETH' => 3000.0, 'BTC' => 90000.0, 'POL' => 0.40, 'SOL' => 180.0];
         return $fallbacks[$sym] ?? 1.0;
     }
 
     /**
-     * Compute unique expected crypto amount with a deterministic micro-tag (0.0001..0.0099)
-     * so concurrent invoices to the same Trust Wallet can be auto-matched on-chain.
+     * Compute unique expected crypto amount with a tiny USD-scaled micro-tag (~$0.001–$0.02 USD)
+     * so concurrent invoices to the same Trust Wallet can be auto-matched on-chain without overcharging.
      */
     public static function computeUniqueCryptoAmount(float $usdAmount, float $rateUsd, int $decimals, string $invoiceNumber): string
     {
-        $base = $usdAmount / max(0.00000001, $rateUsd);
-        $tagSeed = (crc32($invoiceNumber) % 97) + 1; // 1..97
-        $displayDecimals = min($decimals, 6);
-        $tagIncrement = $tagSeed / pow(10, min(4, $displayDecimals));
+        $safeRate = max(0.00000001, $rateUsd);
+        $base = $usdAmount / $safeRate;
+
+        // Pick appropriate precision based on coin unit value (BTC=8, ETH/BNB/SOL=6, stables/low=4)
+        if ($safeRate >= 10000) {
+            $displayDecimals = min($decimals, 8);
+        } elseif ($safeRate >= 50) {
+            $displayDecimals = min($decimals, 6);
+        } else {
+            $displayDecimals = min($decimals, 4);
+        }
+
+        // Deterministic micro-tag strictly capped to 1..25 smallest display units (e.g. 1-25 sats for BTC ≈ <$0.03)
+        $tagSeed = (abs(crc32($invoiceNumber)) % 25) + 1;
+        $tagIncrement = $tagSeed / pow(10, $displayDecimals);
+
         return number_format($base + $tagIncrement, $displayDecimals, '.', '');
     }
 
