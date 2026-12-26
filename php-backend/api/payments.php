@@ -44,9 +44,14 @@ function computePlanBillingAmount(array $plan, string $billingCycle = 'monthly')
     $cycle = strtolower(trim($billingCycle));
     $isYearly = ($cycle === 'yearly' || $cycle === 'annual' || $cycle === 'year');
     $monthly = round((float)($plan['monthly_price'] ?? 0), 2);
-    $rawYearly = round((float)($plan['yearly_price'] ?? round($monthly * 0.8, 2)), 2);
-    $annualTotal = ($rawYearly > 0 && $rawYearly <= $monthly * 2) ? round($rawYearly * 12, 2) : $rawYearly;
-    if ($isYearly && $annualTotal > 0) {
+    $rawYearly = (isset($plan['yearly_price']) && $plan['yearly_price'] !== '') ? round((float)$plan['yearly_price'], 2) : 0;
+    if ($isYearly && $monthly > 0) {
+        if ($rawYearly > $monthly * 2) {
+            $annualTotal = $rawYearly;
+        } else {
+            $effectiveYearlyPerMo = ($rawYearly > 0 && $rawYearly < $monthly) ? $rawYearly : round($monthly * 0.8, 2);
+            $annualTotal = round($effectiveYearlyPerMo * 12, 2);
+        }
         return ['cycle' => 'yearly', 'amount' => $annualTotal, 'duration_days' => 365];
     }
     return ['cycle' => 'monthly', 'amount' => $monthly, 'duration_days' => 30];

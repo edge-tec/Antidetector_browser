@@ -9670,13 +9670,13 @@ if (!headers_sent()) {
                     <h4 style="font-size: 18px; font-weight: 800; color: #0F172A; margin: 3px 0 4px 0;" id="checkoutPlanNameDisplay">Professional Plan</h4>
                     <span style="font-size: 11.5px; color: #475569; display: inline-flex; align-items: center; gap: 5px;">
                         <svg class="lp-ico" width="12" height="12" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg>
-                        <span>Instant activation • 30-day access</span>
+                        <span id="checkoutAccessDurationLabel">Instant activation • 30-day access</span>
                     </span>
                 </div>
                 <div style="text-align: right;">
                     <span style="font-size: 11px; color: #475569; font-weight: 700; letter-spacing: 0.06em;">TOTAL DUE</span>
                     <h3 style="font-size: 28px; color: #0D9488; font-weight: 800; margin: 2px 0 0 0; line-height: 1.1;" id="checkoutAmountDisplay">$49.00</h3>
-                    <span style="font-size: 11px; color: #64748B;">USD / month</span>
+                    <span id="checkoutCurrencyPeriodLabel" style="font-size: 11px; color: #64748B;">USD / month</span>
                 </div>
             </div>
 
@@ -14565,17 +14565,18 @@ if (!headers_sent()) {
         }
 
         function handlePlanAction(planId, planName, amount, isTrialEligible) {
+            const billingCycle = (window._lpBillingCycle === 'yearly') ? 'yearly' : 'monthly';
             const token = getActiveUserToken();
             if (token) {
                 // Logged-in users ALWAYS go directly to Payment Checkout (never Create Account!)
-                initiatePackagePayment(planId, planName, amount);
+                initiatePackagePayment(planId, planName, amount, billingCycle);
                 return;
             }
             if (isTrialEligible) {
                 openModal('register', planName);
             } else {
                 try {
-                    sessionStorage.setItem('pendingCheckoutPlan', JSON.stringify({ planId, planName, amount }));
+                    sessionStorage.setItem('pendingCheckoutPlan', JSON.stringify({ planId, planName, amount, billingCycle }));
                 } catch(e) {}
                 openModal('login', planName);
             }
@@ -14638,21 +14639,34 @@ if (!headers_sent()) {
             btn.innerHTML = '<svg class="lp-ico" width="16" height="16" aria-hidden="true"><use href="' + icon + '"></use></svg><span>' + labelText + '</span>';
         }
 
-        async function initiatePackagePayment(planId, planName, amount) {
+        async function initiatePackagePayment(planId, planName, amount, billingCycle) {
+            const resolvedCycle = (billingCycle === 'yearly' || (!billingCycle && window._lpBillingCycle === 'yearly' && planId !== 'wallet_deposit' && planId !== 'proxy_wallet_topup')) ? 'yearly' : 'monthly';
             const token = getActiveUserToken();
             if (!token) {
                 try {
-                    sessionStorage.setItem('pendingCheckoutPlan', JSON.stringify({ planId, planName, amount }));
+                    sessionStorage.setItem('pendingCheckoutPlan', JSON.stringify({ planId, planName, amount, billingCycle: resolvedCycle }));
                 } catch(e) {}
                 openModal('login', planName);
                 return;
             }
 
-            _activeCheckoutPlan = { planId, planName, amount };
+            _activeCheckoutPlan = { planId, planName, amount, billingCycle: resolvedCycle };
             showCheckoutBanner('', '');
 
             document.getElementById('checkoutPlanNameDisplay').innerText = planName + ' Plan';
-            document.getElementById('checkoutAmountDisplay').innerText = '$' + amount.toFixed(2);
+            document.getElementById('checkoutAmountDisplay').innerText = '$' + Number(amount || 0).toFixed(2);
+            const durEl = document.getElementById('checkoutAccessDurationLabel');
+            const perEl = document.getElementById('checkoutCurrencyPeriodLabel');
+            if (durEl) {
+                durEl.textContent = (planId === 'wallet_deposit' || planId === 'proxy_wallet_topup')
+                    ? 'Instant wallet balance credit'
+                    : (resolvedCycle === 'yearly' ? 'Instant activation • 365-day access' : 'Instant activation • 30-day access');
+            }
+            if (perEl) {
+                perEl.textContent = (planId === 'wallet_deposit' || planId === 'proxy_wallet_topup')
+                    ? 'USD one-time'
+                    : (resolvedCycle === 'yearly' ? 'USD / year' : 'USD / month');
+            }
             document.getElementById('checkoutGatewaySelectSection').style.display = 'block';
             document.getElementById('checkoutCryptoInvoiceSection').style.display = 'none';
 
@@ -14799,6 +14813,8 @@ if (!headers_sent()) {
                     },
                     body: JSON.stringify({
                         plan_id: _activeCheckoutPlan.planId,
+                        billing_cycle: _activeCheckoutPlan.billingCycle || 'monthly',
+                        amount: _activeCheckoutPlan.amount,
                         gateway: gatewayKey,
                         network: selectedNetwork,
                         token: token,
