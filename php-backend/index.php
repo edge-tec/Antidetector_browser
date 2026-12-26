@@ -831,19 +831,19 @@ if (!headers_sent()) {
     <style>
         :root {
             color-scheme: light;
-            --bg-dark: #F8FAFC;
+            --bg-dark: #F6F8FB;
             --bg-card: #FFFFFF;
-            --bg-input: #F8FAFC;
-            --border: #E2E8F0;
-            --border-hover: rgba(13, 148, 136, 0.45);
-            --primary: #4F46E5;
-            --primary-glow: rgba(79, 70, 229, 0.22);
-            --accent: #0D9488;
-            --accent-cyan: #0891B2;
-            --accent-glow: rgba(13, 148, 136, 0.2);
-            --text-main: #0F172A;
-            --text-muted: #475569;
-            --lp-surface: rgba(255, 255, 255, 0.92);
+            --bg-input: #FFFFFF;
+            --border: #E5E7EB;
+            --border-hover: #2563EB;
+            --primary: #2563EB;
+            --primary-glow: rgba(37, 99, 235, 0.18);
+            --accent: #2563EB;
+            --accent-cyan: #0284C7;
+            --accent-glow: rgba(37, 99, 235, 0.14);
+            --text-main: #111827;
+            --text-muted: #6B7280;
+            --lp-surface: rgba(255, 255, 255, 0.96);
             --lp-surface-strong: #FFFFFF;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -3017,315 +3017,548 @@ if (!headers_sent()) {
         }
 
         /* ═══════════════════════════════════════════════
-           GLOBAL WHITE / LIGHT THEME OVERRIDES
+           PROFESSIONAL ANTIDETECT SAAS WHITE DESIGN SYSTEM
            (Landing Page, User Portal & Admin Workspace)
            ═══════════════════════════════════════════════ */
         html, body {
-            background: #F8FAFC !important;
-            color: #0F172A !important;
+            background: #FFFFFF !important;
+            color: #111827 !important;
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        }
+        h1, h2, h3, h4, h5, .logo {
+            font-family: "Outfit", "Plus Jakarta Sans", -apple-system, sans-serif !important;
+            color: #111827;
         }
         @keyframes lpNavScrollRefine {
             from {
-                background: rgba(255, 255, 255, 0.85);
-                border-bottom-color: rgba(15, 23, 42, 0.06);
-                box-shadow: 0 0 0 rgba(15, 23, 42, 0);
+                background: rgba(255, 255, 255, 0.92);
+                border-bottom-color: #F3F4F6;
+                box-shadow: 0 0 0 rgba(17, 24, 39, 0);
             }
             to {
-                background: rgba(255, 255, 255, 0.97);
-                border-bottom-color: #E2E8F0;
-                box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+                background: rgba(255, 255, 255, 0.98);
+                border-bottom-color: #E5E7EB;
+                box-shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
             }
         }
+
+        /* ── 1. Clean SaaS Navbar ── */
         .navbar {
-            background: rgba(255, 255, 255, 0.92) !important;
-            border-bottom: 1px solid #E2E8F0 !important;
-            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+            background: rgba(255, 255, 255, 0.96) !important;
+            border-bottom: 1px solid #E5E7EB !important;
+            box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03);
+            padding: 12px 32px !important;
         }
         .navbar.is-scrolled {
-            background: rgba(255, 255, 255, 0.98) !important;
-            border-bottom-color: #CBD5E1 !important;
-            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08) !important;
+            background: #FFFFFF !important;
+            border-bottom-color: #E5E7EB !important;
+            box-shadow: 0 6px 20px rgba(17, 24, 39, 0.06) !important;
         }
-        .logo { color: #0F172A !important; }
+        .logo { color: #111827 !important; font-weight: 800 !important; letter-spacing: -0.025em; }
         .nav-links {
-            background: #F1F5F9 !important;
-            border: 1px solid #E2E8F0 !important;
+            background: transparent !important;
+            border: none !important;
+            padding: 0 !important;
+            gap: 4px !important;
         }
-        .nav-links a { color: #334155 !important; }
-        .nav-links a:hover { color: #0F172A !important; background: rgba(13, 148, 136, 0.1) !important; }
+        .nav-links a {
+            color: #4B5563 !important;
+            font-weight: 500 !important;
+            font-size: 14px !important;
+            padding: 8px 14px !important;
+            border-radius: 8px !important;
+        }
+        .nav-links a:hover {
+            color: #111827 !important;
+            background: #F3F4F6 !important;
+        }
         .mobile-nav-toggle {
-            background: #F1F5F9 !important;
-            border: 1px solid #CBD5E1 !important;
-            color: #0F172A !important;
+            background: #F9FAFB !important;
+            border: 1px solid #E5E7EB !important;
+            color: #111827 !important;
+            border-radius: 8px !important;
         }
 
-        /* Buttons */
+        /* ── 2. Unified Professional Buttons (No Loud Gradients) ── */
+        .btn {
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+            font-size: 13.5px !important;
+            letter-spacing: -0.005em;
+            transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
+        }
         .btn-primary {
-            background: linear-gradient(135deg, #0D9488 0%, #0891B2 55%, #4F46E5 100%) !important;
+            background: #2563EB !important;
+            border: 1px solid #2563EB !important;
             color: #FFFFFF !important;
-            box-shadow: 0 6px 18px rgba(13, 148, 136, 0.22) !important;
+            box-shadow: 0 1px 2px rgba(17, 24, 39, 0.08) !important;
+        }
+        .btn-primary:hover {
+            background: #1D4ED8 !important;
+            border-color: #1D4ED8 !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24) !important;
+            transform: translateY(-1px);
         }
         .btn-outline {
             background: #FFFFFF !important;
-            border: 1px solid #CBD5E1 !important;
-            color: #1E293B !important;
+            border: 1px solid #D1D5DB !important;
+            color: #374151 !important;
+            box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04) !important;
         }
         .btn-outline:hover {
-            background: #F1F5F9 !important;
-            border-color: #0D9488 !important;
-            color: #0F172A !important;
+            background: #F9FAFB !important;
+            border-color: #9CA3AF !important;
+            color: #111827 !important;
+            transform: none !important;
         }
 
-        /* Hero Section */
+        /* ── 3. Clean SaaS Hero Section (GoLogin / AdsPower Style) ── */
         .hero-stage {
             background:
-                radial-gradient(ellipse 80% 60% at 68% 42%, rgba(13, 148, 136, 0.08) 0%, transparent 62%),
-                radial-gradient(ellipse 65% 55% at 22% 28%, rgba(79, 70, 229, 0.08) 0%, transparent 64%),
-                linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 65%, #F1F5F9 100%) !important;
-            border-bottom: 1px solid #E2E8F0 !important;
+                radial-gradient(ellipse 70% 55% at 80% 15%, rgba(37, 99, 235, 0.06) 0%, transparent 65%),
+                radial-gradient(ellipse 55% 45% at 15% 25%, rgba(14, 165, 233, 0.05) 0%, transparent 60%),
+                linear-gradient(180deg, #FFFFFF 0%, #F9FAFB 100%) !important;
+            border-bottom: 1px solid #E5E7EB !important;
+            min-height: auto !important;
         }
+        .hero-3d-canvas { opacity: 0.16 !important; filter: saturate(0.8); }
         .hero-scrim {
-            background:
-                radial-gradient(circle at 24% 48%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.35) 48%, rgba(255, 255, 255, 0.1) 78%),
-                linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, transparent 18%, transparent 80%, #F8FAFC 100%) !important;
+            background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.1) 50%, #F9FAFB 100%) !important;
         }
-        .hero h1, .hero-title, .section-title h2, .feature-card h3, .step-card h3, .plan-card h3, .plan-price, .testimonial-card h4, .download-card h3, .download-card h4 {
-            color: #0F172A !important;
-            -webkit-text-fill-color: unset;
+        .hero { padding: 112px 0 76px !important; gap: 56px !important; }
+        .hero h1, .hero-title {
+            color: #111827 !important;
+            -webkit-text-fill-color: #111827 !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.03em !important;
+            line-height: 1.08 !important;
         }
-        .hero-kicker { color: #475569 !important; }
-        .hero-kicker-ver { color: #0D9488 !important; }
-        .hero-trust-pills { color: #475569 !important; }
-        .hero-trust-pills strong { color: #0F172A !important; }
+        .hero h1 span, .hero-title span {
+            background: linear-gradient(135deg, #2563EB 0%, #0284C7 100%) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+        }
+        .hero-kicker {
+            display: inline-flex !important;
+            padding: 5px 12px;
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            border-radius: 999px;
+            color: #1D4ED8 !important;
+            font-family: "Plus Jakarta Sans", sans-serif !important;
+            font-size: 12px !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.02em !important;
+            text-transform: none !important;
+        }
+        .hero-kicker-line { display: none !important; }
+        .hero-kicker-ver { color: #2563EB !important; font-weight: 700 !important; }
+        .hero-trust-pills { color: #4B5563 !important; font-size: 13.5px !important; }
+        .hero-trust-pills strong { color: #111827 !important; }
         .hero-3d-toggle {
-            background: rgba(255, 255, 255, 0.92) !important;
-            border: 1px solid #CBD5E1 !important;
-            color: #334155 !important;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-        }
-        .hero-3d-toggle:hover {
             background: #FFFFFF !important;
-            border-color: #0D9488 !important;
-            color: #0F172A !important;
+            border: 1px solid #E5E7EB !important;
+            color: #6B7280 !important;
+            box-shadow: 0 2px 8px rgba(17, 24, 39, 0.06);
         }
 
-        /* Hero Stealth Cockpit Card */
+        /* Hero Product Preview Card */
         .hero-cockpit {
             background: #FFFFFF !important;
-            border: 1px solid #E2E8F0 !important;
-            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1), 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+            border: 1px solid #E5E7EB !important;
+            border-radius: 16px !important;
+            padding: 20px !important;
+            box-shadow: 0 20px 48px rgba(17, 24, 39, 0.08), 0 1px 3px rgba(17, 24, 39, 0.05) !important;
         }
-        .cockpit-topbar { border-bottom-color: #E2E8F0 !important; }
-        .cockpit-title { color: #475569 !important; }
-        .cockpit-score-pill { background: rgba(16, 185, 129, 0.12) !important; color: #059669 !important; border-color: rgba(16, 185, 129, 0.3) !important; }
+        .cockpit-topbar { border-bottom: 1px solid #F3F4F6 !important; padding-bottom: 12px !important; }
+        .cockpit-title { color: #6B7280 !important; font-weight: 600; }
+        .cockpit-score-pill {
+            background: #ECFDF5 !important;
+            color: #059669 !important;
+            border: 1px solid #A7F3D0 !important;
+        }
         .cockpit-profile-row {
-            background: #F8FAFC !important;
-            border: 1px solid #E2E8F0 !important;
-            color: #0F172A !important;
+            background: #F9FAFB !important;
+            border: 1px solid #E5E7EB !important;
+            border-radius: 10px !important;
+            padding: 12px 14px !important;
+            color: #111827 !important;
         }
         .cockpit-profile-row:hover, .cockpit-profile-row.is-selected {
-            background: #F0FDFA !important;
-            border-color: #0D9488 !important;
+            background: #EFF6FF !important;
+            border-color: #93C5FD !important;
         }
-        .cockpit-profile-row h4 { color: #0F172A !important; }
-        .cockpit-profile-row p { color: #475569 !important; }
-        .cockpit-status-running { background: rgba(16, 185, 129, 0.12) !important; color: #059669 !important; }
-        .cockpit-status-ready { background: rgba(79, 70, 229, 0.1) !important; color: #4F46E5 !important; }
-        .cockpit-telemetry { border-top-color: #E2E8F0 !important; }
-        .cockpit-metric { background: #F8FAFC !important; border: 1px solid #E2E8F0 !important; }
-        .cockpit-metric-label { color: #64748B !important; }
-        .cockpit-metric-val { color: #0D9488 !important; }
+        .cockpit-profile-row h4 { color: #111827 !important; font-weight: 600 !important; }
+        .cockpit-profile-row p { color: #6B7280 !important; }
+        .cockpit-status-running { background: #ECFDF5 !important; color: #059669 !important; border: 1px solid #A7F3D0 !important; }
+        .cockpit-status-ready { background: #EFF6FF !important; color: #2563EB !important; border: 1px solid #BFDBFE !important; }
+        .cockpit-telemetry { border-top: 1px solid #F3F4F6 !important; }
+        .cockpit-metric { background: #F9FAFB !important; border: 1px solid #E5E7EB !important; border-radius: 8px !important; }
+        .cockpit-metric-label { color: #6B7280 !important; }
+        .cockpit-metric-val { color: #2563EB !important; }
 
-        /* Landing Sections, Cards, Pricing, FAQ, Downloads, Footer */
+        /* ── 4. Landing Page Sections, Cards, Pricing & Footer ── */
         .lp-stats-band {
             background: #FFFFFF !important;
-            border-bottom: 1px solid #E2E8F0 !important;
+            border-bottom: 1px solid #E5E7EB !important;
+            padding: 32px 0 !important;
         }
+        .section-title h2 {
+            color: #111827 !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.025em !important;
+        }
+        .section-title p { color: #4B5563 !important; font-size: 16px !important; }
         .lp-stat-card, .feature-card, .step-card, .plan-card, .testimonial-card, .download-card, .status-box, .faq-item, details.faq-item {
             background: #FFFFFF !important;
-            border: 1px solid #E2E8F0 !important;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important;
-            color: #0F172A !important;
+            border: 1px solid #E5E7EB !important;
+            border-radius: 14px !important;
+            box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04) !important;
+            color: #111827 !important;
         }
-        .lp-stat-card:hover, .feature-card:hover, .step-card:hover, .plan-card:hover, .download-card:hover {
-            border-color: rgba(13, 148, 136, 0.45) !important;
-            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09) !important;
+        .feature-card:hover, .step-card:hover, .plan-card:hover, .download-card:hover {
+            border-color: #CBD5E1 !important;
+            box-shadow: 0 10px 26px rgba(17, 24, 39, 0.07) !important;
         }
-        .lp-stat-label, .section-title p, .feature-card p, .step-card p, .plan-features li, .testimonial-card p {
-            color: #475569 !important;
+        .plan-card.popular {
+            border: 2px solid #2563EB !important;
+            box-shadow: 0 12px 32px rgba(37, 99, 235, 0.12) !important;
         }
+        .feature-card h3, .step-card h3, .plan-card h3, .plan-price, .testimonial-card h4, .download-card h3, .download-card h4 {
+            color: #111827 !important;
+        }
+        .lp-stat-label, .feature-card p, .step-card p, .plan-features li, .testimonial-card p, .faq-answer, .faq-item p {
+            color: #4B5563 !important;
+        }
+        .plan-features li::before { color: #2563EB !important; }
         .lp-stat-icon-box, .lp-support-icon-box, .lp-award-icon-box {
-            background: rgba(13, 148, 136, 0.1) !important;
-            border-color: rgba(13, 148, 136, 0.25) !important;
-            color: #0D9488 !important;
+            background: #EFF6FF !important;
+            border: 1px solid #DBEAFE !important;
+            color: #2563EB !important;
+            border-radius: 10px !important;
         }
         .lp-benchmark-strip, .lp-benchmark-card, .lp-cyber-grid {
-            background-color: #FFFFFF !important;
-            border-color: #E2E8F0 !important;
-            color: #0F172A !important;
+            background: #F9FAFB !important;
+            border-color: #E5E7EB !important;
+            color: #111827 !important;
         }
         .platform-chip {
             background: #FFFFFF !important;
-            border: 1px solid #E2E8F0 !important;
-            color: #0F172A !important;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            border: 1px solid #E5E7EB !important;
+            border-radius: 12px !important;
+            color: #111827 !important;
+            box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
         }
         .platform-chip:hover {
-            background: #F0FDFA !important;
-            border-color: #0D9488 !important;
-            box-shadow: 0 10px 24px rgba(13, 148, 136, 0.12) !important;
+            background: #EFF6FF !important;
+            border-color: #93C5FD !important;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1) !important;
         }
-        .faq-item summary, details.faq-item summary {
-            color: #0F172A !important;
-        }
-        .faq-answer, .faq-item p { color: #475569 !important; }
+        .faq-item summary, details.faq-item summary { color: #111827 !important; font-weight: 600 !important; }
         .billing-switcher, .billing-toggle {
-            background: #F1F5F9 !important;
-            border-color: #E2E8F0 !important;
+            background: #F3F4F6 !important;
+            border: 1px solid #E5E7EB !important;
+            border-radius: 10px !important;
         }
-        .billing-switcher button, .billing-toggle button { color: #334155 !important; }
+        .billing-switcher button, .billing-toggle button { color: #4B5563 !important; border-radius: 8px !important; }
         .billing-switcher button.active, .billing-toggle button.active {
             background: #FFFFFF !important;
-            color: #0F172A !important;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+            color: #111827 !important;
+            box-shadow: 0 1px 3px rgba(17, 24, 39, 0.1);
         }
         footer {
-            background: #FFFFFF !important;
-            border-top: 1px solid #E2E8F0 !important;
-            color: #475569 !important;
+            background: #F9FAFB !important;
+            border-top: 1px solid #E5E7EB !important;
+            color: #6B7280 !important;
         }
-        footer h4, footer h5, footer strong { color: #0F172A !important; }
-        footer a { color: #475569 !important; }
-        footer a:hover { color: #0D9488 !important; }
+        footer h4, footer h5, footer strong { color: #111827 !important; }
+        footer a { color: #4B5563 !important; }
+        footer a:hover { color: #2563EB !important; }
 
-        /* Modals & Checkout */
-        .modal-overlay { background: rgba(15, 23, 42, 0.45) !important; backdrop-filter: blur(6px); }
+        /* ── 5. Modals & Form Controls ── */
+        .modal-overlay { background: rgba(17, 24, 39, 0.48) !important; backdrop-filter: blur(4px); }
         .modal-box, .checkout-modal-card {
             background: #FFFFFF !important;
-            border: 1px solid #E2E8F0 !important;
-            color: #0F172A !important;
-            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18) !important;
+            border: 1px solid #E5E7EB !important;
+            border-radius: 16px !important;
+            color: #111827 !important;
+            box-shadow: 0 24px 56px rgba(17, 24, 39, 0.16) !important;
         }
-        .close-modal { color: #475569 !important; }
-        .close-modal:hover { color: #0F172A !important; }
+        .close-modal { color: #6B7280 !important; }
+        .close-modal:hover { color: #111827 !important; }
 
-        /* Form Inputs, Selects & Textareas Everywhere */
         input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
         select,
         textarea,
         .form-group input,
         .portal-input {
             background: #FFFFFF !important;
-            border: 1px solid #CBD5E1 !important;
-            color: #0F172A !important;
+            border: 1px solid #D1D5DB !important;
+            border-radius: 8px !important;
+            color: #111827 !important;
+            font-size: 13.5px !important;
         }
-        input::placeholder, textarea::placeholder { color: #94A3B8 !important; }
+        input::placeholder, textarea::placeholder { color: #9CA3AF !important; }
         input:focus, select:focus, textarea:focus, .portal-input:focus {
-            border-color: #0D9488 !important;
+            border-color: #2563EB !important;
             background: #FFFFFF !important;
-            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14) !important;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+            outline: none !important;
         }
-        option { background: #FFFFFF !important; color: #0F172A !important; }
+        option { background: #FFFFFF !important; color: #111827 !important; }
 
-        /* User Account Portal & Admin Workspace */
-        #adminDashboardModal { background: #F8FAFC !important; }
+        /* ── 6. User Portal & Admin Workspace (Clean Enterprise Shell) ── */
+        #adminDashboardModal { background: #F6F8FB !important; }
         #adminDashboardBox, .admin-modal-fullscreen {
-            background: #F8FAFC !important;
-            color: #0F172A !important;
+            background: #F6F8FB !important;
+            color: #111827 !important;
             border: none !important;
+            border-radius: 0 !important;
         }
         .admin-top-bar {
             background: #FFFFFF !important;
-            border-bottom: 1px solid #E2E8F0 !important;
-            color: #0F172A !important;
-            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+            border-bottom: 1px solid #E5E7EB !important;
+            color: #111827 !important;
+            padding: 10px 24px !important;
+            min-height: 60px !important;
+            box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03) !important;
         }
-        .admin-top-info h2 { color: #0F172A !important; }
-        .admin-top-info p { color: #475569 !important; }
-        .admin-sidebar {
+        .admin-top-logo {
+            background: #0F172A;
+            padding: 4px 10px;
+            border-radius: 8px;
+            height: 32px !important;
+            width: auto !important;
+            object-fit: contain;
+        }
+        .admin-top-info h2 {
+            color: #111827 !important;
+            font-size: 15.5px !important;
+            font-weight: 700 !important;
+            margin: 0 !important;
+            line-height: 1.25 !important;
+        }
+        .admin-top-info p {
+            color: #6B7280 !important;
+            font-size: 12px !important;
+            margin: 0 !important;
+        }
+        .admin-top-right .btn,
+        .admin-top-right .close-modal {
+            height: 34px !important;
+            padding: 0 12px !important;
+            border-radius: 8px !important;
+            font-size: 12.5px !important;
+            font-weight: 600 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 6px !important;
+            position: static !important;
             background: #FFFFFF !important;
-            border-right: 1px solid #E2E8F0 !important;
-            color: #334155 !important;
+            border: 1px solid #E5E7EB !important;
+            color: #374151 !important;
+        }
+        .admin-top-right .btn:hover,
+        .admin-top-right .close-modal:hover {
+            background: #F9FAFB !important;
+            border-color: #CBD5E1 !important;
+            color: #111827 !important;
+        }
+
+        /* Clean Left Sidebar */
+        .admin-sidebar {
+            width: 256px !important;
+            min-width: 256px !important;
+            background: #FFFFFF !important;
+            border-right: 1px solid #E5E7EB !important;
+            padding: 16px 12px !important;
+            color: #374151 !important;
+        }
+        .admin-sidebar-header {
+            color: #9CA3AF !important;
+            font-size: 10.5px !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.06em !important;
+            padding: 12px 12px 6px 12px !important;
         }
         .admin-sidebar-toggle {
-            background: #F1F5F9 !important;
-            border: 1px solid #CBD5E1 !important;
-            color: #0F172A !important;
+            background: #F9FAFB !important;
+            border: 1px solid #E5E7EB !important;
+            border-radius: 8px !important;
+            color: #374151 !important;
+            height: 34px !important;
+            padding: 0 11px !important;
         }
         .admin-sidebar-toggle:hover {
-            background: #E2E8F0 !important;
-            border-color: #0D9488 !important;
-            color: #0D9488 !important;
+            background: #F3F4F6 !important;
+            border-color: #D1D5DB !important;
+            color: #111827 !important;
         }
         .admin-sidebar-btn {
-            color: #475569 !important;
+            color: #4B5563 !important;
             background: transparent !important;
+            border: 1px solid transparent !important;
+            border-radius: 8px !important;
+            padding: 8px 12px !important;
+            margin-bottom: 2px !important;
+            font-size: 13px !important;
+            font-weight: 500 !important;
+            gap: 10px !important;
+            position: relative;
         }
+        .admin-sidebar-btn .lp-ico { color: #6B7280; transition: color 0.15s ease; }
         .admin-sidebar-btn:hover {
-            background: #F1F5F9 !important;
-            border-color: #E2E8F0 !important;
-            color: #0F172A !important;
+            background: #F3F4F6 !important;
+            border-color: transparent !important;
+            color: #111827 !important;
+            transform: none !important;
         }
+        .admin-sidebar-btn:hover .lp-ico { color: #374151; }
         .admin-sidebar-btn.active {
-            background: linear-gradient(135deg, rgba(13, 148, 136, 0.12) 0%, rgba(79, 70, 229, 0.1) 100%) !important;
-            border-color: rgba(13, 148, 136, 0.35) !important;
-            color: #0F172A !important;
-            box-shadow: 0 2px 8px rgba(13, 148, 136, 0.08) !important;
+            background: #EFF6FF !important;
+            border-color: transparent !important;
+            color: #2563EB !important;
+            box-shadow: none !important;
+            font-weight: 600 !important;
         }
-        .admin-sidebar-btn.active .lp-ico { color: #0D9488 !important; }
+        .admin-sidebar-btn.active::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 6px;
+            bottom: 6px;
+            width: 3px;
+            border-radius: 0 4px 4px 0;
+            background: #2563EB;
+        }
+        .admin-sidebar-btn.active .lp-ico { color: #2563EB !important; }
         .portal-sidebar-user-card {
-            background: #F8FAFC !important;
-            border: 1px solid #E2E8F0 !important;
-            color: #0F172A !important;
+            background: #F9FAFB !important;
+            border: 1px solid #E5E7EB !important;
+            border-radius: 10px !important;
+            color: #111827 !important;
         }
+
+        /* Full-Width Workspace Viewport */
         .admin-viewport-wrapper {
-            background: #F8FAFC !important;
-            color: #0F172A !important;
+            background: #F6F8FB !important;
+            color: #111827 !important;
+            padding: 24px 32px 56px 32px !important;
+            align-items: stretch !important;
+        }
+        .admin-tab-content {
+            max-width: 1440px !important;
+            width: 100% !important;
+            margin: 0 auto !important;
+        }
+        .admin-tab-content h3 {
+            color: #111827 !important;
+            font-weight: 700 !important;
+            letter-spacing: -0.02em;
         }
         .admin-card-box, .portal-kpi-card {
             background: #FFFFFF !important;
-            border: 1px solid #E2E8F0 !important;
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
-            color: #0F172A !important;
+            border: 1px solid #E5E7EB !important;
+            border-radius: 12px !important;
+            padding: 22px !important;
+            box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04) !important;
+            color: #111827 !important;
         }
         .admin-card-box:hover, .portal-kpi-card:hover {
-            border-color: #CBD5E1 !important;
-            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07) !important;
+            border-color: #D1D5DB !important;
+            box-shadow: 0 4px 14px rgba(17, 24, 39, 0.06) !important;
+            transform: none !important;
         }
         .portal-hero-banner {
-            background: linear-gradient(135deg, #F0FDFA 0%, #EEF2FF 55%, #FFFFFF 100%) !important;
-            border: 1px solid #CBD5E1 !important;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important;
-            color: #0F172A !important;
+            background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 60%, #FFFFFF 100%) !important;
+            border: 1px solid #DBEAFE !important;
+            border-radius: 14px !important;
+            box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04) !important;
+            color: #111827 !important;
         }
-        .portal-avatar-circle { color: #FFFFFF !important; }
+        .portal-avatar-circle {
+            background: #2563EB !important;
+            color: #FFFFFF !important;
+            border-radius: 12px !important;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22) !important;
+        }
+        .portal-card-icon {
+            background: #EFF6FF !important;
+            border: 1px solid #DBEAFE !important;
+            color: #2563EB !important;
+            border-radius: 10px !important;
+        }
+
+        /* Crisp Data Tables, Status Badges & Compact Row Actions */
         .admin-table-container {
             background: #FFFFFF !important;
-            border: 1px solid #E2E8F0 !important;
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+            border: 1px solid #E5E7EB !important;
+            border-radius: 12px !important;
+            box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04) !important;
         }
-        .admin-table-container th, table.admin-table th {
-            background: #F8FAFC !important;
-            color: #475569 !important;
-            border-bottom: 1px solid #E2E8F0 !important;
+        .admin-table-container th, table.admin-table th, .admin-tab-content table th {
+            background: #F9FAFB !important;
+            color: #6B7280 !important;
+            font-size: 11.5px !important;
+            font-weight: 600 !important;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 11px 16px !important;
+            border-bottom: 1px solid #E5E7EB !important;
         }
-        .admin-table-container td, table.admin-table td {
-            color: #1E293B !important;
-            border-bottom: 1px solid #F1F5F9 !important;
+        .admin-table-container td, table.admin-table td, .admin-tab-content table td {
+            color: #1F2937 !important;
+            font-size: 13px !important;
+            padding: 12px 16px !important;
+            border-bottom: 1px solid #F3F4F6 !important;
+            vertical-align: middle !important;
         }
-        .admin-table-container tr:hover td {
-            background: #F8FAFC !important;
+        .admin-table-container tr:hover td, .admin-tab-content table tbody tr:hover td {
+            background: #F9FAFB !important;
+        }
+        /* Keep status/role pills on a single clean line */
+        .admin-table-container td span[style*="border-radius"],
+        .admin-tab-content table td span[style*="border-radius"] {
+            white-space: nowrap !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 4px !important;
+            font-weight: 600 !important;
+            line-height: 1.2 !important;
+        }
+        /* Compact, tidy action buttons inside tables */
+        .admin-table-container td .btn,
+        .admin-tab-content table td .btn {
+            padding: 5px 10px !important;
+            font-size: 12px !important;
+            border-radius: 6px !important;
+            font-weight: 500 !important;
+            white-space: nowrap !important;
+            margin-top: 2px;
+            margin-bottom: 2px;
+        }
+
+        /* Floating Live Chat */
+        #liveChatWidgetTrigger {
+            background: #2563EB !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.3) !important;
+            border-radius: 999px !important;
         }
         #liveChatWidgetWindow {
             background: #FFFFFF !important;
-            border: 1px solid #E2E8F0 !important;
-            color: #0F172A !important;
-            box-shadow: 0 18px 44px rgba(15, 23, 42, 0.16) !important;
+            border: 1px solid #E5E7EB !important;
+            border-radius: 14px !important;
+            color: #111827 !important;
+            box-shadow: 0 20px 50px rgba(17, 24, 39, 0.16) !important;
         }
         pre, code {
-            background: #F1F5F9 !important;
-            color: #0F172A !important;
-            border-color: #E2E8F0 !important;
+            background: #F3F4F6 !important;
+            color: #111827 !important;
+            border: 1px solid #E5E7EB !important;
+            border-radius: 8px;
         }
 
         /* ── Print Styles ── */
