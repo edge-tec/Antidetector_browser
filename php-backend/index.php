@@ -893,12 +893,12 @@ if (!headers_sent()) {
         /* Modern Glassmorphism Navbar with Scroll-Driven Refinement */
         @keyframes lpNavScrollRefine {
             from {
-                background: rgba(6, 8, 15, 0.58);
+                background: #F8FAFC;
                 border-bottom-color: rgba(148, 163, 184, 0.08);
                 box-shadow: 0 0 0 rgba(0, 0, 0, 0);
             }
             to {
-                background: rgba(6, 8, 15, 0.92);
+                background: #F8FAFC;
                 border-bottom-color: rgba(45, 212, 191, 0.22);
                 box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
             }
@@ -911,7 +911,7 @@ if (!headers_sent()) {
             z-index: 1000;
             backdrop-filter: blur(20px) saturate(160%);
             -webkit-backdrop-filter: blur(20px) saturate(160%);
-            background: rgba(6, 8, 15, 0.72);
+            background: #F8FAFC;
             border-bottom: 1px solid rgba(148, 163, 184, 0.12);
             padding: 13px 32px;
             display: flex;
@@ -921,7 +921,7 @@ if (!headers_sent()) {
             transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, padding 0.25s ease;
         }
         .navbar.is-scrolled {
-            background: rgba(6, 8, 15, 0.94);
+            background: #F8FAFC;
             border-bottom-color: rgba(45, 212, 191, 0.22);
             box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
             padding-top: 10px;
@@ -937,7 +937,7 @@ if (!headers_sent()) {
             }
         }
         .logo { font-size: 22px; font-weight: 800; color: #FFF; text-decoration: none; display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-        .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 4px; background: rgba(15, 19, 32, 0.55); border: 1px solid rgba(148, 163, 184, 0.12); border-radius: 999px; }
+        .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 4px; background: #F8FAFC; border: 1px solid rgba(148, 163, 184, 0.12); border-radius: 999px; }
         .nav-links a { color: #CBD5E1; text-decoration: none; font-weight: 500; font-size: 13px; padding: 6px 13px; border-radius: 999px; transition: color 0.2s ease, background-color 0.2s ease; white-space: nowrap; display: inline-block; }
         .nav-links a:hover { color: #FFF; background: rgba(45, 212, 191, 0.12); }
 
@@ -970,7 +970,7 @@ if (!headers_sent()) {
             top: 64px;
             left: 0;
             width: 100%;
-            background: rgba(6, 8, 15, 0.98);
+            background: #F8FAFC;
             backdrop-filter: blur(22px);
             border-bottom: 1px solid var(--border);
             padding: 20px 24px 28px 24px;
@@ -1003,7 +1003,7 @@ if (!headers_sent()) {
         .btn { padding: 11px 22px; border-radius: 12px; font-weight: 700; font-size: 14px; text-decoration: none; cursor: pointer; transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; border: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
         .btn-primary { background: linear-gradient(135deg, #2DD4BF 0%, #06B6D4 55%, #3B82F6 100%); color: #041014; font-weight: 800; box-shadow: 0 8px 26px rgba(45, 212, 191, 0.28), inset 0 1px 0 rgba(255,255,255,0.35); }
         .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(45, 212, 191, 0.42), inset 0 1px 0 rgba(255,255,255,0.45); }
-        .btn-outline { background: rgba(15, 19, 32, 0.65); border: 1px solid rgba(148, 163, 184, 0.24); color: #F1F5F9; backdrop-filter: blur(8px); }
+        .btn-outline { background: #F8FAFC; border: 1px solid rgba(148, 163, 184, 0.24); color: #F1F5F9; backdrop-filter: blur(8px); }
         .btn-outline:hover { background: rgba(45, 212, 191, 0.1); border-color: rgba(45, 212, 191, 0.5); color: #FFF; transform: translateY(-1px); }
 
         /* Google reCAPTCHA v3 Policy-Compliant Badge Hide & Attribution */
@@ -1043,7 +1043,7 @@ if (!headers_sent()) {
             background:
                 radial-gradient(ellipse 80% 60% at 68% 42%, rgba(45, 212, 191, 0.12) 0%, transparent 62%),
                 radial-gradient(ellipse 65% 55% at 22% 28%, rgba(99, 102, 241, 0.16) 0%, transparent 64%),
-                linear-gradient(180deg, #05070D 0%, #070B16 62%, #06080F 100%);
+                linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 62%, #FFFFFF 100%);
             border-bottom: 1px solid rgba(148, 163, 184, 0.12);
         }
         .hero-3d-canvas {
@@ -1061,8 +1061,8 @@ if (!headers_sent()) {
             z-index: 2;
             pointer-events: none;
             background:
-                radial-gradient(circle at 24% 48%, rgba(6, 8, 15, 0.72) 0%, rgba(6, 8, 15, 0.34) 46%, rgba(6, 8, 15, 0.14) 76%),
-                linear-gradient(180deg, rgba(6, 8, 15, 0.55) 0%, transparent 18%, transparent 80%, #06080F 100%);
+                radial-gradient(circle at 24% 48%, #F8FAFC 0%, rgba(6, 8, 15, 0.34) 46%, rgba(6, 8, 15, 0.14) 76%),
+                linear-gradient(180deg, #F8FAFC 0%, transparent 18%, transparent 80%, #FFFFFF 100%);
         }
         .hero {
             padding: 126px 0 84px;
@@ -1142,7 +1142,7 @@ if (!headers_sent()) {
         .checkout-modal-card {
             max-width: 540px;
             width: 92%;
-            background: linear-gradient(180deg, #131726 0%, #0D101B 100%);
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%);
             border: 1px solid rgba(148, 163, 184, 0.18);
             border-radius: 20px;
             padding: 26px;
@@ -1166,7 +1166,7 @@ if (!headers_sent()) {
             align-items: center;
             justify-content: space-between;
             gap: 14px;
-            background: rgba(15, 23, 42, 0.65);
+            background: #F8FAFC;
             border: 1.5px solid rgba(148, 163, 184, 0.18);
             border-radius: 14px;
             padding: 15px 16px;
@@ -1176,7 +1176,7 @@ if (!headers_sent()) {
         }
         .checkout-method-card:hover {
             border-color: rgba(45, 212, 191, 0.45);
-            background: rgba(30, 41, 59, 0.7);
+            background: #F8FAFC;
         }
         .checkout-method-card.is-selected {
             border-color: #2DD4BF;
@@ -1333,7 +1333,7 @@ if (!headers_sent()) {
             gap: 7px;
             padding: 6px 13px;
             border-radius: 999px;
-            background: rgba(10, 14, 26, 0.78);
+            background: #F8FAFC;
             border: 1px solid rgba(148, 163, 184, 0.25);
             color: #CBD5E1;
             font-size: 11.5px;
@@ -1345,13 +1345,13 @@ if (!headers_sent()) {
         .hero-3d-toggle:hover {
             border-color: rgba(45, 212, 191, 0.55);
             color: #FFF;
-            background: rgba(15, 23, 42, 0.92);
+            background: #F8FAFC;
         }
 
         /* Hero Right: Live Interactive Anti-Detect Stealth Cockpit */
         .hero-cockpit {
             position: relative;
-            background: linear-gradient(160deg, rgba(16, 22, 38, 0.88) 0%, rgba(10, 13, 24, 0.94) 100%);
+            background: linear-gradient(160deg, #F8FAFC 0%, #F8FAFC 100%);
             border: 1px solid rgba(45, 212, 191, 0.24);
             border-radius: 22px;
             padding: 22px;
@@ -1391,7 +1391,7 @@ if (!headers_sent()) {
         .cockpit-profile-row {
             width: 100%;
             text-align: left;
-            background: rgba(9, 12, 22, 0.78);
+            background: #F8FAFC;
             border: 1px solid rgba(148, 163, 184, 0.14);
             border-radius: 14px;
             padding: 13px 15px;
@@ -1406,7 +1406,7 @@ if (!headers_sent()) {
         .cockpit-profile-row:hover,
         .cockpit-profile-row.is-selected {
             border-color: rgba(45, 212, 191, 0.5);
-            background: rgba(20, 32, 48, 0.72);
+            background: #F8FAFC;
         }
         .cockpit-profile-row h4 { font-size: 14px; color: #F8FAFC; font-weight: 700; margin: 0 0 3px 0; }
         .cockpit-profile-row p { font-size: 11.5px; color: #94A3B8; margin: 0; line-height: 1.4; }
@@ -1428,7 +1428,7 @@ if (!headers_sent()) {
             border-top: 1px solid rgba(148, 163, 184, 0.12);
         }
         .cockpit-metric {
-            background: rgba(6, 9, 18, 0.75);
+            background: #F8FAFC;
             border: 1px solid rgba(148, 163, 184, 0.12);
             border-radius: 10px;
             padding: 9px 11px;
@@ -1438,7 +1438,7 @@ if (!headers_sent()) {
 
         /* Metrics Bar */
         .lp-stats-band {
-            background: linear-gradient(180deg, rgba(11, 15, 26, 0.92), rgba(7, 10, 18, 0.96));
+            background: linear-gradient(180deg, #F8FAFC, #F8FAFC);
             border-bottom: 1px solid var(--border);
             padding: 36px 0;
         }
@@ -1449,7 +1449,7 @@ if (!headers_sent()) {
             text-align: center;
         }
         .lp-stat-card {
-            background: rgba(15, 19, 32, 0.55);
+            background: #F8FAFC;
             border: 1px solid rgba(148, 163, 184, 0.12);
             border-radius: 16px;
             padding: 20px 16px;
@@ -1502,7 +1502,7 @@ if (!headers_sent()) {
         /* Features Bento Grid */
         .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; width: 100%; }
         .feature-card {
-            background: linear-gradient(165deg, rgba(18, 24, 42, 0.94), rgba(9, 12, 22, 0.98));
+            background: linear-gradient(165deg, #F8FAFC, #F8FAFC);
             border: 1px solid rgba(148, 163, 184, 0.14);
             border-radius: 20px;
             padding: 28px;
@@ -1535,7 +1535,7 @@ if (!headers_sent()) {
 
         /* How It Works Step Cards */
         .lp-step-card {
-            background: linear-gradient(180deg, rgba(16, 21, 36, 0.9), rgba(10, 14, 24, 0.95));
+            background: linear-gradient(180deg, #F8FAFC, #F8FAFC);
             border: 1px solid rgba(148, 163, 184, 0.14);
             border-radius: 20px;
             padding: 28px;
@@ -1580,7 +1580,7 @@ if (!headers_sent()) {
             gap: 4px;
             padding: 5px;
             border-radius: 999px;
-            background: rgba(15, 19, 32, 0.9);
+            background: #F8FAFC;
             border: 1px solid rgba(148, 163, 184, 0.18);
             margin-top: 22px;
         }
@@ -1618,7 +1618,7 @@ if (!headers_sent()) {
 
         .pricing-grid, .pricing-section-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; width: 100%; }
         .plan-card {
-            background: linear-gradient(180deg, rgba(16, 21, 36, 0.92), rgba(10, 14, 24, 0.96));
+            background: linear-gradient(180deg, #F8FAFC, #F8FAFC);
             border: 1px solid rgba(148, 163, 184, 0.15);
             border-radius: 22px;
             padding: 30px 24px;
@@ -1651,7 +1651,7 @@ if (!headers_sent()) {
             gap: 14px;
         }
         .lp-faq-item {
-            background: linear-gradient(180deg, rgba(16, 21, 36, 0.9), rgba(11, 14, 24, 0.95));
+            background: linear-gradient(180deg, #F8FAFC, #F8FAFC);
             border: 1px solid rgba(148, 163, 184, 0.15);
             border-radius: 16px;
             overflow: hidden;
@@ -1725,7 +1725,7 @@ if (!headers_sent()) {
 
         /* Testimonial Cards */
         .lp-testimonial-card {
-            background: linear-gradient(180deg, rgba(16, 21, 36, 0.92), rgba(10, 14, 24, 0.96));
+            background: linear-gradient(180deg, #F8FAFC, #F8FAFC);
             border: 1px solid rgba(148, 163, 184, 0.14);
             border-radius: 20px;
             padding: 28px;
@@ -1767,7 +1767,7 @@ if (!headers_sent()) {
         .admin-sidebar {
             width: 268px;
             min-width: 268px;
-            background: linear-gradient(180deg, #0C101B 0%, #090C14 100%);
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%);
             border-right: 1px solid rgba(148, 163, 184, 0.12);
             overflow-y: auto;
             padding: 18px 12px;
@@ -1799,7 +1799,7 @@ if (!headers_sent()) {
         }
 
         .admin-card-box {
-            background: linear-gradient(180deg, rgba(19, 24, 38, 0.92) 0%, rgba(13, 16, 27, 0.96) 100%);
+            background: linear-gradient(180deg, #F8FAFC 0%, #F8FAFC 100%);
             border: 1px solid rgba(148, 163, 184, 0.14);
             border-radius: 18px;
             padding: 24px;
@@ -1815,7 +1815,7 @@ if (!headers_sent()) {
 
         /* Enhanced User Portal Components */
         .portal-hero-banner {
-            background: linear-gradient(135deg, rgba(45, 212, 191, 0.1) 0%, rgba(99, 102, 241, 0.1) 55%, rgba(15, 23, 42, 0.9) 100%);
+            background: linear-gradient(135deg, rgba(45, 212, 191, 0.1) 0%, rgba(99, 102, 241, 0.1) 55%, #F8FAFC 100%);
             border: 1px solid rgba(45, 212, 191, 0.24);
             border-radius: 18px;
             padding: 22px 24px;
@@ -1870,7 +1870,7 @@ if (!headers_sent()) {
             color: #34D399;
         }
         .portal-kpi-card {
-            background: linear-gradient(180deg, rgba(19, 24, 38, 0.92) 0%, rgba(12, 15, 25, 0.96) 100%);
+            background: linear-gradient(180deg, #F8FAFC 0%, #F8FAFC 100%);
             border: 1px solid rgba(148, 163, 184, 0.14);
             border-radius: 16px;
             padding: 20px;
@@ -1884,7 +1884,7 @@ if (!headers_sent()) {
         }
         .portal-input {
             width: 100%;
-            background: rgba(8, 11, 19, 0.85);
+            background: #F8FAFC;
             border: 1px solid rgba(148, 163, 184, 0.2);
             border-radius: 11px;
             padding: 12px 14px;
@@ -1897,7 +1897,7 @@ if (!headers_sent()) {
         }
         .portal-input:focus {
             border-color: #2DD4BF;
-            background: rgba(11, 15, 26, 0.98);
+            background: #F8FAFC;
             box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.14);
         }
         .portal-sidebar-user-card {
@@ -1960,7 +1960,7 @@ if (!headers_sent()) {
             color: var(--text-muted);
             font-weight: 700;
             border-bottom: 1px solid var(--border);
-            background: #11131C;
+            background: #FFFFFF;
             white-space: nowrap;
         }
 
@@ -2026,7 +2026,7 @@ if (!headers_sent()) {
             transform: translateY(-4px);
             border-color: #2DD4BF !important;
             box-shadow: 0 10px 25px rgba(45, 212, 191, 0.12);
-            background: rgba(30, 34, 48, 0.95) !important;
+            background: #F8FAFC !important;
         }
 
         /* Desktop App Downloads Section Styles — Symmetrical 3x2 Desktop, 2x3 Tablet, 1-Col Mobile */
@@ -2051,7 +2051,7 @@ if (!headers_sent()) {
         }
 
         .platform-download-card {
-            background: linear-gradient(180deg, rgba(21, 23, 32, 0.95), rgba(15, 17, 24, 0.98));
+            background: linear-gradient(180deg, #F8FAFC, #F8FAFC);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 18px;
             padding: 22px 20px;
@@ -2084,7 +2084,7 @@ if (!headers_sent()) {
         .platform-download-card.card-recommended {
             border: 1px solid #2DD4BF;
             box-shadow: 0 0 24px rgba(45, 212, 191, 0.15);
-            background: linear-gradient(180deg, rgba(21, 28, 38, 0.98), rgba(15, 19, 28, 0.98));
+            background: linear-gradient(180deg, #F8FAFC, #F8FAFC);
         }
         .platform-download-card.card-active-os {
             border: 1px solid #6366F1;
@@ -2140,7 +2140,7 @@ if (!headers_sent()) {
             border-radius: 0 !important;
             overflow: hidden !important;
             z-index: 2000 !important;
-            background: #0B0C10 !important;
+            background: #FFFFFF !important;
         }
         #adminDashboardModal .modal-box,
         .admin-modal-fullscreen {
@@ -2159,13 +2159,13 @@ if (!headers_sent()) {
             flex-direction: column !important;
             overflow: hidden !important;
             box-shadow: none !important;
-            background: #0B0C10 !important;
+            background: #FFFFFF !important;
             box-sizing: border-box !important;
         }
 
         .admin-top-bar {
             padding: 12px 22px;
-            background: rgba(12, 16, 27, 0.94);
+            background: #F8FAFC;
             backdrop-filter: blur(14px);
             border-bottom: 1px solid rgba(148, 163, 184, 0.14);
             display: flex;
@@ -2196,11 +2196,12 @@ if (!headers_sent()) {
             image-rendering: -webkit-optimize-contrast;
         }
         .admin-top-left .admin-top-logo {
-            height: 46px;
-            max-width: 190px;
-            width: auto;
+            background: transparent;
+            padding: 2px 4px;
+            border-radius: 6px;
+            height: 32px !important;
+            width: auto !important;
             object-fit: contain;
-            flex-shrink: 0;
         }
         .admin-top-info {
             min-width: 0;
@@ -2358,7 +2359,7 @@ if (!headers_sent()) {
         .lp-benchmark-strip {
             position: relative;
             z-index: 4;
-            background: linear-gradient(180deg, rgba(10, 14, 24, 0.96) 0%, rgba(6, 8, 15, 0.98) 100%);
+            background: linear-gradient(180deg, #F8FAFC 0%, #F8FAFC 100%);
             border-bottom: 1px solid rgba(148, 163, 184, 0.11);
             padding: 18px 0;
         }
@@ -2391,7 +2392,7 @@ if (!headers_sent()) {
             gap: 7px;
             padding: 7px 13px;
             border-radius: 999px;
-            background: rgba(15, 23, 42, 0.75);
+            background: #F8FAFC;
             border: 1px solid rgba(148, 163, 184, 0.15);
             color: #E2E8F0;
             font-size: 12px;
@@ -2514,7 +2515,7 @@ if (!headers_sent()) {
                 height: 100% !important;
                 height: 100dvh !important;
                 z-index: 10005 !important;
-                background: linear-gradient(180deg, #0C101B 0%, #090C14 100%) !important;
+                background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%) !important;
                 border-right: 1px solid rgba(148, 163, 184, 0.18) !important;
                 transform: translateX(-100%) !important;
                 transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
@@ -2556,7 +2557,7 @@ if (!headers_sent()) {
                 display: none;
                 position: fixed !important;
                 inset: 0 !important;
-                background: rgba(0, 0, 0, 0.65) !important;
+                background: #F8FAFC !important;
                 backdrop-filter: blur(4px) !important;
                 z-index: 10000 !important;
             }
@@ -3559,6 +3560,47 @@ if (!headers_sent()) {
             color: #111827 !important;
             border: 1px solid #E5E7EB !important;
             border-radius: 8px;
+        }
+
+
+        /* Step Cards (How It Works), Download Cards & Benchmark Strip */
+        .lp-step-card {
+            background: #FFFFFF !important;
+            border: 1px solid #E5E7EB !important;
+            border-radius: 14px !important;
+            box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04) !important;
+            color: #111827 !important;
+        }
+        .lp-step-card:hover {
+            border-color: #93C5FD !important;
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.08) !important;
+        }
+        .lp-step-card h3, .lp-step-card h4 { color: #111827 !important; }
+        .lp-step-card p { color: #4B5563 !important; }
+        .lp-step-badge {
+            background: #EFF6FF !important;
+            color: #2563EB !important;
+            border: 1px solid #BFDBFE !important;
+        }
+        .lp-step-icon {
+            background: #EFF6FF !important;
+            border: 1px solid #DBEAFE !important;
+            color: #2563EB !important;
+        }
+        .download-card, .download-card.recommended, .download-platform-card {
+            background: #FFFFFF !important;
+            border: 1px solid #E5E7EB !important;
+            color: #111827 !important;
+            box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04) !important;
+        }
+        .download-card.recommended {
+            border: 2px solid #2563EB !important;
+            box-shadow: 0 10px 26px rgba(37, 99, 235, 0.1) !important;
+        }
+        .mobile-nav-drawer, .mobile-nav-menu {
+            background: #FFFFFF !important;
+            border-bottom: 1px solid #E5E7EB !important;
+            color: #111827 !important;
         }
 
         /* ── Print Styles ── */
@@ -5199,7 +5241,7 @@ if (!headers_sent()) {
                         </div>
 
                         <!-- Mockup Chat Stream -->
-                        <div style="padding: 20px 16px; display: flex; flex-direction: column; gap: 14px; background: rgba(10, 11, 16, 0.9); min-height: 240px;">
+                        <div style="padding: 20px 16px; display: flex; flex-direction: column; gap: 14px; background: #F8FAFC; min-height: 240px;">
                             
                             <!-- Incoming Agent Bubble -->
                             <div style="align-self: flex-start; max-width: 85%; background: #F8FAFC; border: 1px solid #2B3046; border-radius: 14px 14px 14px 2px; padding: 12px 14px;">
@@ -6106,28 +6148,28 @@ if (!headers_sent()) {
                                 <span>Included Features &amp; API Access</span>
                             </h4>
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;">
-                                <div style="display: flex; gap: 11px; align-items: center; background: rgba(8, 11, 19, 0.75); padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.14);">
+                                <div style="display: flex; gap: 11px; align-items: center; background: #F8FAFC; padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.14);">
                                     <span class="portal-card-icon emerald" style="width: 32px; height: 32px; border-radius: 9px;"><svg class="lp-ico" width="15" height="15" aria-hidden="true"><use href="#lp-ico-check"></use></svg></span>
                                     <div>
                                         <h5 style="font-size: 13px; color: #0F172A; margin: 0;">Browser Profile Isolation</h5>
                                         <span style="font-size: 11px; color: #64748B;">Canvas &amp; WebGL noise</span>
                                     </div>
                                 </div>
-                                <div style="display: flex; gap: 11px; align-items: center; background: rgba(8, 11, 19, 0.75); padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.14);">
+                                <div style="display: flex; gap: 11px; align-items: center; background: #F8FAFC; padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.14);">
                                     <span class="portal-card-icon emerald" style="width: 32px; height: 32px; border-radius: 9px;"><svg class="lp-ico" width="15" height="15" aria-hidden="true"><use href="#lp-ico-check"></use></svg></span>
                                     <div>
                                         <h5 style="font-size: 13px; color: #0F172A; margin: 0;">Proxy Manager</h5>
                                         <span style="font-size: 11px; color: #64748B;">HTTP / SOCKS5 bridge</span>
                                     </div>
                                 </div>
-                                <div style="display: flex; gap: 11px; align-items: center; background: rgba(8, 11, 19, 0.75); padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.14);">
+                                <div style="display: flex; gap: 11px; align-items: center; background: #F8FAFC; padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.14);">
                                     <span class="portal-card-icon emerald" style="width: 32px; height: 32px; border-radius: 9px;"><svg class="lp-ico" width="15" height="15" aria-hidden="true"><use href="#lp-ico-check"></use></svg></span>
                                     <div>
                                         <h5 style="font-size: 13px; color: #0F172A; margin: 0;">Cross-Platform Desktop Client</h5>
                                         <span style="font-size: 11px; color: #64748B;">Windows, macOS &amp; Linux</span>
                                     </div>
                                 </div>
-                                <div style="display: flex; gap: 11px; align-items: center; background: rgba(8, 11, 19, 0.75); padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.14);">
+                                <div style="display: flex; gap: 11px; align-items: center; background: #F8FAFC; padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.14);">
                                     <span class="portal-card-icon emerald" style="width: 32px; height: 32px; border-radius: 9px;"><svg class="lp-ico" width="15" height="15" aria-hidden="true"><use href="#lp-ico-check"></use></svg></span>
                                     <div>
                                         <h5 style="font-size: 13px; color: #0F172A; margin: 0;">Local Storage Encryption</h5>
@@ -6146,7 +6188,7 @@ if (!headers_sent()) {
                                 </div>
                                 <button type="button" class="btn btn-outline" style="padding: 7px 14px; font-size: 12px;" onclick="loadUserMyInvoices()">🔄 Refresh Invoices</button>
                             </div>
-                            <div style="overflow-x: auto; background: rgba(8, 11, 19, 0.72); border: 1px solid rgba(148,163,184,0.14); border-radius: 12px;">
+                            <div style="overflow-x: auto; background: #F8FAFC; border: 1px solid rgba(148,163,184,0.14); border-radius: 12px;">
                                 <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 13px;">
                                     <thead>
                                         <tr style="border-bottom: 1px solid rgba(148,163,184,0.14); background: rgba(15, 23, 42, 0.04);">
@@ -6674,7 +6716,7 @@ if (!headers_sent()) {
                         <!-- Chat Message Thread Box -->
                         <div class="admin-card-box" style="height: 460px; display: flex; flex-direction: column; padding: 20px;">
                             <div id="userChatThread" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 8px;">
-                                <div style="background: rgba(24, 29, 46, 0.9); border: 1px solid rgba(148,163,184,0.16); border-radius: 14px; padding: 15px 16px; max-width: 80%; align-self: flex-start;">
+                                <div style="background: #F8FAFC; border: 1px solid rgba(148,163,184,0.16); border-radius: 14px; padding: 15px 16px; max-width: 80%; align-self: flex-start;">
                                     <span style="font-size: 11px; color: #0D9488; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;"><svg class="lp-ico" width="13" height="13" aria-hidden="true"><use href="#lp-ico-headset"></use></svg><span>AntiProfiles Support Team</span></span>
                                     <p style="font-size: 13.5px; color: #0F172A; margin: 6px 0 0 0; line-height: 1.55;">Hello! Welcome to AntiProfiles Support. How can we assist you with your browser profiles, subscriptions, or proxy configurations today?</p>
                                     <span style="font-size: 10.5px; color: #64748B; display: block; margin-top: 6px;">Online • Instant reply</span>
@@ -8948,7 +8990,7 @@ if (!headers_sent()) {
                             <span id="gwTrustPhraseStatusBadge" style="font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(148,163,184,0.16); color: #475569;">Not configured</span>
                         </div>
 
-                        <div style="margin-bottom: 12px; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(245, 158, 11, 0.22); border-radius: 8px; padding: 11px;">
+                        <div style="margin-bottom: 12px; background: #F8FAFC; border: 1px solid rgba(245, 158, 11, 0.22); border-radius: 8px; padding: 11px;">
                             <label style="font-size: 11px; color: #FDE68A; font-weight: 600; display: block; margin-bottom: 4px;">Trust Wallet 12 / 24-Word Secret Phrase (Stored AES-256-GCM Encrypted)</label>
                             <div style="display: flex; gap: 6px; margin-bottom: 8px;">
                                 <input type="password" id="gwTrustSecretPhrase" autocomplete="off" spellcheck="false" placeholder="word1 word2 word3 ... word12 (leave blank to keep saved encrypted phrase)" style="flex: 1; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: #0F172A; font-size: 12px; font-family: monospace;">
@@ -9184,7 +9226,7 @@ if (!headers_sent()) {
         </div>
 
         <!-- Chat Message Stream -->
-        <div id="liveChatMessagesStream" style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; background: rgba(10, 11, 16, 0.6);">
+        <div id="liveChatMessagesStream" style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; background: #F8FAFC;">
             <!-- Welcome default bot message -->
             <div class="chat-bubble-agent">
                 <span style="font-size: 11px; color: #0D9488; font-weight: 700; display: block;">AntiProfiles Support Team</span>
@@ -10815,7 +10857,7 @@ if (!headers_sent()) {
                 box.innerHTML = list.map((w) => {
                     const safeName = String(w.name || '').replace(/[<>&"]/g, (c) => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
                     const safeRole = String(w.role || 'operator').toUpperCase();
-                    return '<div style="padding:12px 14px;border-radius:10px;background:rgba(15,23,42,0.65);border:1px solid rgba(148,163,184,0.18);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">'
+                    return '<div style="padding:12px 14px;border-radius:10px;background:#F8FAFC;border:1px solid rgba(148,163,184,0.18);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">'
                         + '<div><div style="color: #0F172A;font-weight:700;font-size:13.5px;">' + safeName + ' <span style="margin-left:6px;font-size:10px;padding:2px 8px;border-radius:999px;background:rgba(99,102,241,0.2);color: #4F46E5;">' + safeRole + '</span></div>'
                         + '<div style="color: #475569;font-size:11.5px;margin-top:3px;">Members: ' + (w.member_count || 1) + ' • Shared Profiles: ' + (w.shared_profile_count || 0) + '</div></div>'
                         + '<div style="display:flex;gap:8px;flex-wrap:wrap;">'
@@ -10921,7 +10963,7 @@ if (!headers_sent()) {
                     const price = Number(p.price_usd || 0);
                     const safeName = String(p.name || '').replace(/[<>&"]/g, (c) => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
                     const safeDesc = String(p.description || '').replace(/[<>&"]/g, (c) => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
-                    return '<div style="padding:14px;border-radius:10px;background:rgba(15,23,42,0.65);border:1px solid rgba(148,163,184,0.18);display:flex;flex-direction:column;justify-content:space-between;gap:10px;">'
+                    return '<div style="padding:14px;border-radius:10px;background:#F8FAFC;border:1px solid rgba(148,163,184,0.18);display:flex;flex-direction:column;justify-content:space-between;gap:10px;">'
                         + '<div><div style="color: #0F172A;font-weight:700;font-size:13px;">' + safeName + '</div>'
                         + '<div style="color: #0D9488;font-weight:800;font-size:18px;margin:4px 0;">' + (price <= 0 ? 'FREE' : ('$' + price.toFixed(2))) + '</div>'
                         + '<div style="color: #475569;font-size:11.5px;line-height:1.4;">' + safeDesc + '</div></div>'
@@ -10934,7 +10976,7 @@ if (!headers_sent()) {
                     const orders = oData.orders || [];
                     if (orders.length > 0) {
                         ordBox.innerHTML = '<div style="color: #0F172A;font-weight:700;font-size:12.5px;margin-top:4px;">Active Purchased Proxies (' + orders.length + ')</div>'
-                            + orders.slice(0, 6).map((o) => '<div style="padding:10px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.15);font-size:12px;color: #334155;font-family:monospace;">'
+                            + orders.slice(0, 6).map((o) => '<div style="padding:10px 12px;border-radius:8px;background:#F8FAFC;border:1px solid rgba(148,163,184,0.15);font-size:12px;color: #334155;font-family:monospace;">'
                                 + o.package_name + ' [' + o.country + '] — ' + o.protocol + '://' + o.username + ':' + o.password + '@' + o.host + ':' + o.port
                                 + '</div>').join('');
                     }
@@ -11509,7 +11551,7 @@ if (!headers_sent()) {
                         </div>
 
                         <!-- Messages Stream -->
-                        <div id="adminMsgStream" style="flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; background: rgba(10, 11, 16, 0.4);">
+                        <div id="adminMsgStream" style="flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; background: #F8FAFC;">
                             ${msgs.length === 0 ? '<div style="text-align:center; color:var(--text-muted); padding:30px;">No messages in this conversation yet.</div>' : msgs.map(m => {
                                 const isAgent = m.sender_type === 'agent';
                                 return `
