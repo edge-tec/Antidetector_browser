@@ -4018,6 +4018,128 @@ if (!headers_sent()) {
             .ap-app-profiles-grid { grid-template-columns: 1fr; }
         }
 
+        /* ── Reference Support, FAQ (2-Col), Downloads & Pricing Polish ── */
+        .ap-support-wrap {
+            background: linear-gradient(180deg, #F8FAFF 0%, #FFFFFF 100%);
+            border: 1px solid #EEF2F7;
+            border-radius: 22px;
+            padding: 48px 44px 36px;
+            box-shadow: 0 10px 36px rgba(15, 23, 42, 0.04);
+        }
+        .ap-support-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+            gap: 48px;
+            align-items: center;
+        }
+        .ap-support-channels {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px 24px;
+            margin-bottom: 28px;
+        }
+        .ap-support-channel {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .ap-support-ch-ico {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .ap-support-chat-card {
+            width: 100%;
+            max-width: 400px;
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-radius: 18px;
+            box-shadow: 0 20px 50px rgba(37, 99, 235, 0.10), 0 4px 12px rgba(15, 23, 42, 0.04);
+            overflow: hidden;
+        }
+        .ap-award-strip {
+            margin-top: 38px;
+            padding-top: 28px;
+            border-top: 1px solid #EEF2F7;
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .ap-award-card {
+            background: #FFFFFF;
+            border: 1px solid #EEF2F7;
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }
+
+        /* 2-Column Clean White FAQ Accordion */
+        .lp-faq-list {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 16px !important;
+            max-width: 100% !important;
+            align-items: start !important;
+        }
+        details.lp-faq-item {
+            background: #FFFFFF !important;
+            border: 1px solid #E5E7EB !important;
+            border-radius: 12px !important;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03) !important;
+            margin-bottom: 0 !important;
+            transition: background-color 0.2s ease, border-color 0.2s ease !important;
+        }
+        details.lp-faq-item[open] {
+            background: #EFF6FF !important;
+            border-color: #BFDBFE !important;
+        }
+        details.lp-faq-item summary {
+            color: #0F172A !important;
+            font-weight: 600 !important;
+            font-size: 14.5px !important;
+            padding: 16px 20px !important;
+        }
+        details.lp-faq-item[open] summary {
+            color: #2563EB !important;
+        }
+        .lp-faq-body {
+            color: #475569 !important;
+            font-size: 13.5px !important;
+            line-height: 1.6 !important;
+            padding: 0 20px 18px !important;
+        }
+        .lp-testimonial-card {
+            background: #FFFFFF !important;
+            border: 1px solid #E5E7EB !important;
+            border-radius: 14px !important;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+        }
+        .section-eyebrow {
+            background: #EFF6FF !important;
+            color: #2563EB !important;
+            border: 1px solid #DBEAFE !important;
+        }
+        @media (max-width: 1100px) {
+            .ap-award-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 860px) {
+            .ap-support-grid { grid-template-columns: 1fr; gap: 32px; }
+            .ap-support-wrap { padding: 28px 20px; }
+            .lp-faq-list { grid-template-columns: 1fr !important; }
+            .ap-award-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 520px) {
+            .ap-support-channels { grid-template-columns: 1fr; }
+            .ap-award-strip { grid-template-columns: 1fr; }
+        }
+
         /* ── Print Styles ── */
         @media print {
             .admin-sidebar, .navbar, #liveChatWidgetTrigger, #liveChatWidgetWindow, .mobile-nav-toggle {
@@ -5609,213 +5731,184 @@ if (!headers_sent()) {
         </div>
     </section>
 
-    <!-- 7.5. 24/7 Real-Time Support Showcase & Trust Badges Section -->
-    <section id="live-support-showcase" class="section container lp-deferred-section" style="padding-top: 64px; padding-bottom: 64px;">
-        <div style="background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%); border: 1px solid var(--border); border-radius: 24px; padding: 48px 40px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.04); position: relative; overflow: hidden;">
-            
-            <!-- Background Glow -->
-            <div style="position: absolute; top: -100px; right: -100px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(45, 212, 191, 0.15) 0%, transparent 70%); pointer-events: none;"></div>
-            
-            <div class="support-showcase-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px; align-items: center; position: relative; z-index: 1;">
-                
+    <!-- 7.5. 24/7 Real-Time Support Showcase & Trust Badges Section (Matches Reference Design) -->
+    <section id="live-support-showcase" class="section container lp-deferred-section" style="padding-top: 56px; padding-bottom: 56px;">
+        <div class="ap-support-wrap">
+            <div class="ap-support-grid">
                 <!-- Left Column: Support Info & Channels -->
                 <div>
-                    <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(45, 212, 191, 0.15); color: #0D9488; border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 20px; padding: 5px 14px; font-size: 12px; font-weight: 700; margin-bottom: 20px;">
-                        <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #10B981; box-shadow: 0 0 8px #10B981;"></span>
-                        24/7 Real-Time Support
-                    </div>
-
-                    <h2 style="font-size: 40px; font-weight: 900; color: #0F172A; line-height: 1.15; margin-bottom: 18px; letter-spacing: -1px;">
-                        24/7<br><span style="background: linear-gradient(135deg, #2DD4BF, #60A5FA); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">real-time support</span>
+                    <span class="ap-kicker-label" style="color: #0284C7; margin-bottom: 10px;">CUSTOMER SUPPORT</span>
+                    <h2 style="font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; color: #0F172A; line-height: 1.14; margin: 0 0 14px 0; letter-spacing: -0.025em;">
+                        24/7 Real-Time<br>Support
                     </h2>
-
-                    <p style="color: var(--text-muted); font-size: 15px; line-height: 1.65; margin-bottom: 32px; max-width: 480px;">
-                        AntiProfiles has the highest rated client support in software. We're here 24 hours a day, every day of the week, including holidays.
+                    <p style="color: #475569; font-size: 14.5px; line-height: 1.65; margin: 0 0 28px 0; max-width: 440px;">
+                        Our support team is always here to help. Get instant answers, troubleshooting, and expert guidance whenever you need it.
                     </p>
 
-                    <!-- 4 Support Channels Grid -->
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px;">
-                        <div style="display: flex; align-items: center; gap: 10px;">
-                            <span style="font-size: 20px;"><svg class="lp-ico" width="16" height="16" aria-hidden="true"><use href="#lp-ico-chat"></use></svg></span>
-                            <span style="color: #0F172A; font-size: 14px; font-weight: 600;">Live-chat support</span>
+                    <!-- 2x2 Support Channels Grid -->
+                    <div class="ap-support-channels">
+                        <div class="ap-support-channel">
+                            <span class="ap-support-ch-ico" style="background: #EFF6FF; color: #2563EB;"><svg class="lp-ico" width="17" height="17" aria-hidden="true"><use href="#lp-ico-chat"></use></svg></span>
+                            <div style="line-height: 1.3;">
+                                <strong style="font-size: 13.5px; color: #0F172A; display: block;">Live Chat Support</strong>
+                                <span style="font-size: 11.5px; color: #64748B;">Get instant help from our team</span>
+                            </div>
                         </div>
-                        <div style="display: flex; align-items: center; gap: 10px;">
-                            <svg class="lp-ico" width="18" height="18" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-chat"></use></svg>
-                            <span style="color: #0F172A; font-size: 14px; font-weight: 600;">WhatsApp support</span>
+                        <div class="ap-support-channel">
+                            <span class="ap-support-ch-ico" style="background: #ECFDF5; color: #059669;"><svg class="lp-ico" width="17" height="17" aria-hidden="true"><use href="#lp-ico-chat"></use></svg></span>
+                            <div style="line-height: 1.3;">
+                                <strong style="font-size: 13.5px; color: #0F172A; display: block;">WhatsApp Support</strong>
+                                <span style="font-size: 11.5px; color: #64748B;">Chat with us on WhatsApp</span>
+                            </div>
                         </div>
-                        <div style="display: flex; align-items: center; gap: 10px;">
-                            <svg class="lp-ico" width="18" height="18" style="color: #4F46E5;" aria-hidden="true"><use href="#lp-ico-mail"></use></svg>
-                            <span style="color: #0F172A; font-size: 14px; font-weight: 600;">Email support</span>
+                        <div class="ap-support-channel">
+                            <span class="ap-support-ch-ico" style="background: #EEF2FF; color: #4F46E5;"><svg class="lp-ico" width="17" height="17" aria-hidden="true"><use href="#lp-ico-mail"></use></svg></span>
+                            <div style="line-height: 1.3;">
+                                <strong style="font-size: 13.5px; color: #0F172A; display: block;">Email Support</strong>
+                                <span style="font-size: 11.5px; color: #64748B;">support@antiprofiles.com</span>
+                            </div>
                         </div>
-                        <div style="display: flex; align-items: center; gap: 10px;">
-                            <svg class="lp-ico" width="18" height="18" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-globe"></use></svg>
-                            <span style="color: #0F172A; font-size: 14px; font-weight: 600;">Facebook (Meta) support</span>
+                        <div class="ap-support-channel">
+                            <span class="ap-support-ch-ico" style="background: #EFF6FF; color: #1877F2;"><svg class="lp-ico" width="17" height="17" aria-hidden="true"><use href="#lp-ico-globe"></use></svg></span>
+                            <div style="line-height: 1.3;">
+                                <strong style="font-size: 13.5px; color: #0F172A; display: block;">Facebook (Meta) Support</strong>
+                                <span style="font-size: 11.5px; color: #64748B;">Message us on Facebook</span>
+                            </div>
                         </div>
                     </div>
 
-                    <button onclick="toggleLiveChat()" class="btn btn-primary" style="padding: 14px 32px; font-size: 15px; font-weight: 800; background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; box-shadow: 0 4px 20px rgba(45, 212, 191, 0.35);">
-                        <svg class="lp-ico" width="16" height="16" aria-hidden="true"><use href="#lp-ico-chat"></use></svg> Open Live Support Chat
+                    <button onclick="toggleLiveChat()" class="btn btn-primary" style="padding: 12px 24px; font-size: 14px; display: inline-flex; align-items: center; gap: 8px;">
+                        <svg class="lp-ico" width="15" height="15" aria-hidden="true"><use href="#lp-ico-chat"></use></svg>
+                        <span>Open Live Support Chat &rarr;</span>
                     </button>
                 </div>
 
-                <!-- Right Column: Live Chat Preview Mockup -->
+                <!-- Right Column: Crisp Floating White Live Chat Mockup -->
                 <div style="display: flex; justify-content: center;">
-                    <div style="width: 100%; max-width: 360px; background: #F8FAFC; border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 20px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.04), 0 0 30px rgba(45, 212, 191, 0.15); overflow: hidden; display: flex; flex-direction: column;">
-                        
-                        <!-- Mockup Header -->
-                        <div style="background: #F8FAFC; padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                    <div class="ap-support-chat-card">
+                        <div style="background: #FFFFFF; padding: 14px 18px; border-bottom: 1px solid #F1F5F9; display: flex; justify-content: space-between; align-items: center;">
                             <div style="display: flex; align-items: center; gap: 10px;">
-                                <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #2DD4BF, #06B6D4); display: flex; align-items: center; justify-content: center; font-size: 18px; color: #000; font-weight: 900;">
-                                    <svg class="lp-ico" width="18" height="18" aria-hidden="true"><use href="#lp-ico-shield"></use></svg>
+                                <div style="width: 34px; height: 34px; border-radius: 50%; background: #EFF6FF; border: 1px solid #DBEAFE; display: flex; align-items: center; justify-content: center; color: #2563EB;">
+                                    <img src="/favicon.png" alt="" style="width: 22px; height: 22px; object-fit: contain;">
                                 </div>
-                                <div>
-                                    <h4 style="font-size: 14px; color: #0F172A; margin: 0; font-weight: 700;">AntiProfiles Support</h4>
-                                    <span style="font-size: 11px; color: #10B981; font-weight: 600;">● Online • Typical reply &lt; 1 min</span>
+                                <div style="line-height: 1.25;">
+                                    <div style="font-size: 13.5px; color: #0F172A; font-weight: 700;">AntiProfiles Support</div>
+                                    <div style="font-size: 11px; color: #059669; font-weight: 600;">● Online now</div>
                                 </div>
                             </div>
-                            <span style="font-size: 14px; color: var(--text-muted); cursor: pointer;" onclick="toggleLiveChat()">&times;</span>
+                            <span style="font-size: 16px; color: #94A3B8; cursor: pointer;" onclick="toggleLiveChat()">&times;</span>
                         </div>
 
-                        <!-- Mockup Chat Stream -->
-                        <div style="padding: 20px 16px; display: flex; flex-direction: column; gap: 14px; background: #F8FAFC; min-height: 240px;">
-                            
-                            <!-- Incoming Agent Bubble -->
-                            <div style="align-self: flex-start; max-width: 85%; background: #F8FAFC; border: 1px solid #2B3046; border-radius: 14px 14px 14px 2px; padding: 12px 14px;">
-                                <span style="font-size: 10px; font-weight: 700; color: #0D9488; display: block; margin-bottom: 4px;">Emma (Technical Support)</span>
-                                <p style="font-size: 13px; color: #0F172A; margin: 0; line-height: 1.45;">
-                                    Hi there! How can we help you today?
+                        <div style="padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; min-height: 220px;">
+                            <div style="align-self: flex-start; max-width: 82%; background: #F1F5F9; border-radius: 14px 14px 14px 4px; padding: 11px 14px;">
+                                <p style="font-size: 12.5px; color: #1E293B; margin: 0; line-height: 1.5;">
+                                    Hi there! 👋<br>Welcome to AntiProfiles! How can we help you today?
                                 </p>
-                                <span style="font-size: 9px; color: var(--text-muted); display: block; text-align: right; margin-top: 4px;">Just now</span>
+                                <span style="font-size: 10px; color: #94A3B8; display: block; margin-top: 4px;">Just now</span>
                             </div>
 
-                            <!-- Outgoing User Bubble -->
-                            <div style="align-self: flex-end; max-width: 85%; background: linear-gradient(135deg, #2DD4BF, #06B6D4); color: #000; border-radius: 14px 14px 2px 14px; padding: 12px 14px;">
-                                <p style="font-size: 13px; font-weight: 600; margin: 0; line-height: 1.45;">
-                                    Can I run 50 stealth accounts on Facebook & Amazon safely?
+                            <div style="align-self: flex-end; max-width: 82%; background: #2563EB; color: #FFFFFF; border-radius: 14px 14px 4px 14px; padding: 11px 14px;">
+                                <p style="font-size: 12.5px; color: #FFFFFF; margin: 0; line-height: 1.5;">
+                                    Hi! I have a question about creating browser profiles. Can you help?
                                 </p>
-                                <span style="font-size: 9px; color: rgba(15, 23, 42, 0.04); display: block; text-align: right; margin-top: 4px;">Just now <svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg><svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-check"></use></svg></span>
+                                <span style="font-size: 10px; color: rgba(255,255,255,0.78); display: block; text-align: right; margin-top: 4px;">Just now</span>
                             </div>
 
-                            <!-- Incoming Agent Reply -->
-                            <div style="align-self: flex-start; max-width: 85%; background: #F8FAFC; border: 1px solid #2B3046; border-radius: 14px 14px 14px 2px; padding: 12px 14px;">
-                                <span style="font-size: 10px; font-weight: 700; color: #0D9488; display: block; margin-bottom: 4px;">Emma (Technical Support)</span>
-                                <p style="font-size: 13px; color: #0F172A; margin: 0; line-height: 1.45;">
-                                    Yes, 100%! Each profile operates with isolated cookies, dedicated proxies & randomized canvas noise. <svg class="lp-ico" width="15" height="15" aria-hidden="true"><use href="#lp-ico-rocket"></use></svg>
+                            <div style="align-self: flex-start; max-width: 82%; background: #F1F5F9; border-radius: 14px 14px 14px 4px; padding: 11px 14px;">
+                                <p style="font-size: 12.5px; color: #1E293B; margin: 0; line-height: 1.5;">
+                                    Of course! I'd be happy to help you with that. What would you like to know?
                                 </p>
-                                <span style="font-size: 9px; color: var(--text-muted); display: block; text-align: right; margin-top: 4px;">Just now</span>
+                                <span style="font-size: 10px; color: #94A3B8; display: block; margin-top: 4px;">Just now</span>
                             </div>
-
                         </div>
 
-                        <!-- Mockup Chat Input Box -->
-                        <div style="padding: 12px 16px; background: #F8FAFC; border-top: 1px solid var(--border); display: flex; gap: 8px; align-items: center;">
-                            <input type="text" placeholder="Write your question..." readonly onclick="toggleLiveChat()" style="flex: 1; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 20px; padding: 8px 14px; color: #0F172A; font-size: 12px; cursor: pointer;">
-                            <button type="button" onclick="toggleLiveChat()" style="background: #2DD4BF; border: none; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #000; font-size: 12px; cursor: pointer;">
+                        <div style="padding: 12px 14px; background: #F8FAFC; border-top: 1px solid #F1F5F9; display: flex; gap: 8px; align-items: center;">
+                            <input type="text" placeholder="Type your message..." readonly onclick="toggleLiveChat()" style="flex: 1; background: #FFFFFF !important; border: 1px solid #E2E8F0 !important; border-radius: 999px !important; padding: 8px 14px !important; font-size: 12px !important; cursor: pointer;">
+                            <button type="button" onclick="toggleLiveChat()" style="background: #0D9488; border: none; border-radius: 50%; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF; cursor: pointer; flex-shrink: 0;">
                                 <svg class="lp-ico" width="14" height="14" aria-hidden="true"><use href="#lp-ico-send"></use></svg>
                             </button>
                         </div>
-
                     </div>
                 </div>
-
             </div>
 
-            <!-- Trust & Industry Award Badges Row -->
-            <div style="margin-top: 48px; padding-top: 36px; border-top: 1px solid rgba(15, 23, 42, 0.04); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px;">
-                
-                <div style="background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px 18px; display: flex; align-items: center; gap: 10px;">
-                    <svg class="lp-ico" width="22" height="22" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-trophy"></use></svg>
-                    <div>
-                        <div style="font-size: 11px; font-weight: 800; color: #0F172A;">Best Support 2026</div>
-                        <div style="font-size: 10px; color: #0D9488;">G2 Top Rated</div>
-                    </div>
+            <!-- 6 Trust & Industry Award Mini-Cards -->
+            <div class="ap-award-strip">
+                <div class="ap-award-card">
+                    <svg class="lp-ico" width="20" height="20" style="color: #2563EB; flex-shrink: 0;" aria-hidden="true"><use href="#lp-ico-trophy"></use></svg>
+                    <div style="line-height: 1.25;"><div style="font-size: 11.5px; font-weight: 700; color: #0F172A;">Best Support 2026</div><div style="font-size: 10px; color: #64748B;">Verified by our users</div></div>
                 </div>
-
-                <div style="background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px 18px; display: flex; align-items: center; gap: 10px;">
-                    <span style="font-size: 22px;">⭐</span>
-                    <div>
-                        <div style="font-size: 11px; font-weight: 800; color: #0F172A;">Users Love Us</div>
-                        <div style="font-size: 10px; color: #F59E0B;">4.9 / 5.0 Rating</div>
-                    </div>
+                <div class="ap-award-card">
+                    <svg class="lp-ico" width="20" height="20" style="color: #E11D48; flex-shrink: 0;" aria-hidden="true"><use href="#lp-ico-star"></use></svg>
+                    <div style="line-height: 1.25;"><div style="font-size: 11.5px; font-weight: 700; color: #0F172A;">Users Love Us</div><div style="font-size: 10px; color: #64748B;">High satisfaction rate</div></div>
                 </div>
-
-                <div style="background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px 18px; display: flex; align-items: center; gap: 10px;">
-                    <span style="font-size: 22px;"><svg class="lp-ico" width="18" height="18" aria-hidden="true"><use href="#lp-ico-shield"></use></svg></span>
-                    <div>
-                        <div style="font-size: 11px; font-weight: 800; color: #0F172A;">High Performer</div>
-                        <div style="font-size: 10px; color: #60A5FA;">2026 Leader</div>
-                    </div>
+                <div class="ap-award-card">
+                    <svg class="lp-ico" width="20" height="20" style="color: #0284C7; flex-shrink: 0;" aria-hidden="true"><use href="#lp-ico-activity"></use></svg>
+                    <div style="line-height: 1.25;"><div style="font-size: 11.5px; font-weight: 700; color: #0F172A;">High Performer</div><div style="font-size: 10px; color: #64748B;">Consistently rated high</div></div>
                 </div>
-
-                <div style="background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px 18px; display: flex; align-items: center; gap: 10px;">
-                    <svg class="lp-ico" width="22" height="22" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-lock"></use></svg>
-                    <div>
-                        <div style="font-size: 11px; font-weight: 800; color: #0F172A;">Easiest To Use</div>
-                        <div style="font-size: 10px; color: #10B981;">Capterra Verified</div>
-                    </div>
+                <div class="ap-award-card">
+                    <svg class="lp-ico" width="20" height="20" style="color: #F59E0B; flex-shrink: 0;" aria-hidden="true"><use href="#lp-ico-star"></use></svg>
+                    <div style="line-height: 1.25;"><div style="font-size: 11.5px; font-weight: 700; color: #0F172A;">Easiest To Use</div><div style="font-size: 10px; color: #64748B;">Simple and intuitive</div></div>
                 </div>
-
-                <div style="background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px 18px; display: flex; align-items: center; gap: 10px;">
-                    <svg class="lp-ico" width="22" height="22" style="color: #4F46E5;" aria-hidden="true"><use href="#lp-ico-star"></use></svg>
-                    <div>
-                        <div style="font-size: 11px; font-weight: 800; color: #0F172A;">Leader Multi-Account</div>
-                        <div style="font-size: 10px; color: #A78BFA;">TrustPilot Top Choice</div>
-                    </div>
+                <div class="ap-award-card">
+                    <svg class="lp-ico" width="20" height="20" style="color: #4F46E5; flex-shrink: 0;" aria-hidden="true"><use href="#lp-ico-layers"></use></svg>
+                    <div style="line-height: 1.25;"><div style="font-size: 11.5px; font-weight: 700; color: #0F172A;">Leader Multi-Account</div><div style="font-size: 10px; color: #64748B;">Trusted by professionals</div></div>
                 </div>
-
-                <div style="background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px 18px; display: flex; align-items: center; gap: 10px;">
-                    <svg class="lp-ico" width="22" height="22" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg>
-                    <div>
-                        <div style="font-size: 11px; font-weight: 800; color: #0F172A;">Fastest Implementation</div>
-                        <div style="font-size: 10px; color: #F43F5E;">Enterprise Ready</div>
-                    </div>
+                <div class="ap-award-card">
+                    <svg class="lp-ico" width="20" height="20" style="color: #2563EB; flex-shrink: 0;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg>
+                    <div style="line-height: 1.25;"><div style="font-size: 11.5px; font-weight: 700; color: #0F172A;">Fastest Implementation</div><div style="font-size: 10px; color: #64748B;">Get started in minutes</div></div>
                 </div>
-
             </div>
-
         </div>
     </section>
 
-    <!-- 8. Frequently Asked Questions Section (Semantic Accessible Native <details> Accordion) -->
+    <!-- 8. Frequently Asked Questions Section (Clean 2-Column Accordion) -->
     <section id="faq" class="section container lp-deferred-section" aria-labelledby="faq-heading">
-        <div class="section-title">
-            <div class="section-eyebrow"><svg class="lp-ico" width="14" height="14" aria-hidden="true"><use href="#lp-ico-help"></use></svg> Knowledge Base</div>
+        <div class="section-title" style="margin-bottom: 36px;">
+            <div class="section-eyebrow">FAQ</div>
             <h2 id="faq-heading">Frequently Asked Questions</h2>
             <p>Everything you need to know about AntiProfiles isolation, proxies, fingerprints, and plans.</p>
         </div>
         <div class="lp-faq-list">
             <details class="lp-faq-item" open>
-                <summary>What is an anti-detect browser?</summary>
+                <summary>What is AntiProfiles?</summary>
                 <div class="lp-faq-body">
-                    An anti-detect browser is a specialized browser platform designed to run multiple isolated browser environments simultaneously. Each profile operates with its own distinct cookies, cache, local storage, dedicated proxy connection, and unique digital hardware fingerprint (including WebGL, Canvas noise, User-Agent, WebRTC IP masking, screen resolution, and audio context). This prevents websites from tracking or linking your accounts together.
+                    AntiProfiles is an anti-detect browser that helps you create and manage multiple isolated browser profiles with unique hardware fingerprints (WebGL, Canvas noise, User-Agent, WebRTC IP masking, screen resolution, and audio context), enabling you to stay anonymous and manage multiple accounts safely.
                 </div>
             </details>
 
             <details class="lp-faq-item">
-                <summary>What is a browser profile?</summary>
+                <summary>Which operating systems are supported?</summary>
                 <div class="lp-faq-body">
-                    A browser profile is an entirely isolated virtual browsing session. It stores its own independent cookies, browsing history, saved credentials, browser extensions, and hardware parameters. Running a profile is like launching a separate physical computer with its own browser environment, ensuring complete data separation between different social media, e-commerce, or advertising accounts.
+                    AntiProfiles runs natively on Windows (x64 &amp; ARM64), macOS (Apple Silicon M1–M4 &amp; Intel x86_64), and Linux (x86_64 &amp; ARM64), with seamless encrypted cloud sync across all your devices.
                 </div>
             </details>
 
             <details class="lp-faq-item">
-                <summary>Can I use HTTP, SOCKS4, and SOCKS5 proxies?</summary>
+                <summary>How does browser profile isolation work?</summary>
                 <div class="lp-faq-body">
-                    Yes! AntiProfiles supports HTTP, HTTPS, SOCKS4, and SOCKS5 proxies with full authentication (username/password or IP whitelist). You can configure proxies per profile, test connections in real time, auto-detect geographical location, and automatically route WebRTC and DNS traffic through your proxy to prevent IP leaks.
+                    Each browser profile runs in its own completely isolated container with separate cookies, cache, local storage, extensions, dedicated proxy tunnel, and distinct hardware fingerprint—just like running a separate physical computer for each account.
                 </div>
             </details>
 
             <details class="lp-faq-item">
-                <summary>Can I upgrade or downgrade my plan at any time?</summary>
+                <summary>Can I upgrade or downgrade my plan?</summary>
                 <div class="lp-faq-body">
-                    Absolutely! You can upgrade, downgrade, or change your subscription plan whenever needed directly from your account dashboard. Upgrades take effect immediately with prorated billing, and you can manage device limits, profile quotas, and active licenses with complete control.
+                    Absolutely! You can upgrade, downgrade, or change your subscription plan whenever needed directly from your account dashboard. Upgrades take effect immediately with full control over profile quotas and team seats.
                 </div>
             </details>
 
             <details class="lp-faq-item">
-                <summary>Does AntiProfiles offer an Automation API?</summary>
+                <summary>Do I need to use proxies?</summary>
                 <div class="lp-faq-body">
-                    Yes! AntiProfiles includes a robust local REST API and WebSocket endpoints compatible with Selenium, Puppeteer, Playwright, and custom automation tools. You can programmatically launch profiles, manage browser sessions, inspect runtime status, and automate multi-account workflows at scale.
+                    Proxies are optional for testing, but strongly recommended for multi-account work. AntiProfiles supports HTTP, HTTPS, SOCKS4, and SOCKS5 proxies per profile with real-time ping checks and automatic timezone/geo-IP alignment.
+                </div>
+            </details>
+
+            <details class="lp-faq-item">
+                <summary>Is there a free trial?</summary>
+                <div class="lp-faq-body">
+                    Yes! Every new account includes a Free plan to test profile isolation immediately, plus a 7-day free trial and 30-day money-back guarantee on paid plans.
                 </div>
             </details>
         </div>
