@@ -4550,7 +4550,7 @@ if (!headers_sent()) {
         </div>
 
         <!-- Prominent Banner linking to Dedicated All Features Page -->
-        <div style="background: linear-gradient(135deg, #FFFFFF, rgba(30, 41, 59, 0.9)); border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 20px; padding: 28px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; box-shadow: 0 12px 36px rgba(15, 23, 42, 0.04);">
+        <div style="background: linear-gradient(135deg, #FFFFFF, #F8FAFC); border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 20px; padding: 28px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; box-shadow: 0 12px 36px rgba(15, 23, 42, 0.04);">
             <div style="max-width: 620px;">
                 <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
                     <svg class="lp-ico" width="14" height="14" style="color: #0D9488;" aria-hidden="true"><use href="#lp-ico-bolt"></use></svg>
@@ -4615,7 +4615,7 @@ if (!headers_sent()) {
         </div>
 
         <!-- Featured Intelligent Recommendation Hero Card -->
-        <div id="featuredRecommendationHero" style="background: linear-gradient(135deg, rgba(21, 28, 38, 0.98), #FFFFFF); border: 1px solid rgba(45, 212, 191, 0.45); border-radius: 20px; padding: 26px 30px; margin-bottom: 32px; box-shadow: 0 10px 40px rgba(15, 23, 42, 0.04), 0 0 30px rgba(45, 212, 191, 0.15); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; position: relative;">
+        <div id="featuredRecommendationHero" style="background: linear-gradient(135deg, #F8FAFC, #FFFFFF); border: 1px solid rgba(45, 212, 191, 0.45); border-radius: 20px; padding: 26px 30px; margin-bottom: 32px; box-shadow: 0 10px 40px rgba(15, 23, 42, 0.04), 0 0 30px rgba(45, 212, 191, 0.15); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; position: relative;">
             <div style="display: flex; gap: 20px; align-items: center; max-width: 600px;">
                 <div id="featuredOsIconBox" style="width: 64px; height: 64px; border-radius: 16px; background: rgba(15, 23, 42, 0.04); border: 1px solid rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                     <?= $detectedIconSvg ?>
@@ -5199,7 +5199,7 @@ if (!headers_sent()) {
 
     <!-- 7.5. 24/7 Real-Time Support Showcase & Trust Badges Section -->
     <section id="live-support-showcase" class="section container lp-deferred-section" style="padding-top: 64px; padding-bottom: 64px;">
-        <div style="background: linear-gradient(135deg, #FFFFFF 0%, rgba(15, 17, 26, 0.95) 100%); border: 1px solid var(--border); border-radius: 24px; padding: 48px 40px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.04); position: relative; overflow: hidden;">
+        <div style="background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%); border: 1px solid var(--border); border-radius: 24px; padding: 48px 40px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.04); position: relative; overflow: hidden;">
             
             <!-- Background Glow -->
             <div style="position: absolute; top: -100px; right: -100px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(45, 212, 191, 0.15) 0%, transparent 70%); pointer-events: none;"></div>
@@ -9238,7 +9238,7 @@ if (!headers_sent()) {
     </div>
 
     <!-- FLOATING LIVE CHAT POPUP WINDOW -->
-    <div id="liveChatWidgetWindow" style="display: none; position: fixed; bottom: 85px; right: 24px; width: 380px; max-width: calc(100vw - 32px); height: 530px; max-height: calc(100vh - 120px); background: rgba(15, 17, 26, 0.96); backdrop-filter: blur(20px); border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 20px; z-index: 99999; flex-direction: column; overflow: hidden; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7); animation: slideUpChat 0.25s cubic-bezier(0.16, 1, 0.3, 1);">
+    <div id="liveChatWidgetWindow" style="display: none; position: fixed; bottom: 85px; right: 24px; width: 380px; max-width: calc(100vw - 32px); height: 530px; max-height: calc(100vh - 120px); background: #F8FAFC; backdrop-filter: blur(20px); border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 20px; z-index: 99999; flex-direction: column; overflow: hidden; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7); animation: slideUpChat 0.25s cubic-bezier(0.16, 1, 0.3, 1);">
         <!-- Chat Header -->
         <div style="background: linear-gradient(135deg, #F8FAFC, #FFFFFF); border-bottom: 1px solid rgba(15, 23, 42, 0.04); padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;">
             <div style="display: flex; align-items: center; gap: 12px;">
