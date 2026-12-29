@@ -2548,16 +2548,16 @@ if (!headers_sent()) {
                 white-space: normal !important;
             }
             .admin-sidebar-btn.active {
-                background: linear-gradient(135deg, rgba(45, 212, 191, 0.18) 0%, rgba(99, 102, 241, 0.2) 100%) !important;
-                border-color: rgba(45, 212, 191, 0.38) !important;
-                color: #FFF !important;
+                background: #EFF6FF !important;
+                border-color: transparent !important;
+                color: #2563EB !important;
             }
             /* Dark overlay behind sidebar */
             .admin-sidebar-overlay {
                 display: none;
                 position: fixed !important;
                 inset: 0 !important;
-                background: #F8FAFC !important;
+                background: rgba(15, 23, 42, 0.55) !important;
                 backdrop-filter: blur(4px) !important;
                 z-index: 10000 !important;
             }
@@ -4173,6 +4173,223 @@ if (!headers_sent()) {
         @media (max-width: 520px) {
             .ap-support-channels { grid-template-columns: 1fr; }
             .ap-award-strip { grid-template-columns: 1fr; }
+        }
+
+        /* ── User Account & Admin Workspace 100% Mobile Responsive Overrides ── */
+        @media (max-width: 900px) {
+            #adminDashboardBox,
+            .admin-modal-fullscreen {
+                width: 100% !important;
+                max-width: 100vw !important;
+                overflow-x: hidden !important;
+            }
+            .admin-workspace-layout {
+                height: calc(100dvh - 54px) !important;
+                min-width: 0 !important;
+                overflow: hidden !important;
+            }
+            .admin-sidebar {
+                width: 272px !important;
+                min-width: 272px !important;
+                max-width: 84vw !important;
+                padding: 14px 12px 72px 12px !important;
+                background: #FFFFFF !important;
+            }
+            .admin-sidebar-btn {
+                min-height: 42px !important;
+                padding: 10px 12px !important;
+            }
+            .admin-sidebar-btn.active {
+                background: #EFF6FF !important;
+                color: #2563EB !important;
+            }
+            .admin-viewport-wrapper {
+                padding: 16px 14px 88px 14px !important;
+                min-width: 0 !important;
+                overflow-x: hidden !important;
+                overflow-y: auto !important;
+            }
+            .admin-tab-content {
+                min-width: 0 !important;
+                max-width: 100% !important;
+                overflow-x: hidden !important;
+            }
+            .admin-card-box,
+            .portal-kpi-card {
+                padding: 16px !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+            }
+            .admin-grid-2col {
+                grid-template-columns: 1fr !important;
+                gap: 14px !important;
+            }
+            .admin-tab-content pre,
+            .admin-tab-content code {
+                max-width: 100% !important;
+                overflow-x: auto !important;
+                word-break: break-word !important;
+                overflow-wrap: anywhere !important;
+            }
+            .admin-tab-content .admin-aff-subtab {
+                flex: 0 0 auto !important;
+                white-space: nowrap !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .admin-top-bar {
+                padding: 8px 12px !important;
+                min-height: 54px !important;
+                gap: 8px !important;
+            }
+            .admin-top-left {
+                gap: 8px !important;
+                min-width: 0 !important;
+                flex: 1 1 auto !important;
+            }
+            .admin-top-left .admin-top-logo {
+                height: 28px !important;
+                padding: 3px 6px !important;
+            }
+            .admin-top-info {
+                min-width: 0 !important;
+                overflow: hidden !important;
+            }
+            .admin-top-info h2 {
+                font-size: 13.5px !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+            }
+            .admin-top-info p {
+                font-size: 11px !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+            }
+            .admin-top-right {
+                gap: 6px !important;
+                flex-shrink: 0 !important;
+            }
+            .admin-top-right .btn,
+            .admin-top-right .close-modal {
+                padding: 0 9px !important;
+                height: 34px !important;
+                font-size: 12px !important;
+            }
+            .admin-top-right a span,
+            .admin-top-right .admin-only-section span {
+                display: none !important;
+            }
+            .admin-tab-content [style*="grid-template-columns: 1fr 1fr"],
+            .admin-tab-content [style*="grid-template-columns: 2fr 1fr"],
+            .admin-tab-content [style*="grid-template-columns: 80px 1fr"],
+            .admin-tab-content [style*="grid-template-columns: 1fr 1fr 1fr"],
+            .admin-tab-content [style*="grid-template-columns: repeat(3, 1fr)"],
+            .admin-tab-content [style*="grid-template-columns: repeat(auto-fit, minmax(2"],
+            .admin-tab-content [style*="grid-template-columns: repeat(auto-fill, minmax(2"],
+            .admin-tab-content [style*="grid-template-columns: repeat(auto-fit, minmax(3"],
+            .admin-tab-content [style*="grid-template-columns: repeat(auto-fill, minmax(3"],
+            .modal-box [style*="grid-template-columns: 1fr 1fr"],
+            .modal-box [style*="grid-template-columns: 1fr 1fr 1fr"],
+            .modal-box [style*="grid-template-columns: repeat(3, 1fr)"] {
+                grid-template-columns: 1fr !important;
+            }
+            .admin-table-container th,
+            table.admin-table th,
+            .admin-tab-content table th {
+                padding: 9px 10px !important;
+                font-size: 11px !important;
+            }
+            .admin-table-container td,
+            table.admin-table td,
+            .admin-tab-content table td {
+                padding: 9px 10px !important;
+                font-size: 12px !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .admin-viewport-wrapper {
+                padding: 12px 10px 84px 10px !important;
+            }
+            .admin-card-box,
+            .portal-kpi-card {
+                padding: 14px 12px !important;
+                border-radius: 12px !important;
+                margin-bottom: 14px !important;
+            }
+            .portal-hero-banner {
+                padding: 14px 12px !important;
+                gap: 12px !important;
+            }
+            .portal-avatar-circle {
+                width: 44px !important;
+                height: 44px !important;
+                font-size: 17px !important;
+            }
+            .admin-tab-content h3 {
+                font-size: 17px !important;
+            }
+            .admin-tab-content input[style*="min-width"],
+            .admin-tab-content select[style*="min-width"] {
+                min-width: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            #tab-user-support .admin-card-box {
+                height: calc(100dvh - 205px) !important;
+                min-height: 320px !important;
+            }
+            #tab-user-support form {
+                gap: 6px !important;
+                padding-top: 12px !important;
+                margin-top: 10px !important;
+            }
+            #tab-user-support form button[type="submit"] {
+                padding: 10px 14px !important;
+            }
+            #tab-user-support #userChatThread > div {
+                max-width: 92% !important;
+            }
+            .admin-tab-content .btn {
+                max-width: 100% !important;
+            }
+            .modal-box:not(.admin-modal-fullscreen) {
+                width: 95vw !important;
+                max-width: 95vw !important;
+                padding: 16px 14px !important;
+                max-height: 92dvh !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .admin-top-bar {
+                padding: 7px 10px !important;
+                min-height: 50px !important;
+            }
+            .admin-top-left > div:nth-child(2) span {
+                font-size: 14.5px !important;
+            }
+            .admin-top-info {
+                display: none !important;
+            }
+            .admin-sidebar-toggle .btn-text-menu,
+            .admin-btn-logout .btn-text-logout,
+            .admin-btn-close .btn-text-close {
+                display: none !important;
+            }
+            .admin-top-right .btn,
+            .admin-top-right .close-modal {
+                padding: 0 8px !important;
+                height: 32px !important;
+                min-width: 32px !important;
+            }
+            .admin-card-box [style*="grid-template-columns"] {
+                grid-template-columns: 1fr !important;
+            }
         }
 
         /* ── Print Styles ── */
@@ -7727,7 +7944,7 @@ if (!headers_sent()) {
 
                     <!-- TAB: PAYMENTS & INVOICES -->
                     <div id="tab-payments" class="admin-tab-content" style="display: none;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
                             <div>
                                 <h3 style="font-size: 18px; color: #0F172A; margin-bottom: 4px;">Payments, Invoices & Transaction History</h3>
                                 <p style="color: var(--text-muted); font-size: 13px;">Track all user subscription orders, verified gateway transactions, and live webhook logs.</p>
@@ -8004,7 +8221,7 @@ if (!headers_sent()) {
 
                     <!-- TAB 7: LIVE SUPPORT INBOX -->
                     <div id="tab-support" class="admin-tab-content" style="display: none;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
                             <div>
                                 <h3 style="font-size: 18px; color: #0F172A; margin-bottom: 4px;">Real-Time Support Inbox & Live Tickets</h3>
                                 <p style="color: var(--text-muted); font-size: 13px;">Live two-way communications with website visitors and registered users.</p>
@@ -8660,7 +8877,7 @@ if (!headers_sent()) {
                     <!-- SEO Page Modal -->
                     <div id="modalSeoPage" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 9999; justify-content: center; align-items: center; padding: 20px;">
                         <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: 14px; max-width: 540px; width: 100%; padding: 24px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.04);">
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
                                 <h3 id="seoModalTitle" style="font-size: 17px; color: #0F172A;">Edit SEO Page Metadata</h3>
                                 <button onclick="closeSeoPageModal()" style="background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer;">✕</button>
                             </div>
